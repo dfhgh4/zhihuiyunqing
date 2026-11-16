@@ -1,0 +1,176 @@
+{
+  "reportVersion": 1,
+  "generatedAt": "2026-11-16T15:36:59.238Z",
+  "dryRun": false,
+  "taxonomy": {
+    "dir": "E:\\kecheng\\cn-math-taxonomy",
+    "commit": "402572c24d6a95df355718b5f17fe56d4b4bdc0d",
+    "dirty": false,
+    "license": "CC-BY-NC-4.0",
+    "files": {
+      "data/topics.json": {
+        "sha256": "1578c73900bfe5f2160446b260088bbce8ef1b768c05fefbc65011dd8123f821",
+        "bytes": 3458990
+      },
+      "data/dependencies.json": {
+        "sha256": "50bf9488e48eacf3bb1522138588b5a1976606d2a4bd908cd78747a99da6f8dd",
+        "bytes": 1053574
+      },
+      "data/questions.json": {
+        "sha256": "4d4fea92054f82e4056a639bcad0c481ca49268925f6cf8e3f322b821b0f330a",
+        "bytes": 11171418
+      },
+      "data/cn-curriculum-standards.json": {
+        "sha256": "f6ad95b94e6c3b5753f208d0c64e38e785eaea82c40b03b1b017ec25e45afbe0",
+        "bytes": 530927
+      }
+    }
+  },
+  "filters": {
+    "subject": "math (cnm_*，subject 为空)",
+    "scope": "全部数学学段；七年级上册单独统计",
+    "questionExclusions": [
+      "self 类型不进入自动判分题库"
+    ]
+  },
+  "mappings": {
+    "difficulty": {
+      "version": "taxonomy-difficulty-v1",
+      "table": {
+        "basic": 2,
+        "standard": 3,
+        "challenge": 4,
+        "advanced": 5
+      }
+    },
+    "questionType": {
+      "version": "taxonomy-type-v1",
+      "table": {
+        "numeric": "fill_blank",
+        "choice": "single_choice",
+        "short": "short_answer",
+        "self": null
+      }
+    },
+    "standardConfidence": {
+      "version": "taxonomy-standard-confidence-v1",
+      "table": {
+        "exact": "1.00",
+        "inferred": "0.60"
+      }
+    },
+    "licenseNormalization": "LICENSE 首行包含 NonCommercial → CC-BY-NC-4.0"
+  },
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "上游 LICENSE 为 CC BY-NC 4.0（禁止商业使用）。G0-1 未通过前，导入数据只能用于内部验证，不得对外提供服务。"
+    ],
+    "rejectedTopics": [],
+    "rejectedQuestions": [],
+    "rejectedEdges": [],
+    "rejectedStandards": []
+  },
+  "stats": {
+    "source": {
+      "topicsTotal": 3557,
+      "mathTopics": 870,
+      "nonMathTopics": 2687,
+      "subjectCounts": {
+        "english": 791,
+        "physics": 269,
+        "chinese": 683,
+        "morality": 269,
+        "history": 134,
+        "geography": 59,
+        "biology": 66,
+        "chemistry": 147,
+        "science": 269
+      },
+      "edgesTotal": 5132,
+      "mathEdges": 1459,
+      "nonMathEdges": 3673,
+      "questionsTotal": 14375,
+      "mathQuestionsCandidate": 3627,
+      "standards": 855
+    },
+    "grade7Semester1": {
+      "knowledgePoints": 61,
+      "questions": 266,
+      "prerequisiteEdges": 102,
+      "prerequisiteEdgesFromEarlierGrades": 18,
+      "topicsWithOutsidePrerequisite": 14,
+      "questionsWithFigure": 12
+    },
+    "mathByGrade": {
+      "1": 48,
+      "2": 44,
+      "3": 51,
+      "4": 41,
+      "5": 52,
+      "6": 48,
+      "7": 119,
+      "8": 114,
+      "9": 82,
+      "10": 78,
+      "11": 65,
+      "12": 53,
+      "13": 33,
+      "14": 42
+    },
+    "mathBySemester": {
+      "上": 593,
+      "下": 277
+    },
+    "mathByTopicType": {
+      "conceptual": 251,
+      "procedural": 334,
+      "application": 101,
+      "modeling": 45,
+      "reasoning": 139
+    },
+    "questionsByDifficulty": {
+      "basic": 1699,
+      "standard": 1359,
+      "challenge": 284,
+      "advanced": 279
+    },
+    "questionsByMappedType": {
+      "fill_blank": 2498,
+      "single_choice": 1100,
+      "short_answer": 23
+    },
+    "coverage": {
+      "with_domain": 870,
+      "with_chapter": 870,
+      "with_description": 870,
+      "with_mastery_criteria": 870,
+      "with_diagnostic_question": 870,
+      "with_standards": 868
+    },
+    "excludedSelfQuestions": 6,
+    "excludedNonMathQuestions": 10748,
+    "questionsWithoutVerify": 561,
+    "questionsWithFigure": 73,
+    "missingStandardRefs": 0
+  },
+  "importPlan": {
+    "knowledgePoints": 870,
+    "prerequisiteEdges": 1459,
+    "questions": 3621,
+    "questionKnowledgePoints": 3621,
+    "curriculumStandards": 855,
+    "kpStandards": 1000
+  },
+  "database": {
+    "knowledgePoints": 870,
+    "prerequisiteEdges": 1459,
+    "questions": 3621,
+    "questionKnowledgePoints": 3621,
+    "curriculumStandards": 855,
+    "kpStandards": 1000,
+    "grade7Semester1KnowledgePoints": 61,
+    "grade7Semester1Questions": 266
+  }
+}

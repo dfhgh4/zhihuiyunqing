@@ -1,0 +1,51 @@
+name: k12-dev
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: k12
+      POSTGRES_PASSWORD: k12_dev_password
+      POSTGRES_DB: k12
+    ports:
+      - "55432:5432"
+    volumes:
+      - k12_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U k12 -d k12"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - k12_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - k12_miniodata:/data
+
+# OpenMAIC、VoiceStudio、Omni-Edu 作为独立服务，不在本 compose 中启动；
+# 本地验证时按各自仓库的 compose/启动方式单独运行，主应用通过环境变量连接。
+
+volumes:
+  k12_pgdata:
+  k12_redisdata:
+  k12_miniodata:

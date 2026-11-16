@@ -1,0 +1,27 @@
+{
+  "name": "k12",
+  "private": true,
+  "packageManager": "pnpm@10.34.5",
+  "scripts": {
+    "dev": "pnpm --filter @k12/web dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "gate0:smoke": "wsl -d Ubuntu -u root -- bash infra/scripts/gate0-assert-wsl.sh",
+    "gate0:smoke:wsl": "wsl -d Ubuntu -u root -- bash infra/scripts/gate0-assert-wsl.sh",
+    "gate0:smoke:docker": "powershell -ExecutionPolicy Bypass -File infra/scripts/gate0-smoke.ps1",
+    "db:setup:wsl": "wsl -d Ubuntu -u root -- bash infra/scripts/wsl-setup.sh",
+    "db:start:wsl": "wsl -d Ubuntu -u root -- bash -lc \"pg_ctlcluster 16 main start || true\"",
+    "db:stop:wsl": "wsl -d Ubuntu -u root -- bash -lc \"pg_ctlcluster 16 main stop || true\"",
+    "db:pull": "pnpm --filter @k12/db db:pull",
+    "db:generate": "pnpm --filter @k12/db db:generate",
+    "db:migrate": "pnpm --filter @k12/db db:migrate",
+    "db:studio": "pnpm --filter @k12/db db:studio",
+    "db:check": "pnpm --filter @k12/db db:check",
+    "db:etl:taxonomy": "pnpm --filter @k12/db etl:taxonomy",
+    "db:etl:taxonomy:dry": "pnpm --filter @k12/db exec tsx src/etl/taxonomy.ts --dry-run"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,123 @@
+$ErrorActionPreference = "Stop"
+
+$Root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+$Compose = Join-Path $Root "infra\compose\docker-compose.dev.yml"
+$Migration = Join-Path $Root "infra\db\migrations\0001_init.sql"
+$Seed = Join-Path $Root "infra\db\seed\0001_gate0_demo.sql"
+$Rls = Join-Path $Root "infra\db\rls\gate0_rls.sql"
+
+$OrgA = "11111111-1111-1111-1111-111111111111"
+$OrgB = "22222222-2222-2222-2222-222222222222"
+$UserA1 = "aaaaaaaa-0000-0000-0000-000000000001"
+$UserA2 = "aaaaaaaa-0000-0000-0000-000000000002"
+$UserB1 = "bbbbbbbb-0000-0000-0000-000000000001"
+
+function Require-Command {
+  param([string]$Name)
+  if (-not (Get-Command $Name -ErrorAction SilentlyContinue)) {
+    throw ("Missing command: {0}. Install Docker Desktop and ensure docker compose works." -f $Name)
+  }
+}
+
+function Invoke-Compose {
+  param([string[]]$ComposeArgs)
+  & docker compose -f $Compose @ComposeArgs
+  if ($LASTEXITCODE -ne 0) {
+    throw "docker compose command failed"
+  }
+}
+
+function Invoke-SqlFile {
+  param([string]$Path)
+  $name = Split-Path $Path -Leaf
+  $target = "/tmp/$name"
+  & docker compose -f $Compose cp $Path ("postgres:" + $target)
+  if ($LASTEXITCODE -ne 0) {
+    throw ("docker compose cp failed: {0}" -f $Path)
+  }
+  & docker compose -f $Compose exec -T postgres psql -U k12 -d k12 -v ON_ERROR_STOP=1 -q -f $target
+  if ($LASTEXITCODE -ne 0) {
+    throw ("SQL file failed: {0}" -f $Path)
+  }
+}
+
+function Query {
+  param([string]$Sql)
+  $out = & docker compose -f $Compose exec -T postgres psql -U k12 -d k12 -qAt -c $Sql
+  if ($LASTEXITCODE -ne 0) {
+    throw ("SQL query failed: {0}" -f $Sql)
+  }
+  return ($out | Out-String).Trim()
+}
+
+function Assert-Eq {
+  param([string]$Name, [string]$Actual, [string]$Expected)
+  if ($Actual -ne $Expected) {
+    throw ("FAIL {0}: expected={1} actual={2}" -f $Name, $Expected, $Actual)
+  }
+  Write-Host ("PASS {0} = {1}" -f $Name, $Actual)
+}
+
+Require-Command "docker"
+& docker compose version | Out-Null
+if ($LASTEXITCODE -ne 0) {
+  throw "docker compose is not available. Install Docker Desktop."
+}
+
+Write-Host "==> Starting PostgreSQL / Redis / MinIO"
+Invoke-Compose @("up", "-d", "postgres", "redis", "minio")
+
+Write-Host "==> Waiting for PostgreSQL"
+$ready = $false
+for ($i = 0; $i -lt 30; $i++) {
+  & docker compose -f $Compose exec -T postgres pg_isready -U k12 -d k12 2>$null | Out-Null
+  if ($LASTEXITCODE -eq 0) {
+    $ready = $true
+    break
+  }
+  Start-Sleep -Seconds 2
+}
+if (-not $ready) {
+  throw "PostgreSQL did not become ready in time."
+}
+
+Write-Host "==> Applying migration"
+Invoke-SqlFile $Migration
+
+Write-Host "==> Loading Gate 0 seed"
+Invoke-SqlFile $Seed
+
+Write-Host "==> Applying RLS policies"
+Invoke-SqlFile $Rls
+
+Write-Host "==> Checking schema and policies"
+Assert-Eq "tables" (Query "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE';") "59"
+Assert-Eq "rls_enabled" (Query "SELECT count(*) FROM pg_tables WHERE schemaname='public' AND rowsecurity=true;") "59"
+
+$policyCount = [int](Query "SELECT count(*) FROM pg_policies WHERE schemaname='public';")
+if ($policyCount -lt 90) {
+  throw ("FAIL policies: expected >= 90 actual={0}" -f $policyCount)
+}
+Write-Host ("PASS policies = {0}" -f $policyCount)
+
+Write-Host "==> Student A1 can only read own data"
+$ctxA1 = "SET ROLE app_runtime; SET app.org_id='$OrgA'; SET app.user_id='$UserA1'; SET app.user_role='student';"
+Assert-Eq "A1_attempts" (Query ($ctxA1 + " SELECT count(*) FROM attempts;")) "1"
+Assert-Eq "A1_other_user_attempts" (Query ($ctxA1 + " SELECT count(*) FROM attempts WHERE user_id='$UserA2';")) "0"
+Assert-Eq "A1_orgs" (Query ($ctxA1 + " SELECT count(*) FROM orgs;")) "1"
+Assert-Eq "A1_questions" (Query ($ctxA1 + " SELECT count(*) FROM questions;")) "1"
+Assert-Eq "A1_content_reviews" (Query ($ctxA1 + " SELECT count(*) FROM content_reviews;")) "0"
+
+Write-Host "==> Student B1 cannot cross org"
+$ctxB1 = "SET ROLE app_runtime; SET app.org_id='$OrgB'; SET app.user_id='$UserB1'; SET app.user_role='student';"
+Assert-Eq "B1_orgs" (Query ($ctxB1 + " SELECT count(*) FROM orgs;")) "1"
+Assert-Eq "B1_attempts" (Query ($ctxB1 + " SELECT count(*) FROM attempts;")) "1"
+
+Write-Host "==> No context must deny by default"
+Assert-Eq "no_context_attempts" (Query "SET ROLE app_runtime; SELECT count(*) FROM attempts;") "0"
+
+Write-Host ""
+Write-Host "Gate 0 smoke PASS"
+Write-Host "PostgreSQL: localhost:55432 / k12 / k12_dev_password"
+Write-Host "MinIO console: http://localhost:9001 (minioadmin/minioadmin)"
+Write-Host "Stop: docker compose -f infra/compose/docker-compose.dev.yml down"
