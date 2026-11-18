@@ -19,6 +19,7 @@ import {
   assessDiagnosis,
   findRootCauseCandidates,
   type DiagnosisAssessment,
+  type DiagnosisExplainFacts,
   type EvidenceItem,
   type MasteryRow,
   type PrerequisiteEdge,
@@ -600,6 +601,36 @@ export type DiagnosisDetail = {
     reason: string;
   }>;
 };
+
+/**
+ * 把诊断详情收敛成 AI 解释所需的脱敏事实：只有知识点名称、候选顺序、
+ * 证据计数与等级；不含用户 id、姓名、作答原文。
+ */
+export function buildExplainFacts(detail: DiagnosisDetail): DiagnosisExplainFacts {
+  const evidence = detail.evidenceLinks;
+  const correct = evidence.filter((item) => item.correct === true).length;
+  const incorrect = evidence.filter((item) => item.correct === false).length;
+  const current = evidence.find((item) => item.role === "current");
+  return {
+    status: detail.diagnosis.status,
+    evidenceLevel: detail.diagnosis.evidenceLevel,
+    targetKpName: detail.targetKpName,
+    rootKpName: detail.rootKpName,
+    currentCorrect: current?.correct ?? null,
+    candidates: detail.candidates.map((candidate) => ({
+      kpName: candidate.kpName,
+      depth: candidate.depth,
+      rankingScore: candidate.rankingScore,
+      needsProbe: candidate.needsProbe,
+      reason: candidate.reason,
+    })),
+    evidence: {
+      total: evidence.length,
+      correct,
+      incorrect,
+    },
+  };
+}
 
 export async function getDiagnosisDetail(
   tx: RuntimeTransaction,

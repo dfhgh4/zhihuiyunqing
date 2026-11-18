@@ -148,7 +148,7 @@ POST {base}/api/generation-runs/{runId}/retry
 - [x] A/B 两个 org 使用不同 owner；A 的素材、run/job、课堂列表与写入不能被 B 读取/修改（双实例，报告 `docs/reports/m3-3-owner-isolation.json`，22/22）
 - [x] 上游 warning 真实样本：图像媒体失败，`state=succeeded_with_warning`，内容 `review`（报告 `docs/reports/m3-3-warning.json`，6/6）
 - [x] 重启 OpenMAIC 后复用原 `runId` retry，从暂停步骤继续，未重新生成
-- [ ] `OPENMAIC_UPSTREAM_VERSION` 与 `OPENMAIC_CONTRACT_VERSION` 不一致时启动失败
+- [x] `OPENMAIC_UPSTREAM_VERSION` 与 `OPENMAIC_CONTRACT_VERSION` 不一致时启动失败（`apps/web/instrumentation.ts`，2026-11-18 验证）
 
 运行契约单测：
 

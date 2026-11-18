@@ -112,6 +112,8 @@
 | M5-2 livebook iframe | `interactive_events` 迁移 0007、必要交互完成校验、`postMessage` 校验与 sandbox/CSP；`pnpm e2e:livebook` 8 项 |
 | M5 内容资产盘点 | `pnpm m5:inventory`：12 册 / 162 个互动活页，其中物理 93、化学 37；报告 `docs/reports/m5-livebook-inventory.json` |
 | 端到端冒烟 | 注册 → 校准 → 错题 → 诊断（证据不足）→ 补测 → ready → 路径 5 节点 → 周报 |
+| M1-7 AI 网关 | `packages/domain/src/ai/gateway.ts`（8s 超时、1 次重试、连续失败熔断）、`diagnosis_explain@v1`、`ai_runs`/`usage_ledger` 成本落库、诊断解释 API 与模板降级；`scripts/m1-7-smoke.mjs` 7/7（降级 + 成功 + 成本 180 micros） |
+| OpenMAIC 转存与启动校验 | 素材与课堂文档转存 S3/MinIO（失败只记审计、不阻塞）、`OPENMAIC_UPSTREAM_VERSION` 启动期校验；报告 `docs/reports/m1-7-ai-gateway*.json` |
 
 ### 2.2 未完成
 
@@ -125,7 +127,7 @@
 | M2-3 家长验证/同意/周报 | 已完成：`guardian_links` + `consents` 双条件、撤回立即失效、`/api/parent/students/*`、`/guardian`、`/parent/reports`（26 项 E2E） |
 | M2-4 审核后台与来源 | 已完成：`source`/`license` 字段、迁移 0005、审核队列状态筛选（24 项 E2E） |
 | G0-3 OpenMAIC 契约 | 已完成：`docs/OPENMAIC-CONTRACT.md`、`packages/domain/src/openmaic.ts`、15 项契约单测；真实上游联通验收留待 M3 |
-| M3 教师/机构/OpenMAIC | M3-1/2/4/5 已完成；M3-3 适配器与契约桩已完成，真实上游联通待可用服务 |
+| M3 教师/机构/OpenMAIC | M3-1/2/4/5 已完成；M3-3 适配器、契约桩、真实上游生成、真实 warning 与 A/B owner 隔离均已完成 |
 | M4 私有化/运营 | 私有化安装、备份恢复、权益后台、状态页、内容申诉已完成；支付与催缴按个人自用跳过（不适用） |
 | M5 科学学科 | M5-2 iframe 适配与安全测试已完成；M5-1 科学数据、M5-3 教研审核待外部题库与签字 |
 
@@ -746,12 +748,14 @@ M0 工程基线与 M1 主链路已完成并通过验证：
 15. M3-4：`/admin/audit` 审计查询、激活码重发支持流程、家长授权审计触发器；`scripts/support-drill.mjs` 13 项通过；新增 `docs/RUNBOOK-SUPPORT.md`、`docs/PIA-DATA-FLOW.md`。
 16. M3-5：升班/转班/教师离职交接均支持 dry-run 与 apply；`scripts/lifecycle-drill.mjs` 19 项通过；报告 `docs/reports/m3-5-lifecycle-drill.json`。
 17. M4：`m4_policies.sql` 原子配额函数与 20 并发扣减测试；`/api/admin/entitlements`、`/admin`、`/api/status`、`/status`、内容申诉 API 与 `/appeals`；`scripts/m4-drill.mjs` 12 项通过；支付/催缴按个人自用跳过。
-18. M3-3：OpenMAIC 适配器（owner 绑定、素材上传、生成、轮询、retry、内容落库与审核）与 `scripts/fake-openmaic.mjs` 契约桩；`pnpm e2e:openmaic` 15 项通过。真实上游联通仍阻塞于服务实例与凭据。
+18. M3-3：OpenMAIC 适配器（owner 绑定、素材上传、生成、轮询、retry、内容落库与审核）与 `scripts/fake-openmaic.mjs` 契约桩；`pnpm e2e:openmaic` 15 项通过；真实上游 9/9、真实 warning 6/6、A/B owner 隔离 22/22。
 19. M5-2：迁移 0007 `interactive_events`、必要交互完成校验、`InteractiveFrame`（sandbox/CSP/postMessage/seq/session 校验）；`pnpm e2e:livebook` 8 项通过。M5-1 科学数据与 M5-3 教研签字仍待外部资产。
+20. M1-7：`packages/domain/src/ai/gateway.ts`（8s 超时、1 次重试、熔断）、`diagnosis_explain@v1` 迁移种子、`ai_runs`/`usage_ledger` 成本、`POST /api/diagnoses/:id/explain` 与页面；`scripts/m1-7-smoke.mjs` 7/7（未配置降级与 fake 上游成功、成本 180 micros）。
+21. OpenMAIC 转存与启动校验：素材字节与课堂文档转存 S3/MinIO（`S3_*`，5s 超时，失败只记审计不阻塞），`OPENMAIC_UPSTREAM_VERSION` 与契约版本不一致时启动失败。
 
 ### 19.3 下一步
 
-1. M3-3 剩余两项验收已完成（2026-11-18）：真实 warning 6/6、A/B 上游 owner 隔离 22/22；基线已恢复。
+1. M1-7 与 OpenMAIC 转存/启动校验已完成（2026-11-18）；S3 成功路径待真实 MinIO/S3 环境联调。
 2. M5-1/M5-3：需要物理/化学 taxonomy、题库、诊断案例与教研签字。
 3. 真实学校数据接入前：完成正式隐私政策、监护人告知与机构 DPA。
 
@@ -854,6 +858,7 @@ reportCorrectRate: 0
 - `docs/reports/m3-4-support-drill.json`、`m3-5-lifecycle-drill.json`、`m4-drill.json`
 - `docs/reports/m5-livebook-inventory.json`
 - `docs/reports/m3-3-real-openmaic.json`、`m3-3-warning.json`、`m3-3-owner-isolation.json`、`m3-3-baseline-restored.json`
+- `docs/reports/m1-7-ai-gateway.json`、`m1-7-ai-gateway-success.json`
 - `docs/TEST-PLAN-M3-3-REMAINING.md`
 
-外部未闭环项：M3-3 已完成真实 OpenMAIC + DeepSeek 生成闭环，并完成真实 warning（图像媒体失败）与 A/B 上游 owner 隔离（双实例，22/22）；课堂按 id 读取属上游能力式设计，隔离依赖 owner fence 的列表/写入与主应用 URL 下发。M5-1/M5-3 仍待物理/化学题库与教研签字。G0-2 已于 2026-11-18 由刘天驰逐行签字，40/40 通过。
+外部未闭环项：M3-3 已完成真实 OpenMAIC + DeepSeek 生成闭环，并完成真实 warning（图像媒体失败）与 A/B 上游 owner 隔离（双实例，22/22）；M1-7 AI 网关与 OpenMAIC 转存代码已完成，S3 成功路径待真实 MinIO/S3 环境联调。M5-1/M5-3 仍待物理/化学题库与教研签字。G0-2 已于 2026-11-18 由刘天驰逐行签字，40/40 通过。

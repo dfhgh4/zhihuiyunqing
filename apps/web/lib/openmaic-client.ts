@@ -164,3 +164,15 @@ export async function retryOpenmaicRun(
     "重试任务",
   );
 }
+
+/** 读取课堂文档（能力式访问：持有 stageId 即可读、不可写），用于产物转存。 */
+export async function fetchOpenmaicStage(
+  binding: OpenmaicOwnerBinding & { secretRef?: string | null },
+  stageId: string,
+): Promise<unknown> {
+  return requestJson<unknown>(
+    `${binding.upstreamBaseUrl.replace(/\/$/, "")}${OPENMAIC_ENDPOINTS.stageDetail(stageId)}`,
+    { method: "GET", headers: headers(binding) },
+    "读取课堂产物",
+  );
+}

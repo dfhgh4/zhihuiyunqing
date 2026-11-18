@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-11-18T07:42:49.665Z",
+  "base": "http://localhost:3000",
+  "upstream": "http://127.0.0.1:3010",
+  "expectDegraded": false,
+  "diagnosisId": "91656d55-e4b2-451c-9586-1b468107fdc3",
+  "explain": {
+    "status": 200,
+    "json": {
+      "explanation": "规则诊断显示先修知识点掌握不足；建议先补等式性质，再回到一元一次方程。",
+      "degraded": false,
+      "reason": null,
+      "aiRunId": "01bf4c46-2420-44fa-9938-9cfb4775bc02",
+      "model": "fake-fast",
+      "costMicros": 180
+    }
+  },
+  "bindingStatus": 200,
+  "materialStatus": 201,
+  "checks": [
+    {
+      "name": "取到可诊断题目",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "诊断主流程成功（不受 AI 影响）",
+      "ok": true,
+      "detail": "status=200 diagnosis=91656d55-e4b2-451c-9586-1b468107fdc3"
+    },
+    {
+      "name": "AI 讲解接口返回 200（降级不报错）",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "AI 已配置时返回真实讲解与成本",
+      "ok": true,
+      "detail": "degraded=false model=fake-fast costMicros=180"
+    },
+    {
+      "name": "创建转存验证工作区",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "保存 OpenMAIC 绑定",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "素材上传成功（对象存储失败不阻塞）",
+      "ok": true,
+      "detail": "status=201 material=mat_rdjv19nm0mm395tavbvyvsww30"
+    }
+  ],
+  "passed": 7,
+  "total": 7
+}

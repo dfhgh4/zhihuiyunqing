@@ -34,7 +34,8 @@ GRANT SELECT ON
   curriculum_standards,
   kp_standards,
   questions,
-  question_knowledge_points
+  question_knowledge_points,
+  prompt_versions
 TO app_content;
 
 -- app_content 需要读取 app_runtime 的 helper 判断列权限时保持最小化；

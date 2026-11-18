@@ -113,13 +113,13 @@ curl http://127.0.0.1:3010/api/health
 - [x] owner 绑定管理（API 或运维脚本）+ secret 引用校验
 - [x] OpenMAIC HTTP 客户端：上传、生成、轮询、详情、retry
 - [x] 轮询任务与幂等键；重启恢复；禁止重复提交生成
-- [ ] 结果落库：只保存上游真实字段；**素材/产物转存对象存储待 S3 环境**
+- [x] 结果落库：只保存上游真实字段；素材/课堂文档已支持 S3/MinIO 转存（失败只记审计、不阻塞；成功路径待真实 S3 环境联调）
 - [x] 状态映射与 warning 处理；失败重试上限
 - [x] 内容审核 → 发布链路复用 `content_items/content_versions`
 - [x] 契约测试（契约桩）+ A/B owner 隔离测试
-- [ ] 真实上游联调 E2E（阻塞：实例、凭据、素材）
+- [x] 真实上游联调 E2E（9/9 生成、real warning、A/B owner 隔离）
 - [x] 功能开关与降级：上游不可用时不影响诊断/作业主链路
-- [ ] 更新 `docs/OPENMAIC-CONTRACT.md` 验收记录与 RUNBOOK（待真实联调后）
+- [x] 更新 `docs/OPENMAIC-CONTRACT.md` 验收记录与 RUNBOOK
 
 ### 1.4 验收标准
 
@@ -272,8 +272,8 @@ curl http://127.0.0.1:3010/api/health
 
 ### 仍需外部提供
 
-- [ ] 真实 warning 样本（当前 warning 仅契约桩覆盖）
-- [ ] A/B 上游 owner 隔离（单用户模式暂由主应用 RLS 保证；需每机构实例或 cookie 隔离）
+- [x] 真实 warning 样本（图像媒体失败，警告落库；报告 `docs/reports/m3-3-warning.json`）
+- [x] A/B 上游 owner 隔离（双实例不同 `OWNER_SINGLE_USER_ID`；报告 `docs/reports/m3-3-owner-isolation.json`）
 - [ ] 物理/化学 taxonomy、题库、诊断案例与教研签字（M5-1 / M5-3）
 - [ ] livebook 正式内容包、必要交互清单与改编授权
 

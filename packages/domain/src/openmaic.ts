@@ -12,6 +12,7 @@ export const OPENMAIC_ENDPOINTS = {
   generateClassroom: "/api/generate-classroom",
   runDetail: (runId: string) => `/api/generation-runs/${runId}`,
   retry: (runId: string) => `/api/generation-runs/${runId}/retry`,
+  stageDetail: (stageId: string) => `/api/stages/${stageId}`,
 } as const;
 
 export type OpenmaicRunStatus = "queued" | "running" | "succeeded" | "failed";
@@ -223,4 +224,22 @@ export function assertContractVersion(upstreamVersion: string): void {
       ["version_mismatch"],
     );
   }
+}
+
+/**
+ * 启动期校验 `OPENMAIC_UPSTREAM_VERSION`：
+ * - 未设置：视为未启用全局默认，跳过（per-org binding 仍逐个校验）；
+ * - 已设置且与契约版本不一致：抛错，让进程启动失败。
+ */
+export function assertOpenmaicUpstreamVersion(
+  env: Record<string, string | undefined> = process.env,
+): { checked: boolean } {
+  const configured = env.OPENMAIC_UPSTREAM_VERSION?.trim();
+  if (!configured) return { checked: false };
+  if (configured !== OPENMAIC_CONTRACT_VERSION) {
+    throw new Error(
+      `OPENMAIC_UPSTREAM_VERSION=${configured} 与契约版本 ${OPENMAIC_CONTRACT_VERSION} 不一致，拒绝启动。`,
+    );
+  }
+  return { checked: true };
 }

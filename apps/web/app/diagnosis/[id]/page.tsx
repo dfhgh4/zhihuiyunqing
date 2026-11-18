@@ -56,6 +56,12 @@ export default function DiagnosisPage() {
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [probes, setProbes] = useState<ProbeQuestion[]>([]);
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [explanation, setExplanation] = useState<{
+    text: string;
+    degraded: boolean;
+    reason: string | null;
+  } | null>(null);
+  const [explainBusy, setExplainBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -117,6 +123,27 @@ export default function DiagnosisPage() {
       setError(err instanceof Error ? err.message : "提交补测失败");
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function explainWithAI() {
+    setExplainBusy(true);
+    setError(null);
+    try {
+      const data = await api<{
+        explanation: string;
+        degraded: boolean;
+        reason: string | null;
+      }>(`/api/diagnoses/${id}/explain`, { method: "POST" });
+      setExplanation({
+        text: data.explanation,
+        degraded: data.degraded,
+        reason: data.reason,
+      });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "生成讲解失败");
+    } finally {
+      setExplainBusy(false);
     }
   }
 
@@ -239,6 +266,43 @@ export default function DiagnosisPage() {
             />
           ))
         )}
+      </section>
+
+      <section className="sheet">
+        <div className="sheet-head">
+          <h2 className="sheet-title">讲解</h2>
+          <span className="sheet-note">AI 只解释规则结果，不改变候选与排序</span>
+        </div>
+        {explanation ? (
+          <>
+            <p>{explanation.text}</p>
+            {explanation.degraded && (
+              <p className="hint">
+                AI 暂不可用，已显示模板解释
+                {explanation.reason ? `（${explanation.reason}）` : ""}
+                ；诊断结论不受影响。
+              </p>
+            )}
+          </>
+        ) : (
+          <p className="hint">
+            生成一段面向学生/家长的简短解释；不会改变根因候选、证据等级或排序。
+          </p>
+        )}
+        <div className="q-actions">
+          <button
+            className="btn btn-ghost btn-sm"
+            onClick={explainWithAI}
+            disabled={explainBusy}
+            type="button"
+          >
+            {explainBusy
+              ? "生成中…"
+              : explanation
+                ? "重新生成讲解"
+                : "生成 AI 讲解"}
+          </button>
+        </div>
       </section>
 
       {probes.length > 0 && (

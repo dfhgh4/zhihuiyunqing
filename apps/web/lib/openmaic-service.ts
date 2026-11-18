@@ -32,6 +32,10 @@ import {
   retryOpenmaicRun,
   uploadOpenmaicMaterial,
 } from "./openmaic-client";
+import {
+  archiveOpenmaicClassroom,
+  archiveOpenmaicMaterial,
+} from "./openmaic-archive";
 
 const CONTENT_ROLES = ["owner", "admin", "content_editor"] as const;
 const ADMIN_ROLES = ["owner", "admin"] as const;
@@ -347,11 +351,21 @@ export async function uploadMaterial(
 
   const binding = await loadBinding(ctx);
   const result = await uploadOpenmaicMaterial(binding, input);
+  const archive = await archiveOpenmaicMaterial({
+    orgId: ctx.orgId,
+    materialId: result.materialId,
+    filename: input.filename,
+    mime: input.mime,
+    bytes: input.bytes,
+  });
   await withTenant(ctx, (tx) =>
     writeAudit(tx, "openmaic.material_uploaded", "material", result.materialId, {
       filename: input.filename,
       mime: input.mime,
       bytes: input.bytes.byteLength,
+      archiveStatus: archive.status,
+      archiveKey: archive.key,
+      archiveError: archive.reason ?? null,
     }),
   );
   return result;
@@ -582,6 +596,31 @@ async function pollJob(
       contentVersionId: content.contentVersionId,
     },
   });
+
+  const archive = await archiveOpenmaicClassroom({
+    orgId: ctx.orgId,
+    binding,
+    jobId: jobRow.id,
+    runId: result.runId ?? null,
+    classroomId: terminal.classroomId,
+    url: terminal.url,
+    scenesCount: terminal.scenesCount,
+    warning: terminal.warning,
+  });
+  await withTenant(ctx, (tx) =>
+    writeAudit(
+      tx,
+      "openmaic.classroom_archived",
+      "classroom",
+      terminal.classroomId,
+      {
+        jobId: jobRow.id,
+        status: archive.status,
+        key: archive.key,
+        reason: archive.reason ?? null,
+      },
+    ),
+  );
 }
 
 export async function getGeneration(
