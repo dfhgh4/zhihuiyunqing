@@ -113,7 +113,7 @@
 | M5 内容资产盘点 | `pnpm m5:inventory`：12 册 / 162 个互动活页，其中物理 93、化学 37；报告 `docs/reports/m5-livebook-inventory.json` |
 | 端到端冒烟 | 注册 → 校准 → 错题 → 诊断（证据不足）→ 补测 → ready → 路径 5 节点 → 周报 |
 | M1-7 AI 网关 | `packages/domain/src/ai/gateway.ts`（8s 超时、1 次重试、连续失败熔断）、`diagnosis_explain@v1`、`ai_runs`/`usage_ledger` 成本落库、诊断解释 API 与模板降级；`scripts/m1-7-smoke.mjs` 7/7（降级 + 成功 + 成本 180 micros） |
-| OpenMAIC 转存与启动校验 | 素材与课堂文档转存 S3/MinIO（失败只记审计、不阻塞）、`OPENMAIC_UPSTREAM_VERSION` 启动期校验；报告 `docs/reports/m1-7-ai-gateway*.json` |
+| OpenMAIC 转存与启动校验 | 素材与课堂文档转存 S3/MinIO（失败只记审计、不阻塞）、`OPENMAIC_UPSTREAM_VERSION` 启动期校验；本机 S3 兼容联调通过（素材 68B、课堂文档 161KB/9 场景）；报告 `docs/reports/m1-7-ai-gateway*.json`、`m1-7-s3-archive.json`、`m1-7-s3-classroom.json` |
 
 ### 2.2 未完成
 
@@ -755,7 +755,7 @@ M0 工程基线与 M1 主链路已完成并通过验证：
 
 ### 19.3 下一步
 
-1. M1-7 与 OpenMAIC 转存/启动校验已完成（2026-11-18）；S3 成功路径待真实 MinIO/S3 环境联调。
+1. M1-7 与 OpenMAIC 转存/启动校验已完成（2026-11-18）；素材与课堂文档已用 S3 兼容服务联调通过，正式 S3 的签名 URL/生命周期待部署环境确认。
 2. M5-1/M5-3：需要物理/化学 taxonomy、题库、诊断案例与教研签字。
 3. 真实学校数据接入前：完成正式隐私政策、监护人告知与机构 DPA。
 
@@ -858,7 +858,7 @@ reportCorrectRate: 0
 - `docs/reports/m3-4-support-drill.json`、`m3-5-lifecycle-drill.json`、`m4-drill.json`
 - `docs/reports/m5-livebook-inventory.json`
 - `docs/reports/m3-3-real-openmaic.json`、`m3-3-warning.json`、`m3-3-owner-isolation.json`、`m3-3-baseline-restored.json`
-- `docs/reports/m1-7-ai-gateway.json`、`m1-7-ai-gateway-success.json`
+- `docs/reports/m1-7-ai-gateway.json`、`m1-7-ai-gateway-success.json`、`m1-7-s3-archive.json`、`m1-7-s3-classroom.json`
 - `docs/TEST-PLAN-M3-3-REMAINING.md`
 
-外部未闭环项：M3-3 已完成真实 OpenMAIC + DeepSeek 生成闭环，并完成真实 warning（图像媒体失败）与 A/B 上游 owner 隔离（双实例，22/22）；M1-7 AI 网关与 OpenMAIC 转存代码已完成，S3 成功路径待真实 MinIO/S3 环境联调。M5-1/M5-3 仍待物理/化学题库与教研签字。G0-2 已于 2026-11-18 由刘天驰逐行签字，40/40 通过。
+外部未闭环项：M3-3 已完成真实 OpenMAIC + DeepSeek 生成闭环，并完成真实 warning（图像媒体失败）与 A/B 上游 owner 隔离（双实例，22/22）；M1-7 AI 网关已完成，OpenMAIC 转存的素材与课堂文档路径已用 S3 兼容服务联调通过。M5-1/M5-3 仍待物理/化学题库与教研签字。G0-2 已于 2026-11-18 由刘天驰逐行签字，40/40 通过。

@@ -65,9 +65,10 @@ curl http://127.0.0.1:3010/api/health
   - 主应用到上游的出网策略、DNS、代理、TLS 证书
   - 请求超时、轮询间隔、退避上限、最大重试次数可配置
   - 上游凭据只存 secret 引用，不落库明文、不进日志
-- [ ] **对象存储**
-  - S3/MinIO bucket、AK/SK、endpoint、region
-  - 素材与生成产物的转存路径、签名 URL 有效期、生命周期清理
+- [x] **对象存储（本机联调可用 s3rver 替代 MinIO）**
+  - S3/MinIO bucket、AK/SK、endpoint、region 已接入（`S3_*`，5s 超时）
+  - 素材（68B）与课堂文档（161KB/9 场景）转存成功路径已验证；签名 URL 与生命周期清理仍待正式 S3
+  - MinIO 官方社区二进制下载已返回 410，本机可用 `npx s3rver`（默认账号 `S3RVER/S3RVER`，数据目录为临时目录）做 S3 兼容联调
 - [ ] **任务与轮询**
   - 可选 Redis/BullMQ；无 Redis 时用 `jobs` 表 + 定时轮询
   - 进程重启后可从 `runId/pollUrl` 恢复，不重复生成

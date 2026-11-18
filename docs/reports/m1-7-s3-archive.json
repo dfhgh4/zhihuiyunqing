@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-11-18T10:38:57.073Z",
+  "base": "http://localhost:3000",
+  "upstream": "http://127.0.0.1:3010",
+  "expectDegraded": true,
+  "diagnosisId": "dc9b47d3-dfbe-4fe2-8868-774ad85d0dc9",
+  "explain": {
+    "status": 200,
+    "json": {
+      "explanation": "目前证据不足，暂不给出确定根因。建议先完成 1 个补测知识点，再重新评估。",
+      "degraded": true,
+      "reason": "ai_not_configured",
+      "aiRunId": "459739b7-c0ea-4347-8145-58cd215bfbb8",
+      "model": null,
+      "costMicros": 0
+    }
+  },
+  "bindingStatus": 200,
+  "materialStatus": 201,
+  "checks": [
+    {
+      "name": "取到可诊断题目",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "诊断主流程成功（不受 AI 影响）",
+      "ok": true,
+      "detail": "status=200 diagnosis=dc9b47d3-dfbe-4fe2-8868-774ad85d0dc9"
+    },
+    {
+      "name": "AI 讲解接口返回 200（降级不报错）",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "未配置 AI 时返回模板解释",
+      "ok": true,
+      "detail": "degraded=true reason=ai_not_configured"
+    },
+    {
+      "name": "创建转存验证工作区",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "保存 OpenMAIC 绑定",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "素材上传成功（对象存储失败不阻塞）",
+      "ok": true,
+      "detail": "status=201 material=mat_9xgxhnd9chvettds40gmt3thmr"
+    }
+  ],
+  "passed": 7,
+  "total": 7
+}
