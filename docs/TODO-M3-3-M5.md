@@ -49,10 +49,10 @@ curl http://127.0.0.1:3010/api/health
   - 锁定版本/commit，写入 `UPSTREAM-MANIFEST.md` 与 `openmaic_owner_bindings.upstream_version`
   - 本机 `http://localhost:<port>` 或远端 `https://<domain>` 可访问
   - 提供 health/version 探测接口（若上游没有，记录替代探测方式）
-- [ ] **契约联调环境**
+- [x] **契约联调环境**
   - 上游契约版本与 `OPENMAIC_CONTRACT_VERSION` 一致
-  - 可创建素材、生成课堂、查询 run、retry 的测试配额
-  - 允许构造失败（超时、429、500、malformed JSON、`retryable=true`）
+  - 可创建素材、生成课堂、查询 run、retry 的测试配额（契约桩 `scripts/fake-openmaic.mjs`）
+  - 允许构造失败（超时、429、500、malformed JSON、连接重置、缺字段、`retryable=true`）
 - [x] **模型凭据（DeepSeek 已配置）**
   - `DEEPSEEK_API_KEY` 已写入本机 `.env.local`（不提交）
   - `openmaic.yml`：`deepseek:deepseek-flash`，可用模型 `deepseek-v4-pro` / `deepseek-flash`
@@ -102,9 +102,9 @@ curl http://127.0.0.1:3010/api/health
   - A/B 两个 org，各自独立的 `owner_key` 与凭据
   - `auth_mode` 明确：`host_credential` / `fixed_owner` / `cookie_isolated`
   - A 的 run/素材/classroom 不能被 B 读取的测试数据
-- [ ] **失败注入脚本/场景**
-  - 上游超时、连接拒绝、429、500、返回缺字段、`failed + retryable`
-  - 轮询中断后进程重启恢复
+- [x] **失败注入脚本/场景**
+  - `scripts/fake-openmaic.mjs` 支持 `inject-500/429/malformed/timeout/drop/missing`、`poll-500/poll-malformed`、`retry`、`warning`
+  - `node scripts/openmaic-failure-e2e.mjs` 17/17 通过；报告 `docs/reports/openmaic-failure-injection.json`
 - [ ] **审核与发布资产**
   - 生成产物的审核记录模板
   - 发布版本号、内容来源（`source=openmaic`）、许可字段
@@ -162,9 +162,9 @@ curl http://127.0.0.1:3010/api/health
   - 按学科开关（`FEATURE_SUBJECT_PHYSICS` / `FEATURE_SUBJECT_CHEMISTRY`）
   - 内容审核 → 发布 → 学生可见
 - [ ] **测试环境**
-  - 浏览器矩阵（Chrome/Edge/Safari）
-  - 弱网、离线、后台标签页、断线重连
-  - 恶意 iframe、伪造 origin、重放 seq、跨用户 session 测试
+  - 浏览器矩阵（Chrome/Edge/Safari）：本机 Edge 已覆盖，Chrome/Safari 待补
+  - [x] 弱网、离线降级与恢复（断网显示“已打开”、停止加载 iframe；恢复网络可重试）
+  - [x] 恶意 iframe、伪造 origin、重放 seq、跨用户 session 测试（fixture）
 
 ### 2.2 所需资产
 
@@ -200,8 +200,8 @@ curl http://127.0.0.1:3010/api/health
 - [x] M5-2：sandbox/CSP/资源白名单（生产签名 URL 待 livebook 环境）
 - [ ] M5-3：分学科教研审核与发布（待科学内容）
 - [x] 安全测试：伪造事件、重复 seq、缺失交互、非白名单地址
-- [ ] 弱网/离线测试与降级（只显示“已打开”）
-- [ ] 生成 `docs/reports/m5-livebook-security.json`（待正式内容包）
+- [x] 弱网/离线测试与降级（只显示“已打开”）；恢复网络后可重试加载
+- [x] 生成 `docs/reports/m5-livebook-security.json`（基于 fake-livebook 夹具；正式内容包到位后需复跑）
 
 ### 2.4 验收标准
 
@@ -257,10 +257,11 @@ curl http://127.0.0.1:3010/api/health
 
 - [x] OpenMAIC owner 绑定、素材上传、生成、轮询、retry、内容落库与审核
 - [x] 契约桩 `scripts/fake-openmaic.mjs` 与 15 项 E2E（warning、retryable、A/B 校隔离）
+- [x] 失败注入 17 项 E2E：500/429/malformed/连接重置/缺字段/超时 → 502，轮询单次失败恢复，retry 复用原 run，warning 不当作成功（`docs/reports/openmaic-failure-injection.json`）
 - [x] 迁移 0007 `interactive_events` 与 RLS
 - [x] livebook `InteractiveFrame`：sandbox、白名单、postMessage/session/seq 校验
 - [x] 必要交互完成门槛：服务端记录交互后才允许完成
-- [x] 8 项 livebook E2E（伪造事件、重复 seq、缺失交互、非白名单地址）
+- [x] 10 项 livebook E2E（伪造事件、重复 seq、缺失交互、非白名单地址、离线降级与恢复）；报告 `docs/reports/m5-livebook-security.json`
 
 ### 已联通（2026-11-18）
 
@@ -282,6 +283,7 @@ curl http://127.0.0.1:3010/api/health
 
 ```bash
 pnpm e2e:openmaic
+node scripts/openmaic-failure-e2e.mjs
 pnpm e2e:livebook
 pnpm gate0:smoke   # 61 表 / 61 RLS / 105 策略
 ```

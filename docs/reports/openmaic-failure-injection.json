@@ -1,0 +1,237 @@
+{
+  "generatedAt": "2026-11-18T11:16:42.592Z",
+  "base": "http://localhost:3000",
+  "fakeUpstream": "http://127.0.0.1:4011",
+  "includeTimeout": true,
+  "results": {
+    "inject-500": {
+      "status": 502,
+      "json": {
+        "code": "AI_UNAVAILABLE",
+        "message": "OpenMAIC 生成课堂 返回 500：{\"error\":\"injected_500\"}",
+        "requestId": "80a780a7-29f3-408d-9a5a-42f568ab009d"
+      }
+    },
+    "inject-429": {
+      "status": 502,
+      "json": {
+        "code": "AI_UNAVAILABLE",
+        "message": "OpenMAIC 生成课堂 返回 429：{\"error\":\"injected_429\"}",
+        "requestId": "68ab11b0-f1e5-4726-91d6-293efdd935cf"
+      }
+    },
+    "inject-malformed": {
+      "status": 502,
+      "json": {
+        "code": "AI_UNAVAILABLE",
+        "message": "OpenMAIC 生成课堂 响应不是合法 JSON",
+        "requestId": "e387a8af-9124-439b-ba96-da36f1ff174d"
+      }
+    },
+    "inject-drop": {
+      "status": 502,
+      "json": {
+        "code": "AI_UNAVAILABLE",
+        "message": "OpenMAIC 生成课堂 网络失败：fetch failed",
+        "requestId": "dfbb1e6b-b163-4f3b-a96b-ade1ed55d026"
+      }
+    },
+    "inject-missing": {
+      "status": 502,
+      "json": {
+        "code": "AI_UNAVAILABLE",
+        "message": "OpenMAIC 生成响应缺少 jobId/runId/pollUrl",
+        "requestId": "7e1b1a80-d1b9-49ac-a8ba-788365abe4cd"
+      }
+    },
+    "inject-timeout": {
+      "status": 502,
+      "json": {
+        "code": "AI_UNAVAILABLE",
+        "message": "OpenMAIC 生成课堂 网络失败：The operation was aborted due to timeout",
+        "requestId": "600a0116-0cf6-41f4-a73e-7eed4cc7ea99"
+      }
+    },
+    "poll-500": {
+      "id": "37a7ebc0-e37f-4206-8864-c3d4acc62a10",
+      "status": "succeeded",
+      "title": "轮询注入 poll-500",
+      "requirement": "生成 3 个场景的七年级勾股定理互动课（poll-500）",
+      "materialIds": [],
+      "attempts": 0,
+      "maxAttempts": 3,
+      "error": null,
+      "runId": "run_cacd6933",
+      "state": "succeeded",
+      "warning": null,
+      "retryable": false,
+      "classroomId": "cls_cacd6933",
+      "url": "http://127.0.0.1:4011/classrooms/cls_cacd6933",
+      "contentId": "59d72140-d4ee-4383-94e7-23356d3808eb",
+      "createdAt": "2026-11-18 19:16:36.600056+08"
+    },
+    "poll-malformed": {
+      "id": "c9b8774a-c3e7-43d7-8ff1-710f6d529aad",
+      "status": "succeeded",
+      "title": "轮询注入 poll-malformed",
+      "requirement": "生成 3 个场景的七年级勾股定理互动课（poll-malformed）",
+      "materialIds": [],
+      "attempts": 0,
+      "maxAttempts": 3,
+      "error": null,
+      "runId": "run_ba0a567d",
+      "state": "succeeded",
+      "warning": null,
+      "retryable": false,
+      "classroomId": "cls_ba0a567d",
+      "url": "http://127.0.0.1:4011/classrooms/cls_ba0a567d",
+      "contentId": "7941d989-d5f9-49d2-9f1c-1f150b63e0c1",
+      "createdAt": "2026-11-18 19:16:38.008447+08"
+    },
+    "retry": {
+      "failed": {
+        "id": "b7465433-bbc6-440d-838e-7c4cdc29f3e3",
+        "status": "failed",
+        "title": "失败注入 retryable",
+        "requirement": "生成 3 个场景的七年级勾股定理互动课（retry）",
+        "materialIds": [],
+        "attempts": 0,
+        "maxAttempts": 3,
+        "error": "upstream_failed",
+        "runId": "run_6420bea8",
+        "state": "failed",
+        "warning": null,
+        "retryable": true,
+        "classroomId": null,
+        "url": null,
+        "contentId": null,
+        "createdAt": "2026-11-18 19:16:38.516909+08"
+      },
+      "succeeded": {
+        "id": "b7465433-bbc6-440d-838e-7c4cdc29f3e3",
+        "status": "succeeded",
+        "title": "失败注入 retryable",
+        "requirement": "生成 3 个场景的七年级勾股定理互动课（retry）",
+        "materialIds": [],
+        "attempts": 1,
+        "maxAttempts": 3,
+        "error": null,
+        "runId": "run_6420bea8",
+        "state": "succeeded",
+        "warning": null,
+        "retryable": false,
+        "classroomId": "cls_6420bea8",
+        "url": "http://127.0.0.1:4011/classrooms/cls_6420bea8",
+        "contentId": "d1aed07c-b56c-4483-b27d-8401067c68e3",
+        "createdAt": "2026-11-18 19:16:38.516909+08"
+      }
+    },
+    "warning": {
+      "id": "6d67565e-526e-4390-b715-a6a84fcaef64",
+      "status": "succeeded",
+      "title": "失败注入 warning",
+      "requirement": "生成 3 个场景的七年级勾股定理互动课（warning）",
+      "materialIds": [],
+      "attempts": 0,
+      "maxAttempts": 3,
+      "error": null,
+      "runId": "run_01d99f18",
+      "state": "succeeded_with_warning",
+      "warning": "素材不足，已生成简化版",
+      "retryable": false,
+      "classroomId": "cls_01d99f18",
+      "url": "http://127.0.0.1:4011/classrooms/cls_01d99f18",
+      "contentId": "4110049a-98d2-41aa-8f31-726cc0e8e386",
+      "createdAt": "2026-11-18 19:16:40.416769+08"
+    }
+  },
+  "checks": [
+    {
+      "name": "创建失败注入工作区",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "绑定 fake 上游",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "inject-500 被识别为上游失败（502）",
+      "ok": true,
+      "detail": "status=502 code=AI_UNAVAILABLE"
+    },
+    {
+      "name": "inject-429 被识别为上游失败（502）",
+      "ok": true,
+      "detail": "status=502 code=AI_UNAVAILABLE"
+    },
+    {
+      "name": "inject-malformed 被识别为上游失败（502）",
+      "ok": true,
+      "detail": "status=502 code=AI_UNAVAILABLE"
+    },
+    {
+      "name": "inject-drop 被识别为上游失败（502）",
+      "ok": true,
+      "detail": "status=502 code=AI_UNAVAILABLE"
+    },
+    {
+      "name": "inject-missing 被识别为上游失败（502）",
+      "ok": true,
+      "detail": "status=502 code=AI_UNAVAILABLE"
+    },
+    {
+      "name": "inject-timeout 在客户端超时后失败（502）",
+      "ok": true,
+      "detail": "status=502"
+    },
+    {
+      "name": "poll-500 创建任务成功",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "poll-500 单次轮询失败后恢复并成功",
+      "ok": true,
+      "detail": "status=succeeded state=succeeded"
+    },
+    {
+      "name": "poll-malformed 创建任务成功",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "poll-malformed 单次轮询失败后恢复并成功",
+      "ok": true,
+      "detail": "status=succeeded state=succeeded"
+    },
+    {
+      "name": "retryable 任务创建成功",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "上游 retryable 失败被标记为可重试",
+      "ok": true,
+      "detail": "status=failed retryable=true"
+    },
+    {
+      "name": "主应用重试原 run",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "重试复用原 runId 且成功",
+      "ok": true,
+      "detail": "runId=run_6420bea8 attempts=1"
+    },
+    {
+      "name": "warning 不当成普通成功",
+      "ok": true,
+      "detail": "state=succeeded_with_warning warning=素材不足，已生成简化版"
+    }
+  ],
+  "passed": 17,
+  "total": 17
+}

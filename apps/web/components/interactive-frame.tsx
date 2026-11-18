@@ -71,6 +71,11 @@ export function InteractiveFrame({
   const frameRef = useRef<HTMLIFrameElement | null>(null);
   const lastSeqRef = useRef(0);
   const [status, setStatus] = useState<string>("等待互动课…");
+  const [online, setOnline] = useState(true);
+  const [frameState, setFrameState] = useState<"loading" | "loaded" | "error">(
+    "loading",
+  );
+  const [reloadKey, setReloadKey] = useState(0);
 
   const origins = useMemo(allowedOrigins, []);
   const frameUrl = useMemo(() => {
@@ -99,6 +104,21 @@ export function InteractiveFrame({
     origins,
     sessionId,
   ]);
+
+  useEffect(() => {
+    const syncOnline = () => setOnline(navigator.onLine);
+    syncOnline();
+    window.addEventListener("online", syncOnline);
+    window.addEventListener("offline", syncOnline);
+    return () => {
+      window.removeEventListener("online", syncOnline);
+      window.removeEventListener("offline", syncOnline);
+    };
+  }, []);
+
+  useEffect(() => {
+    setFrameState("loading");
+  }, [frameUrl, reloadKey]);
 
   useEffect(() => {
     function onMessage(event: MessageEvent<InteractiveEvent>) {
@@ -172,20 +192,55 @@ export function InteractiveFrame({
     );
   }
 
+  const unavailable = !online || frameState === "error";
+
+  function retryLoad() {
+    setFrameState("loading");
+    setReloadKey((value) => value + 1);
+  }
+
   return (
     <div className="lesson-interactive">
-      <iframe
-        ref={frameRef}
-        className="lesson-interactive-frame"
-        data-testid="interactive-frame"
-        src={frameUrl}
-        title="互动课"
-        sandbox="allow-scripts"
-        referrerPolicy="no-referrer"
-        loading="lazy"
-      />
+      {unavailable ? (
+        <div
+          className="lesson-interactive-fallback"
+          data-testid="interactive-fallback"
+          role="status"
+        >
+          <p className="hint">
+            互动内容暂时无法加载（已打开）。
+            {online ? "可点击重试加载。" : "当前网络不可用，恢复后可重试。"}
+          </p>
+          <button
+            className="btn btn-ghost btn-sm"
+            onClick={retryLoad}
+            disabled={!online}
+            type="button"
+          >
+            重试加载
+          </button>
+        </div>
+      ) : (
+        <iframe
+          key={reloadKey}
+          ref={frameRef}
+          className="lesson-interactive-frame"
+          data-testid="interactive-frame"
+          src={frameUrl}
+          title="互动课"
+          sandbox="allow-scripts"
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          onLoad={() => setFrameState("loaded")}
+          onError={() => setFrameState("error")}
+        />
+      )}
       <p className="hint lesson-interactive-note" role="status">
-        {status}
+        {unavailable
+          ? online
+            ? "互动内容加载失败（已打开）"
+            : "网络不可用（已打开）"
+          : status}
         {content.warning ? ` · 上游警告：${content.warning}` : ""}
       </p>
     </div>

@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { mkdir, writeFile } from "node:fs/promises";
 
 import { chromium, request as playwrightRequest } from "playwright";
 
@@ -244,8 +245,59 @@ async function run() {
       `iframes=${iframeCount}`,
     );
 
+    const offlineLesson = await createPublishedLesson(admin, {
+      title: "互动课：离线降级",
+      mode: "valid",
+      url: `${LIVEBOOK_BASE}/classroom?mode=valid`,
+      requiredInteractionIds: ["drag-1"],
+    });
+    const offlinePage = await browserContext.newPage();
+    await openLesson(offlinePage, offlineLesson.lessonId);
+    await offlinePage.waitForSelector('[data-testid="interactive-frame"]', {
+      timeout: 10_000,
+    });
+    await browserContext.setOffline(true);
+    await offlinePage.waitForSelector('[data-testid="interactive-fallback"]', {
+      timeout: 10_000,
+    });
+    const offlineText = await offlinePage.locator("body").innerText();
+    check(
+      "断网时降级为已打开并停止加载 iframe",
+      offlineText.includes("已打开") &&
+        (await offlinePage.locator('[data-testid="interactive-frame"]').count()) === 0,
+      `text=${offlineText.slice(0, 80)}`,
+    );
+    await browserContext.setOffline(false);
+    const retryButton = offlinePage.getByRole("button", { name: "重试加载" });
+    if ((await retryButton.count()) > 0) {
+      await retryButton.click();
+    }
+    await offlinePage.waitForSelector('[data-testid="interactive-frame"]', {
+      timeout: 10_000,
+    });
+    check("恢复网络后重新加载互动内容", true);
+
     const passed = checks.filter((item) => item.ok).length;
+    await mkdir("docs/reports", { recursive: true });
+    await writeFile(
+      "docs/reports/m5-livebook-security.json",
+      `${JSON.stringify(
+        {
+          generatedAt: new Date().toISOString(),
+          fixture: true,
+          note: "基于 fake-livebook 夹具与本地 CSP/sandbox 配置；正式内容包到位后需对真实 livebook origin 复跑。",
+          livebookBase: LIVEBOOK_BASE,
+          sandbox: "allow-scripts",
+          checks,
+          passed,
+          total: checks.length,
+        },
+        null,
+        2,
+      )}\n`,
+    );
     console.log(`\n${passed}/${checks.length} checks passed`);
+    console.log("report: docs/reports/m5-livebook-security.json");
     if (passed !== checks.length) {
       process.exitCode = 1;
     }

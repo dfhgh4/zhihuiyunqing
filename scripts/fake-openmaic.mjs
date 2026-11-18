@@ -16,6 +16,10 @@ function json(response, status, body) {
   response.end(text);
 }
 
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 function readBody(request) {
   return new Promise((resolve, reject) => {
     const chunks = [];
@@ -78,13 +82,43 @@ const server = createServer(async (request, response) => {
     const body = JSON.parse((await readBody(request)).toString("utf8") || "{}");
     const requirement = String(body.requirement ?? "");
     const runId = `run_${randomUUID().slice(0, 8)}`;
-    const mode = requirement.includes("warning")
-      ? "warning"
-      : requirement.includes("retry")
-        ? "retry"
-        : requirement.includes("hardfail")
-          ? "hardfail"
-          : "success";
+    const modes = [
+      "warning",
+      "retry",
+      "hardfail",
+      "inject-500",
+      "inject-429",
+      "inject-malformed",
+      "inject-timeout",
+      "inject-drop",
+      "inject-missing",
+      "poll-500",
+      "poll-malformed",
+    ];
+    const mode = modes.find((candidate) => requirement.includes(candidate)) ?? "success";
+
+    if (mode === "inject-500") {
+      return json(response, 500, { error: "injected_500" });
+    }
+    if (mode === "inject-429") {
+      return json(response, 429, { error: "injected_429" });
+    }
+    if (mode === "inject-malformed") {
+      response.writeHead(200, { "content-type": "application/json" });
+      response.end("{not-json");
+      return;
+    }
+    if (mode === "inject-timeout") {
+      await sleep(25_000);
+      return json(response, 200, { error: "late_response" });
+    }
+    if (mode === "inject-drop") {
+      request.socket.destroy();
+      return;
+    }
+    if (mode === "inject-missing") {
+      return json(response, 200, {});
+    }
 
     runs.set(runId, {
       runId,
@@ -117,7 +151,15 @@ const server = createServer(async (request, response) => {
     }
 
     run.polls += 1;
-    if (run.status === "queued" && run.polls >= 1) {
+    if (run.mode === "poll-500" && run.polls === 1) {
+      return json(response, 500, { error: "poll_500" });
+    }
+    if (run.mode === "poll-malformed" && run.polls === 1) {
+      response.writeHead(200, { "content-type": "application/json" });
+      response.end("{not-json");
+      return;
+    }
+    if (run.status === "queued" && run.polls >= 2) {
       run.status = "running";
     }
 

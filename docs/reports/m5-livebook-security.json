@@ -1,0 +1,61 @@
+{
+  "generatedAt": "2026-11-18T11:14:50.262Z",
+  "fixture": true,
+  "note": "基于 fake-livebook 夹具与本地 CSP/sandbox 配置；正式内容包到位后需对真实 livebook origin 复跑。",
+  "livebookBase": "http://127.0.0.1:4020",
+  "sandbox": "allow-scripts",
+  "checks": [
+    {
+      "name": "创建并发布互动课",
+      "ok": true,
+      "detail": "lesson=e95a2b2e-286a-4ea7-8d4d-a4c3f9e690b3"
+    },
+    {
+      "name": "iframe sandbox 仅允许脚本",
+      "ok": true,
+      "detail": "sandbox=allow-scripts"
+    },
+    {
+      "name": "合法互动事件被接受",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "必要交互完成后课时完成",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "伪造/越权事件不能完成课时",
+      "ok": true,
+      "detail": "text=跳到正文\nK12 诊断引擎\n七年级数学 · 个人版\n首页\n学习路径\n我的作业\n教师台\n机构后台\n每周报告\n家长授权\n家长周报\n\n数据按工作区隔离\n当前为个人自用"
+    },
+    {
+      "name": "组件拒绝缺失必要交互",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重复 seq 被忽略且后续合法事件生效",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "非白名单互动地址被阻止",
+      "ok": true,
+      "detail": "iframes=0"
+    },
+    {
+      "name": "断网时降级为已打开并停止加载 iframe",
+      "ok": true,
+      "detail": "text=跳到正文\nK12 诊断引擎\n七年级数学 · 个人版\n首页\n学习路径\n我的作业\n教师台\n机构后台\n每周报告\n家长授权\n家长周报\n\n数据按工作区隔离\n当前为个人自用"
+    },
+    {
+      "name": "恢复网络后重新加载互动内容",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "passed": 10,
+  "total": 10
+}
