@@ -108,6 +108,26 @@ POST {base}/api/generation-runs/{runId}/retry
 
 ---
 
+## 5.1 真实服务的 owner 模式（2026-11-18 核对）
+
+上游 OpenMAIC 不读取 `x-owner-key`；它按以下方式解析 owner：
+
+| 上游模式 | 配置 | 对本项目的影响 |
+|---|---|---|
+| 单用户 | `OWNER_SINGLE_USER=true` | 所有 org 共用一个上游 owner；隔离只能在主应用侧做，适合个人自用 |
+| 共享团队 | `PERSISTENCE_SHARED_OWNER_ID` + `ACCESS_CODE` | 同一部署内共用一个 owner；需要A/B隔离时必须分实例 |
+| 匿名 cookie | 默认 | 每个浏览器一个 owner；适配器需按 binding 持久化 cookie 才能做到上游隔离 |
+
+因此：
+
+- `ownerKey` / `authMode` 仍是主应用的契约字段，但真实上游隔离需要：
+  - **每机构独立 OpenMAIC 实例**（推荐，`upstream_base_url` 不同），或
+  - 适配器实现 **cookie 隔离**（当前未实现）。
+- 单用户模式下 A/B 校隔离由主应用 `org_id` + RLS 保证，不宣称上游 owner 隔离。
+- 真实联调前需配置至少一个 LLM 供应商 Key；无模型时 `/api/generate-classroom` 会直接拒绝。
+
+---
+
 ## 6. 验收
 
 已具备：
@@ -119,13 +139,15 @@ POST {base}/api/generation-runs/{runId}/retry
   - 非本机 http 拒绝、本地 http 允许；
   - 轮询退避上限、重试次数上限。
 
-待 M3 联通验收：
+真实服务联通（2026-11-18，OpenMAIC 1.5.0-rc.2）：
 
-- [ ] 在契约环境完成素材上传 → 生成 → 轮询 → retry → 结果 warning。
-- [ ] A/B 两个 org 使用不同 owner；A 的 run/素材/classroom 不能被 B 读取。
-- [ ] 上游警告、失败、超时、断连均不产生“成功”内容版本。
-- [ ] 重启进程后可从持久化 `runId/pollUrl` 恢复轮询，不重复生成。
-- [ ] `OPENMAIC_UPSTREAM_VERSION` 与 `OPENMAIC_CONTRACT_VERSION` 不一致时启动失败。
+- [x] 真实 health、owner 绑定、素材上传（`pnpm openmaic:real`，报告 `docs/reports/m3-3-real-openmaic.json`）
+- [x] 未配置模型时返回 `MISSING_MODEL`，不会被当作成功
+- [ ] 配置 LLM Key 后完成：素材上传 → 生成 → 轮询 → retry → 结果 warning
+- [ ] A/B 两个 org 使用不同 owner；A 的 run/素材/classroom 不能被 B 读取（需每机构实例或 cookie 隔离）
+- [ ] 上游警告、失败、超时、断连均不产生“成功”内容版本
+- [ ] 重启进程后可从持久化 `runId/pollUrl` 恢复轮询，不重复生成
+- [ ] `OPENMAIC_UPSTREAM_VERSION` 与 `OPENMAIC_CONTRACT_VERSION` 不一致时启动失败
 
 运行契约单测：
 

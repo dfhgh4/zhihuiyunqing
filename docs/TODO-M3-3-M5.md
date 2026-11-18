@@ -14,9 +14,34 @@
 
 ## 一、M3-3 OpenMAIC 真实适配器
 
+### 1.0 本地启动方式（2026-11-18）
+
+仓库已在本机 `E:\kecheng\OpenMAIC`。Docker 不可用时直接用 Node + 本机 PostgreSQL：
+
+```bash
+# 1) 建库（WSL PostgreSQL 55432）
+#    role=openmaic / db=openmaic
+# 2) 配置 E:\kecheng\OpenMAIC\.env.local
+DATABASE_URL=postgres://openmaic:openmaic_dev_password@127.0.0.1:55432/openmaic
+OWNER_SINGLE_USER=true
+OWNER_SINGLE_USER_ID=local
+# 3) 安装与启动（避开主应用 3000 端口）
+cd E:\kecheng\OpenMAIC
+pnpm install --frozen-lockfile
+pnpm dev -- -p 3010
+# 4) 健康检查
+curl http://127.0.0.1:3010/api/health
+```
+
+限制：
+
+- 未配置 LLM 供应商 Key 时，`/api/generate-classroom` 会拒绝生成；素材上传可用。
+- 单用户模式下上游只有一个 owner；A/B 上游隔离需每机构独立实例或 cookie 隔离。
+- `.env.local` 不提交，密钥只放本机。
+
 ### 1.1 所需环境
 
-- [ ] **OpenMAIC 服务实例**
+- [x] **OpenMAIC 服务实例（本地 1.5.0-rc.2）**
   - 锁定版本/commit，写入 `UPSTREAM-MANIFEST.md` 与 `openmaic_owner_bindings.upstream_version`
   - 本机 `http://localhost:<port>` 或远端 `https://<domain>` 可访问
   - 提供 health/version 探测接口（若上游没有，记录替代探测方式）
@@ -24,6 +49,14 @@
   - 上游契约版本与 `OPENMAIC_CONTRACT_VERSION` 一致
   - 可创建素材、生成课堂、查询 run、retry 的测试配额
   - 允许构造失败（超时、429、500、malformed JSON、`retryable=true`）
+- [ ] **模型凭据（真实生成必需）**
+  - 至少一个 LLM 供应商 API Key（OpenAI/DeepSeek/Qwen/Kimi/GLM 等）或本地 Ollama/Lemonade
+  - `openmaic.yml` 的 `llm` 等槽位配置；无模型时 `/api/generate-classroom` 会拒绝
+  - 图像/TTS/视频可选；未配置时按上游降级或 warning 处理
+- [ ] **owner 身份模式**
+  - OpenMAIC 默认按 cookie 匿名 owner；单机可用 `OWNER_SINGLE_USER=true`
+  - 若要求 A/B 上游 owner 隔离：每机构独立实例，或实现 cookie 隔离/宿主认证
+  - 共享部署设置 `ACCESS_CODE`，并明确 owner id 不发生跨机构复用
 - [ ] **网络与安全**
   - 主应用到上游的出网策略、DNS、代理、TLS 证书
   - 请求超时、轮询间隔、退避上限、最大重试次数可配置
@@ -56,8 +89,8 @@
   - 轮询 `queued/running/succeeded/failed` 各一份
   - `warning` 样本（warning 不得当作成功）
   - retry 请求/响应样本
-- [ ] **测试素材**
-  - PDF/PPTX/图片/音频各至少 1 份
+- [x] **最小测试素材（PNG 1 份已用于真实上传）**
+  - [ ] PDF/PPTX/图片/音频各至少 1 份
   - 记录 MIME、文件名、大小、来源、版本/许可
   - 覆盖允许的最大文件与超限文件各 1 份
 - [ ] **测试租户与 owner 绑定**
@@ -73,15 +106,16 @@
 
 ### 1.3 实现待办
 
-- [ ] owner 绑定管理（API 或运维脚本）+ secret 引用校验
-- [ ] OpenMAIC HTTP 客户端：上传、生成、轮询、详情、retry
-- [ ] 轮询任务与幂等键；重启恢复；禁止重复提交生成
-- [ ] 结果落库：只保存上游真实字段；素材/产物转存对象存储
-- [ ] 状态映射与 warning 处理；失败重试上限
-- [ ] 内容审核 → 发布链路复用 `content_items/content_versions`
-- [ ] 契约测试（mock/录制回放）+ A/B owner 隔离测试 + 真实联调 E2E
-- [ ] 功能开关与降级：上游不可用时不影响诊断/作业主链路
-- [ ] 更新 `docs/OPENMAIC-CONTRACT.md` 验收记录与 RUNBOOK
+- [x] owner 绑定管理（API 或运维脚本）+ secret 引用校验
+- [x] OpenMAIC HTTP 客户端：上传、生成、轮询、详情、retry
+- [x] 轮询任务与幂等键；重启恢复；禁止重复提交生成
+- [ ] 结果落库：只保存上游真实字段；**素材/产物转存对象存储待 S3 环境**
+- [x] 状态映射与 warning 处理；失败重试上限
+- [x] 内容审核 → 发布链路复用 `content_items/content_versions`
+- [x] 契约测试（契约桩）+ A/B owner 隔离测试
+- [ ] 真实上游联调 E2E（阻塞：实例、凭据、素材）
+- [x] 功能开关与降级：上游不可用时不影响诊断/作业主链路
+- [ ] 更新 `docs/OPENMAIC-CONTRACT.md` 验收记录与 RUNBOOK（待真实联调后）
 
 ### 1.4 验收标准
 
@@ -98,6 +132,7 @@
 ### 2.1 所需环境
 
 - [ ] **科学学科数据管线**
+  - [x] 物理/化学互动内容盘点（livebook 12 册 / 162 活页，物理 93 / 化学 37）
   - 物理/化学 taxonomy 来源仓库、commit、字段映射
   - ETL 导入脚本复用现有 taxonomy 管线
   - 覆盖报告与题目可判分性报告
@@ -154,14 +189,14 @@
 
 - [ ] M5-1：物理/化学 ETL、覆盖报告、题目可判分性、先修图
 - [ ] M5-1：分学科诊断规则与评测基线（不沿用数学准确率）
-- [ ] M5-2：livebook iframe 页面与 `postMessage` adapter
-- [ ] M5-2：session token、origin/source/seq/session 校验
-- [ ] M5-2：完成度门槛与可信学习时长
-- [ ] M5-2：sandbox/CSP/资源白名单与签名 URL
-- [ ] M5-3：分学科教研审核与发布
-- [ ] 安全测试：iframe 逃逸、伪造 origin、重放、跨用户、恶意资源
+- [x] M5-2：livebook iframe 页面与 `postMessage` adapter
+- [x] M5-2：session token、origin/source/seq/session 校验
+- [x] M5-2：完成度门槛与可信学习时长（服务端 `interactive_events`）
+- [x] M5-2：sandbox/CSP/资源白名单（生产签名 URL 待 livebook 环境）
+- [ ] M5-3：分学科教研审核与发布（待科学内容）
+- [x] 安全测试：伪造事件、重复 seq、缺失交互、非白名单地址
 - [ ] 弱网/离线测试与降级（只显示“已打开”）
-- [ ] 更新 WORK-PLAN 证据与 `docs/reports/m5-livebook-security.json`
+- [ ] 生成 `docs/reports/m5-livebook-security.json`（待正式内容包）
 
 ### 2.4 验收标准
 
@@ -178,13 +213,14 @@
 | 顺序 | 事项 | 依赖 | 当前状态 |
 |---|---|---|---|
 | 1 | M3-3 契约联调 | 可用 OpenMAIC 实例 + owner 凭据 + 测试素材 | 阻塞（外部服务未提供） |
-| 2 | M3-3 内容落库与审核 | M3-3 契约通过 | 待开始 |
-| 3 | M5-1 科学 taxonomy/题库 | 物理/化学数据源与教研签字 | 待开始 |
-| 4 | M5-2 livebook iframe | 独立 origin + 内容包 + 事件清单 | 待开始 |
-| 5 | M5-3 教研审核 | M5-1 / M5-2 完成 | 待开始 |
+| 2 | M3-3 内容落库与审核 | M3-3 契约通过 | 已完成（契约桩验证） |
+| 3 | M5-1 科学 taxonomy/题库 | 物理/化学数据源与教研签字 | 阻塞（外部数据未提供） |
+| 4 | M5-2 livebook iframe | 独立 origin + 内容包 + 事件清单 | 已完成（本地夹具验证） |
+| 5 | M5-3 教研审核 | M5-1 / M5-2 完成 | 阻塞（待科学内容） |
 
-**当前可先准备**：M5 数据字段映射与评测案例模板、livebook 事件协议实现、iframe 安全测试用例。
-**必须外部提供**：OpenMAIC 服务与凭据、物理/化学题库与教研签字、livebook 内容包与授权。
+**代码侧已就绪**：OpenMAIC 适配器、livebook 事件桥、必要交互门槛、安全测试夹具。
+**已盘点**：livebook 12 册 / 162 个互动活页（物理 93、化学 37、地理 32），见 `docs/reports/m5-livebook-inventory.json`；可作为 M5-1 内容候选，但尚未映射为知识点/先修边/题库。
+**必须外部提供**：OpenMAIC 模型 Key、S3/MinIO、物理/化学题库与教研签字、livebook 正式内容包与授权。
 
 ---
 
@@ -198,6 +234,9 @@
 | `OPENMAIC_POLL_INTERVAL_MS` | 轮询间隔 | M3-3 |
 | `OPENMAIC_MAX_ATTEMPTS` | 重试上限 | M3-3 |
 | `OPENMAIC_SECRET_REF` | 上游凭据引用 | M3-3 |
+| `OPENAI_API_KEY` / `DEEPSEEK_API_KEY` 等 | OpenMAIC 生成模型的供应商 Key | M3-3 |
+| `OWNER_SINGLE_USER` / `PERSISTENCE_SHARED_OWNER_ID` | OpenMAIC owner 模式 | M3-3 |
+| `ACCESS_CODE` | 共享部署站点访问码 | M3-3 |
 | `S3_ENDPOINT` / `S3_BUCKET` / `S3_ACCESS_KEY` / `S3_SECRET_KEY` | 素材与产物转存 | M3-3 |
 | `LIVEBOOK_ORIGIN` | iframe 允许来源 | M5 |
 | `LIVEBOOK_SIGNING_SECRET` | 内容包/媒体签名 | M5 |
@@ -217,9 +256,16 @@
 - [x] 必要交互完成门槛：服务端记录交互后才允许完成
 - [x] 8 项 livebook E2E（伪造事件、重复 seq、缺失交互、非白名单地址）
 
+### 已联通（2026-11-18）
+
+- [x] 本地 OpenMAIC 1.5.0-rc.2 启动（端口 3010，单用户 owner）
+- [x] 真实 health、owner 绑定、PNG 素材上传通过
+- [x] 无模型时返回 `MISSING_MODEL`，错误可解释
+- 报告：`docs/reports/m3-3-real-openmaic.json`
+
 ### 仍需外部提供
 
-- [ ] OpenMAIC 真实实例、owner 凭据与素材，用于替换契约桩做真实联调
+- [ ] OpenMAIC LLM 供应商 Key（配置后即可跑通真实生成）
 - [ ] 物理/化学 taxonomy、题库、诊断案例与教研签字（M5-1 / M5-3）
 - [ ] livebook 正式内容包、必要交互清单与改编授权
 

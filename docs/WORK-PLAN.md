@@ -108,8 +108,9 @@
 | M3-4 审计/支持/PIA | `/api/admin/audit` 与 `/admin/audit`；家长授权审计触发器；激活码重发；`pnpm support:drill` 13 项；`docs/RUNBOOK-SUPPORT.md`、`docs/PIA-DATA-FLOW.md` |
 | M3-5 学校生命周期 | 升班/转班/教师交接 dry-run API；`pnpm lifecycle:drill` 19 项；`docs/reports/m3-5-lifecycle-drill.json` |
 | M4 权益/状态/申诉 | `app_consume_entitlement` 原子配额、`/admin` 权益后台、`/status`、内容申诉 API 与页面；`pnpm m4:drill` 12 项；支付/催缴按个人自用跳过 |
-| M3-3 OpenMAIC 适配器 | owner 绑定、素材上传、生成、轮询、retry、内容落库与审核；`scripts/fake-openmaic.mjs` 契约桩；`pnpm e2e:openmaic` 15 项；真实上游联通待外部服务 |
+| M3-3 OpenMAIC 适配器 | owner 绑定、素材上传、生成、轮询、retry、内容落库与审核；`pnpm e2e:openmaic` 15 项；真实 OpenMAIC 1.5.0-rc.2 已启动，`pnpm openmaic:real` 5/5（素材上传成功；生成因缺少 LLM Key 返回 `MISSING_MODEL`） |
 | M5-2 livebook iframe | `interactive_events` 迁移 0007、必要交互完成校验、`postMessage` 校验与 sandbox/CSP；`pnpm e2e:livebook` 8 项 |
+| M5 内容资产盘点 | `pnpm m5:inventory`：12 册 / 162 个互动活页，其中物理 93、化学 37；报告 `docs/reports/m5-livebook-inventory.json` |
 | 端到端冒烟 | 注册 → 校准 → 错题 → 诊断（证据不足）→ 补测 → ready → 路径 5 节点 → 周报 |
 
 ### 2.2 未完成
@@ -833,7 +834,9 @@ reportCorrectRate: 0
 | `pnpm lifecycle:drill` | 19 项通过（升班/转班/教师交接 dry-run 与 apply、归档、审计） |
 | `pnpm m4:drill` | 12 项通过（权益发放/配额 0 拒绝诊断/申诉受理/状态页/审计） |
 | `pnpm e2e:openmaic` | 15 项通过（绑定校验、素材、生成、轮询、warning、retry、终态、A/B 校隔离） |
+| `pnpm openmaic:real` | 5/5：真实 OpenMAIC 1.5.0-rc.2 health、绑定、素材上传通过；生成返回 `MISSING_MODEL`（待 LLM Key） |
 | `pnpm e2e:livebook` | 8 项通过（sandbox、必要交互、伪造事件、重复 seq、白名单） |
+| `pnpm m5:inventory` | 12 册 / 162 个互动活页；物理 93、化学 37；报告 `docs/reports/m5-livebook-inventory.json` |
 
 产物：
 
@@ -849,5 +852,7 @@ reportCorrectRate: 0
 - `docs/DIAGNOSIS-SPEC.md`、`docs/CONTENT-ADMIN.md`、`docs/LEARNING-SESSION.md`、`docs/OPENMAIC-CONTRACT.md`、`docs/RUNBOOK-BACKUP.md`、`docs/RUNBOOK-PRIVATE-DEPLOY.md`
 - `docs/RUNBOOK-SUPPORT.md`、`docs/PIA-DATA-FLOW.md`
 - `docs/reports/m3-4-support-drill.json`、`m3-5-lifecycle-drill.json`、`m4-drill.json`
+- `docs/reports/m5-livebook-inventory.json`
+- `docs/reports/m3-3-real-openmaic.json`
 
-外部未闭环项：M3-3 OpenMAIC 真实适配器需要可用的上游服务与 owner 绑定环境；未提供前保持关闭互动课生成，不影响已完成的诊断、内容与班级作业闭环。G0-2 已于 2026-11-18 由刘天驰逐行签字，40/40 通过。
+外部未闭环项：M3-3 真实 OpenMAIC 已联通（1.5.0-rc.2），素材上传通过；生成仍缺 LLM 供应商 Key（`MISSING_MODEL`），配置 Key 后即可跑通完整生成。M5-1/M5-3 仍待物理/化学题库与教研签字。G0-2 已于 2026-11-18 由刘天驰逐行签字，40/40 通过。

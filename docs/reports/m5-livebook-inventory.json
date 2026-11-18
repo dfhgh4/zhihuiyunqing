@@ -1,0 +1,1268 @@
+{
+  "generatedAt": "2026-11-18T04:59:18.803Z",
+  "source": "E:/kecheng/livebook/src/content/books.json",
+  "upstreamCommit": "fb6cd89705bbbb3669d2e603a4e5fb542510bb5f",
+  "sourceBytes": 50655,
+  "books": 12,
+  "lessons": 162,
+  "subjects": {
+    "physics": {
+      "books": 3,
+      "lessons": 93
+    },
+    "chemistry": {
+      "books": 2,
+      "lessons": 37
+    },
+    "geography": {
+      "books": 7,
+      "lessons": 32
+    }
+  },
+  "byBook": [
+    {
+      "bookId": "wuli-8s",
+      "subject": "physics",
+      "title": "物理 八年级上册",
+      "lessonCount": 29
+    },
+    {
+      "bookId": "wuli-8x",
+      "subject": "physics",
+      "title": "物理 八年级下册",
+      "lessonCount": 24
+    },
+    {
+      "bookId": "wuli-9",
+      "subject": "physics",
+      "title": "物理 九年级全一册",
+      "lessonCount": 40
+    },
+    {
+      "bookId": "huaxue-9s",
+      "subject": "chemistry",
+      "title": "化学 九年级上册",
+      "lessonCount": 20
+    },
+    {
+      "bookId": "huaxue-9x",
+      "subject": "chemistry",
+      "title": "化学 九年级下册",
+      "lessonCount": 17
+    },
+    {
+      "bookId": "dili-7s",
+      "subject": "geography",
+      "title": "地理 七年级上册",
+      "lessonCount": 7
+    },
+    {
+      "bookId": "dili-8s",
+      "subject": "geography",
+      "title": "地理 八年级上册",
+      "lessonCount": 2
+    },
+    {
+      "bookId": "dili-8x",
+      "subject": "geography",
+      "title": "地理 八年级下册",
+      "lessonCount": 2
+    },
+    {
+      "bookId": "dili-xb1",
+      "subject": "geography",
+      "title": "地理 选择性必修1",
+      "lessonCount": 13
+    },
+    {
+      "bookId": "dili-bx1",
+      "subject": "geography",
+      "title": "地理 必修第一册",
+      "lessonCount": 5
+    },
+    {
+      "bookId": "dili-bx2",
+      "subject": "geography",
+      "title": "地理 必修第二册",
+      "lessonCount": 2
+    },
+    {
+      "bookId": "dili-xb2",
+      "subject": "geography",
+      "title": "地理 选择性必修2",
+      "lessonCount": 1
+    }
+  ],
+  "physicsChemistryLessons": [
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "reboil",
+      "title": "重新沸腾的水",
+      "section": "绪言",
+      "figure": "图1"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "ruler",
+      "title": "刻度尺的读数",
+      "section": "长度和时间的测量",
+      "figure": "图1.1-5"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "frame",
+      "title": "参照物的选择",
+      "section": "运动的描述",
+      "figure": "图1.2-4"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "speed",
+      "title": "汽车行驶示意图",
+      "section": "运动的快慢",
+      "figure": "图1.3-3"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "avgspeed",
+      "title": "测量小车速度的实验装置",
+      "section": "速度的测量",
+      "figure": "图1.4-2"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "vacuumbell",
+      "title": "真空罩中的闹钟",
+      "section": "声音的产生与传播",
+      "figure": "图2.1-4"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "rulerpitch",
+      "title": "钢尺振动",
+      "section": "声音的特性",
+      "figure": "图2.2-2"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "sonar",
+      "title": "利用超声波定位",
+      "section": "声的利用",
+      "figure": "图2.3-4"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "noise",
+      "title": "噪声的波形",
+      "section": "噪声的危害和控制",
+      "figure": "图2.4-1"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "soundproof",
+      "title": "隔音房间模型",
+      "section": "跨学科：隔音房间模型",
+      "figure": "图2.5-2"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "thermometer",
+      "title": "温度计的使用和读数方法",
+      "section": "温度",
+      "figure": "图3.1-4"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "melting",
+      "title": "观察熔化现象",
+      "section": "熔化和凝固",
+      "figure": "图3.2-2"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "boiling",
+      "title": "观察水沸腾的实验装置",
+      "section": "汽化和液化",
+      "figure": "图3.3-2"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "iodine",
+      "title": "观察碘的物态变化",
+      "section": "升华和凝华",
+      "figure": "图3.4-1"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "kitchen",
+      "title": "煮饺子",
+      "section": "跨学科：厨房中的物态变化",
+      "figure": "图3.5-2"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "pinhole",
+      "title": "小孔成像",
+      "section": "光的直线传播",
+      "figure": "图4.1-6"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "reflection",
+      "title": "探究光反射时的规律",
+      "section": "光的反射",
+      "figure": "图4.2-3"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "planemirror",
+      "title": "探究平面镜成像的装置",
+      "section": "平面镜成像",
+      "figure": "图4.3-2"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "refraction",
+      "title": "光的折射",
+      "section": "光的折射",
+      "figure": "图4.4-3"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "prism",
+      "title": "光的色散实验",
+      "section": "光的色散",
+      "figure": "图4.5-2"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "lens",
+      "title": "凸透镜使光会聚",
+      "section": "透镜",
+      "figure": "图5.1-5"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "camera",
+      "title": "凸透镜成实像的情景",
+      "section": "生活中的透镜",
+      "figure": "图5.2-7"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "convex",
+      "title": "探究凸透镜成像规律的装置",
+      "section": "凸透镜成像的规律",
+      "figure": "图5.3-2"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "eye",
+      "title": "近视眼及其矫正",
+      "section": "眼睛和眼镜",
+      "figure": "图5.4-3"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "telescope",
+      "title": "自制望远镜的结构",
+      "section": "跨学科：制作望远镜",
+      "figure": "图5.5-4"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "balance",
+      "title": "托盘天平",
+      "section": "质量",
+      "figure": "图6.1-4"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "density",
+      "title": "质量与体积的关系图像",
+      "section": "密度",
+      "figure": "图6.2-2"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "cylinder",
+      "title": "用量筒测量形状不规则物体",
+      "section": "测量液体和固体的密度",
+      "figure": "图6.3-3"
+    },
+    {
+      "bookId": "wuli-8s",
+      "bookTitle": "物理 八年级上册",
+      "subject": "physics",
+      "lessonId": "identify",
+      "title": "银饰品",
+      "section": "密度的应用",
+      "figure": "图6.4-3"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "forceeffect",
+      "title": "小铁球受到磁体的作用",
+      "section": "力",
+      "figure": "图7.1-4"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "springscale",
+      "title": "弹簧测力计",
+      "section": "弹力",
+      "figure": "图7.2-2"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "gravity",
+      "title": "测量钩码的重力",
+      "section": "重力",
+      "figure": "图7.3-2"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "newton",
+      "title": "阻力对物体运动的影响",
+      "section": "牛顿第一定律",
+      "figure": "图8.1-2"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "twoforce",
+      "title": "探究二力平衡的条件",
+      "section": "二力平衡",
+      "figure": "图8.2-3"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "friction",
+      "title": "探究滑动摩擦力",
+      "section": "摩擦力",
+      "figure": "图8.3-4"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "resultant",
+      "title": "二力的合成",
+      "section": "同一直线上二力的合成",
+      "figure": "图8.4-2"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "pressure",
+      "title": "海绵的形变",
+      "section": "压强",
+      "figure": "图9.1-3"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "liquidpressure",
+      "title": "测量液体压强",
+      "section": "液体的压强",
+      "figure": "图9.2-2"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "torricelli",
+      "title": "托里拆利实验",
+      "section": "大气压强",
+      "figure": "图9.3-3"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "pump",
+      "title": "抽水机工作原理示意图",
+      "section": "跨学科：活塞式抽水机",
+      "figure": "图9.4-2"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "lift",
+      "title": "飞机升力产生的示意图",
+      "section": "流体压强与流速的关系",
+      "figure": "图9.5-3"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "buoyancy",
+      "title": "探究浮力大小与哪些因素有关",
+      "section": "浮力",
+      "figure": "图10.1-5"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "archimedes",
+      "title": "浮力与排开液体的重力",
+      "section": "阿基米德原理",
+      "figure": "图10.2-2"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "submarine",
+      "title": "潜水艇示意图",
+      "section": "浮沉条件",
+      "figure": "图10.3-6"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "hydrometer",
+      "title": "微型密度计的构造",
+      "section": "跨学科：微型密度计",
+      "figure": "图10.4-4"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "work",
+      "title": "推车前行",
+      "section": "功",
+      "figure": "图11.1-4"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "power",
+      "title": "工人与起重机",
+      "section": "功率",
+      "figure": "问题"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "kinetic",
+      "title": "研究物体的动能",
+      "section": "动能和势能",
+      "figure": "图11.3-2"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "pendulum",
+      "title": "动能和势能的转化",
+      "section": "机械能及其转化",
+      "figure": "图11.4-1"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "lever",
+      "title": "探究杠杆的平衡条件",
+      "section": "杠杆",
+      "figure": "图12.1-3"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "steelyard",
+      "title": "自制杆秤",
+      "section": "跨学科：简易杆秤",
+      "figure": "图12.2-2"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "pulley",
+      "title": "定滑轮和动滑轮",
+      "section": "滑轮",
+      "figure": "图12.3-4"
+    },
+    {
+      "bookId": "wuli-8x",
+      "bookTitle": "物理 八年级下册",
+      "subject": "physics",
+      "lessonId": "efficiency",
+      "title": "测量滑轮组的机械效率",
+      "section": "机械效率",
+      "figure": "图12.4-2"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "specificheat",
+      "title": "加热水和食用油",
+      "section": "比热容",
+      "figure": "图13.1-2"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "diffusion",
+      "title": "气体扩散实验装置",
+      "section": "分子动理论",
+      "figure": "图13.2-3"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "compress",
+      "title": "做功改变内能",
+      "section": "内能",
+      "figure": "图13.3-5"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "bounce",
+      "title": "小球弹跳的频闪",
+      "section": "能量的转化与守恒",
+      "figure": "图14.1-3"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "engine",
+      "title": "四冲程汽油机工作示意图",
+      "section": "热机",
+      "figure": "图14.2-5"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "heateff",
+      "title": "燃料化学能的转化",
+      "section": "热机的效率",
+      "figure": "图14.3-2"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "turbine",
+      "title": "简易汽轮机模型",
+      "section": "跨学科：简易热机模型",
+      "figure": "图14.4-1"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "electroscope",
+      "title": "验电器",
+      "section": "两种电荷",
+      "figure": "图15.1-3"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "circuit",
+      "title": "通路、断路和短路",
+      "section": "电流和电路",
+      "figure": "图15.2-8"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "seriesparallel",
+      "title": "15.3 串联和并联",
+      "section": "串联和并联",
+      "figure": "图15.3-1"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "ammeter",
+      "title": "电流表的连接",
+      "section": "电流的测量",
+      "figure": "图15.4-3"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "currentlaw",
+      "title": "15.5 串、并联电路中电流的规律",
+      "section": "串、并联电路中电流的规律",
+      "figure": "图15.5-2"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "voltmeter",
+      "title": "测量电压",
+      "section": "电压",
+      "figure": "图16.1-5"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "voltagelaw",
+      "title": "16.2 串、并联电路中电压的规律",
+      "section": "串、并联电路中电压的规律",
+      "figure": "图16.2-2"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "resistance",
+      "title": "电阻与导线长度的关系",
+      "section": "电阻",
+      "figure": "图16.3-4"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "rheostat",
+      "title": "连接滑动变阻器",
+      "section": "变阻器",
+      "figure": "图16.4-3"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "dimmer",
+      "title": "16.5 跨学科：简易调光台灯",
+      "section": "跨学科：简易调光台灯",
+      "figure": "图16.5-1"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "ohm",
+      "title": "17.1 电流与电压、电阻的关系",
+      "section": "电流与电压、电阻的关系",
+      "figure": "图17.1-1"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "breath",
+      "title": "呼气式酒精测试仪",
+      "section": "欧姆定律",
+      "figure": "图17.2-3"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "measurer",
+      "title": "测量电阻的电路",
+      "section": "电阻的测量",
+      "figure": "图17.3-2"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "equivr",
+      "title": "17.4 欧姆定律在串并联中的应用",
+      "section": "欧姆定律在串并联中的应用",
+      "figure": "图17.4-1"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "energymeter",
+      "title": "电能表",
+      "section": "电能 电功",
+      "figure": "图18.1-2"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "bulbpower",
+      "title": "改变小灯泡两端的电压",
+      "section": "电功率",
+      "figure": "图18.2-4"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "savepower",
+      "title": "测量消耗的电能",
+      "section": "跨学科：家庭节约用电",
+      "figure": "图18.3-1"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "joule",
+      "title": "电热与电阻的关系",
+      "section": "焦耳定律",
+      "figure": "图18.4-2"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "shock",
+      "title": "低压触电",
+      "section": "安全用电",
+      "figure": "图19.1-5"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "homecircuit",
+      "title": "观察金属丝的变化",
+      "section": "家庭电路的基本组成",
+      "figure": "图19.2-1"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "wiring",
+      "title": "插座分支回路设计",
+      "section": "跨学科：为家庭电路做设计",
+      "figure": "图19.3-1"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "magfield",
+      "title": "条形磁体磁场的分布",
+      "section": "磁现象 磁场",
+      "figure": "图20.1-6"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "solenoid",
+      "title": "通电螺线管周围",
+      "section": "电生磁",
+      "figure": "图20.2-3"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "relay",
+      "title": "电磁继电器的构造",
+      "section": "电磁继电器",
+      "figure": "图20.3-6"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "motor",
+      "title": "通电线圈 / 换向器",
+      "section": "电动机",
+      "figure": "图20.4-3"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "simplemotor",
+      "title": "简易电动机",
+      "section": "跨学科：简易直流电动机",
+      "figure": "图20.5-2"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "induction",
+      "title": "导线在磁场中",
+      "section": "磁生电",
+      "figure": "图20.6-3"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "emwave",
+      "title": "波长",
+      "section": "电磁波的海洋",
+      "figure": "图21.1-2"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "radio",
+      "title": "无线电广播的工作过程",
+      "section": "广播、电视和移动通信",
+      "figure": "图21.2-2"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "fiber",
+      "title": "光导纤维",
+      "section": "卫星通信和光纤通信",
+      "figure": "图21.3-7"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "energyuse",
+      "title": "人类能源消耗量急剧增长",
+      "section": "能源利用的现状",
+      "figure": "图22.1-6"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "chain",
+      "title": "链式反应",
+      "section": "新能源的发展",
+      "figure": "图22.2-2"
+    },
+    {
+      "bookId": "wuli-9",
+      "bookTitle": "物理 九年级全一册",
+      "subject": "physics",
+      "lessonId": "saveenergy",
+      "title": "22.3 跨学科：为节约能源设计方案",
+      "section": "跨学科：为节约能源设计方案",
+      "figure": "图22.3-1"
+    },
+    {
+      "bookId": "huaxue-9s",
+      "bookTitle": "化学 九年级上册",
+      "subject": "chemistry",
+      "lessonId": "lavoisier",
+      "title": "拉瓦锡研究空气成分",
+      "section": "课题1 我们周围的空气",
+      "figure": "图2-2"
+    },
+    {
+      "bookId": "huaxue-9s",
+      "bookTitle": "化学 九年级上册",
+      "subject": "chemistry",
+      "lessonId": "airoxygen",
+      "title": "探究空气中氧气含量的装置",
+      "section": "课题1 我们周围的空气",
+      "figure": "图2-4"
+    },
+    {
+      "bookId": "huaxue-9s",
+      "bookTitle": "化学 九年级上册",
+      "subject": "chemistry",
+      "lessonId": "oxygenprep",
+      "title": "高锰酸钾分解制取氧气的装置",
+      "section": "实验活动1 氧气的实验室制取与性质",
+      "figure": "图2-18"
+    },
+    {
+      "bookId": "huaxue-9s",
+      "bookTitle": "化学 九年级上册",
+      "subject": "chemistry",
+      "lessonId": "oxygen",
+      "title": "木炭分别在空气和氧气中燃烧",
+      "section": "课题2 氧气",
+      "figure": "图2-11"
+    },
+    {
+      "bookId": "huaxue-9s",
+      "bookTitle": "化学 九年级上册",
+      "subject": "chemistry",
+      "lessonId": "electrolysis",
+      "title": "电解水实验探究",
+      "section": "课题2 水的组成",
+      "figure": "图4-17"
+    },
+    {
+      "bookId": "huaxue-9s",
+      "bookTitle": "化学 九年级上册",
+      "subject": "chemistry",
+      "lessonId": "masscons",
+      "title": "铜与氧气反应前后质量的测定",
+      "section": "课题1 质量守恒定律",
+      "figure": "图5-1"
+    },
+    {
+      "bookId": "huaxue-9s",
+      "bookTitle": "化学 九年级上册",
+      "subject": "chemistry",
+      "lessonId": "co2prep",
+      "title": "制取二氧化碳的装置",
+      "section": "实验活动3 二氧化碳的实验室制取与性质",
+      "figure": "图6-21"
+    },
+    {
+      "bookId": "huaxue-9s",
+      "bookTitle": "化学 九年级上册",
+      "subject": "chemistry",
+      "lessonId": "co2pour",
+      "title": "倾倒二氧化碳",
+      "section": "课题2 碳的氧化物",
+      "figure": "图6-10"
+    },
+    {
+      "bookId": "huaxue-9s",
+      "bookTitle": "化学 九年级上册",
+      "subject": "chemistry",
+      "lessonId": "co2bottle",
+      "title": "二氧化碳的溶解性实验",
+      "section": "课题2 碳的氧化物",
+      "figure": "图6-11"
+    },
+    {
+      "bookId": "huaxue-9s",
+      "bookTitle": "化学 九年级上册",
+      "subject": "chemistry",
+      "lessonId": "co2litmus",
+      "title": "二氧化碳与水反应的实验示意图",
+      "section": "课题2 碳的氧化物",
+      "figure": "图6-12"
+    },
+    {
+      "bookId": "huaxue-9s",
+      "bookTitle": "化学 九年级上册",
+      "subject": "chemistry",
+      "lessonId": "ammonia",
+      "title": "分子运动现象的实验",
+      "section": "课题1 分子和原子",
+      "figure": "图3-4"
+    },
+    {
+      "bookId": "huaxue-9s",
+      "bookTitle": "化学 九年级上册",
+      "subject": "chemistry",
+      "lessonId": "mno2",
+      "title": "过氧化氢分解实验示意图",
+      "section": "课题3 制取氧气",
+      "figure": "图2-16"
+    },
+    {
+      "bookId": "huaxue-9s",
+      "bookTitle": "化学 九年级上册",
+      "subject": "chemistry",
+      "lessonId": "cuored",
+      "title": "用木炭还原氧化铜",
+      "section": "课题1 碳单质的多样性",
+      "figure": "图6-9"
+    },
+    {
+      "bookId": "huaxue-9s",
+      "bookTitle": "化学 九年级上册",
+      "subject": "chemistry",
+      "lessonId": "combustion",
+      "title": "探究燃烧的条件实验示意图",
+      "section": "课题1 燃料的燃烧",
+      "figure": "图7-3"
+    },
+    {
+      "bookId": "huaxue-9s",
+      "bookTitle": "化学 九年级上册",
+      "subject": "chemistry",
+      "lessonId": "pinkdiff",
+      "title": "品红在水中扩散",
+      "section": "课题1 分子和原子",
+      "figure": "图3-1"
+    },
+    {
+      "bookId": "huaxue-9s",
+      "bookTitle": "化学 九年级上册",
+      "subject": "chemistry",
+      "lessonId": "h2burn",
+      "title": "检验氢气的纯度",
+      "section": "课题2 水的组成",
+      "figure": "图4-15"
+    },
+    {
+      "bookId": "huaxue-9s",
+      "bookTitle": "化学 九年级上册",
+      "subject": "chemistry",
+      "lessonId": "distill",
+      "title": "制取蒸馏水的简易装置",
+      "section": "课题1 水资源及其利用",
+      "figure": "图4-14"
+    },
+    {
+      "bookId": "huaxue-9s",
+      "bookTitle": "化学 九年级上册",
+      "subject": "chemistry",
+      "lessonId": "candle",
+      "title": "验证蜡烛燃烧的产物",
+      "section": "课题2 化学是一门以实验为基础的科学",
+      "figure": "图1-27"
+    },
+    {
+      "bookId": "huaxue-9s",
+      "bookTitle": "化学 九年级上册",
+      "subject": "chemistry",
+      "lessonId": "cao",
+      "title": "生石灰与水反应",
+      "section": "课题2 燃料的合理利用与开发",
+      "figure": "实验7-1"
+    },
+    {
+      "bookId": "huaxue-9s",
+      "bookTitle": "化学 九年级上册",
+      "subject": "chemistry",
+      "lessonId": "methane",
+      "title": "甲烷燃烧",
+      "section": "课题2 燃料的合理利用与开发",
+      "figure": "图7-20"
+    },
+    {
+      "bookId": "huaxue-9x",
+      "bookTitle": "化学 九年级下册",
+      "subject": "chemistry",
+      "lessonId": "metalacid",
+      "title": "镁、锌、铁、铜分别在稀盐酸中",
+      "section": "课题2 金属的化学性质",
+      "figure": "图8-10"
+    },
+    {
+      "bookId": "huaxue-9x",
+      "bookTitle": "化学 九年级下册",
+      "subject": "chemistry",
+      "lessonId": "metalsalt",
+      "title": "铝与硫酸铜",
+      "section": "课题2 金属的化学性质",
+      "figure": "图8-11"
+    },
+    {
+      "bookId": "huaxue-9x",
+      "bookTitle": "化学 九年级下册",
+      "subject": "chemistry",
+      "lessonId": "rust",
+      "title": "铁钉生锈条件的探究实验",
+      "section": "课题3 金属资源的利用和保护",
+      "figure": "图8-18"
+    },
+    {
+      "bookId": "huaxue-9x",
+      "bookTitle": "化学 九年级下册",
+      "subject": "chemistry",
+      "lessonId": "dissolveheat",
+      "title": "溶解时的吸热或放热现象",
+      "section": "课题1 溶液及其应用",
+      "figure": "实验9-4"
+    },
+    {
+      "bookId": "huaxue-9x",
+      "bookTitle": "化学 九年级下册",
+      "subject": "chemistry",
+      "lessonId": "solcurve",
+      "title": "几种固体的溶解度曲线",
+      "section": "课题2 溶解度",
+      "figure": "图9-11"
+    },
+    {
+      "bookId": "huaxue-9x",
+      "bookTitle": "化学 九年级下册",
+      "subject": "chemistry",
+      "lessonId": "saltsol",
+      "title": "配制一定溶质质量分数的氯化钠溶液示意图",
+      "section": "实验活动6 一定溶质质量分数的氯化钠溶液的配制",
+      "figure": "图9-17"
+    },
+    {
+      "bookId": "huaxue-9x",
+      "bookTitle": "化学 九年级下册",
+      "subject": "chemistry",
+      "lessonId": "crudesalt",
+      "title": "过滤",
+      "section": "实验活动7 粗盐中难溶性杂质的去除",
+      "figure": "图9-18"
+    },
+    {
+      "bookId": "huaxue-9x",
+      "bookTitle": "化学 九年级下册",
+      "subject": "chemistry",
+      "lessonId": "h2so4",
+      "title": "稀释浓硫酸的正确操作",
+      "section": "课题1 常见的酸和碱",
+      "figure": "图10-7"
+    },
+    {
+      "bookId": "huaxue-9x",
+      "bookTitle": "化学 九年级下册",
+      "subject": "chemistry",
+      "lessonId": "acidprop",
+      "title": "酸与指示剂作用",
+      "section": "课题1 常见的酸和碱",
+      "figure": "图10-10"
+    },
+    {
+      "bookId": "huaxue-9x",
+      "bookTitle": "化学 九年级下册",
+      "subject": "chemistry",
+      "lessonId": "neutral",
+      "title": "向稀氢氧化钠溶液中滴加稀盐酸示意图",
+      "section": "课题2 常见的酸和碱的反应",
+      "figure": "图10-15"
+    },
+    {
+      "bookId": "huaxue-9x",
+      "bookTitle": "化学 九年级下册",
+      "subject": "chemistry",
+      "lessonId": "solvent",
+      "title": "碘和高锰酸钾的溶解性比较",
+      "section": "课题1 溶液及其应用",
+      "figure": "图9-3"
+    },
+    {
+      "bookId": "huaxue-9x",
+      "bookTitle": "化学 九年级下册",
+      "subject": "chemistry",
+      "lessonId": "saturate",
+      "title": "硝酸钾晶体从饱和溶液中析出",
+      "section": "课题2 溶解度",
+      "figure": "图9-10"
+    },
+    {
+      "bookId": "huaxue-9x",
+      "bookTitle": "化学 九年级下册",
+      "subject": "chemistry",
+      "lessonId": "indicator",
+      "title": "向溶液中加入酸碱指示剂",
+      "section": "课题1 溶液的酸碱性",
+      "figure": "图10-1"
+    },
+    {
+      "bookId": "huaxue-9x",
+      "bookTitle": "化学 九年级下册",
+      "subject": "chemistry",
+      "lessonId": "phpaper",
+      "title": "一种pH试纸和标准比色卡",
+      "section": "课题1 溶液的酸碱性",
+      "figure": "图10-2"
+    },
+    {
+      "bookId": "huaxue-9x",
+      "bookTitle": "化学 九年级下册",
+      "subject": "chemistry",
+      "lessonId": "na2co3",
+      "title": "碳酸钠与稀盐酸反应",
+      "section": "课题1 生活中常见的盐",
+      "figure": "图10-19"
+    },
+    {
+      "bookId": "huaxue-9x",
+      "bookTitle": "化学 九年级下册",
+      "subject": "chemistry",
+      "lessonId": "baseprop",
+      "title": "碱的化学性质",
+      "section": "课题2 常见的酸和碱",
+      "figure": "探究"
+    },
+    {
+      "bookId": "huaxue-9x",
+      "bookTitle": "化学 九年级下册",
+      "subject": "chemistry",
+      "lessonId": "basereact",
+      "title": "常见碱的化学性质",
+      "section": "实验活动8 常见酸、碱的化学性质",
+      "figure": "实验活动8"
+    }
+  ]
+}

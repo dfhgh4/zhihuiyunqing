@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2026-11-18T05:03:27.520Z",
+  "base": "http://localhost:3000",
+  "upstream": "http://127.0.0.1:3010",
+  "health": {
+    "success": true,
+    "status": "ok",
+    "version": "1.5.0-rc.2",
+    "accessCodeConfigured": false,
+    "capabilities": {
+      "webSearch": false,
+      "imageGeneration": false,
+      "videoGeneration": false,
+      "tts": false
+    },
+    "generation": {
+      "parallelSceneConcurrency": 0
+    }
+  },
+  "materialId": "mat_q9hvbt0m5mb89n2t4jgtmf9hwm",
+  "generation": {
+    "status": 502,
+    "json": {
+      "code": "AI_UNAVAILABLE",
+      "message": "OpenMAIC 生成课堂 返回 400：{\"success\":false,\"errorCode\":\"MISSING_MODEL\",\"error\":\"No model is configured for course.outline. Set one in the model settings, or assign the slot (or an ancestor) in openmaic.yml.\"}",
+      "requestId": "57a25226-52cb-4ea8-9d79-30942e8bf2e3"
+    }
+  },
+  "generationResult": null,
+  "partialReason": "OpenMAIC 生成课堂 返回 400：{\"success\":false,\"errorCode\":\"MISSING_MODEL\",\"error\":\"No model is configured for course.outline. Set one in the model settings, or assign the slot (or an ancestor) in openmaic.yml.\"}",
+  "checks": [
+    {
+      "name": "真实 OpenMAIC health 可访问",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "创建联调工作区",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "保存真实服务绑定",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "真实素材上传成功",
+      "ok": true,
+      "detail": "status=201 material=mat_q9hvbt0m5mb89n2t4jgtmf9hwm"
+    },
+    {
+      "name": "真实生成被明确拒绝（模型未配置）",
+      "ok": true,
+      "detail": "status=502 message=OpenMAIC 生成课堂 返回 400：{\"success\":false,\"errorCode\":\"MISSING_MODEL\",\"error\":\"No model is configured for course.outline. Set one in the model settings, or assign t"
+    }
+  ],
+  "passed": 5,
+  "total": 5
+}
