@@ -1,0 +1,78 @@
+{
+  "generatedAt": "2026-11-18T18:06:10.076Z",
+  "mode": "resume",
+  "jobId": "6132351d-6864-406c-8b46-38692d9c67a7",
+  "orgId": "0d8ddec7-29f6-486b-91f6-4dda134f8271",
+  "generation": {
+    "id": "6132351d-6864-406c-8b46-38692d9c67a7",
+    "status": "succeeded",
+    "title": "真实 OpenMAIC 联调课",
+    "requirement": "只生成 3 个场景的七年级勾股定理课程，包含情境引入、知识讲解和一个例题；所有场景都使用 slide，不要生成互动模拟组件。",
+    "materialIds": [],
+    "attempts": 0,
+    "maxAttempts": 3,
+    "error": null,
+    "runId": "run-SOxswviaYxqezojs",
+    "state": "succeeded",
+    "warning": null,
+    "retryable": false,
+    "classroomId": "stage-Eamdz3ROc9d5",
+    "url": "http://127.0.0.1:3010/classroom/stage-Eamdz3ROc9d5",
+    "contentId": "a14982d1-f0c6-4814-a873-ba4d257a8a3e",
+    "createdAt": "2026-11-19 01:39:10.595248+08"
+  },
+  "content": {
+    "content": {
+      "id": "a14982d1-f0c6-4814-a873-ba4d257a8a3e",
+      "title": "真实 OpenMAIC 联调课",
+      "type": "interactive_lesson",
+      "description": "OpenMAIC 生成的互动课，等待教研审核",
+      "status": "review",
+      "visibility": "org",
+      "source": "openmaic",
+      "license": "openmaic@2026-11-01",
+      "version": 1,
+      "publishedVersionId": null,
+      "publishedAt": null,
+      "updatedAt": "2026-11-19 02:06:05.001995+08",
+      "createdAt": "2026-11-19 02:06:05.001995+08",
+      "lessonId": "f3be5564-e5cc-4d34-8244-943d6183ef55",
+      "versions": [
+        {
+          "id": "99664635-48cd-4f22-9802-111405bd97da",
+          "version": 1,
+          "snapshot": {
+            "type": "interactive_lesson",
+            "title": "真实 OpenMAIC 联调课",
+            "blocks": [
+              {
+                "text": "OpenMAIC 互动课：只生成 3 个场景的七年级勾股定理课程，包含情境引入、知识讲解和一个例题；所有场景都使用 slide，不要生成互动模拟组件。",
+                "type": "text"
+              },
+              {
+                "url": "http://127.0.0.1:3010/classroom/stage-Eamdz3ROc9d5",
+                "type": "interactive",
+                "warning": null,
+                "classroomId": "stage-Eamdz3ROc9d5"
+              }
+            ],
+            "description": "OpenMAIC 生成的互动课，等待教研审核"
+          },
+          "contentHash": "948648131436e29d28de834cc8b9897dbf3294da35dde9c92f051586bed7e694",
+          "createdAt": "2026-11-19 02:06:05.001995+08"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "2b30205a-0e7d-47c5-8c09-8e07bbbd222b",
+          "contentVersionId": "99664635-48cd-4f22-9802-111405bd97da",
+          "status": "pending",
+          "comment": null,
+          "reviewerId": "6bf6433a-af42-49d7-b848-0007b23ddda3",
+          "createdAt": "2026-11-19 02:06:05.001995+08"
+        }
+      ]
+    }
+  },
+  "completed": true
+}

@@ -281,6 +281,7 @@ curl http://127.0.0.1:3010/api/health
 - [x] DeepSeek 模型配置（`deepseek:deepseek-flash`），真实生成 9/9
 - [x] `scene:8:actions` 上游 60s 超时暂停后，复用原 run retry 成功
 - [x] 生成内容落库为 `interactive_lesson`，`source=openmaic`，进入 `review`
+- [x] 方舟 Agent Plan 真实生成：3/3 场景成功，内容 `review`，课堂文档 64,831B 与素材 68B 转存 `stored`；报告 `docs/reports/m3-3-real-openmaic-ark.json`
 - 报告：`docs/reports/m3-3-real-openmaic.json`
 
 ### 仍需外部提供
