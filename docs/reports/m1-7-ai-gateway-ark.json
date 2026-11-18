@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-11-18T17:23:00.429Z",
+  "generatedAt": "2026-11-18T18:08:03.522Z",
   "base": "http://localhost:3000",
   "upstream": "http://127.0.0.1:3010",
   "expectDegraded": false,
-  "diagnosisId": "58700c5a-0b67-4517-b1fe-0c769078e92f",
+  "diagnosisId": "0a6343aa-1c6b-4b2e-b619-3aa5ca62699c",
   "explain": {
     "status": 200,
     "json": {
-      "explanation": "本次针对“6～10各数的认识”的诊断证据不足，暂时无法确定具体的薄弱根因。目前仅统计到1道答错的相关题目，现有信息不足以支撑精准判断。建议先补测先修内容“1到5各数的认识”，再做进一步诊断。",
+      "explanation": "目前针对“6～10各数的认识”的诊断证据不足，证据等级较低，暂无明确根因。现有1条作答记录为答错，当前题目作答情况未知。按照候选顺序，首先建议补测先修知识点“1到5各数的认识”，该知识点掌握度未知，补测后才能进一步排查问题。",
       "degraded": false,
       "reason": null,
-      "aiRunId": "98c8e60a-d91f-49a7-9170-9dd1a6fdf030",
+      "aiRunId": "8fbac115-e5b1-4414-b7dd-66b15671b3cc",
       "model": "auto",
       "costMicros": 0
     }
@@ -26,7 +26,7 @@
     {
       "name": "诊断主流程成功（不受 AI 影响）",
       "ok": true,
-      "detail": "status=200 diagnosis=58700c5a-0b67-4517-b1fe-0c769078e92f"
+      "detail": "status=200 diagnosis=0a6343aa-1c6b-4b2e-b619-3aa5ca62699c"
     },
     {
       "name": "AI 讲解接口返回 200（降级不报错）",
@@ -51,7 +51,7 @@
     {
       "name": "素材上传成功（对象存储失败不阻塞）",
       "ok": true,
-      "detail": "status=201 material=mat_ge41k6szscfv8h66ns0jc8cmqw"
+      "detail": "status=201 material=mat_qjt0vf3yy59h167gy37j5fc058"
     }
   ],
   "passed": 7,
