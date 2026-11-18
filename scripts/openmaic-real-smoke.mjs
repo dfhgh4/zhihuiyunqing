@@ -43,7 +43,7 @@ async function loginEmail(context, email) {
 
 async function pollGeneration(context, jobId) {
   let last = null;
-  for (let attempt = 0; attempt < 120; attempt += 1) {
+  for (let attempt = 0; attempt < 600; attempt += 1) {
     last = await call(context, "GET", `/api/openmaic/generations/${jobId}`);
     const generation = last.json?.generation;
     if (generation?.status === "succeeded" || generation?.status === "failed") {
@@ -103,7 +103,8 @@ async function run() {
   const generation = await call(admin, "POST", "/api/openmaic/generations", {
     title: "真实 OpenMAIC 联调课",
     requirement: "为七年级学生生成一节关于勾股定理的互动课",
-    materialIds: materialId ? [materialId] : [],
+    // 图片素材可上传，但上游生成只接受可抽取文档；本次验证 requirement 生成。
+    materialIds: [],
   });
 
   let generationResult = null;

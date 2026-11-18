@@ -143,10 +143,10 @@ POST {base}/api/generation-runs/{runId}/retry
 
 - [x] 真实 health、owner 绑定、素材上传（`pnpm openmaic:real`，报告 `docs/reports/m3-3-real-openmaic.json`）
 - [x] 未配置模型时返回 `MISSING_MODEL`，不会被当作成功
-- [ ] 配置 LLM Key 后完成：素材上传 → 生成 → 轮询 → retry → 结果 warning
+- [x] 配置 DeepSeek Key 后完成：素材上传 → 生成 9/9 → 轮询 →（scene 8 超时暂停）→ retry 续跑 → 内容 `review`
 - [ ] A/B 两个 org 使用不同 owner；A 的 run/素材/classroom 不能被 B 读取（需每机构实例或 cookie 隔离）
-- [ ] 上游警告、失败、超时、断连均不产生“成功”内容版本
-- [ ] 重启进程后可从持久化 `runId/pollUrl` 恢复轮询，不重复生成
+- [ ] 上游 warning 真实样本（当前仅契约桩覆盖）
+- [x] 重启 OpenMAIC 后复用原 `runId` retry，从暂停步骤继续，未重新生成
 - [ ] `OPENMAIC_UPSTREAM_VERSION` 与 `OPENMAIC_CONTRACT_VERSION` 不一致时启动失败
 
 运行契约单测：

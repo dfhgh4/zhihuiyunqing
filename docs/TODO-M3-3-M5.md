@@ -4,7 +4,7 @@
 |---|---|
 | 用途 | M3-3（OpenMAIC 适配）与 M5（科学学科 + livebook）启动前的环境、资产与任务清单 |
 | 依据 | [WORK-PLAN.md](./WORK-PLAN.md) §10、§12；[OPENMAIC-CONTRACT.md](./OPENMAIC-CONTRACT.md)；[DEVELOPMENT-PLAN.md](./DEVELOPMENT-PLAN.md) §12.8 |
-| 当前状态 | M3-3 适配器与契约桩已完成，真实上游待服务；M5-2 iframe 适配已完成，M5-1/M5-3 待外部数据 |
+| 当前状态 | M3-3 已完成真实 OpenMAIC + DeepSeek 生成闭环；M5-2 iframe 适配已完成，M5-1/M5-3 待外部数据 |
 | 更新日期 | 2026-11-18 |
 
 > 勾选规则：环境项全部就绪、资产项有明确来源/版本/责任人后，才进入实现与验收。
@@ -25,6 +25,10 @@
 DATABASE_URL=postgres://openmaic:openmaic_dev_password@127.0.0.1:55432/openmaic
 OWNER_SINGLE_USER=true
 OWNER_SINGLE_USER_ID=local
+DEEPSEEK_API_KEY=sk-...
+# openmaic.yml
+# providers.deepseek.preset=deepseek；models: [deepseek-v4-pro, deepseek-flash]
+# slots.llm=deepseek:deepseek-v4-pro
 # 3) 安装与启动（避开主应用 3000 端口）
 cd E:\kecheng\OpenMAIC
 pnpm install --frozen-lockfile
@@ -49,10 +53,10 @@ curl http://127.0.0.1:3010/api/health
   - 上游契约版本与 `OPENMAIC_CONTRACT_VERSION` 一致
   - 可创建素材、生成课堂、查询 run、retry 的测试配额
   - 允许构造失败（超时、429、500、malformed JSON、`retryable=true`）
-- [ ] **模型凭据（真实生成必需）**
-  - 至少一个 LLM 供应商 API Key（OpenAI/DeepSeek/Qwen/Kimi/GLM 等）或本地 Ollama/Lemonade
-  - `openmaic.yml` 的 `llm` 等槽位配置；无模型时 `/api/generate-classroom` 会拒绝
-  - 图像/TTS/视频可选；未配置时按上游降级或 warning 处理
+- [x] **模型凭据（DeepSeek 已配置）**
+  - `DEEPSEEK_API_KEY` 已写入本机 `.env.local`（不提交）
+  - `openmaic.yml`：`deepseek:deepseek-v4-pro`，可用模型 `deepseek-v4-pro` / `deepseek-flash`
+  - 图像/TTS/视频未配置，按上游降级；不影响文本互动课生成
 - [ ] **owner 身份模式**
   - OpenMAIC 默认按 cookie 匿名 owner；单机可用 `OWNER_SINGLE_USER=true`
   - 若要求 A/B 上游 owner 隔离：每机构独立实例，或实现 cookie 隔离/宿主认证
@@ -238,7 +242,8 @@ curl http://127.0.0.1:3010/api/health
 | `OWNER_SINGLE_USER` / `PERSISTENCE_SHARED_OWNER_ID` | OpenMAIC owner 模式 | M3-3 |
 | `ACCESS_CODE` | 共享部署站点访问码 | M3-3 |
 | `S3_ENDPOINT` / `S3_BUCKET` / `S3_ACCESS_KEY` / `S3_SECRET_KEY` | 素材与产物转存 | M3-3 |
-| `LIVEBOOK_ORIGIN` | iframe 允许来源 | M5 |
+| `NEXT_PUBLIC_OPENMAIC_ORIGIN` | OpenMAIC 互动课 iframe 允许来源 | M3-3 |
+| `NEXT_PUBLIC_LIVEBOOK_ORIGIN` | livebook iframe 允许来源 | M5 |
 | `LIVEBOOK_SIGNING_SECRET` | 内容包/媒体签名 | M5 |
 | `FEATURE_OPENMAIC_GENERATION` | 互动课开关 | M3-3 |
 | `FEATURE_SUBJECT_PHYSICS` / `FEATURE_SUBJECT_CHEMISTRY` | 分学科开关 | M5 |
@@ -260,12 +265,15 @@ curl http://127.0.0.1:3010/api/health
 
 - [x] 本地 OpenMAIC 1.5.0-rc.2 启动（端口 3010，单用户 owner）
 - [x] 真实 health、owner 绑定、PNG 素材上传通过
-- [x] 无模型时返回 `MISSING_MODEL`，错误可解释
+- [x] DeepSeek 模型配置（`deepseek:deepseek-flash`），真实生成 9/9
+- [x] `scene:8:actions` 上游 60s 超时暂停后，复用原 run retry 成功
+- [x] 生成内容落库为 `interactive_lesson`，`source=openmaic`，进入 `review`
 - 报告：`docs/reports/m3-3-real-openmaic.json`
 
 ### 仍需外部提供
 
-- [ ] OpenMAIC LLM 供应商 Key（配置后即可跑通真实生成）
+- [ ] 真实 warning 样本（当前 warning 仅契约桩覆盖）
+- [ ] A/B 上游 owner 隔离（单用户模式暂由主应用 RLS 保证；需每机构实例或 cookie 隔离）
 - [ ] 物理/化学 taxonomy、题库、诊断案例与教研签字（M5-1 / M5-3）
 - [ ] livebook 正式内容包、必要交互清单与改编授权
 

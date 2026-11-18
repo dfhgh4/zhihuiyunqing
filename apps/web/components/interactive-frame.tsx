@@ -24,7 +24,12 @@ type InteractiveEvent = {
   };
 };
 
-const DEFAULT_ORIGINS = ["http://127.0.0.1:4020", "http://localhost:4020"];
+const DEFAULT_ORIGINS = [
+  "http://127.0.0.1:4020",
+  "http://localhost:4020",
+  "http://127.0.0.1:3010",
+  "http://localhost:3010",
+];
 const EVENT_TYPES = new Set([
   "lesson.started",
   "lesson.progress",
@@ -33,12 +38,15 @@ const EVENT_TYPES = new Set([
 ]);
 
 function allowedOrigins(): string[] {
-  const configured = process.env.NEXT_PUBLIC_LIVEBOOK_ORIGIN;
-  if (!configured) return DEFAULT_ORIGINS;
-  return configured
-    .split(",")
+  const configured = [
+    process.env.NEXT_PUBLIC_LIVEBOOK_ORIGIN,
+    process.env.NEXT_PUBLIC_OPENMAIC_ORIGIN,
+  ]
+    .filter(Boolean)
+    .flatMap((value) => value!.split(","))
     .map((item) => item.trim())
     .filter(Boolean);
+  return configured.length > 0 ? [...new Set(configured)] : DEFAULT_ORIGINS;
 }
 
 export function InteractiveFrame({
