@@ -751,7 +751,7 @@ M0 工程基线与 M1 主链路已完成并通过验证：
 
 ### 19.3 下一步
 
-1. M3-3 真实上游联调：需要 OpenMAIC 实例、owner 凭据与测试素材（见 `docs/TODO-M3-3-M5.md`）。
+1. M3-3 剩余两项验收：按 `docs/TEST-PLAN-M3-3-REMAINING.md` 执行真实 warning 与 A/B owner 隔离。
 2. M5-1/M5-3：需要物理/化学 taxonomy、题库、诊断案例与教研签字。
 3. 真实学校数据接入前：完成正式隐私政策、监护人告知与机构 DPA。
 
@@ -854,5 +854,6 @@ reportCorrectRate: 0
 - `docs/reports/m3-4-support-drill.json`、`m3-5-lifecycle-drill.json`、`m4-drill.json`
 - `docs/reports/m5-livebook-inventory.json`
 - `docs/reports/m3-3-real-openmaic.json`
+- `docs/TEST-PLAN-M3-3-REMAINING.md`
 
 外部未闭环项：M3-3 已完成真实 OpenMAIC + DeepSeek 生成闭环；剩余为真实 warning 样本与 A/B 上游 owner 隔离（单用户模式暂由主应用 RLS 保证）。M5-1/M5-3 仍待物理/化学题库与教研签字。G0-2 已于 2026-11-18 由刘天驰逐行签字，40/40 通过。
