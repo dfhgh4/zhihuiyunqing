@@ -2,7 +2,7 @@
 
 | 项目 | 内容 |
 |---|---|
-| 状态 | 契约冻结，等待 M3 适配器实现与真实上游联通验收 |
+| 状态 | 契约冻结；真实上游验收已完成（2026-11-18：9/9 生成、真实 warning、A/B owner 隔离） |
 | 契约版本 | `2026-11-01`（`OPENMAIC_CONTRACT_VERSION`） |
 | 上游版本 | 由 `openmaic_owner_bindings.upstream_version` 固定；不一致直接拒绝 |
 | 依据 | `DEVELOPMENT-PLAN.md` §8.7、§10.4、§12.8 |
@@ -124,6 +124,7 @@ POST {base}/api/generation-runs/{runId}/retry
   - **每机构独立 OpenMAIC 实例**（推荐，`upstream_base_url` 不同），或
   - 适配器实现 **cookie 隔离**（当前未实现）。
 - 单用户模式下 A/B 校隔离由主应用 `org_id` + RLS 保证，不宣称上游 owner 隔离。
+- 上游课堂文档**按 id 读取是能力式访问**（`GET /api/stages/{id}`：持有 id 即可读，不可写；见 `lib/server/agent-runtime/owner-scoped-documents.ts`）。owner fence 作用于课堂**列表**与**写入**；因此 classroom URL/ID 必须视为敏感能力凭证，由主应用按 org 授权后才下发。
 - 真实联调前需配置至少一个 LLM 供应商 Key；无模型时 `/api/generate-classroom` 会直接拒绝。
 
 ---
@@ -144,8 +145,8 @@ POST {base}/api/generation-runs/{runId}/retry
 - [x] 真实 health、owner 绑定、素材上传（`pnpm openmaic:real`，报告 `docs/reports/m3-3-real-openmaic.json`）
 - [x] 未配置模型时返回 `MISSING_MODEL`，不会被当作成功
 - [x] 配置 DeepSeek Key 后完成：素材上传 → 生成 9/9 → 轮询 →（scene 8 超时暂停）→ retry 续跑 → 内容 `review`
-- [ ] A/B 两个 org 使用不同 owner；A 的 run/素材/classroom 不能被 B 读取（需每机构实例或 cookie 隔离）
-- [ ] 上游 warning 真实样本（当前仅契约桩覆盖）
+- [x] A/B 两个 org 使用不同 owner；A 的素材、run/job、课堂列表与写入不能被 B 读取/修改（双实例，报告 `docs/reports/m3-3-owner-isolation.json`，22/22）
+- [x] 上游 warning 真实样本：图像媒体失败，`state=succeeded_with_warning`，内容 `review`（报告 `docs/reports/m3-3-warning.json`，6/6）
 - [x] 重启 OpenMAIC 后复用原 `runId` retry，从暂停步骤继续，未重新生成
 - [ ] `OPENMAIC_UPSTREAM_VERSION` 与 `OPENMAIC_CONTRACT_VERSION` 不一致时启动失败
 

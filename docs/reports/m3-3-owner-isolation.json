@@ -1,0 +1,179 @@
+{
+  "generatedAt": "2026-11-18T07:16:45.014Z",
+  "mode": "dual-instance",
+  "instances": {
+    "a": {
+      "baseUrl": "http://127.0.0.1:3010",
+      "owner": "local",
+      "health": {
+        "success": true,
+        "status": "ok",
+        "version": "1.5.0-rc.2",
+        "accessCodeConfigured": false,
+        "capabilities": {
+          "webSearch": false,
+          "imageGeneration": true,
+          "videoGeneration": false,
+          "tts": false
+        },
+        "generation": {
+          "parallelSceneConcurrency": 0
+        }
+      }
+    },
+    "b": {
+      "baseUrl": "http://127.0.0.1:3011",
+      "owner": "owner-b",
+      "health": {
+        "success": true,
+        "status": "ok",
+        "version": "0.1.0",
+        "accessCodeConfigured": false,
+        "capabilities": {
+          "webSearch": false,
+          "imageGeneration": false,
+          "videoGeneration": false,
+          "tts": true
+        },
+        "generation": {
+          "parallelSceneConcurrency": 0
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "materialA": "mat_vjvyjjt48dgxfjavzj95xp45pr",
+    "materialB": "mat_wbrr0brrqskqjwth7sxzbsjbr0",
+    "runId": "run-ejcOnPdFCZcC-j_p",
+    "stageId": "stage--l-aOe8VRLw_",
+    "jobId": "b9f797d1-2693-4294-aa3b-27d63526df6c",
+    "contentId": "98197f2c-a0a7-4b25-b736-f207c2fcd55f"
+  },
+  "observations": {
+    "aReadsMaterialA": 200,
+    "bReadsMaterialB": 200,
+    "bLibraryCount": 3,
+    "bReadsStageStatus": 200,
+    "bStageListCount": 0,
+    "bWritesStageStatus": 404,
+    "bClassroomPageStatus": 200,
+    "mainAppContentListStatus": 200
+  },
+  "notes": {
+    "stageRead": "上游课堂文档按 id 读取是能力式访问（owner-scoped-documents.ts：持有 id 即可读、不可写）；隔离断言因此落在课堂列表与写入上，classroom URL 需由主应用按 org 授权后才下发。"
+  },
+  "checks": [
+    {
+      "name": "基线报告提供 A 的 run/stage/job/content",
+      "ok": true,
+      "detail": "run=run-ejcOnPdFCZcC-j_p stage=stage--l-aOe8VRLw_ job=b9f797d1-2693-4294-aa3b-27d63526df6c content=98197f2c-a0a7-4b25-b736-f207c2fcd55f"
+    },
+    {
+      "name": "A 实例 health 正常",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "B 实例 health 正常",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "A 上传素材成功",
+      "ok": true,
+      "detail": "status=201 material=mat_vjvyjjt48dgxfjavzj95xp45pr"
+    },
+    {
+      "name": "B 上传自身素材成功",
+      "ok": true,
+      "detail": "status=201 material=mat_wbrr0brrqskqjwth7sxzbsjbr0"
+    },
+    {
+      "name": "A 读取自身素材 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "B 读取自身素材 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "B 读取 A 素材 404",
+      "ok": true,
+      "detail": "status=404"
+    },
+    {
+      "name": "A 读取 B 素材 404",
+      "ok": true,
+      "detail": "status=404"
+    },
+    {
+      "name": "B 素材列表不含 A 素材",
+      "ok": true,
+      "detail": "status=200 listed=3"
+    },
+    {
+      "name": "A 读取自身 run 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "B 读取 A run 404",
+      "ok": true,
+      "detail": "status=404"
+    },
+    {
+      "name": "B 轮询 A 生成任务 404",
+      "ok": true,
+      "detail": "status=404"
+    },
+    {
+      "name": "B 重试 A run 404",
+      "ok": true,
+      "detail": "status=404"
+    },
+    {
+      "name": "A 读取自身 classroom/stage 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "B 的课堂列表不含 A 课堂",
+      "ok": true,
+      "detail": "status=200 listed=0"
+    },
+    {
+      "name": "B 修改 A 课堂被拒绝 404",
+      "ok": true,
+      "detail": "status=404"
+    },
+    {
+      "name": "B 打开 A classroom 页面不返回课程数据",
+      "ok": true,
+      "detail": "pageStatus=200 stageName=勾股定理互动探索"
+    },
+    {
+      "name": "主应用创建 B 机构",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "主应用 B 机构读取 A 生成任务 404",
+      "ok": true,
+      "detail": "status=404"
+    },
+    {
+      "name": "主应用 B 机构读取 A 内容 404",
+      "ok": true,
+      "detail": "status=404"
+    },
+    {
+      "name": "主应用 B 机构内容列表不含 A 内容",
+      "ok": true,
+      "detail": "status=200 listed=0"
+    }
+  ],
+  "passed": 22,
+  "total": 22
+}

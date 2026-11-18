@@ -4,7 +4,12 @@ import { request as playwrightRequest } from "playwright";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
 const REAL = process.env.OPENMAIC_REAL_BASE_URL ?? "http://127.0.0.1:3010";
-const REPORT = "docs/reports/m3-3-real-openmaic.json";
+const REPORT =
+  process.env.OPENMAIC_REPORT ?? "docs/reports/m3-3-real-openmaic.json";
+const REQUIREMENT =
+  process.env.OPENMAIC_REQUIREMENT ??
+  "为七年级学生生成一节关于勾股定理的互动课";
+const EXPECT_WARNING = process.env.OPENMAIC_EXPECT_WARNING === "true";
 
 const PNG_1X1 =
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9Z1uQAAAAASUVORK5CYII=";
@@ -102,23 +107,68 @@ async function run() {
 
   const generation = await call(admin, "POST", "/api/openmaic/generations", {
     title: "真实 OpenMAIC 联调课",
-    requirement: "为七年级学生生成一节关于勾股定理的互动课",
+    requirement: REQUIREMENT,
     // 图片素材可上传，但上游生成只接受可抽取文档；本次验证 requirement 生成。
     materialIds: [],
   });
 
   let generationResult = null;
+  let contentResult = null;
   let partialReason = null;
   if (generation.status === 201 && generation.json?.generation?.id) {
     const jobId = generation.json.generation.id;
-    const finished = await pollGeneration(admin, jobId);
+    let finished = await pollGeneration(admin, jobId);
+    for (let round = 0; round < 3; round += 1) {
+      const current = finished.json?.generation;
+      if (current?.status !== "failed" || !current?.retryable) break;
+      const retried = await call(
+        admin,
+        "POST",
+        `/api/openmaic/generations/${jobId}/retry`,
+      );
+      console.log(
+        `retry round=${round + 1} status=${retried.status} attempts=${retried.json?.generation?.attempts}`,
+      );
+      if (retried.status !== 200) break;
+      finished = await pollGeneration(admin, jobId);
+    }
+
     generationResult = finished.json?.generation ?? null;
-    check(
-      "真实生成任务完成并落库",
-      generationResult?.status === "succeeded" &&
-        typeof generationResult?.contentId === "string",
-      `status=${generationResult?.status} content=${generationResult?.contentId ?? "—"}`,
-    );
+    if (generationResult?.contentId) {
+      contentResult = await call(
+        admin,
+        "GET",
+        `/api/content/${generationResult.contentId}`,
+      );
+    }
+
+    if (EXPECT_WARNING) {
+      check(
+        "真实生成完成且带 warning",
+        generationResult?.status === "succeeded" &&
+          generationResult?.state === "succeeded_with_warning" &&
+          typeof generationResult?.warning === "string" &&
+          generationResult.warning.length > 0,
+        `status=${generationResult?.status} state=${generationResult?.state} warning=${generationResult?.warning?.slice(0, 120) ?? "—"}`,
+      );
+      check(
+        "warning 写入内容并进入审核",
+        contentResult?.status === 200 &&
+          contentResult?.json?.content?.status === "review" &&
+          String(contentResult?.json?.content?.description ?? "").includes(
+            "带警告",
+          ),
+        `contentStatus=${contentResult?.json?.content?.status ?? "—"}`,
+      );
+    } else {
+      check(
+        "真实生成任务完成并落库",
+        generationResult?.status === "succeeded" &&
+          generationResult?.state === "succeeded" &&
+          typeof generationResult?.contentId === "string",
+        `status=${generationResult?.status} content=${generationResult?.contentId ?? "—"}`,
+      );
+    }
   } else {
     const message = generation.json?.message ?? "";
     partialReason = message;
@@ -143,8 +193,11 @@ async function run() {
         upstream: REAL,
         health,
         materialId: materialId ?? null,
+        requirement: REQUIREMENT,
+        expectWarning: EXPECT_WARNING,
         generation,
         generationResult,
+        content: contentResult?.json ?? null,
         partialReason,
         checks,
         passed,

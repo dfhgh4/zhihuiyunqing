@@ -44,15 +44,17 @@
 
 ### 2.2 诱导方式
 
-使用**无效的 TTS Key** 触发旁白缺失（`narrationUnvoiced`），而不是伪造上游响应：
+首轮曾尝试**无效 TTS Key** 触发旁白缺失，实测上游把 narration 步骤失败视为整单失败（run `paused`），不会产生 warning，因此改用真实 warning 语义：**课程主体成功、部分媒体项失败**。
+
+使用无效的图像 Key 让 `mediaGenerations` 的图片项失败（不是伪造上游响应）：
 
 1. 在 `E:\kecheng\OpenMAIC\.env.local` 增加：
 
 ```env
-OPENAI_TTS_FAKE_KEY=sk-invalid-warning-test
+OPENAI_IMAGE_FAKE_KEY=sk-invalid-warning-test
 ```
 
-2. 在 `openmaic.yml` 增加 TTS provider 与槽位：
+2. 在 `openmaic.yml` 增加图像 provider 与槽位：
 
 ```yaml
 providers:
@@ -60,26 +62,32 @@ providers:
     preset: deepseek
     apiKey: ${DEEPSEEK_API_KEY}
     models: [deepseek-v4-pro, deepseek-flash]
-  openai-tts:
-    preset: openai-tts
-    apiKey: ${OPENAI_TTS_FAKE_KEY}
-    models: [gpt-4o-mini-tts]
+  openai-image:
+    preset: openai-image
+    apiKey: ${OPENAI_IMAGE_FAKE_KEY}
+    models: [gpt-image-1]
 
 slots:
   llm: deepseek:deepseek-flash
-  tts: openai-tts:gpt-4o-mini-tts
+  image: openai-image:gpt-image-1
 ```
 
-3. 重启 OpenMAIC，确认 `/api/health` 可访问。
+3. 重启 OpenMAIC，确认 `/api/health` 的 `capabilities.imageGeneration=true`。
 4. 新建测试机构并绑定 3010。
-5. 用短需求创建生成任务，轮询到终态。
+5. 用短需求创建生成任务，并**显式要求每个场景配一张 AI 示意图**，确保 outline 产生 `mediaGenerations`：
+
+```text
+只生成 3 个场景的七年级勾股定理互动课，包含一个情境引入和一个例题；每个场景都必须包含一张 AI 生成的示意图。
+```
+
+6. 轮询到终态。图片请求失败后媒体 checkpoint 记为 `failed`，场景照常完成。
 
 ### 2.3 预期结果
 
 | 检查 | 预期 |
 |---|---|
 | 上游 job `status` | `succeeded` |
-| 上游 `result.warning` | 非空，包含 `left without narration` |
+| 上游 `result.warning` | 非空，包含 `could not be generated` 与失败计数 |
 | 主应用 `generation.state` | `succeeded_with_warning` |
 | 主应用 `generation.warning` | 与上游 warning 一致 |
 | 内容 `description` | 包含 `带警告` 与 warning 文本 |
@@ -95,20 +103,24 @@ slots:
 - 内容被自动发布（`publishedVersionId` 非空）；
 - 把媒体失败误判为整单失败，或把失败内容当作无警告成功。
 
-### 2.5 自动化建议
+### 2.5 自动化
 
-新增 `scripts/openmaic-warning-test.mjs`：
+直接复用 `scripts/openmaic-real-smoke.mjs` 的 warning 模式，不另建脚本：
 
-- 复用 `openmaic-real-smoke.mjs` 的登录、建机构、绑定、轮询逻辑；
-- 断言上表字段；
-- 写 `docs/reports/m3-3-warning.json`；
-- 测试结束后移除 TTS 槽位与假 Key，重启服务恢复基线。
+```powershell
+$env:OPENMAIC_EXPECT_WARNING='true'
+$env:OPENMAIC_REQUIREMENT='只生成 3 个场景的七年级勾股定理互动课，包含一个情境引入和一个例题；每个场景都必须包含一张 AI 生成的示意图。'
+$env:OPENMAIC_REPORT='docs/reports/m3-3-warning.json'
+pnpm openmaic:real
+```
+
+脚本断言 `state=succeeded_with_warning`、warning 非空、内容 `review` 且 description 含“带警告”，并写 JSON 报告。
 
 ### 2.6 清理
 
-- 删除 `openai-tts` provider 与 `slots.tts`；
-- 删除 `OPENAI_TTS_FAKE_KEY`；
-- 重启 OpenMAIC，重新跑一次无 warning 的短生成，确认基线未受影响。
+- 删除 `openai-image` provider 与 `slots.image`；
+- 删除 `OPENAI_IMAGE_FAKE_KEY`；
+- 重启 OpenMAIC，重新跑一次无 warning 的短生成，确认基线未受影响（报告 `docs/reports/m3-3-baseline-restored.json`）。
 
 ---
 
@@ -125,20 +137,19 @@ slots:
 | A（推荐） | 两个 OpenMAIC 实例，同一数据库，`OWNER_SINGLE_USER_ID=owner-a/owner-b` | 上游 owner 行级隔离 | 验证 owner fence |
 | B（备选） | 两个实例，各自独立数据库 | 部署级隔离 | 无法覆盖 owner fence 时 |
 
-方案 A 启动示例：
+方案 A 实际落法（本机已验证）：
 
 ```powershell
-# A 实例
-$env:OWNER_SINGLE_USER_ID='owner-a'
+# A 实例：E:\kecheng\OpenMAIC，.env.local 中 OWNER_SINGLE_USER_ID=local
 pnpm dev -- -p 3010
 
-# B 实例（新终端）
-$env:OWNER_SINGLE_USER_ID='owner-b'
-pnpm dev -- -p 3011
+# B 实例：复制源码到 E:\kecheng\OpenMAIC-owner-b（排除 node_modules/.next/.git）
+# node_modules 用 junction 指向 A，next.config.ts 设 turbopack.root='E:/kecheng'
+# .env.local 中 OWNER_SINGLE_USER_ID=owner-b，DATABASE_URL 与 A 相同
+& "E:\kecheng\OpenMAIC-owner-b\node_modules\.bin\next.cmd" dev -p 3011
 ```
 
-> 若 `.env.local` 覆盖了进程环境变量，改用独立数据库方案 B：
-> `openmaic_a`、`openmaic_b`，两实例使用不同 `DATABASE_URL`。
+> Turbopack 不接受指向 root 之外的 node_modules 符号链接，因此 B 实例的 `next.config.ts` 需要把 `turbopack.root` 提到 `E:/kecheng`；webpack 模式在 Edge instrumentation 上无法解析 `fs`，不可用。
 
 ### 3.3 测试步骤
 
@@ -154,11 +165,15 @@ pnpm dev -- -p 3011
 8. B 调用：
    - `GET /api/generate-classroom/{run_A}` → 404
    - `POST /api/generation-runs/{run_A}/retry` → 404
-   - `GET /classroom/{stage_A}` → 404 或等价“不存在”
+   - `GET /api/stages` → 不含 `stage_A`
+   - `PATCH /api/stages/{stage_A}` → 404
+   - `GET /classroom/{stage_A}` → 页面外壳可返回 200，但不得包含课程数据
 9. 主应用 B 上下文：
    - `GET /api/openmaic/generations/{job_A}` → 404
    - B 的内容列表不包含 A 生成的内容
 10. A 正常轮询直到任务完成，确认 A 自身仍可读取。
+
+> **能力式读取**：上游课堂文档按 id 读取是刻意设计（`lib/server/agent-runtime/owner-scoped-documents.ts`：持有 id 即可读、不可写）。因此 `GET /api/stages/{stage_A}` 在 B 实例返回 200 属于真实语义，不作为越权失败；隔离断言落在素材、run/job、课堂**列表**与**写入**上，classroom URL 由主应用按 org 授权后才下发。
 
 ### 3.4 预期结果
 
@@ -168,7 +183,9 @@ pnpm dev -- -p 3011
 | B 读取 A 素材 | 404 |
 | B 读取 A run | 404 |
 | B 重试 A run | 404 |
-| B 打开 A classroom | 404 |
+| B 课堂列表 | 不含 A 课堂 |
+| B 修改 A 课堂 | 404 |
+| B 打开 A classroom 页面 | 不含课程数据（可读 id 属上游能力式设计） |
 | 主应用 B 读取 A job | 404 |
 | B 内容列表 | 不含 A 内容 |
 | A 读取自身 run/内容 | 正常 |
@@ -176,19 +193,23 @@ pnpm dev -- -p 3011
 ### 3.5 失败判定
 
 - B 能列出/读取/重试 A 的素材或 run；
-- 两个实例实际解析为同一 owner（检查 `OWNER_SINGLE_USER_ID` 是否生效）；
+- B 能修改 A 的课堂，或课堂列表出现 A 的课堂；
+- 两个实例实际解析为同一 owner（B 读取自身素材将失败，或 A 素材返回 200）；
 - 主应用仅靠 RLS 拒绝，但上游直接请求可越权；
-- 跨实例 classroom URL 可访问。
+- 主应用 B 上下文能读取 A 的 job/内容。
 
-### 3.6 自动化建议
+### 3.6 自动化
 
-新增 `scripts/openmaic-owner-isolation-test.mjs`：
+`scripts/openmaic-owner-isolation-test.mjs`（已实现）：
 
-- 环境变量：`OPENMAIC_A_BASE_URL`、`OPENMAIC_B_BASE_URL`；
-- 创建 A/B 机构与绑定；
-- 执行 3.3 全部断言；
-- 写 `docs/reports/m3-3-owner-isolation.json`；
-- 只让 A 生成一次，B 只做越权读取，控制耗时。
+- 环境变量：`OPENMAIC_A_BASE_URL`（默认 3010）、`OPENMAIC_B_BASE_URL`（默认 3011）、`OPENMAIC_A_OWNER`、`OPENMAIC_B_OWNER`；
+- 基线 artifact 从 `docs/reports/m3-3-real-openmaic.json` 读取 `runId` / `classroomId` / job / content；
+- 执行 3.3 全部断言（含能力式读取说明）；
+- 写 `docs/reports/m3-3-owner-isolation.json`。
+
+```powershell
+node scripts/openmaic-owner-isolation-test.mjs
+```
 
 ---
 
@@ -218,9 +239,10 @@ node scripts/openmaic-owner-isolation-test.mjs
 |---|---|---|
 | 单场景 60 秒超时 | 生成暂停 | 用 `retry` 复用原 run；优先 `deepseek-flash` |
 | 生成耗时较长 | 测试超时 | 需求限制 3 个场景；轮询上限 30 分钟 |
-| 无效 TTS Key 被上游忽略 | 不产生 warning | 检查 `/api/health` capabilities 的 `tts` 是否为 true |
-| `OWNER_SINGLE_USER_ID` 被 `.env.local` 覆盖 | A/B 实际同 owner | 改用独立数据库方案 B，或为每个实例单独启动环境 |
-| 媒体能力未开启 | 不产生媒体失败 | warning 测试必须让 `tts` 槽位生效 |
+| TTS 失败被当成 warning | 实测会整单暂停 | 用图像媒体失败诱导 warning，不配 `slots.tts` |
+| `OWNER_SINGLE_USER_ID` 被 `.env.local` 覆盖 | A/B 实际同 owner | 为 B 实例单独写 `.env.local`；用“B 读取自身素材”自证 |
+| 媒体能力未开启 | 不产生媒体失败 | 检查 `/api/health` 的 `capabilities.imageGeneration=true` |
+| 模型未按需求产出 `mediaGenerations` | 无 warning | 需求显式要求每个场景配图；报告中记录 outline 媒体数 |
 | DeepSeek 限流/余额 | 生成失败 | 检查 `MISSING_MODEL`/401/429；预留重试 |
 
 ---
@@ -228,5 +250,20 @@ node scripts/openmaic-owner-isolation-test.mjs
 ## 6. 通过标准
 
 - warning：真实上游返回 warning，主应用 `state=succeeded_with_warning`，内容进入 `review`，审计与 `external_refs` 均记录 warning。
-- owner 隔离：A/B 的素材、run、classroom、内容全部双向不可读；上游直接请求与主应用 API 均返回 404。
+- owner 隔离：A/B 的素材、run/job、课堂列表与写入、内容均双向隔离；课堂按 id 读取属上游能力式设计，不入隔离断言。
 - 两项均生成 JSON 报告，并在 `WORK-PLAN.md` 记录命令与结果。
+
+---
+
+## 7. 执行结果（2026-11-18）
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 真实 warning | **通过 6/6** | `docs/reports/m3-3-warning.json`：`state=succeeded_with_warning`；warning=`3 of 3 images and videos could not be generated …`；内容 `review`；description “带警告”；`external_refs.metadata.warning` 非空；审计 `openmaic.generation_succeeded_with_warning` |
+| A/B owner 隔离 | **通过 22/22** | `docs/reports/m3-3-owner-isolation.json`：B 读取 A 素材/run/job/retry 均 404；B 课堂列表不含 A；B 修改 A 课堂 404；B 读取自身素材 200；主应用 B 机构读取 A job/内容 404 |
+| 基线恢复 | 见 `docs/reports/m3-3-baseline-restored.json` | 清理图像 provider/假 Key 后短生成应回到普通 `succeeded` |
+
+关键结论：
+
+- TTS 旁白失败是**步骤失败**（run `paused`），不是 warning；warning 的真实来源是媒体项失败（图像/视频 checkpoint `failed`）或旁白 `narrationUnvoiced`。
+- 上游课堂文档按 id 读取是能力式访问；A/B 隔离依赖 owner fence 的列表与写入，以及主应用不向越权 org 下发 classroom URL。

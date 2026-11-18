@@ -4,7 +4,7 @@
 |---|---|
 | 用途 | M3-3（OpenMAIC 适配）与 M5（科学学科 + livebook）启动前的环境、资产与任务清单 |
 | 依据 | [WORK-PLAN.md](./WORK-PLAN.md) §10、§12；[OPENMAIC-CONTRACT.md](./OPENMAIC-CONTRACT.md)；[DEVELOPMENT-PLAN.md](./DEVELOPMENT-PLAN.md) §12.8 |
-| 当前状态 | M3-3 已完成真实 OpenMAIC + DeepSeek 生成闭环；M5-2 iframe 适配已完成，M5-1/M5-3 待外部数据 |
+| 当前状态 | M3-3 已完成真实 OpenMAIC + DeepSeek 生成闭环、真实 warning 与 A/B 上游 owner 隔离（双实例）；M5-2 iframe 适配已完成，M5-1/M5-3 待外部数据 |
 | 更新日期 | 2026-11-18 |
 
 > 勾选规则：环境项全部就绪、资产项有明确来源/版本/责任人后，才进入实现与验收。
@@ -28,7 +28,7 @@ OWNER_SINGLE_USER_ID=local
 DEEPSEEK_API_KEY=sk-...
 # openmaic.yml
 # providers.deepseek.preset=deepseek；models: [deepseek-v4-pro, deepseek-flash]
-# slots.llm=deepseek:deepseek-v4-pro
+# slots.llm=deepseek:deepseek-flash（v4-pro 在 scene actions 上更易触发 60s 超时）
 # 3) 安装与启动（避开主应用 3000 端口）
 cd E:\kecheng\OpenMAIC
 pnpm install --frozen-lockfile
@@ -55,12 +55,12 @@ curl http://127.0.0.1:3010/api/health
   - 允许构造失败（超时、429、500、malformed JSON、`retryable=true`）
 - [x] **模型凭据（DeepSeek 已配置）**
   - `DEEPSEEK_API_KEY` 已写入本机 `.env.local`（不提交）
-  - `openmaic.yml`：`deepseek:deepseek-v4-pro`，可用模型 `deepseek-v4-pro` / `deepseek-flash`
+  - `openmaic.yml`：`deepseek:deepseek-flash`，可用模型 `deepseek-v4-pro` / `deepseek-flash`
   - 图像/TTS/视频未配置，按上游降级；不影响文本互动课生成
-- [ ] **owner 身份模式**
+- [x] **owner 身份模式**
   - OpenMAIC 默认按 cookie 匿名 owner；单机可用 `OWNER_SINGLE_USER=true`
-  - 若要求 A/B 上游 owner 隔离：每机构独立实例，或实现 cookie 隔离/宿主认证
-  - 共享部署设置 `ACCESS_CODE`，并明确 owner id 不发生跨机构复用
+  - A/B 上游 owner 隔离已验证：双实例 + 不同 `OWNER_SINGLE_USER_ID`（`docs/reports/m3-3-owner-isolation.json`，22/22）
+  - 课堂按 id 读取属上游能力式设计；共享部署仍需 `ACCESS_CODE` 并确保 owner id 不跨机构复用
 - [ ] **网络与安全**
   - 主应用到上游的出网策略、DNS、代理、TLS 证书
   - 请求超时、轮询间隔、退避上限、最大重试次数可配置

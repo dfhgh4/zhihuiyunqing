@@ -1,0 +1,152 @@
+{
+  "generatedAt": "2026-11-18T07:17:49.210Z",
+  "base": "http://localhost:3000",
+  "upstream": "http://127.0.0.1:3010",
+  "health": {
+    "success": true,
+    "status": "ok",
+    "version": "1.5.0-rc.2",
+    "accessCodeConfigured": false,
+    "capabilities": {
+      "webSearch": false,
+      "imageGeneration": true,
+      "videoGeneration": false,
+      "tts": false
+    },
+    "generation": {
+      "parallelSceneConcurrency": 0
+    }
+  },
+  "materialId": "mat_bqg0q64t92qemvyhcvdpb4phc0",
+  "requirement": "只生成 3 个场景的七年级勾股定理互动课，包含一个情境引入和一个例题；每个场景都必须包含一张 AI 生成的示意图。",
+  "expectWarning": true,
+  "generation": {
+    "status": 201,
+    "json": {
+      "generation": {
+        "id": "5a1d71da-9511-4b28-9a8b-1b1900ced279",
+        "status": "running",
+        "title": "真实 OpenMAIC 联调课",
+        "requirement": "只生成 3 个场景的七年级勾股定理互动课，包含一个情境引入和一个例题；每个场景都必须包含一张 AI 生成的示意图。",
+        "materialIds": [],
+        "attempts": 0,
+        "maxAttempts": 3,
+        "error": null,
+        "runId": "run-pXPaw5Zbv0OdyPNn",
+        "state": "pending",
+        "warning": null,
+        "retryable": false,
+        "classroomId": null,
+        "url": null,
+        "contentId": null,
+        "createdAt": "2026-11-18 15:13:37.022069+08"
+      }
+    }
+  },
+  "generationResult": {
+    "id": "5a1d71da-9511-4b28-9a8b-1b1900ced279",
+    "status": "succeeded",
+    "title": "真实 OpenMAIC 联调课",
+    "requirement": "只生成 3 个场景的七年级勾股定理互动课，包含一个情境引入和一个例题；每个场景都必须包含一张 AI 生成的示意图。",
+    "materialIds": [],
+    "attempts": 0,
+    "maxAttempts": 3,
+    "error": null,
+    "runId": "run-pXPaw5Zbv0OdyPNn",
+    "state": "succeeded_with_warning",
+    "warning": "3 of 3 images and videos could not be generated (see GET /api/generation-runs/run-pXPaw5Zbv0OdyPNn; the retryable ones can be retried there)",
+    "retryable": false,
+    "classroomId": "stage-9JEbSq9eD0fP",
+    "url": "http://127.0.0.1:3010/classroom/stage-9JEbSq9eD0fP",
+    "contentId": "b8264b57-eb90-4762-a81e-dbc636f8383c",
+    "createdAt": "2026-11-18 15:13:37.022069+08"
+  },
+  "content": {
+    "content": {
+      "id": "b8264b57-eb90-4762-a81e-dbc636f8383c",
+      "title": "真实 OpenMAIC 联调课",
+      "type": "interactive_lesson",
+      "description": "OpenMAIC 生成完成，但带警告：3 of 3 images and videos could not be generated (see GET /api/generation-runs/run-pXPaw5Zbv0OdyPNn; the retryable ones can be retried there)",
+      "status": "review",
+      "visibility": "org",
+      "source": "openmaic",
+      "license": "openmaic@2026-11-01",
+      "version": 1,
+      "publishedVersionId": null,
+      "publishedAt": null,
+      "updatedAt": "2026-11-18 15:17:47.318826+08",
+      "createdAt": "2026-11-18 15:17:47.318826+08",
+      "lessonId": "67ec2497-5c64-41e0-ae8a-a346947eaf36",
+      "versions": [
+        {
+          "id": "f8570241-d301-477f-9c63-482114216edf",
+          "version": 1,
+          "snapshot": {
+            "type": "interactive_lesson",
+            "title": "真实 OpenMAIC 联调课",
+            "blocks": [
+              {
+                "text": "OpenMAIC 互动课：只生成 3 个场景的七年级勾股定理互动课，包含一个情境引入和一个例题；每个场景都必须包含一张 AI 生成的示意图。",
+                "type": "text"
+              },
+              {
+                "url": "http://127.0.0.1:3010/classroom/stage-9JEbSq9eD0fP",
+                "type": "interactive",
+                "warning": "3 of 3 images and videos could not be generated (see GET /api/generation-runs/run-pXPaw5Zbv0OdyPNn; the retryable ones can be retried there)",
+                "classroomId": "stage-9JEbSq9eD0fP"
+              }
+            ],
+            "description": "OpenMAIC 生成完成，但带警告：3 of 3 images and videos could not be generated (see GET /api/generation-runs/run-pXPaw5Zbv0OdyPNn; the retryable ones can be retried there)"
+          },
+          "contentHash": "799a9e9239ac104b01c02381c578fe43c5211067707db567d13f4a0cabe02601",
+          "createdAt": "2026-11-18 15:17:47.318826+08"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "c7fa5baf-9eba-4d5c-b139-b6cb4002a38f",
+          "contentVersionId": "f8570241-d301-477f-9c63-482114216edf",
+          "status": "pending",
+          "comment": null,
+          "reviewerId": "37e08a64-ba39-4f77-82e6-0f80ad6442a8",
+          "createdAt": "2026-11-18 15:17:47.318826+08"
+        }
+      ]
+    }
+  },
+  "partialReason": null,
+  "checks": [
+    {
+      "name": "真实 OpenMAIC health 可访问",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "创建联调工作区",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "保存真实服务绑定",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "真实素材上传成功",
+      "ok": true,
+      "detail": "status=201 material=mat_bqg0q64t92qemvyhcvdpb4phc0"
+    },
+    {
+      "name": "真实生成完成且带 warning",
+      "ok": true,
+      "detail": "status=succeeded state=succeeded_with_warning warning=3 of 3 images and videos could not be generated (see GET /api/generation-runs/run-pXPaw5Zbv0OdyPNn; the retryable ones c"
+    },
+    {
+      "name": "warning 写入内容并进入审核",
+      "ok": true,
+      "detail": "contentStatus=review"
+    }
+  ],
+  "passed": 6,
+  "total": 6
+}

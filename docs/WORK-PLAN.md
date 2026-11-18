@@ -108,7 +108,7 @@
 | M3-4 审计/支持/PIA | `/api/admin/audit` 与 `/admin/audit`；家长授权审计触发器；激活码重发；`pnpm support:drill` 13 项；`docs/RUNBOOK-SUPPORT.md`、`docs/PIA-DATA-FLOW.md` |
 | M3-5 学校生命周期 | 升班/转班/教师交接 dry-run API；`pnpm lifecycle:drill` 19 项；`docs/reports/m3-5-lifecycle-drill.json` |
 | M4 权益/状态/申诉 | `app_consume_entitlement` 原子配额、`/admin` 权益后台、`/status`、内容申诉 API 与页面；`pnpm m4:drill` 12 项；支付/催缴按个人自用跳过 |
-| M3-3 OpenMAIC 适配器 | owner 绑定、素材上传、生成、轮询、retry、内容落库与审核；`pnpm e2e:openmaic` 15 项；真实 OpenMAIC 1.5.0-rc.2 + DeepSeek 完成 9/9 生成（scene 8 超时暂停后 retry 续跑），内容进入 `review`；报告 `docs/reports/m3-3-real-openmaic.json` |
+| M3-3 OpenMAIC 适配器 | owner 绑定、素材上传、生成、轮询、retry、内容落库与审核；`pnpm e2e:openmaic` 15 项；真实 OpenMAIC 1.5.0-rc.2 + DeepSeek 完成 9/9 生成（scene 8 超时暂停后 retry 续跑），内容进入 `review`；真实 warning 6/6（图像媒体失败 → `succeeded_with_warning`，内容 `review`）；A/B 上游 owner 隔离 22/22（双实例）；报告 `docs/reports/m3-3-real-openmaic.json`、`m3-3-warning.json`、`m3-3-owner-isolation.json` |
 | M5-2 livebook iframe | `interactive_events` 迁移 0007、必要交互完成校验、`postMessage` 校验与 sandbox/CSP；`pnpm e2e:livebook` 8 项 |
 | M5 内容资产盘点 | `pnpm m5:inventory`：12 册 / 162 个互动活页，其中物理 93、化学 37；报告 `docs/reports/m5-livebook-inventory.json` |
 | 端到端冒烟 | 注册 → 校准 → 错题 → 诊断（证据不足）→ 补测 → ready → 路径 5 节点 → 周报 |
@@ -751,7 +751,7 @@ M0 工程基线与 M1 主链路已完成并通过验证：
 
 ### 19.3 下一步
 
-1. M3-3 剩余两项验收：按 `docs/TEST-PLAN-M3-3-REMAINING.md` 执行真实 warning 与 A/B owner 隔离。
+1. M3-3 剩余两项验收已完成（2026-11-18）：真实 warning 6/6、A/B 上游 owner 隔离 22/22；基线已恢复。
 2. M5-1/M5-3：需要物理/化学 taxonomy、题库、诊断案例与教研签字。
 3. 真实学校数据接入前：完成正式隐私政策、监护人告知与机构 DPA。
 
@@ -853,7 +853,7 @@ reportCorrectRate: 0
 - `docs/RUNBOOK-SUPPORT.md`、`docs/PIA-DATA-FLOW.md`
 - `docs/reports/m3-4-support-drill.json`、`m3-5-lifecycle-drill.json`、`m4-drill.json`
 - `docs/reports/m5-livebook-inventory.json`
-- `docs/reports/m3-3-real-openmaic.json`
+- `docs/reports/m3-3-real-openmaic.json`、`m3-3-warning.json`、`m3-3-owner-isolation.json`、`m3-3-baseline-restored.json`
 - `docs/TEST-PLAN-M3-3-REMAINING.md`
 
-外部未闭环项：M3-3 已完成真实 OpenMAIC + DeepSeek 生成闭环；剩余为真实 warning 样本与 A/B 上游 owner 隔离（单用户模式暂由主应用 RLS 保证）。M5-1/M5-3 仍待物理/化学题库与教研签字。G0-2 已于 2026-11-18 由刘天驰逐行签字，40/40 通过。
+外部未闭环项：M3-3 已完成真实 OpenMAIC + DeepSeek 生成闭环，并完成真实 warning（图像媒体失败）与 A/B 上游 owner 隔离（双实例，22/22）；课堂按 id 读取属上游能力式设计，隔离依赖 owner fence 的列表/写入与主应用 URL 下发。M5-1/M5-3 仍待物理/化学题库与教研签字。G0-2 已于 2026-11-18 由刘天驰逐行签字，40/40 通过。
