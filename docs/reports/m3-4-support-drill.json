@@ -1,0 +1,81 @@
+{
+  "generatedAt": "2026-11-18T03:24:36.324Z",
+  "base": "http://localhost:3000",
+  "passed": 13,
+  "total": 13,
+  "checks": [
+    {
+      "name": "创建机构工作区",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "创建班级",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "邀请学生并生成激活码",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "学生首次激活",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "连续失败 5 次后锁定",
+      "ok": true,
+      "detail": "status=429"
+    },
+    {
+      "name": "班级详情可定位学生",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "重发激活码",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "学生用新激活码重新激活",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "旧密码失效",
+      "ok": true,
+      "detail": "status=401"
+    },
+    {
+      "name": "新密码登录成功",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "学生不能读取审计日志",
+      "ok": true,
+      "detail": "status=403"
+    },
+    {
+      "name": "管理员可读取本机构审计",
+      "ok": true,
+      "detail": "entries=6"
+    },
+    {
+      "name": "审计包含激活与重发记录",
+      "ok": true,
+      "detail": "student.activated,student.activation_reissued,student.activated,class.student_invited,class.created,org.created"
+    }
+  ],
+  "auditActions": [
+    "student.activated",
+    "student.activation_reissued",
+    "student.activated",
+    "class.student_invited",
+    "class.created",
+    "org.created"
+  ]
+}

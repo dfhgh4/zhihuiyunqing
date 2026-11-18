@@ -11,6 +11,7 @@ export type CreateAttemptInput = {
   answer: string;
   clientAttemptId?: string;
   durationMs?: number;
+  assignmentId?: string | null;
   context: "personal" | "diagnostic" | "practice" | "assignment" | "review";
 };
 
@@ -72,6 +73,7 @@ export async function createGradedAttempt(
       orgId: ctx.orgId,
       userId: ctx.userId,
       questionId: question.id,
+      assignmentId: input.assignmentId ?? null,
       context: input.context,
       clientAttemptId: input.clientAttemptId ?? null,
       answer: { value: input.answer },

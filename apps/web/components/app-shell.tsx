@@ -10,6 +10,9 @@ import { Icon, type IconName } from "./icons";
 const NAV: Array<{ href: string; label: string; icon: IconName }> = [
   { href: "/", label: "首页", icon: "home" },
   { href: "/path", label: "学习路径", icon: "route" },
+  { href: "/assignments", label: "我的作业", icon: "book" },
+  { href: "/teacher", label: "教师台", icon: "user" },
+  { href: "/admin", label: "机构后台", icon: "report" },
   { href: "/report", label: "每周报告", icon: "report" },
   { href: "/guardian", label: "家长授权", icon: "user" },
   { href: "/parent/reports", label: "家长周报", icon: "book" },
@@ -19,7 +22,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
 
-  if (pathname === "/login") {
+  if (pathname === "/login" || pathname === "/student-login") {
     return <>{children}</>;
   }
 

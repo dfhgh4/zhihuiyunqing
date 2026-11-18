@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { Brand } from "@/components/brand";
@@ -144,6 +145,11 @@ export default function LoginPage() {
           {devCode && (
             <p className="dev-note">开发环境验证码：{devCode}</p>
           )}
+
+          <p className="hint">
+            学生没有手机号或邮箱？使用
+            <Link href="/student-login"> 学号登录 / 激活</Link>。
+          </p>
         </div>
       </main>
     </div>

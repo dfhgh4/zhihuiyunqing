@@ -259,6 +259,27 @@ async function createSession(userId: string, orgId: string): Promise<string> {
   return token;
 }
 
+async function persistSessionCookie(token: string): Promise<void> {
+  const store = await cookies();
+  store.set(SESSION_COOKIE, token, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: SESSION_TTL_SECONDS,
+  });
+}
+
+/** 为已校验身份的账号签发会话并写入 Cookie；供学号登录复用。 */
+export async function issueSession(
+  userId: string,
+  orgId: string,
+): Promise<{ token: string }> {
+  const token = await createSession(userId, orgId);
+  await persistSessionCookie(token);
+  return { token };
+}
+
 export async function verifyOtpAndLogin(input: {
   channel: OtpChannel;
   subject: string;
@@ -305,16 +326,7 @@ export async function verifyOtpAndLogin(input: {
 
   const user = await findOrCreateUser(normalized);
   const { orgId, role } = await ensurePersonalOrg(user);
-  const token = await createSession(user.id, orgId);
-
-  const store = await cookies();
-  store.set(SESSION_COOKIE, token, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: SESSION_TTL_SECONDS,
-  });
+  const { token } = await issueSession(user.id, orgId);
 
   return { token, user, orgId, role };
 }
@@ -421,7 +433,7 @@ export async function switchWorkspace(sessionId: string, userId: string, orgId: 
 }
 
 export async function listWorkspaces(userId: string): Promise<
-  Array<{ id: string; name: string; type: string; role: string }>
+  Array<{ id: string; name: string; type: string; role: string; slug: string | null }>
 > {
   return db
     .select({
@@ -429,6 +441,7 @@ export async function listWorkspaces(userId: string): Promise<
       name: orgs.name,
       type: orgs.type,
       role: memberships.role,
+      slug: orgs.slug,
     })
     .from(memberships)
     .innerJoin(orgs, eq(orgs.id, memberships.orgId))

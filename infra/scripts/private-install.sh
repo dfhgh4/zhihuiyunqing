@@ -83,7 +83,7 @@ if [[ "$HAS_USERS" != "t" ]]; then
     psql -d "$PGDATABASE" -v ON_ERROR_STOP=1 -f "$migration"
   done
   echo "[private-install] 应用 RLS 与运行时角色"
-  for policy in gate0_rls.sql m1_policies.sql m2_policies.sql runtime_role.sql; do
+  for policy in gate0_rls.sql m1_policies.sql m2_policies.sql m3_policies.sql m4_policies.sql runtime_role.sql; do
     psql -d "$PGDATABASE" -v ON_ERROR_STOP=1 -f "$ROOT/infra/db/rls/$policy"
   done
 else

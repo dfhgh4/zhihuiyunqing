@@ -6,10 +6,14 @@ $Migration = Join-Path $Root "infra\db\migrations\0001_init.sql"
 $Migration2 = Join-Path $Root "infra\db\migrations\0002_attempt_annotations.sql"
 $Migration3 = Join-Path $Root "infra\db\migrations\0003_question_figure.sql"
 $Migration4 = Join-Path $Root "infra\db\migrations\0004_learning_session_pause.sql"
+$Migration5 = Join-Path $Root "infra\db\migrations\0005_content_source_values.sql"
+$Migration6 = Join-Path $Root "infra\db\migrations\0006_m3_tenant_constraints.sql"
 $Seed = Join-Path $Root "infra\db\seed\0001_gate0_demo.sql"
 $Rls = Join-Path $Root "infra\db\rls\gate0_rls.sql"
 $M1Policies = Join-Path $Root "infra\db\rls\m1_policies.sql"
 $M2Policies = Join-Path $Root "infra\db\rls\m2_policies.sql"
+$M3Policies = Join-Path $Root "infra\db\rls\m3_policies.sql"
+$M4Policies = Join-Path $Root "infra\db\rls\m4_policies.sql"
 
 $OrgA = "11111111-1111-1111-1111-111111111111"
 $OrgB = "22222222-2222-2222-2222-222222222222"
@@ -91,6 +95,8 @@ Invoke-SqlFile $Migration
 Invoke-SqlFile $Migration2
 Invoke-SqlFile $Migration3
 Invoke-SqlFile $Migration4
+Invoke-SqlFile $Migration5
+Invoke-SqlFile $Migration6
 
 Write-Host "==> Loading Gate 0 seed"
 Invoke-SqlFile $Seed
@@ -99,6 +105,8 @@ Write-Host "==> Applying RLS policies"
 Invoke-SqlFile $Rls
 Invoke-SqlFile $M1Policies
 Invoke-SqlFile $M2Policies
+Invoke-SqlFile $M3Policies
+Invoke-SqlFile $M4Policies
 
 Write-Host "==> Checking schema and policies"
 Assert-Eq "tables" (Query "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE';") "60"

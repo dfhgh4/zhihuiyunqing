@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-11-18T03:25:04.687Z",
+  "base": "http://localhost:3000",
+  "passed": 12,
+  "total": 12,
+  "checks": [
+    {
+      "name": "创建机构工作区",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "发放诊断权益",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "权益列表显示配额与剩余",
+      "ok": true,
+      "detail": "remaining=2"
+    },
+    {
+      "name": "配额调整为 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "额度用尽时诊断被拒绝",
+      "ok": true,
+      "detail": "status=429 code=QUOTA_EXCEEDED"
+    },
+    {
+      "name": "提交内容申诉",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "申诉列表显示待处理",
+      "ok": true,
+      "detail": "status=open"
+    },
+    {
+      "name": "管理员受理申诉",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "申诉状态更新为已受理",
+      "ok": true,
+      "detail": "status=accepted"
+    },
+    {
+      "name": "状态页接口正常",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "审计覆盖权益与申诉",
+      "ok": true,
+      "detail": "appeal.resolved,entitlement.granted,entitlement.granted,org.created"
+    },
+    {
+      "name": "当前成员可读取本机构权益",
+      "ok": true,
+      "detail": "status=200"
+    }
+  ],
+  "auditActions": [
+    "appeal.resolved",
+    "entitlement.granted",
+    "entitlement.granted",
+    "org.created"
+  ]
+}

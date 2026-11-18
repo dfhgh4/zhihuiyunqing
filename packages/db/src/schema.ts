@@ -21,7 +21,7 @@ export const users = pgTable("users", {
 	uniqueIndex("users_email_uq").using("btree", sql`lower(email)`).where(sql`((email IS NOT NULL) AND (deleted_at IS NULL))`),
 	uniqueIndex("users_phone_uq").using("btree", table.phone.asc().nullsLast().op("text_ops")).where(sql`((phone IS NOT NULL) AND (deleted_at IS NULL))`),
 	uniqueIndex("users_wechat_uq").using("btree", table.wechatOpenId.asc().nullsLast().op("text_ops")).where(sql`((wechat_open_id IS NOT NULL) AND (deleted_at IS NULL))`),
-	pgPolicy("rls_users_select", { as: "permissive", for: "select", to: ["app_runtime"], using: sql`((id = app_current_user_id()) OR (app_is_staff() AND app_is_org_member_of(id)))` }),
+	pgPolicy("rls_users_select", { as: "permissive", for: "select", to: ["app_runtime"], using: sql`((id = app_current_user_id()) OR (app_is_org_admin() AND app_is_org_member_of(id)) OR app_is_teacher_of(id) OR app_is_guardian_of(id) OR app_is_guardian_for(id))` }),
 	pgPolicy("rls_users_update", { as: "permissive", for: "update", to: ["app_runtime"] }),
 	check("users_status_check", sql`status = ANY (ARRAY['active'::text, 'disabled'::text, 'deleted'::text])`),
 	check("users_age_band_check", sql`age_band = ANY (ARRAY['under14'::text, 'age_14_17'::text, 'adult'::text])`),
@@ -454,6 +454,11 @@ export const reports = pgTable("reports", {
 			foreignColumns: [classes.id],
 			name: "reports_class_id_fkey"
 		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.orgId, table.classId],
+			foreignColumns: [classes.orgId, classes.id],
+			name: "reports_class_org_fk"
+		}).onDelete("cascade"),
 	pgPolicy("rls_reports_select", { as: "permissive", for: "select", to: ["app_runtime"], using: sql`((org_id = app_current_org_id()) AND ((user_id = app_current_user_id()) OR app_can_access_student(user_id) OR ((class_id IS NOT NULL) AND app_can_access_class(class_id))))` }),
 	pgPolicy("rls_reports_write", { as: "permissive", for: "all", to: ["app_runtime"] }),
 	check("reports_type_check", sql`type = ANY (ARRAY['weekly'::text, 'diagnostic'::text, 'class'::text, 'term'::text])`),
@@ -653,6 +658,8 @@ export const attempts = pgTable("attempts", {
 			foreignColumns: [assignments.id],
 			name: "attempts_assignment_fk"
 		}).onDelete("set null"),
+	// 数据库另有复合外键 attempts_assignment_org_fk (org_id, assignment_id)，
+	// ON DELETE SET NULL (assignment_id)；Drizzle 无法表达列级 SET NULL，故此处省略。
 	pgPolicy("rls_attempts_select", { as: "permissive", for: "select", to: ["app_runtime"], using: sql`((org_id = app_current_org_id()) AND app_can_access_student(user_id))` }),
 	pgPolicy("rls_attempts_insert", { as: "permissive", for: "insert", to: ["app_runtime"] }),
 	check("attempts_context_check", sql`context = ANY (ARRAY['personal'::text, 'diagnostic'::text, 'practice'::text, 'assignment'::text, 'review'::text])`),
@@ -915,7 +922,8 @@ export const classes = pgTable("classes", {
 			name: "classes_subject_id_fkey"
 		}),
 	unique("classes_join_code_key").on(table.joinCode),
-	pgPolicy("rls_classes_select", { as: "permissive", for: "select", to: ["app_runtime"], using: sql`((org_id = app_current_org_id()) AND (app_is_staff() OR app_is_class_member(id)))` }),
+	unique("classes_org_id_id_uq").on(table.orgId, table.id),
+	pgPolicy("rls_classes_select", { as: "permissive", for: "select", to: ["app_runtime"], using: sql`((org_id = app_current_org_id()) AND (app_is_org_admin() OR app_is_class_member(id)))` }),
 	pgPolicy("rls_classes_write", { as: "permissive", for: "all", to: ["app_runtime"] }),
 	check("classes_grade_check", sql`(grade >= 1) AND (grade <= 12)`),
 	check("classes_status_check", sql`status = ANY (ARRAY['active'::text, 'archived'::text])`),
@@ -949,6 +957,11 @@ export const assignments = pgTable("assignments", {
 			name: "assignments_class_id_fkey"
 		}).onDelete("cascade"),
 	foreignKey({
+			columns: [table.orgId, table.classId],
+			foreignColumns: [classes.orgId, classes.id],
+			name: "assignments_class_org_fk"
+		}).onDelete("cascade"),
+	foreignKey({
 			columns: [table.contentItemId],
 			foreignColumns: [contentItems.id],
 			name: "assignments_content_item_id_fkey"
@@ -968,6 +981,7 @@ export const assignments = pgTable("assignments", {
 	check("assignments_type_check", sql`type = ANY (ARRAY['practice'::text, 'diagnostic'::text, 'lesson'::text, 'exam'::text])`),
 	check("assignments_status_check", sql`status = ANY (ARRAY['draft'::text, 'published'::text, 'closed'::text])`),
 	check("assignments_content_version_chk", sql`(content_version_id IS NULL) OR (content_item_id IS NOT NULL)`),
+	unique("assignments_org_id_id_uq").on(table.orgId, table.id),
 ]);
 
 export const submissions = pgTable("submissions", {
@@ -994,6 +1008,11 @@ export const submissions = pgTable("submissions", {
 			columns: [table.assignmentId],
 			foreignColumns: [assignments.id],
 			name: "submissions_assignment_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.orgId, table.assignmentId],
+			foreignColumns: [assignments.orgId, assignments.id],
+			name: "submissions_assignment_org_fk"
 		}).onDelete("cascade"),
 	foreignKey({
 			columns: [table.studentId],
@@ -1737,7 +1756,7 @@ export const classMembers = pgTable("class_members", {
 	primaryKey({ columns: [table.classId, table.userId], name: "class_members_pkey"}),
 	pgPolicy("rls_class_members_select", { as: "permissive", for: "select", to: ["app_runtime"], using: sql`(EXISTS ( SELECT 1
    FROM classes c
-  WHERE ((c.id = class_members.class_id) AND (c.org_id = app_current_org_id()) AND (app_is_staff() OR app_is_class_member(class_members.class_id)))))` }),
+  WHERE ((c.id = class_members.class_id) AND (c.org_id = app_current_org_id()) AND (app_is_org_admin() OR app_is_class_teacher(class_members.class_id) OR (class_members.user_id = app_current_user_id())))))` }),
 	pgPolicy("rls_class_members_write", { as: "permissive", for: "all", to: ["app_runtime"] }),
 	check("class_members_role_check", sql`role = ANY (ARRAY['student'::text, 'teacher'::text, 'assistant'::text])`),
 ]);

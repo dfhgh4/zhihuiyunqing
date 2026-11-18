@@ -86,7 +86,7 @@
 | taxonomy ETL | 870 KP / 1,459 边 / 3,621 题；七上 61 / 102 / 266 |
 | ETL 覆盖报告 | `docs/reports/taxonomy-etl-report.json` |
 | Gitee 仓库 | `https://gitee.com/lltjyc/k12`，master 已推送 |
-| A4 CI 与测试基线 | `infra/scripts/ci.sh`、`db-test-reset.sh`、`vitest.config.ts`；48 个测试通过 |
+| A4 CI 与测试基线 | `infra/scripts/ci.sh`、`db-test-reset.sh`、`vitest.config.ts`；62 个测试通过 |
 | A5 日志与请求上下文 | `apps/web/lib/logger.ts`、`request-context.ts`、`http.ts` |
 | B1 Auth、personal org、运行时 RLS | `apps/web/lib/auth.ts`、`tenant.ts`；`k12_app` 受 RLS 约束，跨租户测试通过 |
 | B2 判分、attempt 幂等、练习 | `packages/domain/src/grading.ts`、`apps/web/lib/attempt-service.ts`、`/api/attempts`、`/api/practice/questions` |
@@ -103,6 +103,11 @@
 | G0-2 教研复核 | `docs/reports/g0-2-review.csv` 40/40 签字；刘天驰 2026-11-18；`pnpm review:g0-2` PASS |
 | G0-3 契约 | `docs/OPENMAIC-CONTRACT.md`、`packages/domain/src/openmaic.ts`、15 项单测 |
 | M4 私有化 | `private-install.sh`、`offline-verify.mjs`、`private-package.sh`、`RUNBOOK-PRIVATE-DEPLOY.md`；离线验收 PASS |
+| M3-1 跨租户隔离 | 迁移 0006 复合外键、`m3_policies.sql`、`app_write_audit`；`pnpm m3:isolation` 14 项通过 |
+| M3-2 学号与班级作业 | 学号+激活码/密码登录、机构工作区、班级/成员/邀请、作业创建→发布→提交→批改；`scripts/teacher-e2e.mjs` 36 项通过；`/teacher`、`/assignments`、`/student-login` |
+| M3-4 审计/支持/PIA | `/api/admin/audit` 与 `/admin/audit`；家长授权审计触发器；激活码重发；`pnpm support:drill` 13 项；`docs/RUNBOOK-SUPPORT.md`、`docs/PIA-DATA-FLOW.md` |
+| M3-5 学校生命周期 | 升班/转班/教师交接 dry-run API；`pnpm lifecycle:drill` 19 项；`docs/reports/m3-5-lifecycle-drill.json` |
+| M4 权益/状态/申诉 | `app_consume_entitlement` 原子配额、`/admin` 权益后台、`/status`、内容申诉 API 与页面；`pnpm m4:drill` 12 项；支付/催缴按个人自用跳过 |
 | 端到端冒烟 | 注册 → 校准 → 错题 → 诊断（证据不足）→ 补测 → ready → 路径 5 节点 → 周报 |
 
 ### 2.2 未完成
@@ -117,8 +122,8 @@
 | M2-3 家长验证/同意/周报 | 已完成：`guardian_links` + `consents` 双条件、撤回立即失效、`/api/parent/students/*`、`/guardian`、`/parent/reports`（26 项 E2E） |
 | M2-4 审核后台与来源 | 已完成：`source`/`license` 字段、迁移 0005、审核队列状态筛选（24 项 E2E） |
 | G0-3 OpenMAIC 契约 | 已完成：`docs/OPENMAIC-CONTRACT.md`、`packages/domain/src/openmaic.ts`、15 项契约单测；真实上游联通验收留待 M3 |
-| M3 教师/机构/OpenMAIC | 未开始；G0-3 契约已完成，适配器与机构流程待实现 |
-| M4 私有化 | 备份/恢复/升级回滚、私有化安装、离线验收与安装包已完成；支付/权益/机构后台未开始 |
+| M3 教师/机构/OpenMAIC | M3-1 已完成；M3-2 已完成（36 项 E2E）；M3-4 已完成（审计/支持/PIA）；M3-5 已完成（生命周期 dry-run）；M3-3 未开始（需可用的 OpenMAIC 上游服务） |
+| M4 私有化/运营 | 私有化安装、备份恢复、权益后台、状态页、内容申诉已完成；支付与催缴按个人自用跳过（不适用） |
 | M5 科学学科 | 未开始 |
 
 ### 2.3 数据基线
@@ -423,7 +428,7 @@ Next.js 15 App Router (apps/web)
 
 | 编号 | 任务 | 关键交付物 | 验收证据 |
 |---|---|---|---|
-| M3-1 | 全量 RLS、复合外键、跨租户 | 机构/班级相关策略、触发器、审计上下文 | A/B 校所有资源隔离 E2E |
+| M3-1 | 全量 RLS、复合外键、跨租户 | 机构/班级相关策略、触发器、审计上下文 | A/B 校所有资源隔离 E2E；`pnpm m3:isolation` 14 项通过 |
 | M3-2 | 学号激活、班级作业 | `student_credentials`、`classes`、`assignments`、`submissions` | 学号+激活码 E2E；作业创建→提交→批改闭环 |
 | M3-3 | OpenMAIC 适配与上传审核 | 适配器、owner 绑定、素材、轮询、重试、产物版本化 | 契约测试；失败恢复；owner 不泄漏 |
 | M3-4 | 审计、支持流程、PIA | `audit_log`、支持 runbook、数据流清单 | 关键操作审计；支持流程演练 |
@@ -435,6 +440,7 @@ Next.js 15 App Router (apps/web)
 - 激活码只存 hash，不记录明文；失败次数和锁定生效。
 - 教师只能访问任教班级；跨机构攻击必须被拒绝。
 - OpenMAIC 的 owner 不自动等于 `org_id`，必须显式绑定。
+- 跨租户外键关系由复合外键与 RLS 双层保证；教师只能访问任教班级，学生只能看自己所在班级与本人数据。
 - 作业主观题未经人工确认不更新掌握度。
 
 ### 10.3 M3 退出条件
@@ -468,6 +474,8 @@ Next.js 15 App Router (apps/web)
 - 权益按自然日/周/月配额预占、结算、释放。
 - AI 成本精确到 micros，缓存和重试可解释。
 - 私有化必须提供备份、恢复、升级、回滚和离线验收。
+
+> 个人自用裁剪：支付、订单、退款、对账与催缴不启用（`不适用`）；权益配额、机构后台、状态页与内容申诉继续保留，用于多角色和多机构演练。
 
 ### 11.3 M4 退出条件
 
@@ -730,12 +738,17 @@ M0 工程基线与 M1 主链路已完成并通过验证：
 10. M4：`private-install.sh`、`offline-verify.mjs`、`private-package.sh` 与 `docs/RUNBOOK-PRIVATE-DEPLOY.md`；生产构建离线验收 11 项全部 PASS，生成 `dist/k12-private-<commit>-<date>.tar.gz`。
 11. G0-3：`docs/OPENMAIC-CONTRACT.md` 冻结契约；`packages/domain/src/openmaic.ts` 提供 owner 绑定、状态映射、warning、轮询与重试纯函数；15 项单测通过。
 12. G0-2：2026-11-18 由刘天驰完成 40 行逐行签字（20 知识点 + 20 题全部 pass，无 reject）；`docs/reports/G0-2-REVIEW-TODO.md` 记录完成状态，`pnpm review:g0-2` PASS。
+13. M3-1：迁移 0006 增加 classes/assignments/submissions/attempts/reports 复合外键；`m3_policies.sql` 收紧 users/classes/class_members 可见性并新增 `app_write_audit`；`packages/db/test/m3-isolation.test.ts` 14 项 A/B 校隔离测试通过。
+14. M3-2：机构工作区与班级 API、教师按邮箱加入、学生学号+一次性激活码（仅存 hash、7 天有效、失败 5 次锁定 15 分钟）、学号密码登录、作业创建/发布/提交/批改；`scripts/teacher-e2e.mjs` 36 项通过（含 A/B 校隔离、答案不泄露、锁定与页面冒烟）；新增 `/teacher`、`/assignments`、`/student-login`。
+15. M3-4：`/admin/audit` 审计查询、激活码重发支持流程、家长授权审计触发器；`scripts/support-drill.mjs` 13 项通过；新增 `docs/RUNBOOK-SUPPORT.md`、`docs/PIA-DATA-FLOW.md`。
+16. M3-5：升班/转班/教师离职交接均支持 dry-run 与 apply；`scripts/lifecycle-drill.mjs` 19 项通过；报告 `docs/reports/m3-5-lifecycle-drill.json`。
+17. M4：`m4_policies.sql` 原子配额函数与 20 并发扣减测试；`/api/admin/entitlements`、`/admin`、`/api/status`、`/status`、内容申诉 API 与 `/appeals`；`scripts/m4-drill.mjs` 12 项通过；支付/催缴按个人自用跳过。
 
 ### 19.3 下一步
 
-1. M3：教师/机构/作业闭环；按 `OPENMAIC-CONTRACT.md` 实现真实适配器，并完成 A/B owner 隔离与失败恢复验收。
-2. M4 剩余：支付/权益/机构后台（个人自用可跳过支付）。
-3. M5：科学学科与 livebook（可选）。
+1. M3-3：OpenMAIC 真实适配器（阻塞项：需要可用的上游服务、owner 绑定与契约联调环境）。
+2. M5：科学学科与 livebook（可选）。
+3. 真实学校数据接入前：完成正式隐私政策、监护人告知与机构 DPA。
 
 ### 19.4 里程碑演示标准
 
@@ -797,8 +810,8 @@ reportCorrectRate: 0
 |---|---|
 | `pnpm typecheck` | 通过（domain / db / web） |
 | `pnpm lint` | 通过，0 警告 |
-| `pnpm test` | 48 个测试通过（新增 15 个 OpenMAIC 契约单测） |
-| `pnpm build` | 通过；新增 guardian / parent / content 来源 / OpenMAIC 契约相关路由 |
+| `pnpm test` | 64 个测试通过（含 14 个 M3 A/B 校隔离、2 个 M4 权益并发测试） |
+| `pnpm build` | 通过；共 53 个页面/路由；新增班级/作业/学生激活/机构后台/申诉/状态等路由 |
 | `pnpm gate0:smoke` | 60 表 / 60 RLS / 103 策略，全部 PASS |
 | `pnpm db:roundtrip` | 备份恢复往返 PASS，报告 `docs/reports/backup-restore-report.json` |
 | `pnpm --filter @k12/db db:eval:diagnosis` | 20 案例，Top-1 / Top-3 / abstention / no_issue 均 100% |
@@ -806,10 +819,15 @@ reportCorrectRate: 0
 | `node scripts/a11y-check.mjs` | 8 个页面/状态 0 违规；焦点与减少动效通过 |
 | `node infra/scripts/offline-verify.mjs` | 生产构建 11 项全部 PASS（无外部服务/CDN、RLS、构建、登录闭环） |
 | `pnpm review:g0-2` | 40/40 已复核；知识点 pass 20、题目 pass 20；签字 刘天驰 / 2026-11-18；PASS |
+| `pnpm m3:isolation` | 14 项通过：班级/作业/提交/用户资料/审计的 A/B 校隔离与复合外键拒绝 |
 | `pnpm e2e:annotation` | 23 项断言通过 |
 | `pnpm e2e:content` | 24 项断言通过（来源/许可、审核队列、版本不可变） |
 | `pnpm e2e:lesson` | 22 项断言通过（伪造时长、后台暂停、重放、完成门槛、跨用户） |
 | `pnpm e2e:guardian` | 26 项断言通过（邀请→同意→切换工作区→周报→撤回立即失效→重新授权；含 axe） |
+| `pnpm e2e:teacher` | 36 项断言通过（学号激活→班级→教师加入→作业发布→提交→批改；A/B 校隔离；答案不泄露；失败锁定；教师台/学生作业页浏览器冒烟） |
+| `pnpm support:drill` | 13 项通过（锁定→重发激活码→重新激活→旧密码失效→审计可读/学生不可读） |
+| `pnpm lifecycle:drill` | 19 项通过（升班/转班/教师交接 dry-run 与 apply、归档、审计） |
+| `pnpm m4:drill` | 12 项通过（权益发放/配额 0 拒绝诊断/申诉受理/状态页/审计） |
 
 产物：
 
@@ -823,5 +841,7 @@ reportCorrectRate: 0
 - `.impeccable/review/lesson-player.png`、`lesson-player-completed.png`、`lesson-e2e.json`
 - `.impeccable/review/guardian-page.png`、`parent-reports.png`、`guardian-e2e.json`
 - `docs/DIAGNOSIS-SPEC.md`、`docs/CONTENT-ADMIN.md`、`docs/LEARNING-SESSION.md`、`docs/OPENMAIC-CONTRACT.md`、`docs/RUNBOOK-BACKUP.md`、`docs/RUNBOOK-PRIVATE-DEPLOY.md`
+- `docs/RUNBOOK-SUPPORT.md`、`docs/PIA-DATA-FLOW.md`
+- `docs/reports/m3-4-support-drill.json`、`m3-5-lifecycle-drill.json`、`m4-drill.json`
 
-外部未闭环项：无。G0-2 已于 2026-11-18 由刘天驰逐行签字，40/40 通过；M3 可以启动。
+外部未闭环项：M3-3 OpenMAIC 真实适配器需要可用的上游服务与 owner 绑定环境；未提供前保持关闭互动课生成，不影响已完成的诊断、内容与班级作业闭环。G0-2 已于 2026-11-18 由刘天驰逐行签字，40/40 通过。

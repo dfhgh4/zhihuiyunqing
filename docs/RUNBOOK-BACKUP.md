@@ -97,7 +97,7 @@ pnpm db:roundtrip
 |---|---|
 | `tablesMatch` | 60 = 60 |
 | `rlsMatch` | 60 = 60 |
-| `policiesMatch` | 102 = 102 |
+| `policiesMatch` | 103 = 103 |
 | `questionCountMatch` | 源库与恢复库一致 |
 | `rlsDefaultDeny` | 无上下文查询 `attempts` 返回 0 |
 

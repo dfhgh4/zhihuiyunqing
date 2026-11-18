@@ -17,3 +17,4 @@ Thumbs.db
 packages/db/src/*.sql
 packages/db/src/meta/
 backups/
+.trae/
