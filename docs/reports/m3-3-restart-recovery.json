@@ -1,0 +1,157 @@
+{
+  "generatedAt": "2026-11-18T17:04:23.661Z",
+  "base": "http://localhost:3002",
+  "fakeUpstream": "http://127.0.0.1:4013",
+  "checks": [
+    {
+      "name": "dev server 启动于 3002",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "创建重启恢复工作区",
+      "ok": true,
+      "detail": "status=201 org=ca1f1278-458e-4acf-9581-25354740ffc6"
+    },
+    {
+      "name": "绑定 fake 上游",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "创建生成任务",
+      "ok": true,
+      "detail": "status=201 job=92ee5d42-9127-4ff8-9c99-5fd736e75f58"
+    },
+    {
+      "name": "重启前任务已持有上游 run",
+      "ok": true,
+      "detail": "status=running state=pending runId=run_cd043fc3"
+    },
+    {
+      "name": "重启前上游只创建了 1 次生成",
+      "ok": true,
+      "detail": "generationCount=1"
+    },
+    {
+      "name": "重启前任务尚未完成",
+      "ok": true,
+      "detail": "status=running"
+    },
+    {
+      "name": "应用进程已停止",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "应用进程重启后健康检查通过",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重启后重新登录并切回工作区",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "重启后恢复轮询并成功",
+      "ok": true,
+      "detail": "status=succeeded state=succeeded content=7b213e89-e3c7-43be-aacb-42cba25c0b2b"
+    },
+    {
+      "name": "重启前后复用同一 runId",
+      "ok": true,
+      "detail": "before=run_cd043fc3 after=run_cd043fc3"
+    },
+    {
+      "name": "重启后未重复创建上游生成",
+      "ok": true,
+      "detail": "generationCount=1"
+    },
+    {
+      "name": "重启后未触发上游 retry",
+      "ok": true,
+      "detail": "retryCount=0"
+    },
+    {
+      "name": "上游仅存在一个 run",
+      "ok": true,
+      "detail": "runs=1"
+    },
+    {
+      "name": "轮询在重启后继续推进",
+      "ok": true,
+      "detail": "before=1 after=8"
+    }
+  ],
+  "results": {
+    "beforeRestart": {
+      "generation": {
+        "id": "92ee5d42-9127-4ff8-9c99-5fd736e75f58",
+        "status": "running",
+        "title": "重启恢复测试",
+        "requirement": "生成 3 个场景的七年级勾股定理互动课（slow）",
+        "materialIds": [],
+        "attempts": 0,
+        "maxAttempts": 3,
+        "error": null,
+        "runId": "run_cd043fc3",
+        "state": "pending",
+        "warning": null,
+        "retryable": false,
+        "classroomId": null,
+        "url": null,
+        "contentId": null,
+        "createdAt": "2026-11-19 01:04:03.102884+08"
+      },
+      "stats": {
+        "generationCount": 1,
+        "retryCount": 0,
+        "runs": [
+          {
+            "runId": "run_cd043fc3",
+            "mode": "slow",
+            "status": "queued",
+            "polls": 1,
+            "attempts": 0
+          }
+        ]
+      }
+    },
+    "afterRestart": {
+      "generation": {
+        "id": "92ee5d42-9127-4ff8-9c99-5fd736e75f58",
+        "status": "succeeded",
+        "title": "重启恢复测试",
+        "requirement": "生成 3 个场景的七年级勾股定理互动课（slow）",
+        "materialIds": [],
+        "attempts": 0,
+        "maxAttempts": 3,
+        "error": null,
+        "runId": "run_cd043fc3",
+        "state": "succeeded",
+        "warning": null,
+        "retryable": false,
+        "classroomId": "cls_cd043fc3",
+        "url": "http://127.0.0.1:4013/classrooms/cls_cd043fc3",
+        "contentId": "7b213e89-e3c7-43be-aacb-42cba25c0b2b",
+        "createdAt": "2026-11-19 01:04:03.102884+08"
+      },
+      "stats": {
+        "generationCount": 1,
+        "retryCount": 0,
+        "runs": [
+          {
+            "runId": "run_cd043fc3",
+            "mode": "slow",
+            "status": "succeeded",
+            "polls": 8,
+            "attempts": 0
+          }
+        ]
+      }
+    }
+  },
+  "passed": 16,
+  "total": 16
+}

@@ -113,7 +113,7 @@ curl http://127.0.0.1:3010/api/health
 
 - [x] owner 绑定管理（API 或运维脚本）+ secret 引用校验
 - [x] OpenMAIC HTTP 客户端：上传、生成、轮询、详情、retry
-- [x] 轮询任务与幂等键；重启恢复；禁止重复提交生成
+- [x] 轮询任务与幂等键；重启恢复；禁止重复提交生成（`node scripts/openmaic-restart-e2e.mjs` 16/16；报告 `docs/reports/m3-3-restart-recovery.json`）
 - [x] 结果落库：只保存上游真实字段；素材/课堂文档已支持 S3/MinIO 转存（失败只记审计、不阻塞；成功路径待真实 S3 环境联调）
 - [x] 状态映射与 warning 处理；失败重试上限
 - [x] 内容审核 → 发布链路复用 `content_items/content_versions`
@@ -127,7 +127,7 @@ curl http://127.0.0.1:3010/api/health
 - 素材上传 → 生成 → 轮询 → 成功/警告 → 内容落库
 - `failed + retryable` 只重试原 run，不重新生成整门课
 - A/B 校 owner、run、素材、classroom 全部隔离
-- 进程重启后恢复轮询且不重复生成
+- [x] 进程重启后恢复轮询且不重复生成（16/16：重启前后同一 runId、上游 generationCount=1、retryCount=0、内容仅生成一份）
 - warning 不被当成成功；错误可追踪到 runId/owner/版本
 
 ---
@@ -258,6 +258,7 @@ curl http://127.0.0.1:3010/api/health
 - [x] OpenMAIC owner 绑定、素材上传、生成、轮询、retry、内容落库与审核
 - [x] 契约桩 `scripts/fake-openmaic.mjs` 与 15 项 E2E（warning、retryable、A/B 校隔离）
 - [x] 失败注入 17 项 E2E：500/429/malformed/连接重置/缺字段/超时 → 502，轮询单次失败恢复，retry 复用原 run，warning 不当作成功（`docs/reports/openmaic-failure-injection.json`）
+- [x] 重启恢复 16 项 E2E：生成中杀进程→重启→继续轮询成功，复用原 runId，上游只生成一次、无 retry（`docs/reports/m3-3-restart-recovery.json`）
 - [x] 迁移 0007 `interactive_events` 与 RLS
 - [x] livebook `InteractiveFrame`：sandbox、白名单、postMessage/session/seq 校验
 - [x] 必要交互完成门槛：服务端记录交互后才允许完成
@@ -284,6 +285,7 @@ curl http://127.0.0.1:3010/api/health
 ```bash
 pnpm e2e:openmaic
 node scripts/openmaic-failure-e2e.mjs
+node scripts/openmaic-restart-e2e.mjs
 pnpm e2e:livebook
 pnpm gate0:smoke   # 61 表 / 61 RLS / 105 策略
 ```

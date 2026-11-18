@@ -108,7 +108,7 @@
 | M3-4 审计/支持/PIA | `/api/admin/audit` 与 `/admin/audit`；家长授权审计触发器；激活码重发；`pnpm support:drill` 13 项；`docs/RUNBOOK-SUPPORT.md`、`docs/PIA-DATA-FLOW.md` |
 | M3-5 学校生命周期 | 升班/转班/教师交接 dry-run API；`pnpm lifecycle:drill` 19 项；`docs/reports/m3-5-lifecycle-drill.json` |
 | M4 权益/状态/申诉 | `app_consume_entitlement` 原子配额、`/admin` 权益后台、`/status`、内容申诉 API 与页面；`pnpm m4:drill` 12 项；支付/催缴按个人自用跳过 |
-| M3-3 OpenMAIC 适配器 | owner 绑定、素材上传、生成、轮询、retry、内容落库与审核；`pnpm e2e:openmaic` 15 项；失败注入 17 项（500/429/malformed/连接重置/缺字段/超时、轮询恢复、retry、warning）；真实 OpenMAIC 1.5.0-rc.2 + DeepSeek 完成 9/9 生成（scene 8 超时暂停后 retry 续跑），内容进入 `review`；真实 warning 6/6（图像媒体失败 → `succeeded_with_warning`，内容 `review`）；A/B 上游 owner 隔离 22/22（双实例）；报告 `docs/reports/m3-3-real-openmaic.json`、`m3-3-warning.json`、`m3-3-owner-isolation.json`、`openmaic-failure-injection.json` |
+| M3-3 OpenMAIC 适配器 | owner 绑定、素材上传、生成、轮询、retry、内容落库与审核；`pnpm e2e:openmaic` 15 项；失败注入 17 项（500/429/malformed/连接重置/缺字段/超时、轮询恢复、retry、warning）；重启恢复 16 项（杀进程后复用原 run 继续轮询，上游只生成一次）；真实 OpenMAIC 1.5.0-rc.2 + DeepSeek 完成 9/9 生成（scene 8 超时暂停后 retry 续跑），内容进入 `review`；真实 warning 6/6（图像媒体失败 → `succeeded_with_warning`，内容 `review`）；A/B 上游 owner 隔离 22/22（双实例）；报告 `docs/reports/m3-3-real-openmaic.json`、`m3-3-warning.json`、`m3-3-owner-isolation.json`、`openmaic-failure-injection.json`、`m3-3-restart-recovery.json` |
 | M5-2 livebook iframe | `interactive_events` 迁移 0007、必要交互完成校验、`postMessage` 校验与 sandbox/CSP、断网/加载失败降级与恢复；`pnpm e2e:livebook` 10 项；报告 `docs/reports/m5-livebook-security.json` |
 | M5 内容资产盘点 | `pnpm m5:inventory`：12 册 / 162 个互动活页，其中物理 93、化学 37；报告 `docs/reports/m5-livebook-inventory.json` |
 | 端到端冒烟 | 注册 → 校准 → 错题 → 诊断（证据不足）→ 补测 → ready → 路径 5 节点 → 周报 |
@@ -840,6 +840,7 @@ reportCorrectRate: 0
 | `pnpm m4:drill` | 12 项通过（权益发放/配额 0 拒绝诊断/申诉受理/状态页/审计） |
 | `pnpm e2e:openmaic` | 15 项通过（绑定校验、素材、生成、轮询、warning、retry、终态、A/B 校隔离） |
 | `node scripts/openmaic-failure-e2e.mjs` | 17 项通过（500/429/malformed/连接重置/缺字段/超时 → 502、轮询单次失败恢复、retry 复用原 run、warning 不当作成功） |
+| `node scripts/openmaic-restart-e2e.mjs` | 16 项通过（生成中杀进程→重启→恢复轮询；同一 runId；上游 generationCount=1、retryCount=0） |
 | `pnpm openmaic:real` | 真实 OpenMAIC 1.5.0-rc.2 + DeepSeek：素材上传、绑定、生成 9/9；scene 8 超时暂停后 retry 成功，内容进入 `review` |
 | `pnpm e2e:livebook` | 10 项通过（sandbox、必要交互、伪造事件、重复 seq、白名单、断网降级与恢复） |
 | `pnpm m5:inventory` | 12 册 / 162 个互动活页；物理 93、化学 37；报告 `docs/reports/m5-livebook-inventory.json` |
@@ -859,7 +860,7 @@ reportCorrectRate: 0
 - `docs/RUNBOOK-SUPPORT.md`、`docs/PIA-DATA-FLOW.md`
 - `docs/reports/m3-4-support-drill.json`、`m3-5-lifecycle-drill.json`、`m4-drill.json`
 - `docs/reports/m5-livebook-inventory.json`、`m5-livebook-security.json`
-- `docs/reports/m3-3-real-openmaic.json`、`m3-3-warning.json`、`m3-3-owner-isolation.json`、`m3-3-baseline-restored.json`、`openmaic-failure-injection.json`
+- `docs/reports/m3-3-real-openmaic.json`、`m3-3-warning.json`、`m3-3-owner-isolation.json`、`m3-3-baseline-restored.json`、`openmaic-failure-injection.json`、`m3-3-restart-recovery.json`
 - `docs/reports/m1-7-ai-gateway.json`、`m1-7-ai-gateway-success.json`、`m1-7-s3-archive.json`、`m1-7-s3-classroom.json`
 - `docs/TEST-PLAN-M3-3-REMAINING.md`
 

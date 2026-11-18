@@ -6,6 +6,8 @@ const CONTRACT_VERSION = "2026-11-01";
 
 const materials = new Map();
 const runs = new Map();
+let generationCount = 0;
+let retryCount = 0;
 
 function json(response, status, body) {
   const text = JSON.stringify(body);
@@ -61,6 +63,20 @@ const server = createServer(async (request, response) => {
     return json(response, 200, { ok: true, version: CONTRACT_VERSION });
   }
 
+  if (url.pathname === "/stats") {
+    return json(response, 200, {
+      generationCount,
+      retryCount,
+      runs: [...runs.values()].map((run) => ({
+        runId: run.runId,
+        mode: run.mode,
+        status: run.status,
+        polls: run.polls,
+        attempts: run.attempts,
+      })),
+    });
+  }
+
   const owner = ownerOf(request);
   if (!owner) {
     return json(response, 401, { error: "missing_owner" });
@@ -86,6 +102,7 @@ const server = createServer(async (request, response) => {
       "warning",
       "retry",
       "hardfail",
+      "slow",
       "inject-500",
       "inject-429",
       "inject-malformed",
@@ -120,6 +137,7 @@ const server = createServer(async (request, response) => {
       return json(response, 200, {});
     }
 
+    generationCount += 1;
     runs.set(runId, {
       runId,
       owner,
@@ -159,11 +177,12 @@ const server = createServer(async (request, response) => {
       response.end("{not-json");
       return;
     }
+    const successAfter = run.mode === "slow" ? 8 : 2;
     if (run.status === "queued" && run.polls >= 2) {
       run.status = "running";
     }
 
-    if (run.status === "running" && run.polls >= 2) {
+    if (run.status === "running" && run.polls >= successAfter) {
       if (run.mode === "retry" && run.attempts === 0) {
         run.status = "failed";
         run.failedRetryable = true;
@@ -195,6 +214,7 @@ const server = createServer(async (request, response) => {
     run.polls = 0;
     run.attempts += 1;
     run.failedRetryable = false;
+    retryCount += 1;
     return json(response, 200, { status: "queued", runId: run.runId });
   }
 
