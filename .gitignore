@@ -5,6 +5,7 @@ out/
 dist/
 coverage/
 .turbo/
+.impeccable/
 *.tsbuildinfo
 .env
 .env.*
@@ -15,3 +16,4 @@ Thumbs.db
 /screenshots/
 packages/db/src/*.sql
 packages/db/src/meta/
+backups/

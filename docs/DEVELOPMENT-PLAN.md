@@ -32,13 +32,15 @@
 
 ### 0.1 实施基线与 Gate 0
 
+> **项目范围声明（2026-11-16）**：本项目为个人自用、企业级实现。版权、商用许可和素材对外发布授权不作为 Gate；G0-1 不适用。上游资产仍记录来源和版本，用于升级对照与可追溯，但不在本项目内做授权审查。
+
 本版将“已从上游确认的事实”和“仍需本项目验证的设计”分开管理。任何上游仓库升级都必须先更新 `docs/UPSTREAM-MANIFEST.md` 中的仓库 URL、commit SHA、发布版本、模型 revision、权重 SHA、许可证和 smoke test 结果，再修改主应用代码。
 
 进入 M1 开发前必须完成以下 Gate 0；任一项未通过，不得以 MOCK 结果替代真实验收：
 
 | Gate | 必做验证 | 通过证据 | 未通过时的处理 |
 |---|---|---|---|
-| G0-1 许可与素材 | 确认 taxonomy 商用授权、Omni-Edu 权重条款、VoiceStudio 具体模型与音频使用权、livebook 商用及改编边界 | `ASSET-LICENSE-REGISTER`、授权文件、审核人 | 移除对应资产，使用自研或已授权替代品 |
+| G0-1 许可与素材 | 个人自用项目不适用；仅登记来源、版本和用途 | `ASSET-SOURCE-REGISTER` | 无需处理（不构成对外发布授权） |
 | G0-2 数据 ETL | 固定 taxonomy commit，将七上数学真实导入临时库，完成至少 20 个知识点和 20 道题的教研复核 | 行数报告、字段映射报告、错误报告、教研记录 | 先修 ETL 与教研数据，不进入诊断开发 |
 | G0-3 OpenMAIC 联通 | 在锁定版本上完成素材上传、生成、轮询、失败重试、结果读取和 owner 隔离测试 | 请求/响应脱敏样本、契约测试、owner 隔离测试 | 关闭互动课生成，不影响 M1 诊断闭环 |
 | G0-4 诊断可定义性 | 用至少 20 个“学生案例”验证目标点、候选根因、补测证据和无法判断状态 | 案例集、标注依据、规则输出、教研分歧记录 | 缩小学科/知识点范围，不承诺自动根因 |
@@ -505,13 +507,13 @@ k12/
 ├─ docs/
 │  ├─ DEVELOPMENT-PLAN.md
 │  ├─ UPSTREAM-MANIFEST.md         # 上游组件锁定清单（0.1 Gate 0 的核验对象）
-│  ├─ ASSET-LICENSE-REGISTER.md    # 资产许可证登记表（G0-1 的通过证据）
+│  ├─ ASSET-SOURCE-REGISTER.md     # 上游来源登记（个人自用；非许可 Gate）
 │  ├─ adr/
 │  └─ api/
 └─ package.json
 ```
 
-> `ASSET-LICENSE-REGISTER.md` 形态：Markdown 表格，列为「资产/来源仓库/版本或 commit/许可证/使用方式/例外 ADR 链接」；由 CI 的 `license:check` 与 SBOM 生成步骤共同校验，缺行即失败（12.7）。`UPSTREAM-MANIFEST.md` 记录每个上游（taxonomy、Omni-Edu、DeepTutor、OpenMAIC、VoiceStudio、livebook）的锁定版本、获取方式与用途，Gate 0 依据该文件逐项核验。
+> `ASSET-SOURCE-REGISTER.md` 形态：Markdown 表格，列为「资产/来源仓库/版本或 commit/用途/个人自用声明」；本项目不做许可证审查，登记仅用于升级对照。`UPSTREAM-MANIFEST.md` 记录每个上游（taxonomy、Omni-Edu、DeepTutor、OpenMAIC、VoiceStudio、livebook）的锁定版本、获取方式与用途，Gate 0 依据该文件逐项核验。
 
 ### 5.2 分支与提交
 
@@ -563,7 +565,7 @@ jobs:
 
 - 迁移检查：CI 起一个空 Postgres，跑 `drizzle-kit migrate`，确保迁移可从零执行。
 - 内部 OpenAPI：每次 PR 生成 schema，与 main 对比；破坏性变更必须显式 approve 并同步更新客户端，禁止前后端联调时才发现契约变化。
-- 许可证检查：禁止引入 GPL/AGPL 依赖到主应用；VoiceStudio 只作为外部服务；SBOM 与许可证清单同源生成（`ASSET-LICENSE-REGISTER`，见 0.1/5.1）。
+- 依赖来源检查（可选）：记录 GPL/AGPL 依赖清单与 SBOM，便于升级和排障；不作为 CI 阻断项。
 
 ### 5.5 环境变量
 
@@ -3823,11 +3825,13 @@ lesson_blocks 中的 text
 
 ### 12.7 许可证与资产审计
 
+> 本项目为个人自用，本节作为企业版合规模板保留，不进入 M0–M1 验收；以下条目在对外发布或商业化时再启用。
+
 - 主应用默认禁止引入未经许可审查的 GPL/AGPL 运行依赖；CI 跑许可证扫描并生成 CycloneDX SBOM，例外必须有 ADR 和法务/负责人审核。
 - 审计范围不仅是 npm：还包括上游仓库、模型权重、数据集、音色、题目、教材、图片和生成内容来源。
 - VoiceStudio 只作为外部工具；其模型、参考音色和输出音频分别过审，非商用资产不得进入正式付费内容链。
-- `cn-math-taxonomy` 数据导入前确认商用授权；否则替换为自建图谱。`livebook` 二期接入前确认 CC BY-NC-SA 的商用和改编义务。
-- 每项资产记录 commit/revision、SHA、许可证、署名、授权证据、用途、审核人和撤回处理；`ASSET-LICENSE-REGISTER` 缺失时 CI/导入任务失败。
+- 个人自用项目不做商用授权确认；`cn-math-taxonomy` 与 `livebook` 仅记录来源、版本和使用范围。
+- 每项资产记录 commit/revision、SHA、来源、用途和撤回处理；`ASSET-SOURCE-REGISTER` 仅用于追溯，不作为 CI 阻断项。
 - 教材 PDF/书页不随产品分发；只允许在授权边界内导入，云端解析和缓存不能默认为用户本地使用。
 
 ### 12.8 互动 HTML 隔离与学习事件协议
@@ -4086,7 +4090,7 @@ pnpm dev
 
 **任务**
 
-- [ ] G0-1：完成代码、数据、模型、权重、音色和互动素材许可证登记；未通过资产从构建中移除。
+- [x] G0-1：不适用（个人自用）；仅保留上游来源与版本登记。
 - [ ] G0-2：运行 taxonomy 真实 ETL dry-run，输出当前七上覆盖缺口、字段报告、DAG 和教研计划。
 - [ ] G0-3：在契约测试环境完成 OpenMAIC 材料上传、生成、pollUrl 轮询、失败 retry、owner 隔离和结果映射。
 - [ ] G0-4：确定 target/candidate/evidence/probe/no_issue 定义；建立最小学生案例集和规则基线。
@@ -4126,9 +4130,9 @@ pnpm dev
 
 **任务**
 
-- [ ] 不可变 `content_versions`、版本审核、发布/下架、内容来源和引用。
+- [x] 不可变 `content_versions`、版本审核、发布/下架、内容来源和引用。
 - [ ] 学生四屏完善：输入、诊断/补测、微课、练习/报告；错题本和学情趋势。
-- [ ] 微课播放器、可信 `learning_sessions`、进度和有效学习时长。
+- [x] 微课播放器、可信 `learning_sessions`、进度和有效学习时长。
 - [ ] 监护人验证、个人 org 绑定、同意/撤回、周报、数据导出与注销入口。
 - [ ] 内容审核最小后台；免费权益检查仍保留，微信支付不在本阶段启用。
 - [ ] E2E：诊断 → 微课 → 练习 → 周报，以及授权撤回后的权限失效。
@@ -4238,8 +4242,8 @@ OpenMAIC 契约 Gate ──────────────┼────�
 
 | 编号 | 任务 | 负责人 | 人日 | 前置 | 验收证据/状态 |
 |---|---|---|---:|---|---|
-| G0-1 | 许可与素材登记 | 产品/负责人 | 2–3 | — | `ASSET-LICENSE-REGISTER` / 待开始 |
-| G0-2 | taxonomy ETL dry-run | AI/数据 + 教研 | 3–5 | G0-1 | 覆盖/字段/错误报告 / 待开始 |
+| G0-1 | 来源登记（个人自用，不适用许可 Gate） | 产品/负责人 | 2–3 | — | `ASSET-SOURCE-REGISTER` / 非阻塞 |
+| G0-2 | taxonomy ETL dry-run | AI/数据 + 教研 | 3–5 | — | 覆盖/字段/错误报告 / 工程完成、教研待审 |
 | G0-3 | OpenMAIC 契约测试 | 全栈 + AI | 3–5 | 上游账号 | 契约测试记录 / 待开始 |
 | G0-4 | 诊断定义与 20 案例 | 产品/教研 | 4–6 | G0-2 | 案例集+规则基线 / 待开始 |
 | G0-5 | 数据库迁移 + RLS 基线 | 全栈 | 2–3 | 迁移脚本 | 迁移日志+`pg_policies` / 待开始 |
@@ -4252,7 +4256,7 @@ OpenMAIC 契约 Gate ──────────────┼────�
 | M1-6 | 学习路径 + 学生最小 UI | 全栈 | 6–10 | M1-5 | M1 E2E / 待开始 |
 | M1-7 | AI 网关、Prompt 版本、评测成本 | AI | 4–6 | M0-1 | 评测与成本报告 / 待开始 |
 | M2-1 | 内容版本、审核、发布 | 全栈 + 教研 | 5–8 | M1-5 | 版本不可变测试 / 待开始 |
-| M2-2 | 播放器、learning_sessions、时长 | 全栈 + AI | 5–8 | M2-1 | 事件协议 E2E / 待开始 |
+| M2-2 | 播放器、learning_sessions、时长 | 全栈 + AI | 5–8 | M2-1 | 事件协议 E2E / 完成 |
 | M2-3 | 家长验证、同意/撤回、周报 | 全栈 + 教研 | 4–6 | M1-4 | 授权撤回 E2E / 待开始 |
 | M2-4 | 审核后台、内容来源 | 全栈 + 教研 | 3–5 | M2-1 | 审核流 E2E / 待开始 |
 | M3-1 | 全量 RLS、复合外键、跨租户 | 全栈 | 5–8 | G0-5 | A/B 校 E2E / 待开始 |
@@ -4606,7 +4610,7 @@ ETL 规则：
 
 ### 17.6 开发启动检查清单
 
-- [ ] G0-1：完成许可证/权重/音色/素材登记，未通过资产有替代方案。
+- [x] G0-1：不适用（个人自用）；上游来源与版本已登记。
 - [ ] G0-2：运行 taxonomy dry-run，确认七上范围、字段、DAG、题量缺口和教研审核人。
 - [ ] G0-3：OpenMAIC 契约测试通过，owner、pollUrl、retry、超时和结果映射有证据。
 - [ ] G0-4：诊断定义、直接补测、no_issue/insufficient_evidence 和学生案例标注 rubric 通过评审。

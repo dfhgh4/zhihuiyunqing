@@ -7,6 +7,10 @@
     "build": "pnpm -r build",
     "lint": "pnpm -r lint",
     "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "ci": "bash infra/scripts/ci.sh",
+    "ci:wsl": "wsl -d Ubuntu -u root -- bash infra/scripts/ci.sh",
+    "db:test:reset": "wsl -d Ubuntu -u root -- bash infra/scripts/db-test-reset.sh",
     "gate0:smoke": "wsl -d Ubuntu -u root -- bash infra/scripts/gate0-assert-wsl.sh",
     "gate0:smoke:wsl": "wsl -d Ubuntu -u root -- bash infra/scripts/gate0-assert-wsl.sh",
     "gate0:smoke:docker": "powershell -ExecutionPolicy Bypass -File infra/scripts/gate0-smoke.ps1",
@@ -19,9 +23,25 @@
     "db:studio": "pnpm --filter @k12/db db:studio",
     "db:check": "pnpm --filter @k12/db db:check",
     "db:etl:taxonomy": "pnpm --filter @k12/db etl:taxonomy",
-    "db:etl:taxonomy:dry": "pnpm --filter @k12/db exec tsx src/etl/taxonomy.ts --dry-run"
+    "db:etl:taxonomy:dry": "pnpm --filter @k12/db exec tsx src/etl/taxonomy.ts --dry-run",
+    "e2e:annotation": "node scripts/annotation-e2e.mjs",
+    "e2e:content": "node scripts/content-e2e.mjs",
+    "e2e:lesson": "node scripts/lesson-e2e.mjs",
+    "e2e:guardian": "node scripts/guardian-e2e.mjs",
+    "review:g0-2": "node scripts/g0-2-review-status.mjs",
+    "db:backup": "wsl -d Ubuntu -u root -- bash infra/scripts/db-backup.sh",
+    "db:restore": "wsl -d Ubuntu -u root -- bash infra/scripts/db-restore.sh",
+    "db:roundtrip": "wsl -d Ubuntu -u root -- bash infra/scripts/db-roundtrip-check.sh",
+    "private:install": "wsl -d Ubuntu -u root -- bash infra/scripts/private-install.sh",
+    "private:offline": "node infra/scripts/offline-verify.mjs",
+    "private:package": "wsl -d Ubuntu -- bash infra/scripts/private-package.sh",
+    "release:pre-upgrade": "wsl -d Ubuntu -u root -- bash infra/scripts/upgrade-rollback.sh pre-upgrade"
   },
   "devDependencies": {
-    "typescript": "^5.7.0"
+    "@axe-core/playwright": "^4.14.0",
+    "@types/node": "^22.20.5",
+    "playwright": "^1.65.1",
+    "typescript": "^5.7.0",
+    "vitest": "^5.1.0"
   }
 }

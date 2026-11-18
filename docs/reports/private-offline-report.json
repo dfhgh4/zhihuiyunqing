@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2026-11-17T19:45:50.349Z",
+  "baseUrl": "http://localhost:3000",
+  "gitCommit": "8939f19",
+  "gitDirtyFiles": 100,
+  "passed": true,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "env-file",
+      "ok": true,
+      "detail": ".env"
+    },
+    {
+      "name": "no-external-service",
+      "ok": true,
+      "detail": "全部为本地地址"
+    },
+    {
+      "name": "no-cdn-assets",
+      "ok": true,
+      "detail": "未引用 CDN"
+    },
+    {
+      "name": "db-connect",
+      "ok": true,
+      "detail": "127.0.0.1:55432/k12 → 1"
+    },
+    {
+      "name": "schema-tables",
+      "ok": true,
+      "detail": "60 张表（期望 60）"
+    },
+    {
+      "name": "rls-enabled",
+      "ok": true,
+      "detail": "60 张表启用 RLS（期望 60）"
+    },
+    {
+      "name": "rls-default-deny",
+      "ok": true,
+      "detail": "无上下文 attempts=0"
+    },
+    {
+      "name": "build-artifact",
+      "ok": true,
+      "detail": "apps/web/.next/BUILD_ID"
+    },
+    {
+      "name": "app-health",
+      "ok": true,
+      "detail": "{\"status\":\"ok\",\"service\":\"k12-web\",\"time\":\"2026-11-17T19:45:50.051Z\"}"
+    },
+    {
+      "name": "otp-no-smtp",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "local-login",
+      "ok": true,
+      "detail": "status=200"
+    }
+  ]
+}

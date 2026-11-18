@@ -1,0 +1,505 @@
+{
+  "reportVersion": 1,
+  "generatedAt": "2026-11-17T18:31:08.165Z",
+  "dataset": {
+    "id": "8615b748-fa69-488a-973a-38a51128dac8",
+    "name": "m1-student-cases",
+    "version": "1.0",
+    "rulesVersion": "diagnosis-rules-v1",
+    "graphVersion": "taxonomy@402572c"
+  },
+  "metrics": {
+    "total": 20,
+    "statusAccuracy": 1,
+    "conditionalTop1": 1,
+    "conditionalTop3": 1,
+    "abstentionRate": 1,
+    "noIssueAccuracy": 1,
+    "reviewRecall": 1,
+    "avgEvidenceCount": 2.1
+  },
+  "thresholds": {
+    "conditionalTop1": 0.7,
+    "conditionalTop3": 0.85,
+    "abstentionRate": 1,
+    "noIssueAccuracy": 1
+  },
+  "passed": true,
+  "blockers": [],
+  "statusConfusion": {
+    "ready": {
+      "ready": 6
+    },
+    "insufficient_evidence": {
+      "insufficient_evidence": 5
+    },
+    "review": {
+      "review": 5
+    },
+    "no_issue": {
+      "no_issue": 4
+    }
+  },
+  "items": [
+    {
+      "evalItemId": "23cb9eea-9c45-4168-846e-ba8bf2eca219",
+      "caseId": "m1-case-01",
+      "index": 0,
+      "scenario": "ready",
+      "crossGrade": true,
+      "targetKpId": "cnm_001",
+      "targetKpName": "正数与负数的概念",
+      "expectedStatus": "ready",
+      "expectedRootKpId": "cnm_p201",
+      "predictedStatus": "ready",
+      "predictedRootKpId": "cnm_p201",
+      "topCandidates": [
+        "cnm_p201",
+        "cnm_p053",
+        "cnm_p119"
+      ],
+      "evidenceCount": 3,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "目标题错，先修点 cnm_p201 为 hard 路径且掌握度 0.2，有 2 条独立错题证据，应给出 ready。"
+    },
+    {
+      "evalItemId": "920d440b-b49f-4be9-9ced-3babb0b067ac",
+      "caseId": "m1-case-02",
+      "index": 1,
+      "scenario": "ready",
+      "crossGrade": true,
+      "targetKpId": "cnm_002",
+      "targetKpName": "用正负数表示相反意义的量",
+      "expectedStatus": "ready",
+      "expectedRootKpId": "cnm_001",
+      "predictedStatus": "ready",
+      "predictedRootKpId": "cnm_001",
+      "topCandidates": [
+        "cnm_001",
+        "cnm_p201",
+        "cnm_p053"
+      ],
+      "evidenceCount": 3,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "目标题错，先修点 cnm_001 为 hard 路径且掌握度 0.2，有 2 条独立错题证据，应给出 ready。"
+    },
+    {
+      "evalItemId": "32ac8dee-0ebc-4c8c-8688-ca1281cfddfd",
+      "caseId": "m1-case-03",
+      "index": 2,
+      "scenario": "insufficient_evidence",
+      "crossGrade": true,
+      "targetKpId": "cnm_003",
+      "targetKpName": "有理数的分类",
+      "expectedStatus": "insufficient_evidence",
+      "expectedRootKpId": null,
+      "predictedStatus": "insufficient_evidence",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "cnm_p165",
+        "cnm_001",
+        "cnm_p079"
+      ],
+      "evidenceCount": 1,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "只有当前题 1 条证据，先修点掌握度未知，应弃诊并建议补测。"
+    },
+    {
+      "evalItemId": "3a8414e2-de7f-4e09-9a04-2f5cf18a3422",
+      "caseId": "m1-case-04",
+      "index": 3,
+      "scenario": "review",
+      "crossGrade": true,
+      "targetKpId": "cnm_004",
+      "targetKpName": "数轴",
+      "expectedStatus": "review",
+      "expectedRootKpId": null,
+      "predictedStatus": "review",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "cnm_001",
+        "cnm_p201",
+        "cnm_p053"
+      ],
+      "evidenceCount": 3,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "Top1 先修点 cnm_001 有 2 条稳定正确证据，与低掌握度矛盾，应转人工复核。"
+    },
+    {
+      "evalItemId": "0fba23fc-9a63-490f-97dc-f15e112a2a8d",
+      "caseId": "m1-case-05",
+      "index": 4,
+      "scenario": "no_issue",
+      "crossGrade": true,
+      "targetKpId": "cnm_005",
+      "targetKpName": "在数轴上表示有理数",
+      "expectedStatus": "no_issue",
+      "expectedRootKpId": null,
+      "predictedStatus": "no_issue",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "cnm_004",
+        "cnm_003",
+        "cnm_001"
+      ],
+      "evidenceCount": 1,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "目标题答对，应返回 no_issue，不生成根因。"
+    },
+    {
+      "evalItemId": "61f73124-3484-40a7-857b-8ca9fdf5d451",
+      "caseId": "m1-case-06",
+      "index": 5,
+      "scenario": "ready",
+      "crossGrade": true,
+      "targetKpId": "cnm_006",
+      "targetKpName": "相反数",
+      "expectedStatus": "ready",
+      "expectedRootKpId": "cnm_005",
+      "predictedStatus": "ready",
+      "predictedRootKpId": "cnm_005",
+      "topCandidates": [
+        "cnm_005",
+        "cnm_004",
+        "cnm_003"
+      ],
+      "evidenceCount": 3,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "目标题错，先修点 cnm_005 为 hard 路径且掌握度 0.2，有 2 条独立错题证据，应给出 ready。"
+    },
+    {
+      "evalItemId": "b7bd83ae-c323-4b02-b5e5-1c9a76c113f1",
+      "caseId": "m1-case-07",
+      "index": 6,
+      "scenario": "insufficient_evidence",
+      "crossGrade": true,
+      "targetKpId": "cnm_007",
+      "targetKpName": "绝对值的概念与几何意义",
+      "expectedStatus": "insufficient_evidence",
+      "expectedRootKpId": null,
+      "predictedStatus": "insufficient_evidence",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "cnm_005",
+        "cnm_006",
+        "cnm_004"
+      ],
+      "evidenceCount": 1,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "只有当前题 1 条证据，先修点掌握度未知，应弃诊并建议补测。"
+    },
+    {
+      "evalItemId": "46e53cf6-5dde-45ae-a18c-963577240412",
+      "caseId": "m1-case-08",
+      "index": 7,
+      "scenario": "review",
+      "crossGrade": true,
+      "targetKpId": "cnm_008",
+      "targetKpName": "绝对值的化简与计算",
+      "expectedStatus": "review",
+      "expectedRootKpId": null,
+      "predictedStatus": "review",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "cnm_006",
+        "cnm_007",
+        "cnm_005"
+      ],
+      "evidenceCount": 3,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "Top1 先修点 cnm_006 有 2 条稳定正确证据，与低掌握度矛盾，应转人工复核。"
+    },
+    {
+      "evalItemId": "6436e7f9-cdd0-4c9b-b0db-a4f5839d0166",
+      "caseId": "m1-case-09",
+      "index": 8,
+      "scenario": "ready",
+      "crossGrade": true,
+      "targetKpId": "cnm_009",
+      "targetKpName": "有理数的大小比较",
+      "expectedStatus": "ready",
+      "expectedRootKpId": "cnm_008",
+      "predictedStatus": "ready",
+      "predictedRootKpId": "cnm_008",
+      "topCandidates": [
+        "cnm_008",
+        "cnm_007",
+        "cnm_006"
+      ],
+      "evidenceCount": 3,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "目标题错，先修点 cnm_008 为 hard 路径且掌握度 0.2，有 2 条独立错题证据，应给出 ready。"
+    },
+    {
+      "evalItemId": "3fd9ded5-3fb8-402f-896a-1a2255a37fa4",
+      "caseId": "m1-case-10",
+      "index": 9,
+      "scenario": "no_issue",
+      "crossGrade": true,
+      "targetKpId": "cnm_010",
+      "targetKpName": "有理数的加法法则",
+      "expectedStatus": "no_issue",
+      "expectedRootKpId": null,
+      "predictedStatus": "no_issue",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "cnm_008",
+        "cnm_002",
+        "cnm_007"
+      ],
+      "evidenceCount": 1,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "目标题答对，应返回 no_issue，不生成根因。"
+    },
+    {
+      "evalItemId": "8709d557-5dce-4495-b703-14709ad9e1ee",
+      "caseId": "m1-case-11",
+      "index": 10,
+      "scenario": "insufficient_evidence",
+      "crossGrade": true,
+      "targetKpId": "cnm_011",
+      "targetKpName": "加法运算律与简便运算",
+      "expectedStatus": "insufficient_evidence",
+      "expectedRootKpId": null,
+      "predictedStatus": "insufficient_evidence",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "cnm_010",
+        "cnm_008",
+        "cnm_002"
+      ],
+      "evidenceCount": 1,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "只有当前题 1 条证据，先修点掌握度未知，应弃诊并建议补测。"
+    },
+    {
+      "evalItemId": "d62a5898-20ac-4fb9-a31d-8b00d9569a4c",
+      "caseId": "m1-case-12",
+      "index": 11,
+      "scenario": "review",
+      "crossGrade": true,
+      "targetKpId": "cnm_012",
+      "targetKpName": "有理数的减法法则",
+      "expectedStatus": "review",
+      "expectedRootKpId": null,
+      "predictedStatus": "review",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "cnm_010",
+        "cnm_008",
+        "cnm_007"
+      ],
+      "evidenceCount": 3,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "Top1 先修点 cnm_010 有 2 条稳定正确证据，与低掌握度矛盾，应转人工复核。"
+    },
+    {
+      "evalItemId": "2b35b29d-f8a0-4f54-b371-c2f4e254837c",
+      "caseId": "m1-case-13",
+      "index": 12,
+      "scenario": "ready",
+      "crossGrade": true,
+      "targetKpId": "cnm_013",
+      "targetKpName": "有理数的加减混合运算",
+      "expectedStatus": "ready",
+      "expectedRootKpId": "cnm_011",
+      "predictedStatus": "ready",
+      "predictedRootKpId": "cnm_011",
+      "topCandidates": [
+        "cnm_011",
+        "cnm_012",
+        "cnm_010"
+      ],
+      "evidenceCount": 3,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "目标题错，先修点 cnm_011 为 hard 路径且掌握度 0.2，有 2 条独立错题证据，应给出 ready。"
+    },
+    {
+      "evalItemId": "f905f5be-d3df-442b-a4cc-1b5937527028",
+      "caseId": "m1-case-14",
+      "index": 13,
+      "scenario": "no_issue",
+      "crossGrade": true,
+      "targetKpId": "cnm_014",
+      "targetKpName": "有理数的乘法法则",
+      "expectedStatus": "no_issue",
+      "expectedRootKpId": null,
+      "predictedStatus": "no_issue",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "cnm_008",
+        "cnm_007",
+        "cnm_006"
+      ],
+      "evidenceCount": 1,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "目标题答对，应返回 no_issue，不生成根因。"
+    },
+    {
+      "evalItemId": "99a74aeb-e5eb-4816-adbf-26a6b333c61b",
+      "caseId": "m1-case-15",
+      "index": 14,
+      "scenario": "insufficient_evidence",
+      "crossGrade": true,
+      "targetKpId": "cnm_023",
+      "targetKpName": "近似数与有效数字",
+      "expectedStatus": "insufficient_evidence",
+      "expectedRootKpId": null,
+      "predictedStatus": "insufficient_evidence",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "cnm_p121",
+        "cnm_022",
+        "cnm_p119"
+      ],
+      "evidenceCount": 1,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "只有当前题 1 条证据，先修点掌握度未知，应弃诊并建议补测。"
+    },
+    {
+      "evalItemId": "7e4603ff-4017-4a30-ae85-fdf3b90d8cc0",
+      "caseId": "m1-case-16",
+      "index": 15,
+      "scenario": "review",
+      "crossGrade": true,
+      "targetKpId": "cnm_025",
+      "targetKpName": "用字母表示数",
+      "expectedStatus": "review",
+      "expectedRootKpId": null,
+      "predictedStatus": "review",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "cnm_p142",
+        "cnm_p111",
+        "cnm_p117"
+      ],
+      "evidenceCount": 3,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "Top1 先修点 cnm_p142 有 2 条稳定正确证据，与低掌握度矛盾，应转人工复核。"
+    },
+    {
+      "evalItemId": "19c92818-2295-4d5e-a07c-a6828b6a815e",
+      "caseId": "m1-case-17",
+      "index": 16,
+      "scenario": "ready",
+      "crossGrade": true,
+      "targetKpId": "cnm_026",
+      "targetKpName": "代数式的概念与书写规范",
+      "expectedStatus": "ready",
+      "expectedRootKpId": "cnm_018",
+      "predictedStatus": "ready",
+      "predictedRootKpId": "cnm_018",
+      "topCandidates": [
+        "cnm_018",
+        "cnm_025",
+        "cnm_p142"
+      ],
+      "evidenceCount": 3,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "目标题错，先修点 cnm_018 为 hard 路径且掌握度 0.2，有 2 条独立错题证据，应给出 ready。"
+    },
+    {
+      "evalItemId": "8255960c-2361-4306-80a0-1a67688aff83",
+      "caseId": "m1-case-18",
+      "index": 17,
+      "scenario": "insufficient_evidence",
+      "crossGrade": true,
+      "targetKpId": "cnm_027",
+      "targetKpName": "列代数式",
+      "expectedStatus": "insufficient_evidence",
+      "expectedRootKpId": null,
+      "predictedStatus": "insufficient_evidence",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "cnm_026",
+        "cnm_p231",
+        "cnm_025"
+      ],
+      "evidenceCount": 1,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "只有当前题 1 条证据，先修点掌握度未知，应弃诊并建议补测。"
+    },
+    {
+      "evalItemId": "51ef58ff-fbfd-4c84-8d6c-cb4723b08c9a",
+      "caseId": "m1-case-19",
+      "index": 18,
+      "scenario": "review",
+      "crossGrade": true,
+      "targetKpId": "cnm_028",
+      "targetKpName": "解释代数式的实际意义",
+      "expectedStatus": "review",
+      "expectedRootKpId": null,
+      "predictedStatus": "review",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "cnm_027",
+        "cnm_026",
+        "cnm_025"
+      ],
+      "evidenceCount": 3,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "Top1 先修点 cnm_027 有 2 条稳定正确证据，与低掌握度矛盾，应转人工复核。"
+    },
+    {
+      "evalItemId": "3e4401fb-f94d-4eb7-8f39-53daa2466e15",
+      "caseId": "m1-case-20",
+      "index": 19,
+      "scenario": "no_issue",
+      "crossGrade": true,
+      "targetKpId": "cnm_029",
+      "targetKpName": "代数式的值",
+      "expectedStatus": "no_issue",
+      "expectedRootKpId": null,
+      "predictedStatus": "no_issue",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "cnm_026",
+        "cnm_021",
+        "cnm_025"
+      ],
+      "evidenceCount": 1,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "目标题答对，应返回 no_issue，不生成根因。"
+    }
+  ]
+}

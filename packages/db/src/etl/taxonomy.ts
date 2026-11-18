@@ -430,6 +430,12 @@ function buildPlan(taxonomyDir: string): Plan {
     }
     if (g7TopicIds.has(question.topicId)) g7QuestionCount += 1;
 
+    const figureSvg = question.figure
+      ? typeof question.figure === "string"
+        ? question.figure
+        : JSON.stringify(question.figure)
+      : null;
+
     difficultyCounts[question.difficulty ?? "unknown"] =
       (difficultyCounts[question.difficulty ?? "unknown"] ?? 0) + 1;
     mappedTypeCounts[mappedType] = (mappedTypeCounts[mappedType] ?? 0) + 1;
@@ -443,6 +449,7 @@ function buildPlan(taxonomyDir: string): Plan {
       subjectId: SUBJECT_ID,
       stem: question.prompt.trim(),
       type: mappedType,
+      figureSvg,
       options: question.choices && question.choices.length > 0 ? question.choices : null,
       answer,
       solution: question.explanation ?? null,
@@ -670,6 +677,7 @@ async function applyPlan(plan: Plan): Promise<void> {
             subjectId: sql`excluded.subject_id`,
             stem: sql`excluded.stem`,
             type: sql`excluded.type`,
+            figureSvg: sql`excluded.figure_svg`,
             options: sql`excluded.options`,
             answer: sql`excluded.answer`,
             solution: sql`excluded.solution`,

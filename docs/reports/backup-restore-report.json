@@ -1,0 +1,28 @@
+{
+  "reportVersion": 1,
+  "generatedAt": "2026-11-17T18:35:17Z",
+  "backup": {
+    "sha256": "3e28b23cfeee5094e421330a06cd612a236a8bc2db116a266210371314690c89",
+    "bytes": 993636
+  },
+  "source": {
+    "tables": 60,
+    "rls": 60,
+    "policies": 102,
+    "questions": 3622
+  },
+  "restored": {
+    "tables": 60,
+    "rls": 60,
+    "policies": 102,
+    "questions": 3622
+  },
+  "checks": {
+    "tablesMatch": true,
+    "rlsMatch": true,
+    "policiesMatch": true,
+    "questionCountMatch": true,
+    "rlsDefaultDeny": true
+  },
+  "passed": true
+}

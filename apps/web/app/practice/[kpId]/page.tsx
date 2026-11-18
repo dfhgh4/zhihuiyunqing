@@ -1,0 +1,231 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useParams, useRouter } from "next/navigation";
+import Link from "next/link";
+
+import { AnnotationBox } from "@/components/annotation-box";
+import { EmptyState } from "@/components/empty-state";
+import { PageActions } from "@/components/page-actions";
+import { PageHeader } from "@/components/page-header";
+import { QuestionBlock } from "@/components/question-block";
+import { QuestionSheet } from "@/components/question-sheet";
+import { ErrorState, LoadingState } from "@/components/states";
+import { api } from "@/lib/client-api";
+
+type Question = {
+  id: string;
+  stem: string;
+  type: string;
+  options: Array<{ key: string; text: string }> | null;
+  difficulty: number;
+  figureSvg: string | null;
+};
+
+type AttemptResult = {
+  attempt: {
+    id: string;
+    isCorrect: boolean | null;
+    score: number | null;
+    duplicate: boolean;
+  };
+  solution: string | null;
+};
+
+export default function PracticePage() {
+  const params = useParams<{ kpId: string }>();
+  const router = useRouter();
+  const kpId = params.kpId;
+  const [kpName, setKpName] = useState<string | null>(null);
+  const [questions, setQuestions] = useState<Question[]>([]);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [results, setResults] = useState<Record<string, AttemptResult>>({});
+  const [error, setError] = useState<string | null>(null);
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const attemptIds = useRef<Record<string, string>>({});
+
+  const loadPractice = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const [questionData, kpData] = await Promise.all([
+        api<{ questions: Question[] }>(
+          `/api/practice/questions?kpId=${encodeURIComponent(kpId)}&limit=5`,
+        ),
+        api<{ knowledgePoints: Array<{ id: string; name: string }> }>(
+          `/api/knowledge-points?ids=${encodeURIComponent(kpId)}`,
+        ).catch(() => ({ knowledgePoints: [] })),
+      ]);
+      setQuestions(questionData.questions);
+      setKpName(kpData.knowledgePoints[0]?.name ?? null);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "加载题目失败");
+    } finally {
+      setLoading(false);
+    }
+  }, [kpId]);
+
+  useEffect(() => {
+    void loadPractice();
+  }, [loadPractice]);
+
+  function attemptId(questionId: string): string {
+    if (!attemptIds.current[questionId]) {
+      attemptIds.current[questionId] = `practice-${questionId}-${crypto.randomUUID()}`;
+    }
+    return attemptIds.current[questionId]!;
+  }
+
+  async function submit(question: Question) {
+    const answer = answers[question.id]?.trim();
+    if (!answer) return;
+    setBusyId(question.id);
+    setError(null);
+    try {
+      const result = await api<AttemptResult>("/api/attempts", {
+        method: "POST",
+        body: JSON.stringify({
+          questionId: question.id,
+          answer,
+          clientAttemptId: attemptId(question.id),
+          context: "practice",
+        }),
+      });
+      setResults((prev) => ({ ...prev, [question.id]: result }));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "提交失败");
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  async function diagnose(question: Question) {
+    const answer = answers[question.id]?.trim();
+    if (!answer) return;
+    setBusyId(question.id);
+    setError(null);
+    try {
+      const result = await api<{ diagnosis: { id: string } }>("/api/diagnoses", {
+        method: "POST",
+        body: JSON.stringify({
+          questionId: question.id,
+          answer,
+          clientAttemptId: `diagnosis-${question.id}-${crypto.randomUUID()}`,
+        }),
+      });
+      router.push(`/diagnosis/${result.diagnosis.id}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "诊断失败");
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  return (
+    <div>
+      <PageHeader
+        title={kpName ? `练习 · ${kpName}` : "练习"}
+        lede="提交前只展示题干和选项；答案与解析在提交后返回。错误作答可以直接进入诊断。"
+        actions={
+          !loading && !error ? (
+            <span className="tag">{questions.length} 题 · 客观题</span>
+          ) : undefined
+        }
+      />
+
+      <PageActions className="page-actions-before">
+        <Link className="btn btn-ghost btn-sm" href="/path">
+          返回路径
+        </Link>
+        <Link className="btn btn-ghost btn-sm" href="/report">
+          查看周报
+        </Link>
+      </PageActions>
+
+      {error && (
+        <ErrorState message={error} onRetry={loadPractice} />
+      )}
+
+      {loading && (
+        <QuestionSheet>
+          <LoadingState label="正在加载题目…" lines={5} />
+        </QuestionSheet>
+      )}
+
+      {!loading && !error && questions.length === 0 && (
+        <EmptyState
+          title="这个知识点暂时没有可自动判分的题"
+          description="可以换一个知识点，或先完成校准。带图题和简答题暂不进入自动判分练习。"
+          action={
+            <Link className="btn btn-ghost" href="/path">
+              返回学习路径
+            </Link>
+          }
+        />
+      )}
+
+      {questions.length > 0 && (
+        <QuestionSheet>
+          {questions.map((question, index) => {
+            const result = results[question.id];
+            return (
+              <QuestionBlock
+                key={question.id}
+                index={index}
+                question={question}
+                answer={answers[question.id] ?? ""}
+                onAnswerChange={(value) =>
+                  setAnswers((prev) => ({ ...prev, [question.id]: value }))
+                }
+                actions={
+                  <>
+                    <button
+                      className="btn"
+                      onClick={() => submit(question)}
+                      disabled={
+                        busyId === question.id || !answers[question.id]?.trim()
+                      }
+                      type="button"
+                    >
+                      {busyId === question.id ? "提交中…" : "提交答案"}
+                    </button>
+                    {result?.attempt.isCorrect === false && (
+                      <button
+                        className="btn btn-red"
+                        onClick={() => diagnose(question)}
+                        type="button"
+                      >
+                        诊断这道题
+                      </button>
+                    )}
+                  </>
+                }
+                result={
+                  result ? (
+                    <>
+                      <div
+                        className={`result${result.attempt.isCorrect ? " is-correct" : " is-wrong"}`}
+                      >
+                        <strong>
+                          {result.attempt.isCorrect ? "回答正确" : "回答错误"}
+                        </strong>
+                        {result.attempt.duplicate && (
+                          <span className="q-meta">（已幂等返回原记录）</span>
+                        )}
+                        {result.solution && (
+                          <p className="solution">解析：{result.solution}</p>
+                        )}
+                      </div>
+                      <AnnotationBox attemptId={result.attempt.id} />
+                    </>
+                  ) : null
+                }
+              />
+            );
+          })}
+        </QuestionSheet>
+      )}
+    </div>
+  );
+}

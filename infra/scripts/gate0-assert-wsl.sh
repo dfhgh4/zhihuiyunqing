@@ -27,8 +27,8 @@ USER_A1="aaaaaaaa-0000-0000-0000-000000000001"
 USER_A2="aaaaaaaa-0000-0000-0000-000000000002"
 USER_B1="bbbbbbbb-0000-0000-0000-000000000001"
 
-assert_eq "tables" "$(q "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE';")" "59"
-assert_eq "rls_enabled" "$(q "SELECT count(*) FROM pg_tables WHERE schemaname='public' AND rowsecurity=true;")" "59"
+assert_eq "tables" "$(q "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE';")" "60"
+assert_eq "rls_enabled" "$(q "SELECT count(*) FROM pg_tables WHERE schemaname='public' AND rowsecurity=true;")" "60"
 
 POLICY_COUNT="$(q "SELECT count(*) FROM pg_policies WHERE schemaname='public';")"
 if [[ "$POLICY_COUNT" -lt 90 ]]; then

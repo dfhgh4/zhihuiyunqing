@@ -1,5 +1,5 @@
 import { relations } from "drizzle-orm/relations";
-import { users, studentCredentials, orgs, invitations, guardianLinks, consents, questions, subjects, learningPaths, knowledgePoints, learningPathItems, contentVersions, contentItems, lessons, lessonBlocks, assets, contentReviews, reports, classes, promptVersions, sessions, prerequisiteEdges, misconceptions, curriculumStandards, attempts, assignments, diagnoses, aiRuns, memberships, submissions, orders, plans, subscriptions, entitlements, usageLedger, jobs, lessonProgress, learningSessions, externalRefs, openmaicOwnerBindings, idempotencyKeys, aiFeedback, evalDatasets, evalItems, evalRuns, evalResults, paymentEvents, contentKnowledgePoints, kpStandards, questionKnowledgePoints, diagnosisAttempts, classMembers, assignmentQuestions, mastery, masterySnapshots } from "./schema";
+import { users, studentCredentials, orgs, invitations, guardianLinks, consents, questions, subjects, learningPaths, knowledgePoints, learningPathItems, contentVersions, contentItems, lessons, lessonBlocks, assets, contentReviews, reports, classes, promptVersions, prerequisiteEdges, sessions, misconceptions, attempts, assignments, diagnoses, aiRuns, curriculumStandards, memberships, submissions, orders, plans, subscriptions, entitlements, usageLedger, jobs, lessonProgress, externalRefs, openmaicOwnerBindings, idempotencyKeys, aiFeedback, evalDatasets, evalItems, evalRuns, evalResults, paymentEvents, attemptAnnotations, learningSessions, contentKnowledgePoints, kpStandards, questionKnowledgePoints, diagnosisAttempts, classMembers, assignmentQuestions, mastery, masterySnapshots } from "./schema";
 
 export const studentCredentialsRelations = relations(studentCredentials, ({one}) => ({
 	user: one(users, {
@@ -68,10 +68,11 @@ export const usersRelations = relations(users, ({many}) => ({
 	aiRuns: many(aiRuns),
 	jobs: many(jobs),
 	lessonProgresses: many(lessonProgress),
-	learningSessions: many(learningSessions),
 	idempotencyKeys: many(idempotencyKeys),
 	aiFeedbacks: many(aiFeedback),
 	paymentEvents: many(paymentEvents),
+	attemptAnnotations: many(attemptAnnotations),
+	learningSessions: many(learningSessions),
 	classMembers: many(classMembers),
 	masteries: many(mastery),
 }));
@@ -102,10 +103,11 @@ export const orgsRelations = relations(orgs, ({many}) => ({
 	aiRuns: many(aiRuns),
 	jobs: many(jobs),
 	lessonProgresses: many(lessonProgress),
-	learningSessions: many(learningSessions),
 	openmaicOwnerBindings: many(openmaicOwnerBindings),
 	idempotencyKeys: many(idempotencyKeys),
 	paymentEvents: many(paymentEvents),
+	attemptAnnotations: many(attemptAnnotations),
+	learningSessions: many(learningSessions),
 	masteries: many(mastery),
 }));
 
@@ -422,17 +424,6 @@ export const promptVersionsRelations = relations(promptVersions, ({one, many}) =
 	evalRuns: many(evalRuns),
 }));
 
-export const sessionsRelations = relations(sessions, ({one}) => ({
-	user: one(users, {
-		fields: [sessions.userId],
-		references: [users.id]
-	}),
-	org: one(orgs, {
-		fields: [sessions.activeOrgId],
-		references: [orgs.id]
-	}),
-}));
-
 export const prerequisiteEdgesRelations = relations(prerequisiteEdges, ({one}) => ({
 	knowledgePoint_topicId: one(knowledgePoints, {
 		fields: [prerequisiteEdges.topicId],
@@ -443,6 +434,17 @@ export const prerequisiteEdgesRelations = relations(prerequisiteEdges, ({one}) =
 		fields: [prerequisiteEdges.prerequisiteId],
 		references: [knowledgePoints.id],
 		relationName: "prerequisiteEdges_prerequisiteId_knowledgePoints_id"
+	}),
+}));
+
+export const sessionsRelations = relations(sessions, ({one}) => ({
+	user: one(users, {
+		fields: [sessions.userId],
+		references: [users.id]
+	}),
+	org: one(orgs, {
+		fields: [sessions.activeOrgId],
+		references: [orgs.id]
 	}),
 }));
 
@@ -459,14 +461,6 @@ export const misconceptionsRelations = relations(misconceptions, ({one}) => ({
 		fields: [misconceptions.verifiedBy],
 		references: [users.id]
 	}),
-}));
-
-export const curriculumStandardsRelations = relations(curriculumStandards, ({one, many}) => ({
-	subject: one(subjects, {
-		fields: [curriculumStandards.subjectId],
-		references: [subjects.id]
-	}),
-	kpStandards: many(kpStandards),
 }));
 
 export const attemptsRelations = relations(attempts, ({one, many}) => ({
@@ -486,6 +480,7 @@ export const attemptsRelations = relations(attempts, ({one, many}) => ({
 		fields: [attempts.assignmentId],
 		references: [assignments.id]
 	}),
+	attemptAnnotations: many(attemptAnnotations),
 	diagnosisAttempts: many(diagnosisAttempts),
 }));
 
@@ -556,6 +551,14 @@ export const aiRunsRelations = relations(aiRuns, ({one, many}) => ({
 		references: [promptVersions.id]
 	}),
 	aiFeedbacks: many(aiFeedback),
+}));
+
+export const curriculumStandardsRelations = relations(curriculumStandards, ({one, many}) => ({
+	subject: one(subjects, {
+		fields: [curriculumStandards.subjectId],
+		references: [subjects.id]
+	}),
+	kpStandards: many(kpStandards),
 }));
 
 export const membershipsRelations = relations(memberships, ({one}) => ({
@@ -678,25 +681,6 @@ export const lessonProgressRelations = relations(lessonProgress, ({one}) => ({
 	}),
 }));
 
-export const learningSessionsRelations = relations(learningSessions, ({one}) => ({
-	org: one(orgs, {
-		fields: [learningSessions.orgId],
-		references: [orgs.id]
-	}),
-	user: one(users, {
-		fields: [learningSessions.userId],
-		references: [users.id]
-	}),
-	lesson: one(lessons, {
-		fields: [learningSessions.lessonId],
-		references: [lessons.id]
-	}),
-	contentVersion: one(contentVersions, {
-		fields: [learningSessions.contentVersionId],
-		references: [contentVersions.id]
-	}),
-}));
-
 export const externalRefsRelations = relations(externalRefs, ({one}) => ({
 	contentItem: one(contentItems, {
 		fields: [externalRefs.contentItemId],
@@ -781,6 +765,40 @@ export const paymentEventsRelations = relations(paymentEvents, ({one}) => ({
 	order: one(orders, {
 		fields: [paymentEvents.orderId],
 		references: [orders.id]
+	}),
+}));
+
+export const attemptAnnotationsRelations = relations(attemptAnnotations, ({one}) => ({
+	org: one(orgs, {
+		fields: [attemptAnnotations.orgId],
+		references: [orgs.id]
+	}),
+	user: one(users, {
+		fields: [attemptAnnotations.userId],
+		references: [users.id]
+	}),
+	attempt: one(attempts, {
+		fields: [attemptAnnotations.attemptId],
+		references: [attempts.id]
+	}),
+}));
+
+export const learningSessionsRelations = relations(learningSessions, ({one}) => ({
+	org: one(orgs, {
+		fields: [learningSessions.orgId],
+		references: [orgs.id]
+	}),
+	user: one(users, {
+		fields: [learningSessions.userId],
+		references: [users.id]
+	}),
+	lesson: one(lessons, {
+		fields: [learningSessions.lessonId],
+		references: [lessons.id]
+	}),
+	contentVersion: one(contentVersions, {
+		fields: [learningSessions.contentVersionId],
+		references: [contentVersions.id]
 	}),
 }));
 

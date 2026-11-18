@@ -207,6 +207,7 @@ export const questions = pgTable("questions", {
 	status: text().default('draft').notNull(),
 	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
 	updatedAt: timestamp("updated_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+	figureSvg: text("figure_svg"),
 }, (table) => [
 	index("questions_owner_visibility_idx").using("btree", table.ownerOrgId.asc().nullsLast().op("text_ops"), table.visibility.asc().nullsLast().op("uuid_ops"), table.status.asc().nullsLast().op("uuid_ops")),
 	uniqueIndex("questions_source_ref_uq").using("btree", sql`source`, sql`source_ref`, sql`COALESCE(owner_org_id, '00000000-0000-0000-0000-000000000000'::`).where(sql`(source_ref IS NOT NULL)`),
@@ -347,6 +348,7 @@ export const lessons = pgTable("lessons", {
 	unique("lessons_content_item_id_key").on(table.contentItemId),
 	pgPolicy("rls_lessons_select", { as: "permissive", for: "select", to: ["app_runtime"], using: sql`app_can_read_lesson(id)` }),
 	pgPolicy("rls_lessons_write", { as: "permissive", for: "all", to: ["app_runtime"] }),
+	pgPolicy("rls_lessons_insert", { as: "permissive", for: "insert", to: ["app_runtime"] }),
 	check("lessons_format_check", sql`format = ANY (ARRAY['micro'::text, 'interactive'::text, 'video'::text])`),
 ]);
 
@@ -487,31 +489,6 @@ export const subjects = pgTable("subjects", {
 	pgPolicy("rls_subjects_select", { as: "permissive", for: "select", to: ["app_runtime"], using: sql`true` }),
 ]);
 
-export const sessions = pgTable("sessions", {
-	id: uuid().defaultRandom().primaryKey().notNull(),
-	userId: uuid("user_id").notNull(),
-	activeOrgId: uuid("active_org_id").notNull(),
-	tokenHash: text("token_hash").notNull(),
-	expiresAt: timestamp("expires_at", { withTimezone: true, mode: 'string' }).notNull(),
-	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
-	lastSeenAt: timestamp("last_seen_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
-}, (table) => [
-	index("sessions_expires_idx").using("btree", table.expiresAt.asc().nullsLast().op("timestamptz_ops")),
-	index("sessions_user_idx").using("btree", table.userId.asc().nullsLast().op("uuid_ops")),
-	foreignKey({
-			columns: [table.userId],
-			foreignColumns: [users.id],
-			name: "sessions_user_id_fkey"
-		}).onDelete("cascade"),
-	foreignKey({
-			columns: [table.activeOrgId],
-			foreignColumns: [orgs.id],
-			name: "sessions_active_org_id_fkey"
-		}).onDelete("cascade"),
-	unique("sessions_token_hash_key").on(table.tokenHash),
-	pgPolicy("rls_sessions_all", { as: "permissive", for: "all", to: ["app_runtime"], using: sql`(user_id = app_current_user_id())`, withCheck: sql`(user_id = app_current_user_id())`  }),
-]);
-
 export const knowledgePoints = pgTable("knowledge_points", {
 	id: text().primaryKey().notNull(),
 	subjectId: text("subject_id").notNull(),
@@ -569,6 +546,31 @@ export const prerequisiteEdges = pgTable("prerequisite_edges", {
 	check("prerequisite_edges_check", sql`topic_id <> prerequisite_id`),
 ]);
 
+export const sessions = pgTable("sessions", {
+	id: uuid().defaultRandom().primaryKey().notNull(),
+	userId: uuid("user_id").notNull(),
+	activeOrgId: uuid("active_org_id").notNull(),
+	tokenHash: text("token_hash").notNull(),
+	expiresAt: timestamp("expires_at", { withTimezone: true, mode: 'string' }).notNull(),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+	lastSeenAt: timestamp("last_seen_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+}, (table) => [
+	index("sessions_expires_idx").using("btree", table.expiresAt.asc().nullsLast().op("timestamptz_ops")),
+	index("sessions_user_idx").using("btree", table.userId.asc().nullsLast().op("uuid_ops")),
+	foreignKey({
+			columns: [table.userId],
+			foreignColumns: [users.id],
+			name: "sessions_user_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.activeOrgId],
+			foreignColumns: [orgs.id],
+			name: "sessions_active_org_id_fkey"
+		}).onDelete("cascade"),
+	unique("sessions_token_hash_key").on(table.tokenHash),
+	pgPolicy("rls_sessions_all", { as: "permissive", for: "all", to: ["app_runtime"], using: sql`(user_id = app_current_user_id())`, withCheck: sql`(user_id = app_current_user_id())`  }),
+]);
+
 export const misconceptions = pgTable("misconceptions", {
 	id: uuid().defaultRandom().primaryKey().notNull(),
 	orgId: uuid("org_id"),
@@ -607,25 +609,6 @@ export const misconceptions = pgTable("misconceptions", {
 	pgPolicy("rls_misconceptions_write", { as: "permissive", for: "all", to: ["app_runtime"] }),
 	check("misconceptions_visibility_check", sql`visibility = ANY (ARRAY['platform'::text, 'org'::text])`),
 	check("misconceptions_check", sql`((visibility = 'platform'::text) AND (org_id IS NULL)) OR ((visibility = 'org'::text) AND (org_id IS NOT NULL))`),
-]);
-
-export const curriculumStandards = pgTable("curriculum_standards", {
-	id: text().primaryKey().notNull(),
-	subjectId: text("subject_id").notNull(),
-	code: text().notNull(),
-	title: text(),
-	text: text().notNull(),
-	stage: text(),
-	source: text(),
-	sourcePage: text("source_page"),
-	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
-}, (table) => [
-	foreignKey({
-			columns: [table.subjectId],
-			foreignColumns: [subjects.id],
-			name: "curriculum_standards_subject_id_fkey"
-		}),
-	pgPolicy("rls_curriculum_standards_select", { as: "permissive", for: "select", to: ["app_runtime"], using: sql`true` }),
 ]);
 
 export const attempts = pgTable("attempts", {
@@ -756,6 +739,25 @@ export const assets = pgTable("assets", {
 	check("assets_type_check", sql`type = ANY (ARRAY['image'::text, 'audio'::text, 'video'::text, 'pdf'::text, 'html'::text, 'pptx'::text])`),
 ]);
 
+export const curriculumStandards = pgTable("curriculum_standards", {
+	id: text().primaryKey().notNull(),
+	subjectId: text("subject_id").notNull(),
+	code: text().notNull(),
+	title: text(),
+	text: text().notNull(),
+	stage: text(),
+	source: text(),
+	sourcePage: text("source_page"),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+}, (table) => [
+	foreignKey({
+			columns: [table.subjectId],
+			foreignColumns: [subjects.id],
+			name: "curriculum_standards_subject_id_fkey"
+		}),
+	pgPolicy("rls_curriculum_standards_select", { as: "permissive", for: "select", to: ["app_runtime"], using: sql`true` }),
+]);
+
 export const otpChallenges = pgTable("otp_challenges", {
 	id: uuid().defaultRandom().primaryKey().notNull(),
 	subjectType: text("subject_type").notNull(),
@@ -860,7 +862,7 @@ export const contentItems = pgTable("content_items", {
 	check("content_items_type_check", sql`type = ANY (ARRAY['micro_lesson'::text, 'interactive_lesson'::text, 'question_set'::text, 'audio'::text, 'worksheet'::text, 'report_template'::text])`),
 	check("content_items_visibility_check", sql`visibility = ANY (ARRAY['private'::text, 'org'::text, 'public'::text])`),
 	check("content_items_status_check", sql`status = ANY (ARRAY['draft'::text, 'review'::text, 'published'::text, 'archived'::text])`),
-	check("content_items_source_check", sql`source = ANY (ARRAY['generated'::text, 'curated'::text, 'imported'::text, 'teacher'::text])`),
+	check("content_items_source_check", sql`source = ANY (ARRAY['generated'::text, 'curated'::text, 'imported'::text, 'teacher'::text, 'ai'::text, 'upstream'::text, 'openmaic'::text])`),
 ]);
 
 export const contentVersions = pgTable("content_versions", {
@@ -1326,49 +1328,6 @@ export const lessonProgress = pgTable("lesson_progress", {
 	check("lesson_progress_progress_check", sql`(progress >= (0)::numeric) AND (progress <= (100)::numeric)`),
 ]);
 
-export const learningSessions = pgTable("learning_sessions", {
-	id: uuid().defaultRandom().primaryKey().notNull(),
-	orgId: uuid("org_id").notNull(),
-	userId: uuid("user_id").notNull(),
-	lessonId: uuid("lesson_id").notNull(),
-	contentVersionId: uuid("content_version_id").notNull(),
-	clientTokenHash: text("client_token_hash").notNull(),
-	startedAt: timestamp("started_at", { withTimezone: true, mode: 'string' }).notNull(),
-	endedAt: timestamp("ended_at", { withTimezone: true, mode: 'string' }),
-	activeSeconds: integer("active_seconds").default(0).notNull(),
-	// You can use { mode: "bigint" } if numbers are exceeding js number limitations
-	lastSeq: bigint("last_seq", { mode: "number" }).default(0).notNull(),
-	status: text().default('active').notNull(),
-	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
-	updatedAt: timestamp("updated_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
-}, (table) => [
-	index("learning_sessions_user_time_idx").using("btree", table.userId.asc().nullsLast().op("timestamptz_ops"), table.startedAt.desc().nullsFirst().op("timestamptz_ops")),
-	foreignKey({
-			columns: [table.orgId],
-			foreignColumns: [orgs.id],
-			name: "learning_sessions_org_id_fkey"
-		}).onDelete("cascade"),
-	foreignKey({
-			columns: [table.userId],
-			foreignColumns: [users.id],
-			name: "learning_sessions_user_id_fkey"
-		}).onDelete("cascade"),
-	foreignKey({
-			columns: [table.lessonId],
-			foreignColumns: [lessons.id],
-			name: "learning_sessions_lesson_id_fkey"
-		}).onDelete("cascade"),
-	foreignKey({
-			columns: [table.contentVersionId],
-			foreignColumns: [contentVersions.id],
-			name: "learning_sessions_content_version_id_fkey"
-		}),
-	pgPolicy("rls_learning_sessions_select", { as: "permissive", for: "select", to: ["app_runtime"], using: sql`((org_id = app_current_org_id()) AND (user_id = app_current_user_id()))` }),
-	pgPolicy("rls_learning_sessions_write", { as: "permissive", for: "all", to: ["app_runtime"] }),
-	check("learning_sessions_active_seconds_check", sql`active_seconds >= 0`),
-	check("learning_sessions_status_check", sql`status = ANY (ARRAY['active'::text, 'completed'::text, 'expired'::text])`),
-]);
-
 export const externalRefs = pgTable("external_refs", {
 	id: uuid().defaultRandom().primaryKey().notNull(),
 	contentItemId: uuid("content_item_id").notNull(),
@@ -1579,6 +1538,87 @@ export const paymentEvents = pgTable("payment_events", {
 		}).onDelete("set null"),
 	unique("payment_events_provider_provider_event_id_key").on(table.provider, table.providerEventId),
 	check("payment_events_status_check", sql`status = ANY (ARRAY['received'::text, 'processed'::text, 'failed'::text, 'ignored'::text])`),
+]);
+
+export const attemptAnnotations = pgTable("attempt_annotations", {
+	id: uuid().defaultRandom().primaryKey().notNull(),
+	orgId: uuid("org_id").notNull(),
+	userId: uuid("user_id").notNull(),
+	attemptId: uuid("attempt_id").notNull(),
+	clientAnnotationId: text("client_annotation_id"),
+	body: text().notNull(),
+	visibility: text().default('private').notNull(),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+	updatedAt: timestamp("updated_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+	deletedAt: timestamp("deleted_at", { withTimezone: true, mode: 'string' }),
+}, (table) => [
+	index("attempt_annotations_attempt_idx").using("btree", table.attemptId.asc().nullsLast().op("timestamptz_ops"), table.createdAt.asc().nullsLast().op("timestamptz_ops")),
+	uniqueIndex("attempt_annotations_client_idem_uq").using("btree", table.orgId.asc().nullsLast().op("uuid_ops"), table.userId.asc().nullsLast().op("text_ops"), table.clientAnnotationId.asc().nullsLast().op("text_ops")).where(sql`(client_annotation_id IS NOT NULL)`),
+	index("attempt_annotations_user_time_idx").using("btree", table.userId.asc().nullsLast().op("uuid_ops"), table.createdAt.desc().nullsFirst().op("uuid_ops")),
+	foreignKey({
+			columns: [table.orgId],
+			foreignColumns: [orgs.id],
+			name: "attempt_annotations_org_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.userId],
+			foreignColumns: [users.id],
+			name: "attempt_annotations_user_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.attemptId],
+			foreignColumns: [attempts.id],
+			name: "attempt_annotations_attempt_id_fkey"
+		}).onDelete("cascade"),
+	pgPolicy("rls_attempt_annotations_insert", { as: "permissive", for: "insert", to: ["app_runtime"], withCheck: sql`((org_id = app_current_org_id()) AND (user_id = app_current_user_id()) AND app_can_annotate_attempt(attempt_id))`  }),
+	pgPolicy("rls_attempt_annotations_update", { as: "permissive", for: "update", to: ["app_runtime"] }),
+	pgPolicy("rls_attempt_annotations_select", { as: "permissive", for: "select", to: ["app_runtime"] }),
+	check("attempt_annotations_body_check", sql`(char_length(btrim(body)) >= 1) AND (char_length(btrim(body)) <= 2000)`),
+	check("attempt_annotations_visibility_check", sql`visibility = ANY (ARRAY['private'::text, 'guardian'::text, 'teacher'::text])`),
+]);
+
+export const learningSessions = pgTable("learning_sessions", {
+	id: uuid().defaultRandom().primaryKey().notNull(),
+	orgId: uuid("org_id").notNull(),
+	userId: uuid("user_id").notNull(),
+	lessonId: uuid("lesson_id").notNull(),
+	contentVersionId: uuid("content_version_id").notNull(),
+	clientTokenHash: text("client_token_hash").notNull(),
+	startedAt: timestamp("started_at", { withTimezone: true, mode: 'string' }).notNull(),
+	endedAt: timestamp("ended_at", { withTimezone: true, mode: 'string' }),
+	activeSeconds: integer("active_seconds").default(0).notNull(),
+	// You can use { mode: "bigint" } if numbers are exceeding js number limitations
+	lastSeq: bigint("last_seq", { mode: "number" }).default(0).notNull(),
+	status: text().default('active').notNull(),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+	updatedAt: timestamp("updated_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+	pausedAt: timestamp("paused_at", { withTimezone: true, mode: 'string' }),
+}, (table) => [
+	index("learning_sessions_user_time_idx").using("btree", table.userId.asc().nullsLast().op("timestamptz_ops"), table.startedAt.desc().nullsFirst().op("timestamptz_ops")),
+	foreignKey({
+			columns: [table.orgId],
+			foreignColumns: [orgs.id],
+			name: "learning_sessions_org_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.userId],
+			foreignColumns: [users.id],
+			name: "learning_sessions_user_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.lessonId],
+			foreignColumns: [lessons.id],
+			name: "learning_sessions_lesson_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.contentVersionId],
+			foreignColumns: [contentVersions.id],
+			name: "learning_sessions_content_version_id_fkey"
+		}),
+	pgPolicy("rls_learning_sessions_select", { as: "permissive", for: "select", to: ["app_runtime"], using: sql`((org_id = app_current_org_id()) AND (user_id = app_current_user_id()))` }),
+	pgPolicy("rls_learning_sessions_write", { as: "permissive", for: "all", to: ["app_runtime"] }),
+	check("learning_sessions_active_seconds_check", sql`active_seconds >= 0`),
+	check("learning_sessions_status_check", sql`status = ANY (ARRAY['active'::text, 'completed'::text, 'expired'::text])`),
 ]);
 
 export const contentKnowledgePoints = pgTable("content_knowledge_points", {

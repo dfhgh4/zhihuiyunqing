@@ -3,8 +3,13 @@ $ErrorActionPreference = "Stop"
 $Root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $Compose = Join-Path $Root "infra\compose\docker-compose.dev.yml"
 $Migration = Join-Path $Root "infra\db\migrations\0001_init.sql"
+$Migration2 = Join-Path $Root "infra\db\migrations\0002_attempt_annotations.sql"
+$Migration3 = Join-Path $Root "infra\db\migrations\0003_question_figure.sql"
+$Migration4 = Join-Path $Root "infra\db\migrations\0004_learning_session_pause.sql"
 $Seed = Join-Path $Root "infra\db\seed\0001_gate0_demo.sql"
 $Rls = Join-Path $Root "infra\db\rls\gate0_rls.sql"
+$M1Policies = Join-Path $Root "infra\db\rls\m1_policies.sql"
+$M2Policies = Join-Path $Root "infra\db\rls\m2_policies.sql"
 
 $OrgA = "11111111-1111-1111-1111-111111111111"
 $OrgB = "22222222-2222-2222-2222-222222222222"
@@ -83,16 +88,21 @@ if (-not $ready) {
 
 Write-Host "==> Applying migration"
 Invoke-SqlFile $Migration
+Invoke-SqlFile $Migration2
+Invoke-SqlFile $Migration3
+Invoke-SqlFile $Migration4
 
 Write-Host "==> Loading Gate 0 seed"
 Invoke-SqlFile $Seed
 
 Write-Host "==> Applying RLS policies"
 Invoke-SqlFile $Rls
+Invoke-SqlFile $M1Policies
+Invoke-SqlFile $M2Policies
 
 Write-Host "==> Checking schema and policies"
-Assert-Eq "tables" (Query "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE';") "59"
-Assert-Eq "rls_enabled" (Query "SELECT count(*) FROM pg_tables WHERE schemaname='public' AND rowsecurity=true;") "59"
+Assert-Eq "tables" (Query "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE';") "60"
+Assert-Eq "rls_enabled" (Query "SELECT count(*) FROM pg_tables WHERE schemaname='public' AND rowsecurity=true;") "60"
 
 $policyCount = [int](Query "SELECT count(*) FROM pg_policies WHERE schemaname='public';")
 if ($policyCount -lt 90) {

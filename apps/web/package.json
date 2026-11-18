@@ -10,7 +10,11 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@k12/db": "workspace:*",
+    "@k12/domain": "workspace:*",
+    "drizzle-orm": "^0.44.7",
     "next": "^15.0.0",
+    "pino": "^10.4.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "zod": "^3.23.8"
@@ -19,6 +23,8 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^15.5.29",
     "typescript": "^5.7.0"
   }
 }

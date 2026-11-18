@@ -53,3 +53,10 @@ export function assertSameOrg(ctx: TenantContext, orgId: string): void {
     throw new AppError("TENANT_MISMATCH", "不能访问其他组织的数据", 403);
   }
 }
+
+export * from "./diagnosis";
+export * from "./grading";
+export * from "./learning";
+export * from "./mastery";
+export * from "./openmaic";
+export * from "./path";

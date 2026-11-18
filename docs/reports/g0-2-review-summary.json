@@ -1,0 +1,64 @@
+{
+  "reportVersion": 1,
+  "generatedAt": "2026-11-17T18:29:08.637Z",
+  "scope": {
+    "subject": "math",
+    "grade": 7,
+    "semester": "上"
+  },
+  "pool": {
+    "knowledgePoints": 61,
+    "gradableQuestions": 266,
+    "difficultyCounts": {
+      "2": 122,
+      "3": 102,
+      "5": 42
+    }
+  },
+  "sampled": {
+    "knowledgePoints": 20,
+    "questions": 20
+  },
+  "coverage": {
+    "chapters": {
+      "七上 第二章 有理数的运算 2.1.1": 2,
+      "七上 第二章 有理数的运算 2.1.2": 2,
+      "七上 第二章 有理数的运算 2.2.1": 2,
+      "七上 第二章 有理数的运算 2.2.2": 2,
+      "七上 第二章 有理数的运算 2.3.1": 2,
+      "七上 第二章 有理数的运算 2.3.2": 1,
+      "七上 第二章 有理数的运算 2.3.3": 1,
+      "七上 第二章 有理数的运算 综合与实践": 1,
+      "七上 第六章 几何图形初步 6.1.1": 2,
+      "七上 第六章 几何图形初步 6.1.2": 1,
+      "七上 第六章 几何图形初步 6.2.1": 2,
+      "七上 第六章 几何图形初步 6.2.2": 1,
+      "七上 第六章 几何图形初步 6.3.1": 1
+    },
+    "questionTypes": {
+      "fill_blank": 9,
+      "single_choice": 8,
+      "short_answer": 3
+    },
+    "difficulties": {
+      "2": 8,
+      "3": 7,
+      "5": 5
+    }
+  },
+  "review": {
+    "decisionOptions": [
+      "pass",
+      "fix",
+      "reject"
+    ],
+    "reviewedRows": 40,
+    "requiredRows": 40,
+    "signedBy": "刘天驰",
+    "signedAt": "2026-11-18",
+    "note": "decision / reason / reviewer / reviewed_at 已由教研逐行填写并签字。"
+  },
+  "notes": [
+    "七上题库没有 challenge（难度 4）题目，复核样本只能覆盖难度 2/3/5；如需四档覆盖，需要先补充题目。"
+  ]
+}
