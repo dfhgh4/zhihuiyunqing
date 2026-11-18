@@ -1317,6 +1317,22 @@ select.input {
   max-height: 320px;
 }
 
+.lesson-interactive {
+  margin-top: 16px;
+}
+
+.lesson-interactive-frame {
+  width: 100%;
+  height: 520px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.lesson-interactive-note {
+  margin-top: 8px;
+}
+
 .player-actions {
   display: flex;
   flex-wrap: wrap;

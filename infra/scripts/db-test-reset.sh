@@ -18,6 +18,7 @@ psql -d k12_test -v ON_ERROR_STOP=1 -f "$ROOT_DIR/infra/db/rls/m1_policies.sql"
 psql -d k12_test -v ON_ERROR_STOP=1 -f "$ROOT_DIR/infra/db/rls/m2_policies.sql"
 psql -d k12_test -v ON_ERROR_STOP=1 -f "$ROOT_DIR/infra/db/rls/m3_policies.sql"
 psql -d k12_test -v ON_ERROR_STOP=1 -f "$ROOT_DIR/infra/db/rls/m4_policies.sql"
+psql -d k12_test -v ON_ERROR_STOP=1 -f "$ROOT_DIR/infra/db/rls/m5_policies.sql"
 psql -d k12_test -v ON_ERROR_STOP=1 -f "$ROOT_DIR/infra/db/rls/runtime_role.sql"
 
 echo "k12_test reset complete"

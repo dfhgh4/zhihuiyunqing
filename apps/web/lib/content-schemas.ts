@@ -12,6 +12,16 @@ export const contentBlockSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("text"), text: z.string().min(1).max(20000) }),
   z.object({ type: z.literal("formula"), latex: z.string().min(1).max(2000) }),
   imageBlock,
+  z.object({
+    type: z.literal("interactive"),
+    classroomId: z.string().trim().min(1).max(200),
+    url: z.string().url().max(2000).optional().nullable(),
+    warning: z.string().trim().max(1000).optional().nullable(),
+    requiredInteractionIds: z
+      .array(z.string().trim().min(1).max(100))
+      .max(50)
+      .optional(),
+  }),
 ]);
 
 export const createContentSchema = z.object({

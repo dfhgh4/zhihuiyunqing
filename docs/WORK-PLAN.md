@@ -80,8 +80,8 @@
 | 项 | 证据 |
 |---|---|
 | Monorepo / Next.js / TypeScript strict | `package.json`、`pnpm-workspace.yaml`、`apps/web` |
-| PostgreSQL 16 + pgvector（WSL，端口 55432） | `pnpm db:check` → 60 表 |
-| 60 表迁移、103 条 RLS 策略 | `pnpm gate0:smoke` 全 PASS |
+| PostgreSQL 16 + pgvector（WSL，端口 55432） | `pnpm db:check` → 61 表 |
+| 61 表迁移、105 条 RLS 策略 | `pnpm gate0:smoke` 全 PASS |
 | Drizzle schema/relations 反向生成 | `packages/db/src/schema.ts`、`relations.ts` |
 | taxonomy ETL | 870 KP / 1,459 边 / 3,621 题；七上 61 / 102 / 266 |
 | ETL 覆盖报告 | `docs/reports/taxonomy-etl-report.json` |
@@ -108,6 +108,8 @@
 | M3-4 审计/支持/PIA | `/api/admin/audit` 与 `/admin/audit`；家长授权审计触发器；激活码重发；`pnpm support:drill` 13 项；`docs/RUNBOOK-SUPPORT.md`、`docs/PIA-DATA-FLOW.md` |
 | M3-5 学校生命周期 | 升班/转班/教师交接 dry-run API；`pnpm lifecycle:drill` 19 项；`docs/reports/m3-5-lifecycle-drill.json` |
 | M4 权益/状态/申诉 | `app_consume_entitlement` 原子配额、`/admin` 权益后台、`/status`、内容申诉 API 与页面；`pnpm m4:drill` 12 项；支付/催缴按个人自用跳过 |
+| M3-3 OpenMAIC 适配器 | owner 绑定、素材上传、生成、轮询、retry、内容落库与审核；`scripts/fake-openmaic.mjs` 契约桩；`pnpm e2e:openmaic` 15 项；真实上游联通待外部服务 |
+| M5-2 livebook iframe | `interactive_events` 迁移 0007、必要交互完成校验、`postMessage` 校验与 sandbox/CSP；`pnpm e2e:livebook` 8 项 |
 | 端到端冒烟 | 注册 → 校准 → 错题 → 诊断（证据不足）→ 补测 → ready → 路径 5 节点 → 周报 |
 
 ### 2.2 未完成
@@ -122,9 +124,9 @@
 | M2-3 家长验证/同意/周报 | 已完成：`guardian_links` + `consents` 双条件、撤回立即失效、`/api/parent/students/*`、`/guardian`、`/parent/reports`（26 项 E2E） |
 | M2-4 审核后台与来源 | 已完成：`source`/`license` 字段、迁移 0005、审核队列状态筛选（24 项 E2E） |
 | G0-3 OpenMAIC 契约 | 已完成：`docs/OPENMAIC-CONTRACT.md`、`packages/domain/src/openmaic.ts`、15 项契约单测；真实上游联通验收留待 M3 |
-| M3 教师/机构/OpenMAIC | M3-1 已完成；M3-2 已完成（36 项 E2E）；M3-4 已完成（审计/支持/PIA）；M3-5 已完成（生命周期 dry-run）；M3-3 未开始（需可用的 OpenMAIC 上游服务） |
+| M3 教师/机构/OpenMAIC | M3-1/2/4/5 已完成；M3-3 适配器与契约桩已完成，真实上游联通待可用服务 |
 | M4 私有化/运营 | 私有化安装、备份恢复、权益后台、状态页、内容申诉已完成；支付与催缴按个人自用跳过（不适用） |
-| M5 科学学科 | 未开始 |
+| M5 科学学科 | M5-2 iframe 适配与安全测试已完成；M5-1 科学数据、M5-3 教研审核待外部题库与签字 |
 
 ### 2.3 数据基线
 
@@ -743,11 +745,13 @@ M0 工程基线与 M1 主链路已完成并通过验证：
 15. M3-4：`/admin/audit` 审计查询、激活码重发支持流程、家长授权审计触发器；`scripts/support-drill.mjs` 13 项通过；新增 `docs/RUNBOOK-SUPPORT.md`、`docs/PIA-DATA-FLOW.md`。
 16. M3-5：升班/转班/教师离职交接均支持 dry-run 与 apply；`scripts/lifecycle-drill.mjs` 19 项通过；报告 `docs/reports/m3-5-lifecycle-drill.json`。
 17. M4：`m4_policies.sql` 原子配额函数与 20 并发扣减测试；`/api/admin/entitlements`、`/admin`、`/api/status`、`/status`、内容申诉 API 与 `/appeals`；`scripts/m4-drill.mjs` 12 项通过；支付/催缴按个人自用跳过。
+18. M3-3：OpenMAIC 适配器（owner 绑定、素材上传、生成、轮询、retry、内容落库与审核）与 `scripts/fake-openmaic.mjs` 契约桩；`pnpm e2e:openmaic` 15 项通过。真实上游联通仍阻塞于服务实例与凭据。
+19. M5-2：迁移 0007 `interactive_events`、必要交互完成校验、`InteractiveFrame`（sandbox/CSP/postMessage/seq/session 校验）；`pnpm e2e:livebook` 8 项通过。M5-1 科学数据与 M5-3 教研签字仍待外部资产。
 
 ### 19.3 下一步
 
-1. M3-3：OpenMAIC 真实适配器（阻塞项：需要可用的上游服务、owner 绑定与契约联调环境）。
-2. M5：科学学科与 livebook（可选）。
+1. M3-3 真实上游联调：需要 OpenMAIC 实例、owner 凭据与测试素材（见 `docs/TODO-M3-3-M5.md`）。
+2. M5-1/M5-3：需要物理/化学 taxonomy、题库、诊断案例与教研签字。
 3. 真实学校数据接入前：完成正式隐私政策、监护人告知与机构 DPA。
 
 ### 19.4 里程碑演示标准
@@ -811,8 +815,8 @@ reportCorrectRate: 0
 | `pnpm typecheck` | 通过（domain / db / web） |
 | `pnpm lint` | 通过，0 警告 |
 | `pnpm test` | 64 个测试通过（含 14 个 M3 A/B 校隔离、2 个 M4 权益并发测试） |
-| `pnpm build` | 通过；共 53 个页面/路由；新增班级/作业/学生激活/机构后台/申诉/状态等路由 |
-| `pnpm gate0:smoke` | 60 表 / 60 RLS / 103 策略，全部 PASS |
+| `pnpm build` | 通过；共 56 个页面/路由；新增 OpenMAIC、互动事件与 livebook 相关路由 |
+| `pnpm gate0:smoke` | 61 表 / 61 RLS / 105 策略，全部 PASS |
 | `pnpm db:roundtrip` | 备份恢复往返 PASS，报告 `docs/reports/backup-restore-report.json` |
 | `pnpm --filter @k12/db db:eval:diagnosis` | 20 案例，Top-1 / Top-3 / abstention / no_issue 均 100% |
 | `node scripts/visual-check.mjs` | 390/768/1440 全部通过，0 控制台错误、0 横向溢出 |
@@ -828,6 +832,8 @@ reportCorrectRate: 0
 | `pnpm support:drill` | 13 项通过（锁定→重发激活码→重新激活→旧密码失效→审计可读/学生不可读） |
 | `pnpm lifecycle:drill` | 19 项通过（升班/转班/教师交接 dry-run 与 apply、归档、审计） |
 | `pnpm m4:drill` | 12 项通过（权益发放/配额 0 拒绝诊断/申诉受理/状态页/审计） |
+| `pnpm e2e:openmaic` | 15 项通过（绑定校验、素材、生成、轮询、warning、retry、终态、A/B 校隔离） |
+| `pnpm e2e:livebook` | 8 项通过（sandbox、必要交互、伪造事件、重复 seq、白名单） |
 
 产物：
 

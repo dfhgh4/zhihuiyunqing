@@ -64,7 +64,7 @@ BEGIN
     'content_reviews','classes','class_members','assignments','assignment_questions',
     'submissions','reports','plans','orders','subscriptions','entitlements','usage_ledger',
     'ai_runs','prompt_versions','eval_datasets','eval_items','eval_runs','eval_results',
-    'event_log','audit_log','jobs','lesson_progress','learning_sessions','external_refs',
+    'event_log','audit_log','jobs','lesson_progress','learning_sessions','interactive_events','external_refs',
     'openmaic_owner_bindings','payment_events','idempotency_keys','ai_feedback','feature_flags'
   ]) AS x(t)
   WHERE to_regclass('public.' || x.t) IS NULL;
@@ -504,7 +504,7 @@ BEGIN
     'content_reviews','classes','class_members','assignments','assignment_questions',
     'submissions','reports','plans','orders','subscriptions','entitlements','usage_ledger',
     'ai_runs','prompt_versions','eval_datasets','eval_items','eval_runs','eval_results',
-    'event_log','audit_log','jobs','lesson_progress','learning_sessions','external_refs',
+    'event_log','audit_log','jobs','lesson_progress','learning_sessions','interactive_events','external_refs',
     'openmaic_owner_bindings','payment_events','idempotency_keys','ai_feedback','feature_flags'
   ]
   LOOP

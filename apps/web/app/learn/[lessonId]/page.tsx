@@ -4,6 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 
+import {
+  InteractiveFrame,
+  type InteractiveContent,
+} from "@/components/interactive-frame";
 import { PageActions } from "@/components/page-actions";
 import { PageHeader } from "@/components/page-header";
 import { ErrorState, LoadingState } from "@/components/states";
@@ -56,6 +60,7 @@ type EventResult = {
     minActiveSeconds: number;
     activeSeconds: number;
     lastPosition: number;
+    missingInteractions?: string[];
   };
 };
 
@@ -63,6 +68,7 @@ function blockText(block: LessonBlock): string {
   const content = block.content as { text?: string; latex?: string };
   if (block.type === "text") return content.text ?? "";
   if (block.type === "formula") return content.latex ?? "";
+  if (block.type === "interactive") return "互动课";
   return "";
 }
 
@@ -266,37 +272,97 @@ export default function LearnPage() {
     applyResult(result.data);
   }
 
+  async function submitCompletion(): Promise<void> {
+    if (!session || !lesson) return;
+    const seq = seqRef.current + 1;
+    seqRef.current = seq;
+    const result = await postEvent(session.id, {
+      token: session.token,
+      seq,
+      type: "lesson.completed",
+      blockIndex: lesson.blocks.length - 1,
+      visible: true,
+    });
+    applyResult(result.data);
+    if (result.status === 200 && result.data?.progress.completedAt) {
+      setCompletedAt(result.data.progress.completedAt);
+      setNotice("已完成本节微课");
+      setSession(null);
+      return;
+    }
+    if (result.data?.completion?.missingInteractions?.length) {
+      setNotice(
+        `还需要完成互动：${result.data.completion.missingInteractions.join("、")}`,
+      );
+      return;
+    }
+    if (result.data?.completion) {
+      const remaining = Math.max(
+        0,
+        result.data.completion.minActiveSeconds -
+          result.data.completion.activeSeconds,
+      );
+      setNotice(
+        remaining > 0
+          ? `还需要约 ${remaining} 秒有效学习时间才能完成`
+          : "请读到最后一块再完成",
+      );
+    }
+  }
+
   async function completeLesson() {
     if (!session || !lesson || busy) return;
     setBusy(true);
     setNotice(null);
     try {
-      const seq = seqRef.current + 1;
-      seqRef.current = seq;
-      const result = await postEvent(session.id, {
-        token: session.token,
-        seq,
-        type: "lesson.completed",
-        blockIndex: lesson.blocks.length - 1,
-        visible: true,
-      });
-      applyResult(result.data);
-      if (result.status === 200 && result.data?.progress.completedAt) {
-        setCompletedAt(result.data.progress.completedAt);
-        setNotice("已完成本节微课");
-        setSession(null);
-      } else if (result.data?.completion) {
-        const remaining = Math.max(
-          0,
-          result.data.completion.minActiveSeconds -
-            result.data.completion.activeSeconds,
-        );
-        setNotice(
-          remaining > 0
-            ? `还需要约 ${remaining} 秒有效学习时间才能完成`
-            : "请读到最后一块再完成",
+      await submitCompletion();
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const handleInteractiveProgress = useCallback(() => {
+    // 互动课进度只用于界面提示；服务端完成校验仍以学习会话事件为准。
+  }, []);
+
+  const handleInteractiveRejected = useCallback((reason: string) => {
+    setNotice(`互动事件校验失败，已忽略（${reason}）`);
+  }, []);
+
+  async function handleInteractiveCompleted(interactionIds: string[]) {
+    if (!session || !lesson || completedAt) return;
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const response = await fetch(
+        `/api/learning-sessions/${session.id}/interactions`,
+        {
+          method: "POST",
+          credentials: "include",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            token: session.token,
+            interactionIds,
+          }),
+        },
+      );
+      const data = await response.json().catch(() => null);
+      if (!response.ok) {
+        throw new Error(
+          data && typeof data.message === "string"
+            ? data.message
+            : "记录互动完成失败",
         );
       }
+
+      if (index >= lesson.blocks.length - 1) {
+        await submitCompletion();
+      } else {
+        setNotice("互动课已完成，继续下一块后完成学习");
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "记录互动完成失败");
     } finally {
       setBusy(false);
     }
@@ -323,7 +389,15 @@ export default function LearnPage() {
   const block = lesson.blocks[index];
   const isLast = index >= lesson.blocks.length - 1;
   const content = block?.content as
-    | { text?: string; latex?: string; url?: string; assetId?: string }
+    | {
+        text?: string;
+        latex?: string;
+        url?: string;
+        assetId?: string;
+        classroomId?: string;
+        warning?: string | null;
+        requiredInteractionIds?: string[];
+      }
     | undefined;
 
   return (
@@ -373,6 +447,22 @@ export default function LearnPage() {
               className="lesson-image"
               src={content?.url ?? ""}
               alt="课程配图"
+            />
+          ) : block?.type === "interactive" ? (
+            <InteractiveFrame
+              lessonId={lesson.id}
+              contentVersionId={lesson.contentVersionId}
+              sessionId={session?.id ?? null}
+              blockIndex={index}
+              content={{
+                classroomId: content?.classroomId ?? "",
+                url: content?.url ?? null,
+                warning: content?.warning ?? null,
+                requiredInteractionIds: content?.requiredInteractionIds ?? [],
+              }}
+              onProgress={handleInteractiveProgress}
+              onCompleted={handleInteractiveCompleted}
+              onRejected={handleInteractiveRejected}
             />
           ) : (
             <p className="lesson-text">

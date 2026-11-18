@@ -10,6 +10,7 @@ import { and, asc, eq, sql } from "drizzle-orm";
 import {
   contentItems,
   contentVersions,
+  interactiveEvents,
   learningSessions,
   lessonBlocks,
   lessonProgress,
@@ -81,11 +82,28 @@ export type LessonEventResult = {
     minActiveSeconds: number;
     activeSeconds: number;
     lastPosition: number;
+    missingInteractions?: string[];
   };
 };
 
 function sha256(value: string): string {
   return createHash("sha256").update(value).digest("hex");
+}
+
+/** 已发布版本声明的必要交互 ID；完成前必须全部由服务端记录。 */
+function requiredInteractionIds(
+  blocks: readonly { type: string; content: unknown }[],
+): string[] {
+  const ids = new Set<string>();
+  for (const block of blocks) {
+    if (block.type !== "interactive") continue;
+    const content = block.content as { requiredInteractionIds?: unknown };
+    if (!Array.isArray(content.requiredInteractionIds)) continue;
+    for (const id of content.requiredInteractionIds) {
+      if (typeof id === "string" && id.trim()) ids.add(id.trim());
+    }
+  }
+  return [...ids];
 }
 
 function nowIso(): string {
@@ -339,6 +357,68 @@ async function upsertProgress(
   return toProgressView(row);
 }
 
+/** 记录 iframe 上报且父页面校验通过的必要交互；重复上报幂等。 */
+export async function recordInteractiveEvents(
+  tx: RuntimeTransaction,
+  ctx: TenantContext,
+  sessionId: string,
+  input: { token: string; interactionIds: string[] },
+): Promise<{ recorded: number }> {
+  const [session] = await tx
+    .select()
+    .from(learningSessions)
+    .where(
+      and(
+        eq(learningSessions.id, sessionId),
+        eq(learningSessions.orgId, ctx.orgId),
+        eq(learningSessions.userId, ctx.userId),
+      ),
+    )
+    .limit(1);
+  if (!session) {
+    throw new AppError("NOT_FOUND", "学习会话不存在", 404);
+  }
+
+  const expected = Buffer.from(session.clientTokenHash, "hex");
+  const actual = Buffer.from(sha256(input.token), "hex");
+  if (
+    expected.length !== actual.length ||
+    !timingSafeEqual(expected, actual)
+  ) {
+    throw new AppError("FORBIDDEN", "学习会话令牌不匹配", 403);
+  }
+  if (session.status !== "active") {
+    throw new AppError("CONFLICT", "学习会话已结束，请重新开始", 409);
+  }
+
+  const ids = [
+    ...new Set(
+      input.interactionIds
+        .map((id) => id.trim())
+        .filter((id) => id.length > 0 && id.length <= 100),
+    ),
+  ].slice(0, 50);
+  if (ids.length === 0) {
+    throw new AppError("VALIDATION_ERROR", "缺少有效的 interactionId", 400);
+  }
+
+  await tx
+    .insert(interactiveEvents)
+    .values(
+      ids.map((interactionId) => ({
+        orgId: ctx.orgId,
+        userId: ctx.userId,
+        sessionId: session.id,
+        lessonId: session.lessonId,
+        contentVersionId: session.contentVersionId,
+        interactionId,
+      })),
+    )
+    .onConflictDoNothing();
+
+  return { recorded: ids.length };
+}
+
 export async function recordLessonEvent(
   tx: RuntimeTransaction,
   ctx: TenantContext,
@@ -462,12 +542,31 @@ export async function recordLessonEvent(
       lastPosition,
       activeSeconds,
     });
+
+    const requiredIds = requiredInteractionIds(blocks);
+    let missingInteractions: string[] = [];
+    if (requiredIds.length > 0) {
+      const recordedRows = await tx
+        .select({ interactionId: interactiveEvents.interactionId })
+        .from(interactiveEvents)
+        .where(
+          and(
+            eq(interactiveEvents.sessionId, session.id),
+            eq(interactiveEvents.orgId, ctx.orgId),
+            eq(interactiveEvents.userId, ctx.userId),
+          ),
+        );
+      const recorded = new Set(recordedRows.map((row) => row.interactionId));
+      missingInteractions = requiredIds.filter((id) => !recorded.has(id));
+    }
+
     completion = {
       ...check,
       activeSeconds,
       lastPosition,
+      ...(missingInteractions.length > 0 ? { missingInteractions } : {}),
     };
-    completed = check.ok;
+    completed = check.ok && missingInteractions.length === 0;
     if (completed) {
       status = "completed";
       endedAt = now;

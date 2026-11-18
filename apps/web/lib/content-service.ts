@@ -27,7 +27,13 @@ export type ContentType = (typeof CONTENT_TYPES)[number];
 export type ContentBlock =
   | { type: "text"; text: string }
   | { type: "formula"; latex: string }
-  | { type: "image"; assetId?: string; url?: string };
+  | { type: "image"; assetId?: string; url?: string }
+  | {
+      type: "interactive";
+      classroomId: string;
+      url?: string | null;
+      warning?: string | null;
+    };
 
 export const CONTENT_SOURCES = [
   "teacher",
@@ -196,6 +202,9 @@ function validateBlocks(blocks: readonly ContentBlock[]): void {
   for (const block of blocks) {
     if (block.type === "image" && !block.assetId && !block.url) {
       throw new AppError("VALIDATION_ERROR", "图片块需要 assetId 或 url", 400);
+    }
+    if (block.type === "interactive" && !block.classroomId?.trim()) {
+      throw new AppError("VALIDATION_ERROR", "互动课块需要 classroomId", 400);
     }
   }
 }

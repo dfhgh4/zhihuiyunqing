@@ -68,7 +68,7 @@ bash infra/scripts/private-install.sh --yes
 3. `pnpm install --frozen-lockfile`。
 4. 数据库不存在则创建；新库依次执行：
    - `infra/db/migrations/*.sql`
-   - `gate0_rls.sql`、`m1_policies.sql`、`m2_policies.sql`、`m3_policies.sql`、`m4_policies.sql`、`runtime_role.sql`
+   - `gate0_rls.sql`、`m1_policies.sql`、`m2_policies.sql`、`m3_policies.sql`、`m4_policies.sql`、`m5_policies.sql`、`runtime_role.sql`
 5. 已存在业务表时跳过迁移，避免覆盖数据；升级走备份与迁移流程。
 6. `pnpm build`。
 

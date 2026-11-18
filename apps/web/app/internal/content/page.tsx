@@ -96,6 +96,9 @@ function snapshotText(snapshot: unknown): string {
       if (block.type === "text") return String(block.text ?? "");
       if (block.type === "formula") return `$$${String(block.latex ?? "")}$$`;
       if (block.type === "image") return "[图片]";
+      if (block.type === "interactive") {
+        return `[互动课 ${String(block.classroomId ?? "")}]`;
+      }
       return "";
     })
     .filter(Boolean)

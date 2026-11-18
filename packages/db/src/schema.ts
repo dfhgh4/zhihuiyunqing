@@ -1596,6 +1596,50 @@ export const attemptAnnotations = pgTable("attempt_annotations", {
 	check("attempt_annotations_visibility_check", sql`visibility = ANY (ARRAY['private'::text, 'guardian'::text, 'teacher'::text])`),
 ]);
 
+export const interactiveEvents = pgTable("interactive_events", {
+	id: uuid().defaultRandom().primaryKey().notNull(),
+	orgId: uuid("org_id").notNull(),
+	userId: uuid("user_id").notNull(),
+	sessionId: uuid("session_id").notNull(),
+	lessonId: uuid("lesson_id").notNull(),
+	contentVersionId: uuid("content_version_id").notNull(),
+	interactionId: text("interaction_id").notNull(),
+	occurredAt: timestamp("occurred_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+}, (table) => [
+	index("interactive_events_org_time_idx").using("btree", table.orgId.asc().nullsLast().op("timestamptz_ops"), table.createdAt.desc().nullsFirst().op("timestamptz_ops")),
+	index("interactive_events_user_idx").using("btree", table.userId.asc().nullsLast().op("uuid_ops")),
+	foreignKey({
+			columns: [table.orgId],
+			foreignColumns: [orgs.id],
+			name: "interactive_events_org_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.userId],
+			foreignColumns: [users.id],
+			name: "interactive_events_user_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.sessionId],
+			foreignColumns: [learningSessions.id],
+			name: "interactive_events_session_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.lessonId],
+			foreignColumns: [lessons.id],
+			name: "interactive_events_lesson_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.contentVersionId],
+			foreignColumns: [contentVersions.id],
+			name: "interactive_events_content_version_id_fkey"
+		}).onDelete("cascade"),
+	unique("interactive_events_session_id_interaction_id_key").on(table.sessionId, table.interactionId),
+	pgPolicy("rls_interactive_events_select", { as: "permissive", for: "select", to: ["app_runtime"], using: sql`((org_id = app_current_org_id()) AND (user_id = app_current_user_id()))` }),
+	pgPolicy("rls_interactive_events_insert", { as: "permissive", for: "insert", to: ["app_runtime"], withCheck: sql`((org_id = app_current_org_id()) AND (user_id = app_current_user_id()))` }),
+	check("interactive_events_interaction_id_check", sql`length(interaction_id) >= 1 AND length(interaction_id) <= 100`),
+]);
+
 export const learningSessions = pgTable("learning_sessions", {
 	id: uuid().defaultRandom().primaryKey().notNull(),
 	orgId: uuid("org_id").notNull(),
