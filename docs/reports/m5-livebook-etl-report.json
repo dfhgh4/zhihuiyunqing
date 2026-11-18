@@ -1,0 +1,88 @@
+{
+  "generatedAt": "2026-11-18T18:04:07.106Z",
+  "mode": "apply",
+  "source": {
+    "path": "E:\\kecheng\\livebook\\src\\content\\books.json",
+    "commit": "unknown",
+    "sha256": "dcb9be8da76e9db474e27a8115c250ef2991ae7b2379fd06a8da834a4b314531",
+    "license": "CC-BY-NC-SA-4.0"
+  },
+  "stats": {
+    "books": 5,
+    "lessons": 130,
+    "bySubject": {
+      "physics": {
+        "books": 3,
+        "lessons": 93
+      },
+      "chemistry": {
+        "books": 2,
+        "lessons": 37
+      }
+    },
+    "byBook": [
+      {
+        "bookId": "wuli-8s",
+        "subject": "physics",
+        "title": "物理 八年级上册",
+        "grade": 8,
+        "semester": "上",
+        "lessons": 29,
+        "chapters": 29
+      },
+      {
+        "bookId": "wuli-8x",
+        "subject": "physics",
+        "title": "物理 八年级下册",
+        "grade": 8,
+        "semester": "下",
+        "lessons": 24,
+        "chapters": 24
+      },
+      {
+        "bookId": "wuli-9",
+        "subject": "physics",
+        "title": "物理 九年级全一册",
+        "grade": 9,
+        "semester": "全",
+        "lessons": 40,
+        "chapters": 40
+      },
+      {
+        "bookId": "huaxue-9s",
+        "subject": "chemistry",
+        "title": "化学 九年级上册",
+        "grade": 9,
+        "semester": "上",
+        "lessons": 20,
+        "chapters": 14
+      },
+      {
+        "bookId": "huaxue-9x",
+        "subject": "chemistry",
+        "title": "化学 九年级下册",
+        "grade": 9,
+        "semester": "下",
+        "lessons": 17,
+        "chapters": 12
+      }
+    ],
+    "questions": 0,
+    "prerequisiteEdges": 0,
+    "curriculumStandards": 0,
+    "missing": [
+      "题库",
+      "先修边",
+      "课标映射"
+    ],
+    "note": "三者需外部题库与教研签字；本 ETL 只导入教材结构。"
+  },
+  "database": {
+    "knowledgePoints": 130,
+    "physics": 93,
+    "chemistry": 37
+  },
+  "errors": [],
+  "warnings": [],
+  "rejected": []
+}

@@ -42,6 +42,8 @@ curl http://127.0.0.1:3010/api/health
 - 未配置 LLM 供应商 Key 时，`/api/generate-classroom` 会拒绝生成；素材上传可用。
 - 单用户模式下上游只有一个 owner；A/B 上游隔离需每机构独立实例或 cookie 隔离。
 - `.env.local` 不提交，密钥只放本机。
+- 火山方舟 Agent Plan 使用专属端点 `https://ark.cn-beijing.volces.com/api/plan/v3` 与专属 Key（普通方舟 Key 无效）；模型 `ark-code-latest`。
+- Agent Plan 推理耗时较高，OpenMAIC 可通过 `OPENMAIC_SCENE_CONTENT_TIMEOUT_MS` / `OPENMAIC_SCENE_ACTIONS_TIMEOUT_MS` 放宽单步预算（本机 600s / 300s），默认值仍为 300s / 60s。
 
 ### 1.1 所需环境
 
@@ -136,14 +138,15 @@ curl http://127.0.0.1:3010/api/health
 
 ### 2.1 所需环境
 
-- [ ] **科学学科数据管线**
+- [x] **科学学科数据管线**
   - [x] 物理/化学互动内容盘点（livebook 12 册 / 162 活页，物理 93 / 化学 37）
-  - 物理/化学 taxonomy 来源仓库、commit、字段映射
-  - ETL 导入脚本复用现有 taxonomy 管线
-  - 覆盖报告与题目可判分性报告
-- [ ] **数据库**
-  - `subjects` 已含 `physics`/`chemistry`，确认种子数据
-  - 知识点、先修边、题目、知识点映射、课标映射
+  - [x] 教材结构 taxonomy：`pnpm db:etl:livebook` 从 `livebook/src/content/books.json` 导入 130 个知识点（物理 93 / 化学 37，按书→章→活页映射）
+  - [ ] 题库、先修边、课标映射：需外部题库与教研签字；ETL 报告显式标注缺失
+  - [ ] 覆盖报告与题目可判分性报告（当前覆盖率 100%，可判分题 0）
+- [x] **数据库**
+  - `subjects` 已含 `physics`/`chemistry`，种子数据确认
+  - 知识点复用 `knowledge_points`；本次未新增表，无迁移
+  - 题目、知识点映射、课标映射等待题库与课标数据
   - 预计无需新表；若 livebook 需要额外字段，走迁移 + RLS + 跨租户测试
 - [ ] **livebook 独立 origin**
   - 独立域名/端口与 TLS
@@ -159,8 +162,8 @@ curl http://127.0.0.1:3010/api/health
   - 校验 `origin/source/session/lesson/version/递增 seq`
   - 复用 `learning_sessions`、`lesson_progress` 汇总可信时长
 - [ ] **功能开关与教研流程**
-  - 按学科开关（`FEATURE_SUBJECT_PHYSICS` / `FEATURE_SUBJECT_CHEMISTRY`）
-  - 内容审核 → 发布 → 学生可见
+  - [x] 分学科开关 `FEATURE_SUBJECT_PHYSICS` / `FEATURE_SUBJECT_CHEMISTRY`（默认关闭；练习接口对未开放学科返回 403）
+  - [ ] 内容审核 → 发布 → 学生可见（待科学内容）
 - [ ] **测试环境**
   - 浏览器矩阵（Chrome/Edge/Safari）：本机 Edge 已覆盖，Chrome/Safari 待补
   - [x] 弱网、离线降级与恢复（断网显示“已打开”、停止加载 iframe；恢复网络可重试）
@@ -169,8 +172,9 @@ curl http://127.0.0.1:3010/api/health
 ### 2.2 所需资产
 
 - [ ] **物理/化学 taxonomy**
-  - 知识点、章节/年级/学期、先修边
-  - 每条边有方向与依据；跨年级先修单独标注
+  - [x] 教材结构已导入：130 个知识点、按书/章/活页分层，来源 livebook `books.json`（CC BY-NC-SA 4.0）
+  - [ ] 知识点先修边：需教研提供方向与依据
+  - [ ] 跨年级先修单独标注
 - [ ] **题库**
   - 题型、答案、解析、难度、知识点映射
   - 可自动判分题占比报告；带图题图片/内联 SVG
@@ -192,7 +196,8 @@ curl http://127.0.0.1:3010/api/health
 
 ### 2.3 实现待办
 
-- [ ] M5-1：物理/化学 ETL、覆盖报告、题目可判分性、先修图
+- [x] M5-1：物理/化学教材结构 ETL（130 知识点）与覆盖统计；报告 `docs/reports/m5-livebook-etl-report.json`
+- [ ] M5-1：题库、先修图、课标映射、题目可判分性报告（待外部资产）
 - [ ] M5-1：分学科诊断规则与评测基线（不沿用数学准确率）
 - [x] M5-2：livebook iframe 页面与 `postMessage` adapter
 - [x] M5-2：session token、origin/source/seq/session 校验
@@ -240,6 +245,9 @@ curl http://127.0.0.1:3010/api/health
 | `OPENMAIC_MAX_ATTEMPTS` | 重试上限 | M3-3 |
 | `OPENMAIC_SECRET_REF` | 上游凭据引用 | M3-3 |
 | `OPENAI_API_KEY` / `DEEPSEEK_API_KEY` 等 | OpenMAIC 生成模型的供应商 Key | M3-3 |
+| `ARK_API_KEY` | 火山方舟 Agent Plan 专属 Key（OpenAI 兼容 `/api/plan/v3`） | M3-3 |
+| `AI_BASE_URL` / `AI_API_KEY` / `AI_MODEL_FAST` | 主应用 AI 网关（可指向方舟 Agent Plan） | M1-7 |
+| `AI_TIMEOUT_MS` / `AI_MAX_RETRIES` | AI 网关超时与重试（默认 8000ms / 1 次） | M1-7 |
 | `OWNER_SINGLE_USER` / `PERSISTENCE_SHARED_OWNER_ID` | OpenMAIC owner 模式 | M3-3 |
 | `ACCESS_CODE` | 共享部署站点访问码 | M3-3 |
 | `S3_ENDPOINT` / `S3_BUCKET` / `S3_ACCESS_KEY` / `S3_SECRET_KEY` | 素材与产物转存 | M3-3 |
@@ -263,6 +271,8 @@ curl http://127.0.0.1:3010/api/health
 - [x] livebook `InteractiveFrame`：sandbox、白名单、postMessage/session/seq 校验
 - [x] 必要交互完成门槛：服务端记录交互后才允许完成
 - [x] 10 项 livebook E2E（伪造事件、重复 seq、缺失交互、非白名单地址、离线降级与恢复）；报告 `docs/reports/m5-livebook-security.json`
+- [x] 物理/化学教材结构 ETL：5 册 / 130 个知识点（物理 93、化学 37），幂等导入；报告 `docs/reports/m5-livebook-etl-report.json`
+- [x] 学科功能开关：`FEATURE_SUBJECT_PHYSICS` / `FEATURE_SUBJECT_CHEMISTRY` 默认关闭，练习接口对未开放学科返回 403；4 项单测
 
 ### 已联通（2026-11-18）
 
@@ -287,5 +297,6 @@ pnpm e2e:openmaic
 node scripts/openmaic-failure-e2e.mjs
 node scripts/openmaic-restart-e2e.mjs
 pnpm e2e:livebook
+pnpm db:etl:livebook:dry
 pnpm gate0:smoke   # 61 表 / 61 RLS / 105 策略
 ```

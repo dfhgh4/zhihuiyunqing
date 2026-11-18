@@ -8,6 +8,8 @@ import {
 } from "@k12/db";
 import { AppError } from "@k12/domain";
 
+import { isSubjectEnabled } from "./features";
+
 export const AUTO_GRADABLE_TYPES = [
   "fill_blank",
   "single_choice",
@@ -27,6 +29,19 @@ export async function getPracticeQuestions(
   knowledgePointId: string,
   limit = 5,
 ): Promise<PracticeQuestion[]> {
+  const [kp] = await contentDb
+    .select({ subjectId: knowledgePoints.subjectId })
+    .from(knowledgePoints)
+    .where(eq(knowledgePoints.id, knowledgePointId))
+    .limit(1);
+  if (!kp) {
+    throw new AppError("NOT_FOUND", "知识点不存在", 404);
+  }
+  if (!isSubjectEnabled(kp.subjectId)) {
+    throw new AppError("FORBIDDEN", "该学科尚未开放", 403);
+  }
+
+  const sources = kp.subjectId === "math" ? ["taxonomy"] : ["taxonomy", "livebook", "imported"];
   const rows = await contentDb
     .select({
       id: questions.id,
@@ -45,8 +60,8 @@ export async function getPracticeQuestions(
       and(
         eq(questionKnowledgePoints.knowledgePointId, knowledgePointId),
         eq(questionKnowledgePoints.isPrimary, true),
-        eq(questions.subjectId, "math"),
-        eq(questions.source, "taxonomy"),
+        eq(questions.subjectId, kp.subjectId),
+        inArray(questions.source, sources),
         inArray(questions.type, [...AUTO_GRADABLE_TYPES]),
         inArray(questions.status, ["draft", "published"]),
       ),

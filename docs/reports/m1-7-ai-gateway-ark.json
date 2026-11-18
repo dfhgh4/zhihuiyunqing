@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-11-18T17:23:00.429Z",
+  "base": "http://localhost:3000",
+  "upstream": "http://127.0.0.1:3010",
+  "expectDegraded": false,
+  "diagnosisId": "58700c5a-0b67-4517-b1fe-0c769078e92f",
+  "explain": {
+    "status": 200,
+    "json": {
+      "explanation": "本次针对“6～10各数的认识”的诊断证据不足，暂时无法确定具体的薄弱根因。目前仅统计到1道答错的相关题目，现有信息不足以支撑精准判断。建议先补测先修内容“1到5各数的认识”，再做进一步诊断。",
+      "degraded": false,
+      "reason": null,
+      "aiRunId": "98c8e60a-d91f-49a7-9170-9dd1a6fdf030",
+      "model": "auto",
+      "costMicros": 0
+    }
+  },
+  "bindingStatus": 200,
+  "materialStatus": 201,
+  "checks": [
+    {
+      "name": "取到可诊断题目",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "诊断主流程成功（不受 AI 影响）",
+      "ok": true,
+      "detail": "status=200 diagnosis=58700c5a-0b67-4517-b1fe-0c769078e92f"
+    },
+    {
+      "name": "AI 讲解接口返回 200（降级不报错）",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "AI 已配置时返回真实讲解与成本",
+      "ok": true,
+      "detail": "degraded=false model=auto costMicros=0"
+    },
+    {
+      "name": "创建转存验证工作区",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "保存 OpenMAIC 绑定",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "素材上传成功（对象存储失败不阻塞）",
+      "ok": true,
+      "detail": "status=201 material=mat_ge41k6szscfv8h66ns0jc8cmqw"
+    }
+  ],
+  "passed": 7,
+  "total": 7
+}

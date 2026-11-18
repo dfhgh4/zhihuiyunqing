@@ -6,7 +6,8 @@ const BASE = process.env.BASE_URL ?? "http://localhost:3000";
 const JOB_ID = process.env.OPENMAIC_JOB_ID;
 const ORG_ID = process.env.OPENMAIC_JOB_ORG_ID;
 const EMAIL = process.env.OPENMAIC_JOB_EMAIL;
-const REPORT = "docs/reports/m3-3-real-openmaic.json";
+const REPORT =
+  process.env.OPENMAIC_REPORT ?? "docs/reports/m3-3-real-openmaic.json";
 
 if (!JOB_ID || !ORG_ID || !EMAIL) {
   throw new Error("缺少 OPENMAIC_JOB_ID / OPENMAIC_JOB_ORG_ID / OPENMAIC_JOB_EMAIL");
@@ -49,6 +50,7 @@ async function run() {
 
   let last = null;
   let lastKey = "";
+  let retried = false;
   for (let attempt = 0; attempt < 480; attempt += 1) {
     last = await call(admin, "GET", `/api/openmaic/generations/${JOB_ID}`);
     const generation = last.json?.generation;
@@ -59,7 +61,21 @@ async function run() {
       );
       lastKey = key;
     }
-    if (generation?.status === "succeeded" || generation?.status === "failed") {
+    if (generation?.status === "succeeded") {
+      break;
+    }
+    if (generation?.status === "failed") {
+      if (generation.retryable && !retried) {
+        const retry = await call(
+          admin,
+          "POST",
+          `/api/openmaic/generations/${JOB_ID}/retry`,
+        );
+        console.log(`retry status=${retry.status}`);
+        retried = true;
+        await new Promise((resolve) => setTimeout(resolve, 5000));
+        continue;
+      }
       break;
     }
     await new Promise((resolve) => setTimeout(resolve, 5000));

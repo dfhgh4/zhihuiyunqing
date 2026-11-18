@@ -20,6 +20,7 @@
     "db:etl:student-cases": "tsx src/etl/student-cases.ts",
     "db:eval:diagnosis": "tsx src/eval/diagnosis-eval.ts",
     "etl:taxonomy": "tsx src/etl/taxonomy.ts",
+    "etl:livebook": "tsx src/etl/livebook.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

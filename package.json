@@ -24,6 +24,8 @@
     "db:check": "pnpm --filter @k12/db db:check",
     "db:etl:taxonomy": "pnpm --filter @k12/db etl:taxonomy",
     "db:etl:taxonomy:dry": "pnpm --filter @k12/db exec tsx src/etl/taxonomy.ts --dry-run",
+    "db:etl:livebook": "pnpm --filter @k12/db etl:livebook",
+    "db:etl:livebook:dry": "pnpm --filter @k12/db exec tsx src/etl/livebook.ts --dry-run",
     "e2e:annotation": "node scripts/annotation-e2e.mjs",
     "e2e:content": "node scripts/content-e2e.mjs",
     "e2e:lesson": "node scripts/lesson-e2e.mjs",

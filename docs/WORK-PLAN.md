@@ -110,9 +110,10 @@
 | M4 权益/状态/申诉 | `app_consume_entitlement` 原子配额、`/admin` 权益后台、`/status`、内容申诉 API 与页面；`pnpm m4:drill` 12 项；支付/催缴按个人自用跳过 |
 | M3-3 OpenMAIC 适配器 | owner 绑定、素材上传、生成、轮询、retry、内容落库与审核；`pnpm e2e:openmaic` 15 项；失败注入 17 项（500/429/malformed/连接重置/缺字段/超时、轮询恢复、retry、warning）；重启恢复 16 项（杀进程后复用原 run 继续轮询，上游只生成一次）；真实 OpenMAIC 1.5.0-rc.2 + DeepSeek 完成 9/9 生成（scene 8 超时暂停后 retry 续跑），内容进入 `review`；真实 warning 6/6（图像媒体失败 → `succeeded_with_warning`，内容 `review`）；A/B 上游 owner 隔离 22/22（双实例）；报告 `docs/reports/m3-3-real-openmaic.json`、`m3-3-warning.json`、`m3-3-owner-isolation.json`、`openmaic-failure-injection.json`、`m3-3-restart-recovery.json` |
 | M5-2 livebook iframe | `interactive_events` 迁移 0007、必要交互完成校验、`postMessage` 校验与 sandbox/CSP、断网/加载失败降级与恢复；`pnpm e2e:livebook` 10 项；报告 `docs/reports/m5-livebook-security.json` |
-| M5 内容资产盘点 | `pnpm m5:inventory`：12 册 / 162 个互动活页，其中物理 93、化学 37；报告 `docs/reports/m5-livebook-inventory.json` |
+| M5 内容资产盘点 | `pnpm m5:inventory`：12 册 / 162 个互动活页，其中物理 93、化学 37；`pnpm db:etl:livebook` 导入物理/化学教材结构 130 个知识点（物理 93 / 化学 37），报告 `docs/reports/m5-livebook-inventory.json`、`m5-livebook-etl-report.json` |
+| M5 学科开关 | `FEATURE_SUBJECT_PHYSICS` / `FEATURE_SUBJECT_CHEMISTRY` 默认关闭；练习接口对未开放学科返回 403；4 项单测 |
 | 端到端冒烟 | 注册 → 校准 → 错题 → 诊断（证据不足）→ 补测 → ready → 路径 5 节点 → 周报 |
-| M1-7 AI 网关 | `packages/domain/src/ai/gateway.ts`（8s 超时、1 次重试、连续失败熔断）、`diagnosis_explain@v1`、`ai_runs`/`usage_ledger` 成本落库、诊断解释 API 与模板降级；`scripts/m1-7-smoke.mjs` 7/7（降级 + 成功 + 成本 180 micros） |
+| M1-7 AI 网关 | `packages/domain/src/ai/gateway.ts`（8s 超时、1 次重试、连续失败熔断）、`diagnosis_explain@v1`、`ai_runs`/`usage_ledger` 成本落库、诊断解释 API 与模板降级；`scripts/m1-7-smoke.mjs` 7/7（降级 + 成功 + 成本 180 micros）；方舟 Agent Plan（`/api/plan/v3`，`ark-code-latest`）真实调用 7/7，报告 `docs/reports/m1-7-ai-gateway-ark.json` |
 | OpenMAIC 转存与启动校验 | 素材与课堂文档转存 S3/MinIO（失败只记审计、不阻塞）、`OPENMAIC_UPSTREAM_VERSION` 启动期校验；本机 S3 兼容联调通过（素材 68B、课堂文档 161KB/9 场景）；报告 `docs/reports/m1-7-ai-gateway*.json`、`m1-7-s3-archive.json`、`m1-7-s3-classroom.json` |
 
 ### 2.2 未完成
@@ -129,11 +130,12 @@
 | G0-3 OpenMAIC 契约 | 已完成：`docs/OPENMAIC-CONTRACT.md`、`packages/domain/src/openmaic.ts`、15 项契约单测；真实上游联通验收留待 M3 |
 | M3 教师/机构/OpenMAIC | M3-1/2/4/5 已完成；M3-3 适配器、契约桩、真实上游生成、真实 warning 与 A/B owner 隔离均已完成 |
 | M4 私有化/运营 | 私有化安装、备份恢复、权益后台、状态页、内容申诉已完成；支付与催缴按个人自用跳过（不适用） |
-| M5 科学学科 | M5-2 iframe 适配、安全测试与弱网/离线降级已完成；M5-1 科学数据、M5-3 教研审核待外部题库与签字 |
+| M5 科学学科 | M5-2 iframe 适配、安全测试与弱网/离线降级已完成；物理/化学教材结构 ETL（130 知识点）与学科开关已完成；M5-1 题库/先修/课标、M5-3 教研审核待外部资产与签字 |
 
 ### 2.3 数据基线
 
 - 数学知识点 870，七上 61。
+- 物理/化学教材结构 130（物理 93、化学 37），来源 livebook books.json，CC BY-NC-SA 4.0。
 - 先修边 1,459，七上相关 102，其中 18 条指向低年级。
 - 数学题 3,621，七上 266 道可自动判分（上游 268，2 道 `self` 排除）。
 - 课标 855 条，知识点-课标映射 1,000 条。
@@ -674,6 +676,7 @@ pnpm --filter @k12/web exec playwright test
 - `docs/reports/m3-cross-tenant.json`
 - `docs/reports/m4-private-install.md`
 - `docs/reports/m5-livebook-security.json`
+- `docs/reports/m5-livebook-etl-report.json`
 - `docs/reports/openmaic-failure-injection.json`
 - `docs/ASSET-SOURCE-REGISTER.md`（仅来源记录）
 
@@ -844,6 +847,7 @@ reportCorrectRate: 0
 | `pnpm openmaic:real` | 真实 OpenMAIC 1.5.0-rc.2 + DeepSeek：素材上传、绑定、生成 9/9；scene 8 超时暂停后 retry 成功，内容进入 `review` |
 | `pnpm e2e:livebook` | 10 项通过（sandbox、必要交互、伪造事件、重复 seq、白名单、断网降级与恢复） |
 | `pnpm m5:inventory` | 12 册 / 162 个互动活页；物理 93、化学 37；报告 `docs/reports/m5-livebook-inventory.json` |
+| `pnpm db:etl:livebook:dry` | 5 册 / 130 个知识点（物理 93、化学 37）；报告 `docs/reports/m5-livebook-etl-report.json` |
 
 产物：
 
@@ -859,7 +863,7 @@ reportCorrectRate: 0
 - `docs/DIAGNOSIS-SPEC.md`、`docs/CONTENT-ADMIN.md`、`docs/LEARNING-SESSION.md`、`docs/OPENMAIC-CONTRACT.md`、`docs/RUNBOOK-BACKUP.md`、`docs/RUNBOOK-PRIVATE-DEPLOY.md`
 - `docs/RUNBOOK-SUPPORT.md`、`docs/PIA-DATA-FLOW.md`
 - `docs/reports/m3-4-support-drill.json`、`m3-5-lifecycle-drill.json`、`m4-drill.json`
-- `docs/reports/m5-livebook-inventory.json`、`m5-livebook-security.json`
+- `docs/reports/m5-livebook-inventory.json`、`m5-livebook-security.json`、`m5-livebook-etl-report.json`
 - `docs/reports/m3-3-real-openmaic.json`、`m3-3-warning.json`、`m3-3-owner-isolation.json`、`m3-3-baseline-restored.json`、`openmaic-failure-injection.json`、`m3-3-restart-recovery.json`
 - `docs/reports/m1-7-ai-gateway.json`、`m1-7-ai-gateway-success.json`、`m1-7-s3-archive.json`、`m1-7-s3-classroom.json`
 - `docs/TEST-PLAN-M3-3-REMAINING.md`
