@@ -146,13 +146,36 @@ DeepTutor 需开启鉴权（`data/user/settings/auth.json` 中 `enabled=true`）
 
 | 阶段 | 内容 | 状态 |
 |---|---|---|
-| P1 | SSO 票据、DeepTutor SSO 端点、C 端入口、CSP 白名单 | 代码完成，待 DeepTutor 安装后联调 |
+| P1 | SSO 票据、DeepTutor SSO 端点、C 端入口、CSP 白名单 | 已完成并浏览器端到端验证 |
 | P2 | 课程/题库快照 API 与 DeepTutor 只读同步 | 未开始 |
 | P3 | 学习事件双写与掌握度回写 | 未开始 |
 | P4 | 生成内容回传审核、C 端权益 | 未开始 |
 | P5 | B/C 机构作用域、共享知识库、数据删除与备份 | 未开始 |
 
-## 8. 未决问题
+## 8. 联调记录（2026-11-21）
+
+环境：
+
+- 后端：`http://127.0.0.1:8010`（`deeptutor serve --port 8010`）
+- Web：`http://127.0.0.1:3020`（`BACKEND_PORT=8010 NEXT_PUBLIC_API_BASE=http://127.0.0.1:8010 npm run dev -- -p 3020`）
+- 鉴权：`data/user/settings/auth.json` 中 `enabled=true`
+- 模块：联调仅启用 `core/server/web/memory/notebook/solve/visualize`；其余模块因依赖未安装而停用
+
+结果：
+
+| 检查 | 结果 |
+|---|---|
+| 主应用 `/api/deeptutor/sso` 302 并携带票据 | 通过 |
+| DeepTutor `/api/auth/sso` 校验票据并设置 `dt_token` | 通过 |
+| `/api/auth/status` 返回 `authenticated=true`、`role=user` | 通过 |
+| 浏览器回跳 `http://127.0.0.1:3020/chat`，无登录表单 | 通过 |
+| DeepTutor 聊天可用 | 未完成：账号尚未分配 LLM 模型 |
+
+报告：`docs/reports/deeptutor-sso-e2e.json`。
+
+下一步：在 DeepTutor 设置中把 LLM 指向方舟 Agent Plan（OpenAI 兼容），再实施课程/题库快照与学习事件双写。
+
+## 9. 未决问题
 
 1. C 端用户是否允许同一邮箱同时属于多个机构？默认以当前 `orgId` 为同步作用域。
 2. DeepTutor 生成内容回传是否需要教师审核，还是 C 端个人内容仅个人可见？

@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-11-21T00:31:00+08:00",
+  "mode": "browser-e2e",
+  "services": {
+    "mainApp": "http://localhost:3000",
+    "deeptutorApi": "http://127.0.0.1:8010",
+    "deeptutorWeb": "http://127.0.0.1:3020"
+  },
+  "checks": [
+    {
+      "name": "主应用签发票据并 302 到 DeepTutor",
+      "ok": true,
+      "detail": "GET /api/deeptutor/sso -> 302，Location 含 ticket 与 redirect"
+    },
+    {
+      "name": "DeepTutor 校验票据并设置会话 Cookie",
+      "ok": true,
+      "detail": "GET /api/auth/sso -> 302 http://127.0.0.1:3020，Set-Cookie: dt_token"
+    },
+    {
+      "name": "会话状态为已登录且角色为普通用户",
+      "ok": true,
+      "detail": "GET /api/auth/status -> authenticated=true, role=user"
+    },
+    {
+      "name": "浏览器完整回跳并进入 DeepTutor",
+      "ok": true,
+      "detail": "最终 URL http://127.0.0.1:3020/chat?dt_workspace=，页面无登录表单"
+    },
+    {
+      "name": "DeepTutor 聊天模型未配置",
+      "ok": false,
+      "detail": "页面显示 Feature locked：账号未分配 LLM 模型；需在 DeepTutor 设置中配置方舟 Agent Plan"
+    }
+  ],
+  "notes": [
+    "联调使用精简模块：仅启用 core/server/web/memory/notebook/solve/visualize",
+    "DeepTutor 未安装完整模块依赖；生产环境需按 requirements/full.txt 安装或启用所需模块",
+    "SSO 票据 60 秒有效，角色由 DeepTutor 本地用户记录决定"
+  ]
+}

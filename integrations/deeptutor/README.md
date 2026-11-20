@@ -2,6 +2,42 @@
 
 主应用通过 SSO 票据把用户交给 DeepTutor，DeepTutor 保持独立部署。
 
+## 0. Windows 源码安装（本机联调用）
+
+```powershell
+cd E:\kecheng\DeepTutor
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements/modules/server.txt
+.\.venv\Scripts\python.exe -m pip install python-dateutil
+.\.venv\Scripts\python.exe -m pip install -e . --no-deps
+.\.venv\Scripts\deeptutor.exe init --non-interactive
+```
+
+只做 SSO 联调时，可停用不需要且依赖未安装的模块：
+
+```powershell
+$mods = @('audio-overview','books','co-writer','knowledge','mastery','parsing','partners','providers','questions','reading','renderer-manim','research','video-lesson','calendar')
+foreach ($m in $mods) { deeptutor module disable $m }
+```
+
+启动后端与 Web：
+
+```powershell
+# 后端
+$env:K12_SSO_SECRET='<与主应用相同>'
+$env:K12_SSO_REDIRECT_ORIGINS='http://127.0.0.1:3020'
+.\.venv\Scripts\deeptutor.exe serve --port 8010
+
+# Web（另一个终端）
+cd web
+npm ci --legacy-peer-deps
+$env:PORT='3020'; $env:BACKEND_PORT='8010'
+$env:NEXT_PUBLIC_API_BASE='http://127.0.0.1:8010'
+npm run dev -- -p 3020
+```
+
+> 完整功能需要安装 `requirements/full.txt` 并启用相应模块；上述精简模式仅用于 SSO 联调。
+
 ## 1. 复制 SSO 路由
 
 把本目录的 `sso.py` 复制到 DeepTutor：

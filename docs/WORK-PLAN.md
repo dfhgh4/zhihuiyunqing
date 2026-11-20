@@ -115,7 +115,7 @@
 | 端到端冒烟 | 注册 → 校准 → 错题 → 诊断（证据不足）→ 补测 → ready → 路径 5 节点 → 周报 |
 | M1-7 AI 网关 | `packages/domain/src/ai/gateway.ts`（8s 超时、1 次重试、连续失败熔断）、`diagnosis_explain@v1`、`ai_runs`/`usage_ledger` 成本落库、诊断解释 API 与模板降级；`scripts/m1-7-smoke.mjs` 7/7（降级 + 成功 + 成本 180 micros）；方舟 Agent Plan（`/api/plan/v3`，`ark-code-latest`）真实调用 7/7，报告 `docs/reports/m1-7-ai-gateway-ark.json` |
 | OpenMAIC 转存与启动校验 | 素材与课堂文档转存 S3/MinIO（失败只记审计、不阻塞）、S3 签名 URL（默认 15 分钟）、`pnpm s3:cleanup` 归档清理（默认 90 天）、`OPENMAIC_UPSTREAM_VERSION` 启动期校验；本机 S3 兼容联调通过（素材 68B、课堂文档 64KB/3 场景）；报告 `docs/reports/m1-7-s3-archive.json`、`m1-7-s3-classroom.json`、`s3-archive-cleanup.json` |
-| DeepTutor C 端接入（Phase 1） | 子域 + SSO：主应用 `/api/deeptutor/sso` 签发 60s HS256 票据并审计；DeepTutor 新增 `/api/auth/sso`（补丁 `integrations/deeptutor/`）；入口「AI 学习空间」；方案 `docs/DEEPTUTOR-INTEGRATION.md` |
+| DeepTutor C 端接入（Phase 1） | 子域 + SSO：主应用 `/api/deeptutor/sso` 签发 60s HS256 票据并审计；DeepTutor 新增 `/api/auth/sso`（补丁 `integrations/deeptutor/`）；入口「AI 学习空间」；已用 8010 后端 + 3020 Web 完成浏览器端到端登录回跳，报告 `docs/reports/deeptutor-sso-e2e.json`；方案 `docs/DEEPTUTOR-INTEGRATION.md` |
 
 ### 2.2 未完成
 
