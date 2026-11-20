@@ -17,6 +17,7 @@ from fastapi.responses import RedirectResponse
 from jose import JWTError, jwt
 
 from deeptutor.api.routers.auth import _COOKIE_MAX_AGE, _cookie_attrs
+from deeptutor.k12_sync.bindings import save_binding
 from deeptutor.multi_user.identity import get_user, save_user
 from deeptutor.services.auth import AUTH_ENABLED, create_token, hash_password, set_role
 
@@ -113,6 +114,18 @@ async def external_sso(
 
     record = get_user(username) or {}
     role = str(record.get("role") or "user")
+    # Persist the main-app identity so the K12 sync adapter can pull
+    # curriculum and mastery for this account's active org. ``subject`` is the
+    # main-app user id; DeepTutor's own record id is a different namespace.
+    org_id = str(payload.get("orgId") or "").strip()
+    if org_id:
+        save_binding(
+            username,
+            user_id=subject,
+            org_id=org_id,
+            email=email,
+            org_type=str(payload.get("orgType") or ""),
+        )
     token = create_token(username, role, str(record.get("id") or ""))
 
     response = RedirectResponse(_safe_redirect(request, redirect), status_code=302)

@@ -57,6 +57,7 @@ describe("DeepTutor SSO 票据", () => {
       orgId: "o1",
       email: "a@test.local",
       name: "A",
+      orgType: "personal",
     });
     expect(created).not.toBeNull();
     const [header, payload, signature] = created!.ticket.split(".");
@@ -74,6 +75,7 @@ describe("DeepTutor SSO 票据", () => {
     expect(claims.aud).toBe("deeptutor");
     expect(claims.sub).toBe("u1");
     expect(claims.orgId).toBe("o1");
+    expect(claims.orgType).toBe("personal");
     expect(claims.email).toBe("a@test.local");
     expect(Number(claims.exp) - Number(claims.iat)).toBe(90);
     expect(typeof claims.jti).toBe("string");

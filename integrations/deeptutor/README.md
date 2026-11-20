@@ -1,6 +1,6 @@
 # DeepTutor 接入补丁
 
-主应用通过 SSO 票据把用户交给 DeepTutor，DeepTutor 保持独立部署。
+主应用通过 SSO 票据把用户交给 DeepTutor，DeepTutor 保持独立部署；课程、题库、掌握度与学习事件通过签名同步通道交换。
 
 ## 0. Windows 源码安装（本机联调用）
 
@@ -13,7 +13,7 @@ python -m venv .venv
 .\.venv\Scripts\deeptutor.exe init --non-interactive
 ```
 
-只做 SSO 联调时，可停用不需要且依赖未安装的模块：
+只做联调时，可停用不需要且依赖未安装的模块：
 
 ```powershell
 $mods = @('audio-overview','books','co-writer','knowledge','mastery','parsing','partners','providers','questions','reading','renderer-manim','research','video-lesson','calendar')
@@ -26,6 +26,8 @@ foreach ($m in $mods) { deeptutor module disable $m }
 # 后端
 $env:K12_SSO_SECRET='<与主应用相同>'
 $env:K12_SSO_REDIRECT_ORIGINS='http://127.0.0.1:3020'
+$env:K12_API_URL='http://127.0.0.1:3000'
+$env:K12_SYNC_SECRET='<与主应用 DEEPTUTOR_SYNC_SECRET 相同>'
 .\.venv\Scripts\deeptutor.exe serve --port 8010
 
 # Web（另一个终端）
@@ -36,14 +38,14 @@ $env:NEXT_PUBLIC_API_BASE='http://127.0.0.1:8010'
 npm run dev -- -p 3020
 ```
 
-> 完整功能需要安装 `requirements/full.txt` 并启用相应模块；上述精简模式仅用于 SSO 联调。
+> 完整功能需要安装 `requirements/full.txt` 并启用相应模块；上述精简模式仅用于联调。
 
-## 1. 复制 SSO 路由
-
-把本目录的 `sso.py` 复制到 DeepTutor：
+## 1. 复制补丁文件
 
 ```text
-deeptutor/api/routers/sso.py
+integrations/deeptutor/sso.py            -> deeptutor/api/routers/sso.py
+integrations/deeptutor/k12_sync_router.py -> deeptutor/api/routers/k12_sync.py
+integrations/deeptutor/k12_sync/*.py      -> deeptutor/k12_sync/*.py
 ```
 
 ## 2. 注册路由
@@ -55,6 +57,11 @@ deeptutor/api/routers/sso.py
 from deeptutor.api.routers.sso import router as sso_router  # noqa: E402
 
 app.include_router(sso_router, prefix="/api/auth", tags=["auth"])
+
+# K12 read-only curriculum/mastery sync (authenticated, HMAC-signed upstream).
+from deeptutor.api.routers.k12_sync import router as k12_sync_router  # noqa: E402
+
+app.include_router(k12_sync_router)
 ```
 
 ## 3. 开启鉴权
@@ -73,6 +80,9 @@ app.include_router(sso_router, prefix="/api/auth", tags=["auth"])
 K12_SSO_SECRET=<与主应用 DEEPTUTOR_SSO_SECRET 相同>
 K12_SSO_REDIRECT_ORIGINS=http://127.0.0.1:3020
 K12_SSO_ADMIN_EMAILS=
+K12_API_URL=http://127.0.0.1:3000
+K12_SYNC_SECRET=<与主应用 DEEPTUTOR_SYNC_SECRET 相同>
+K12_SYNC_TIMEOUT_SECONDS=30
 CORS_ORIGINS=http://127.0.0.1:3020
 ```
 
@@ -83,15 +93,28 @@ deeptutor serve --port 8010
 # Web 前端使用 3020 端口，具体以 DeepTutor 的 dev 脚本为准
 ```
 
-## 5. 验证
+## 5. 同步接口
+
+| 接口 | 说明 |
+|---|---|
+| `GET /api/k12/status` | 配置、账号绑定、C 端/B 端作用域、缓存状态 |
+| `POST /api/k12/sync` | 拉取课程/题库/掌握度快照到用户工作区 `workspace/k12/` |
+| `POST /api/k12/events` | 回写练习作答；主应用判分、写 attempts、重算掌握度 |
+| `POST /api/k12/content` | 回传生成内容；主应用写入 `content_items` 且状态为 `draft` |
+
+账号绑定在 SSO 时写入 `data/user/settings/k12_bindings.json`（主应用 `sub/orgId/orgType`）。
+
+## 6. 验证
 
 1. 主应用登录后访问 `/api/deeptutor/sso`，应 302 到：
    `http://127.0.0.1:8010/api/auth/sso?ticket=...&redirect=http://127.0.0.1:3020`
 2. DeepTutor 校验票据后应设置 `dt_token` Cookie 并回跳 Web 首页。
 3. 重复使用同一票据应返回 401（`exp` 60 秒）。
+4. 登录后 `POST /api/k12/sync` 返回知识点与题目数量，且 `workspace/k12/curriculum.json` 落盘。
+5. 主应用仓库运行 `node scripts/deeptutor-sync-dt-e2e.mjs`，14 项检查全部通过。
 
-## 6. 说明
+## 7. 说明
 
-- 该补丁只做身份交换；课程、题库、掌握度同步尚未接入，见 `docs/DEEPTUTOR-INTEGRATION.md` Phase 2–4。
 - DeepTutor 升级后需重新应用本补丁。
 - 如需在 iframe 内嵌，需 HTTPS + `SameSite=None; Secure`，并确认反向代理保留 `Host`。
+- C 端个人生成内容留在 DeepTutor，不自动回传；B 端机构课程内容回传后进入主应用审核队列。

@@ -5,6 +5,7 @@ export type DeeptutorTicketInput = {
   orgId: string;
   email: string | null;
   name: string | null;
+  orgType?: string | null;
 };
 
 function base64Url(value: string | Buffer): string {
@@ -45,6 +46,7 @@ export function createDeeptutorTicket(
     sub: input.userId,
     uid: input.userId,
     orgId: input.orgId,
+    orgType: input.orgType ?? null,
     email: input.email,
     name: input.name,
     iat: now,

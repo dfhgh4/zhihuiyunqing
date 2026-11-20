@@ -36,6 +36,8 @@
     "lifecycle:drill": "node scripts/lifecycle-drill.mjs",
     "m4:drill": "node scripts/m4-drill.mjs",
     "e2e:openmaic": "node scripts/openmaic-e2e.mjs",
+    "e2e:deeptutor": "node scripts/deeptutor-sync-e2e.mjs",
+    "e2e:deeptutor:dt": "node scripts/deeptutor-sync-dt-e2e.mjs",
     "e2e:livebook": "node scripts/livebook-e2e.mjs",
     "m5:inventory": "node scripts/livebook-inventory.mjs",
     "openmaic:real": "node scripts/openmaic-real-smoke.mjs",

@@ -1,6 +1,7 @@
+import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import { withTenant } from "@k12/db";
+import { orgs, withTenant } from "@k12/db";
 
 import { writeAudit } from "@/lib/audit";
 import { requireSession } from "@/lib/auth";
@@ -24,11 +25,23 @@ export async function GET(): Promise<Response> {
       );
     }
 
+    const ctx = { orgId: session.orgId, userId: session.userId, role: session.role };
+    // 票据携带机构类型，DeepTutor 据此区分 C 端个人空间与 B 端机构空间。
+    const orgType = await withTenant(ctx, async (tx) => {
+      const [row] = await tx
+        .select({ type: orgs.type })
+        .from(orgs)
+        .where(eq(orgs.id, session.orgId))
+        .limit(1);
+      return row?.type ?? null;
+    });
+
     const ticket = createDeeptutorTicket({
       userId: session.userId,
       orgId: session.orgId,
       email: session.user.email,
       name: session.user.name,
+      orgType,
     });
     const url = ticket ? deeptutorSsoUrl(ticket.ticket) : null;
     if (!ticket || !url) {
@@ -40,13 +53,12 @@ export async function GET(): Promise<Response> {
       );
     }
 
-    await withTenant(
-      { orgId: session.orgId, userId: session.userId, role: session.role },
-      (tx) =>
-        writeAudit(tx, "deeptutor.sso_issued", "user", session.userId, {
-          orgId: session.orgId,
-          expiresAt: new Date(ticket.expiresAt).toISOString(),
-        }),
+    await withTenant(ctx, (tx) =>
+      writeAudit(tx, "deeptutor.sso_issued", "user", session.userId, {
+        orgId: session.orgId,
+        orgType,
+        expiresAt: new Date(ticket.expiresAt).toISOString(),
+      }),
     );
 
     return NextResponse.redirect(url, 302);

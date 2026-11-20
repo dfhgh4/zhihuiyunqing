@@ -1,0 +1,84 @@
+{
+  "generatedAt": "2026-11-20T17:21:55.968Z",
+  "app": "http://127.0.0.1:3000",
+  "deeptutorApi": "http://127.0.0.1:8010",
+  "deeptutorWeb": "http://127.0.0.1:3020",
+  "email": "deeptutor-sync-e2e-1795195309166@test.local",
+  "checks": [
+    {
+      "name": "主应用 OTP 发送",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "主应用登录",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "SSO 签发并跳转 DeepTutor",
+      "ok": true,
+      "detail": "status=302"
+    },
+    {
+      "name": "DeepTutor 换取 dt_token",
+      "ok": true,
+      "detail": "status=302 location=http://127.0.0.1:3020"
+    },
+    {
+      "name": "同步状态显示已绑定",
+      "ok": true,
+      "detail": "status=200 orgId=5a72ae0e-1c8d-4ff0-9865-f918f9cdf87f"
+    },
+    {
+      "name": "识别 C 端个人空间作用域",
+      "ok": true,
+      "detail": "scope=c_end orgType=personal"
+    },
+    {
+      "name": "DeepTutor 拉取课程/题库/掌握度",
+      "ok": true,
+      "detail": "status=200 kp=1001 questions=3622 mastery=0"
+    },
+    {
+      "name": "重复同步命中版本缓存",
+      "ok": true,
+      "detail": "status=200 snapshot=v1-afeb7349cf48c7917943"
+    },
+    {
+      "name": "快照已落盘",
+      "ok": true,
+      "detail": "syncedAt=2026-11-20T17:21:53.452361+00:00"
+    },
+    {
+      "name": "找到可自动判分的题目",
+      "ok": true,
+      "detail": "question=0016cfc2-ddbe-58e4-8a2d-be17b9a5813f"
+    },
+    {
+      "name": "学习事件回写并重算掌握度",
+      "ok": true,
+      "detail": "status=200 attempt=509ca22f-2b08-4d83-8f75-1f145837a3e1 mastery=1"
+    },
+    {
+      "name": "重复事件幂等返回同一条记录",
+      "ok": true,
+      "detail": "status=200 attempt=509ca22f-2b08-4d83-8f75-1f145837a3e1"
+    },
+    {
+      "name": "生成内容回传为 draft",
+      "ok": true,
+      "detail": "status=200 content=c18bee85-bd85-4b82-afa2-fa185a5b0c7e"
+    },
+    {
+      "name": "重复内容回传幂等",
+      "ok": true,
+      "detail": "status=200 content=c18bee85-bd85-4b82-afa2-fa185a5b0c7e"
+    }
+  ],
+  "summary": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0
+  }
+}

@@ -5,8 +5,8 @@
 | 目标 | 在主应用之外提供 C 端 AI 学习空间，并与 B 端机构共用用户、学情与内容 |
 | 接入形态 | DeepTutor 独立服务 + 子域 + SSO；主应用为身份/题库/掌握度事实源 |
 | 数据策略 | 双写同步：学习事件双方写入，掌握度由主应用统一计算 |
-| 当前阶段 | Phase 1 SSO 骨架已实现；DeepTutor 安装与端到端联调待执行 |
-| 更新日期 | 2026-11-20 |
+| 当前阶段 | P1–P4 已实现并端到端验证；P5 部分完成（B/C 作用域），数据删除与备份待补 |
+| 更新日期 | 2026-11-21 |
 
 ---
 
@@ -71,10 +71,10 @@
 
 ```http
 GET /api/integrations/deeptutor/curriculum?orgId=&version=
-x-deeptutor-sync-key: <HMAC>
+x-deeptutor-sync-key: t=<unix 秒>,v1=<HMAC-SHA256>
 ```
 
-返回知识点、先修边、题目元数据、课标映射；只读，带 `snapshotVersion`。
+返回学科、知识点、先修边、课标映射、题目（draft + published，平台题 + 本机构题）及题目-知识点权重；带 `snapshotVersion`，`version` 命中时返回 `notModified`。
 
 ### 4.2 学习事件回写（主应用接收）
 
@@ -86,16 +86,16 @@ POST /api/integrations/deeptutor/events
   "orgId": "uuid",
   "type": "practice.attempt",
   "occurredAt": "ISO8601",
-  "payload": { "questionId": "...", "answer": "...", "correct": true }
+  "payload": { "questionId": "uuid", "answer": "A", "durationMs": 4200 }
 }
 ```
 
-主应用写入 `attempts` / `mastery`，并返回最新掌握度。
+主应用重新判分、写入 `attempts`、重算掌握度，并返回题目关联知识点的最新掌握度。`eventId` 作为 `clientAttemptId` 保证幂等，重复请求返回同一条记录。
 
 ### 4.3 掌握度快照（主应用提供）
 
 ```http
-GET /api/integrations/deeptutor/mastery?userId=
+GET /api/integrations/deeptutor/mastery?orgId=&userId=
 ```
 
 DeepTutor 用返回值刷新本地展示，不自行覆盖。
@@ -104,11 +104,21 @@ DeepTutor 用返回值刷新本地展示，不自行覆盖。
 
 ```http
 POST /api/integrations/deeptutor/content
+{
+  "contentId": "uuid",
+  "orgId": "uuid",
+  "userId": "uuid",
+  "type": "micro_lesson",
+  "title": "...",
+  "subjectId": "math",
+  "visibility": "private",
+  "payload": { }
+}
 ```
 
-写入 `content_items`（`source=deeptutor`），状态 `draft`，进入审核。
+写入 `content_items`（`source=ai`，`payload.origin=deeptutor`），状态固定 `draft`，并生成 v1 `content_versions`；仅机构 owner/admin/teacher/content_editor 可回传，C 端个人内容留在 DeepTutor。
 
-服务间认证：`x-deeptutor-sync-key` = HMAC(secret, timestamp + body)，5 分钟有效期。
+服务间认证：`x-deeptutor-sync-key` = `t=<unix 秒>,v1=<HMAC>`，签名内容 `METHOD\n<path?query>\n<timestamp>\n<sha256(body)>`，5 分钟有效期。
 
 ## 5. 安全与合规
 
@@ -128,6 +138,7 @@ DEEPTUTOR_API_URL=http://127.0.0.1:8010
 DEEPTUTOR_WEB_URL=http://127.0.0.1:3020
 DEEPTUTOR_SSO_SECRET=<32+ chars>
 DEEPTUTOR_SSO_TTL_SECONDS=60
+DEEPTUTOR_SYNC_SECRET=<32+ chars，与 DeepTutor K12_SYNC_SECRET 相同>
 NEXT_PUBLIC_DEEPTUTOR_ORIGIN=http://127.0.0.1:3020
 ```
 
@@ -137,6 +148,9 @@ NEXT_PUBLIC_DEEPTUTOR_ORIGIN=http://127.0.0.1:3020
 K12_SSO_SECRET=<same as DEEPTUTOR_SSO_SECRET>
 K12_SSO_REDIRECT_ORIGINS=http://127.0.0.1:3020
 K12_SSO_ADMIN_EMAILS=
+K12_API_URL=http://127.0.0.1:3000
+K12_SYNC_SECRET=<same as DEEPTUTOR_SYNC_SECRET>
+K12_SYNC_TIMEOUT_SECONDS=30
 CORS_ORIGINS=http://127.0.0.1:3020
 ```
 
@@ -147,10 +161,10 @@ DeepTutor 需开启鉴权（`data/user/settings/auth.json` 中 `enabled=true`）
 | 阶段 | 内容 | 状态 |
 |---|---|---|
 | P1 | SSO 票据、DeepTutor SSO 端点、C 端入口、CSP 白名单 | 已完成并浏览器端到端验证 |
-| P2 | 课程/题库快照 API 与 DeepTutor 只读同步 | 未开始 |
-| P3 | 学习事件双写与掌握度回写 | 未开始 |
-| P4 | 生成内容回传审核、C 端权益 | 未开始 |
-| P5 | B/C 机构作用域、共享知识库、数据删除与备份 | 未开始 |
+| P2 | 课程/题库快照 API 与 DeepTutor 只读同步 | 已完成：1001 知识点 / 1459 先修边 / 3622 题；版本缓存命中 |
+| P3 | 学习事件双写与掌握度回写 | 已完成：主应用判分、attempts 幂等写入、掌握度重算 |
+| P4 | 生成内容回传审核、C 端权益 | 回传已完成：`draft` + v1 版本 + 机构教职工校验；C 端权益待接 |
+| P5 | B/C 机构作用域、共享知识库、数据删除与备份 | B/C 作用域已完成（票据携带 `orgType`）；删除钩子与备份待补 |
 
 ## 8. 联调记录（2026-11-21）
 
@@ -174,11 +188,38 @@ DeepTutor 需开启鉴权（`data/user/settings/auth.json` 中 `enabled=true`）
 
 报告：`docs/reports/deeptutor-sso-e2e.json`。
 
-下一步：在 DeepTutor 设置中把 LLM 指向方舟 Agent Plan（OpenAI 兼容），再实施课程/题库快照与学习事件双写。
+### 8.1 数据同步联调（2026-11-21）
+
+脚本：
+
+- `node scripts/deeptutor-sync-e2e.mjs`：主应用同步 API（签名、快照、版本缓存、掌握度隔离）
+- `node scripts/deeptutor-sync-dt-e2e.mjs`：OTP 登录 → SSO → DeepTutor 同步/事件/内容回传全链路
+
+结果（14/14 通过）：
+
+| 检查 | 结果 |
+|---|---|
+| 未签名请求被拒绝 | 401 |
+| 课程/题库快照可拉取 | 1001 知识点、1459 先修边、3622 题 |
+| 版本命中返回 `notModified` | 通过 |
+| 掌握度快照 | 5 行（真实学生）；空用户 0 行 |
+| SSO 绑定与 C 端作用域 | `scope=c_end`、`orgType=personal` |
+| DeepTutor 拉取快照并落盘 | `workspace/k12/curriculum.json` + `mastery.json` |
+| 学习事件回写与掌握度重算 | attempt 写入，mastery=1 |
+| 重复事件幂等 | 返回同一 `attemptId` |
+| 生成内容回传为 draft | `content_items` 落库，1 个版本，`source=ai` |
+| 重复内容回传幂等 | 返回同一 `contentId` |
+
+报告：`docs/reports/deeptutor-sync-e2e.json`、`docs/reports/deeptutor-sync-dt-e2e.json`。
+
+下一步：补 P5 的用户删除联动与 DeepTutor 数据备份，并把同步状态/刷新入口接到 DeepTutor Web 界面。
 
 ## 9. 未决问题
 
 1. C 端用户是否允许同一邮箱同时属于多个机构？默认以当前 `orgId` 为同步作用域。
-2. DeepTutor 生成内容回传是否需要教师审核，还是 C 端个人内容仅个人可见？
+2. C 端个人生成内容不回传，仅 B 端机构教职工可回传并进入审核；如 C 端也需回传，需新增个人内容区。
 3. 双写失败时的重试与告警渠道（当前计划：主应用 outbox + 定时重试）。
 4. DeepTutor 升级策略：SSO 端点与同步适配器需独立成 patch，避免与上游冲突。
+5. 用户删除联动：主应用尚无用户删除入口，接入后需调用 DeepTutor 管理接口清理 `users/<uid>`。
+6. 备份：主应用已有 `db:backup`；DeepTutor 的 `data/users`、SQLite 会话与工作区需纳入同一备份策略。
+
