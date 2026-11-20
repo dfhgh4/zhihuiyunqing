@@ -54,7 +54,7 @@
 | 掌握度 | 主应用 | 主 → DeepTutor | DeepTutor 只展示，不本地覆盖 |
 | 学习路径 | 主应用 | 主 → DeepTutor | 以主应用节点为准 |
 | 权益/配额 | 主应用 | 主 ← DeepTutor 扣减 | 个人权益优先，其次机构；无配置默认放行 |
-| 已发布内容 | 主应用 | 主 → DeepTutor | 仅 `published` 可见 |
+| 已发布内容 | 主应用 | 主 → DeepTutor | 仅 `published`；可见范围为 public 或本机构 |
 | 聊天/记忆/知识库/书籍 | DeepTutor | 不出 DeepTutor | 个人数据，按用户隔离 |
 | DeepTutor 生成内容 | DeepTutor | DeepTutor → 主应用 | 以 `draft` 进入审核，不自动发布 |
 
@@ -75,7 +75,7 @@ GET /api/integrations/deeptutor/curriculum?orgId=&version=
 x-deeptutor-sync-key: t=<unix 秒>,v1=<HMAC-SHA256>
 ```
 
-返回学科、知识点、先修边、课标映射、题目（draft + published，平台题 + 本机构题）及题目-知识点权重；带 `snapshotVersion`，`version` 命中时返回 `notModified`。
+返回学科、知识点、先修边、课标映射、题目（draft + published，平台题 + 本机构题）、已发布内容（`publishedContent`，含发布版本快照与知识点关联）及题目-知识点权重；带 `snapshotVersion`，`version` 命中时返回 `notModified`。
 
 ### 4.2 学习事件回写（主应用接收）
 
@@ -180,7 +180,7 @@ DeepTutor 需开启鉴权（`data/user/settings/auth.json` 中 `enabled=true`）
 | P2 | 课程/题库快照 API 与 DeepTutor 只读同步 | 已完成：1001 知识点 / 1459 先修边 / 3622 题；版本缓存命中 |
 | P3 | 学习事件双写与掌握度回写 | 已完成：主应用判分、attempts 幂等写入、掌握度重算 |
 | P4 | 生成内容回传审核、C 端权益 | 已完成：`draft` 回传 + 个人权益查询/幂等扣减 + 聊天前限额 |
-| P5 | B/C 机构作用域、共享知识库、数据删除与备份 | B/C 作用域已完成（票据携带 `orgType`）；删除钩子与备份待补 |
+| P5 | B/C 机构作用域、共享知识库、数据删除与备份 | B/C 作用域与共享已发布内容已完成；备份脚本已完成；删除钩子待主应用用户删除入口 |
 
 ## 8. 联调记录（2026-11-21）
 
@@ -211,7 +211,7 @@ DeepTutor 需开启鉴权（`data/user/settings/auth.json` 中 `enabled=true`）
 - `node scripts/deeptutor-sync-e2e.mjs`：主应用同步 API（签名、快照、版本缓存、掌握度隔离）
 - `node scripts/deeptutor-sync-dt-e2e.mjs`：OTP 登录 → SSO → 同步/权益/事件/内容回传全链路
 
-结果（18/18 通过）：
+结果（19/19 通过）：
 
 | 检查 | 结果 |
 |---|---|
@@ -224,7 +224,8 @@ DeepTutor 需开启鉴权（`data/user/settings/auth.json` 中 `enabled=true`）
 | C 端默认权益 | `source=user`、剩余 100 次 |
 | AI 权益扣减 | 剩余 99，重复请求幂等且不二次扣减 |
 | 额度用尽 | 聊天前返回 `entitlement_exhausted` |
-| DeepTutor 拉取快照并落盘 | `workspace/k12/curriculum.json` + `mastery.json` |
+| DeepTutor 拉取快照并落盘 | `workspace/k12/curriculum.json` + `content.json` + `mastery.json` |
+| 共享已发布内容 | `publishedContent` 计数正确，实测发布 1 条后同步为 1 |
 | 学习事件回写与掌握度重算 | attempt 写入，mastery=1 |
 | 重复事件幂等 | 返回同一 `attemptId` |
 | 生成内容回传为 draft | `content_items` 落库，1 个版本，`source=ai` |
@@ -232,7 +233,7 @@ DeepTutor 需开启鉴权（`data/user/settings/auth.json` 中 `enabled=true`）
 
 报告：`docs/reports/deeptutor-sync-e2e.json`、`docs/reports/deeptutor-sync-dt-e2e.json`。
 
-下一步：补 P5 的用户删除联动与 DeepTutor 数据备份，并把同步状态/权益入口接到 DeepTutor Web 界面。
+下一步：补 P5 的用户删除联动（主应用增加删除入口后调用 DeepTutor 清理），并把同步状态/权益入口接到 DeepTutor Web 界面。
 
 ## 9. 未决问题
 
@@ -241,5 +242,5 @@ DeepTutor 需开启鉴权（`data/user/settings/auth.json` 中 `enabled=true`）
 3. 双写失败时的重试与告警渠道（当前计划：主应用 outbox + 定时重试）。
 4. DeepTutor 升级策略：SSO 端点与同步适配器需独立成 patch，避免与上游冲突。
 5. 用户删除联动：主应用尚无用户删除入口，接入后需调用 DeepTutor 管理接口清理 `users/<uid>`。
-6. 备份：主应用已有 `db:backup`；DeepTutor 的 `data/users`、SQLite 会话与工作区需纳入同一备份策略。
+6. 备份：主应用已有 `db:backup`；DeepTutor 使用 `integrations/deeptutor/backup.py` 生成一致性 ZIP（SQLite 在线快照 + 用户工作区），归档含模型密钥，需加密保存。
 

@@ -198,6 +198,11 @@ async function main() {
     Boolean(cachedJson?.hasCurriculum && cachedJson?.hasMastery),
     `syncedAt=${cachedJson?.cached?.syncedAt ?? ""}`,
   );
+  check(
+    "共享内容快照已同步",
+    Number.isInteger(synced?.counts?.publishedContent) && cachedJson?.hasContent === true,
+    `published=${synced?.counts?.publishedContent ?? "?"}`,
+  );
 
   const orgId = synced?.orgId;
   const curriculumResponse = await signedAppRequest(

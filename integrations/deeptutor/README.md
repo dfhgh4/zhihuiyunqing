@@ -112,6 +112,7 @@ deeptutor serve --port 8010
 `error_code=entitlement_exhausted`，前端应提示用户到主应用升级或查看权益。
 
 账号绑定在 SSO 时写入 `data/user/settings/k12_bindings.json`（主应用 `sub/orgId/orgType`）。
+同步成功后用户工作区为 `workspace/k12/`：`curriculum.json`（课程/题库）、`content.json`（已发布共享内容）、`mastery.json`、`meta.json`。
 
 ## 6. 验证
 
@@ -120,9 +121,18 @@ deeptutor serve --port 8010
 2. DeepTutor 校验票据后应设置 `dt_token` Cookie 并回跳 Web 首页。
 3. 重复使用同一票据应返回 401（`exp` 60 秒）。
 4. 登录后 `POST /api/k12/sync` 返回知识点与题目数量，且 `workspace/k12/curriculum.json` 落盘。
-5. 主应用仓库运行 `node scripts/deeptutor-sync-dt-e2e.mjs`，14 项检查全部通过。
+5. 主应用仓库运行 `node scripts/deeptutor-sync-dt-e2e.mjs`，19 项检查全部通过。
 
-## 7. 说明
+## 7. 数据备份
+
+```powershell
+# 在 DeepTutor 仓库根目录运行；SQLite 通过在线备份 API 生成一致快照
+python E:\kecheng\k12\integrations\deeptutor\backup.py --data-dir data --output backups --keep 7
+```
+
+归档包含账号、授权、用户工作区与模型配置（含 API Key），请加密保存到对象存储或离线介质。
+
+## 8. 说明
 
 - DeepTutor 升级后需重新应用本补丁。
 - 如需在 iframe 内嵌，需 HTTPS + `SameSite=None; Secure`，并确认反向代理保留 `Host`。

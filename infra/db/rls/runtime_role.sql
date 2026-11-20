@@ -35,6 +35,9 @@ GRANT SELECT ON
   kp_standards,
   questions,
   question_knowledge_points,
+  content_items,
+  content_versions,
+  content_knowledge_points,
   prompt_versions
 TO app_content;
 

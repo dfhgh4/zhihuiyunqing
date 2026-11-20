@@ -6,6 +6,9 @@ import { z } from "zod";
 import {
   curriculumStandards,
   contentDb,
+  contentItems,
+  contentKnowledgePoints,
+  contentVersions,
   kpStandards,
   knowledgePoints,
   prerequisiteEdges,
@@ -41,7 +44,7 @@ export async function GET(request: Request): Promise<Response> {
     });
     const orgId = query.orgId ?? null;
 
-    const [subjectRows, kpRows, edgeRows, standardRows, kpStandardRows, questionRows] =
+    const [subjectRows, kpRows, edgeRows, standardRows, kpStandardRows, questionRows, contentRows] =
       await Promise.all([
         contentDb.select().from(subjects).orderBy(asc(subjects.id)),
         contentDb.select().from(knowledgePoints).orderBy(asc(knowledgePoints.id)),
@@ -102,6 +105,33 @@ export async function GET(request: Request): Promise<Response> {
             ),
           )
           .orderBy(asc(questions.id)),
+        contentDb
+          .select({
+            id: contentItems.id,
+            type: contentItems.type,
+            title: contentItems.title,
+            description: contentItems.description,
+            subjectId: contentItems.subjectId,
+            visibility: contentItems.visibility,
+            version: contentItems.version,
+            publishedVersionId: contentItems.publishedVersionId,
+            coverUrl: contentItems.coverUrl,
+            publishedAt: contentItems.publishedAt,
+            updatedAt: contentItems.updatedAt,
+          })
+          .from(contentItems)
+          .where(
+            and(
+              eq(contentItems.status, "published"),
+              orgId
+                ? or(
+                    eq(contentItems.visibility, "public"),
+                    and(eq(contentItems.visibility, "org"), eq(contentItems.ownerOrgId, orgId)),
+                  )
+                : eq(contentItems.visibility, "public"),
+            ),
+          )
+          .orderBy(asc(contentItems.id)),
       ]);
 
     const questionIds = questionRows.map((row) => row.id);
@@ -121,6 +151,55 @@ export async function GET(request: Request): Promise<Response> {
               asc(questionKnowledgePoints.questionId),
               asc(questionKnowledgePoints.knowledgePointId),
             );
+
+    const publishedVersionIds = contentRows
+      .map((row) => row.publishedVersionId)
+      .filter((id): id is string => Boolean(id));
+    const contentVersionRows =
+      publishedVersionIds.length === 0
+        ? []
+        : await contentDb
+            .select({
+              id: contentVersions.id,
+              snapshot: contentVersions.snapshot,
+            })
+            .from(contentVersions)
+            .where(inArray(contentVersions.id, publishedVersionIds));
+    const versionById = new Map(contentVersionRows.map((row) => [row.id, row.snapshot]));
+
+    const contentIds = contentRows.map((row) => row.id);
+    const contentKpRows =
+      contentIds.length === 0
+        ? []
+        : await contentDb
+            .select({
+              contentId: contentKnowledgePoints.contentId,
+              knowledgePointId: contentKnowledgePoints.knowledgePointId,
+              isPrimary: contentKnowledgePoints.isPrimary,
+            })
+            .from(contentKnowledgePoints)
+            .where(inArray(contentKnowledgePoints.contentId, contentIds))
+            .orderBy(
+              asc(contentKnowledgePoints.contentId),
+              asc(contentKnowledgePoints.knowledgePointId),
+            );
+    const contentKpByContent = new Map<
+      string,
+      Array<{ knowledgePointId: string; isPrimary: boolean }>
+    >();
+    for (const row of contentKpRows) {
+      const list = contentKpByContent.get(row.contentId) ?? [];
+      list.push({ knowledgePointId: row.knowledgePointId, isPrimary: row.isPrimary });
+      contentKpByContent.set(row.contentId, list);
+    }
+
+    const publishedContent = contentRows.map((item) => ({
+      ...item,
+      publishedSnapshot: item.publishedVersionId
+        ? versionById.get(item.publishedVersionId) ?? null
+        : null,
+      knowledgePoints: contentKpByContent.get(item.id) ?? [],
+    }));
 
     const payload = {
       orgId,
@@ -145,6 +224,7 @@ export async function GET(request: Request): Promise<Response> {
         confidence: Number(row.confidence),
       })),
       questions: questionRows,
+      publishedContent,
       questionKnowledgePoints: mappings.map((row) => ({
         questionId: row.questionId,
         knowledgePointId: row.knowledgePointId,
@@ -160,6 +240,7 @@ export async function GET(request: Request): Promise<Response> {
       prerequisiteEdges: payload.prerequisiteEdges.length,
       standards: payload.standards.length,
       questions: payload.questions.length,
+      publishedContent: payload.publishedContent.length,
     };
 
     if (query.version === snapshotVersion) {

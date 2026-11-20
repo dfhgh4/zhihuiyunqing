@@ -37,6 +37,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/k12", tags=["k12"])
 
 _CURRICULUM_FILE = "curriculum.json"
+_CONTENT_FILE = "content.json"
 _MASTERY_FILE = "mastery.json"
 _META_FILE = "meta.json"
 
@@ -152,6 +153,7 @@ async def k12_sync_status(payload=Depends(require_auth)) -> dict[str, Any]:
         "entitlement": entitlement,
         "cached": meta,
         "hasCurriculum": (directory / _CURRICULUM_FILE).exists(),
+        "hasContent": (directory / _CONTENT_FILE).exists(),
         "hasMastery": (directory / _MASTERY_FILE).exists(),
     }
 
@@ -198,6 +200,13 @@ async def k12_sync_refresh(
         else:
             cached = curriculum
             _write_json(directory / _CURRICULUM_FILE, curriculum)
+            _write_json(
+                directory / _CONTENT_FILE,
+                {
+                    "snapshotVersion": curriculum.get("snapshotVersion"),
+                    "items": curriculum.get("publishedContent") or [],
+                },
+            )
             curriculum_counts = curriculum.get("counts") or {}
         mastery = await fetch_mastery(org_id, user_id)
         _write_json(directory / _MASTERY_FILE, mastery)

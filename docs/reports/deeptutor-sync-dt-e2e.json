@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-20T17:38:03.118Z",
+  "generatedAt": "2026-11-20T18:28:14.259Z",
   "app": "http://127.0.0.1:3000",
   "deeptutorApi": "http://127.0.0.1:8010",
   "deeptutorWeb": "http://127.0.0.1:3020",
-  "email": "deeptutor-sync-e2e-1795196269946@test.local",
+  "email": "deeptutor-sync-e2e-1795199285117@test.local",
   "checks": [
     {
       "name": "主应用 OTP 发送",
@@ -33,7 +33,7 @@
     {
       "name": "同步状态显示已绑定",
       "ok": true,
-      "detail": "status=200 orgId=2c4336f9-df71-4532-a5ef-8b6c0f935402"
+      "detail": "status=200 orgId=f3cbad4e-2ddd-454d-ad05-74d4e637dadb"
     },
     {
       "name": "识别 C 端个人空间作用域",
@@ -63,12 +63,17 @@
     {
       "name": "重复同步命中版本缓存",
       "ok": true,
-      "detail": "status=200 snapshot=v1-ce47d62d2b8120a3bf83"
+      "detail": "status=200 snapshot=v1-61f4af4c0b153e559e06"
     },
     {
       "name": "快照已落盘",
       "ok": true,
-      "detail": "syncedAt=2026-11-20T17:37:58.837274+00:00"
+      "detail": "syncedAt=2026-11-20T18:28:11.178605+00:00"
+    },
+    {
+      "name": "共享内容快照已同步",
+      "ok": true,
+      "detail": "published=1"
     },
     {
       "name": "找到可自动判分的题目",
@@ -78,27 +83,27 @@
     {
       "name": "学习事件回写并重算掌握度",
       "ok": true,
-      "detail": "status=200 attempt=90cb5fa4-09d5-4f58-858b-88f453e187f0 mastery=1"
+      "detail": "status=200 attempt=33a9ad0b-3eec-4790-ade2-63f5a15e4ef9 mastery=1"
     },
     {
       "name": "重复事件幂等返回同一条记录",
       "ok": true,
-      "detail": "status=200 attempt=90cb5fa4-09d5-4f58-858b-88f453e187f0"
+      "detail": "status=200 attempt=33a9ad0b-3eec-4790-ade2-63f5a15e4ef9"
     },
     {
       "name": "生成内容回传为 draft",
       "ok": true,
-      "detail": "status=200 content=fd19ce4b-9f90-45d3-9035-a449c925d7a8"
+      "detail": "status=200 content=b5cc94c4-d97a-48ab-a723-146657bcab0f"
     },
     {
       "name": "重复内容回传幂等",
       "ok": true,
-      "detail": "status=200 content=fd19ce4b-9f90-45d3-9035-a449c925d7a8"
+      "detail": "status=200 content=b5cc94c4-d97a-48ab-a723-146657bcab0f"
     }
   ],
   "summary": {
-    "total": 18,
-    "passed": 18,
+    "total": 19,
+    "passed": 19,
     "failed": 0
   }
 }
