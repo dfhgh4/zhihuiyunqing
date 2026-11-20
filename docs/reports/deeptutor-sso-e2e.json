@@ -28,14 +28,20 @@
       "detail": "最终 URL http://127.0.0.1:3020/chat?dt_workspace=，页面无登录表单"
     },
     {
-      "name": "DeepTutor 聊天模型未配置",
-      "ok": false,
-      "detail": "页面显示 Feature locked：账号未分配 LLM 模型；需在 DeepTutor 设置中配置方舟 Agent Plan"
+      "name": "DeepTutor 模型已配置并完成对话",
+      "ok": true,
+      "detail": "LLM=ark-code-latest（方舟 Agent Plan），已为用户创建授权；实测对话 9 秒完成，6.3K tokens"
+    },
+    {
+      "name": "聊天功能可用",
+      "ok": true,
+      "detail": "页面无 Feature locked，Composer 可用，模型显示 ark-code-latest"
     }
   ],
   "notes": [
     "联调使用精简模块：仅启用 core/server/web/memory/notebook/solve/visualize",
     "DeepTutor 未安装完整模块依赖；生产环境需按 requirements/full.txt 安装或启用所需模块",
-    "SSO 票据 60 秒有效，角色由 DeepTutor 本地用户记录决定"
+    "SSO 票据 60 秒有效，角色由 DeepTutor 本地用户记录决定",
+    "模型目录：data/user/settings/model_catalog.json；用户授权：data/system/grants/<userId>.json"
   ]
 }

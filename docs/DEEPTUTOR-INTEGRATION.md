@@ -169,7 +169,8 @@ DeepTutor 需开启鉴权（`data/user/settings/auth.json` 中 `enabled=true`）
 | DeepTutor `/api/auth/sso` 校验票据并设置 `dt_token` | 通过 |
 | `/api/auth/status` 返回 `authenticated=true`、`role=user` | 通过 |
 | 浏览器回跳 `http://127.0.0.1:3020/chat`，无登录表单 | 通过 |
-| DeepTutor 聊天可用 | 未完成：账号尚未分配 LLM 模型 |
+| 模型配置与用户授权 | 通过：`llm=ark-code-latest`，用户 grant 已创建 |
+| DeepTutor 对话 | 通过：实测 9 秒返回，6.3K tokens |
 
 报告：`docs/reports/deeptutor-sso-e2e.json`。
 
