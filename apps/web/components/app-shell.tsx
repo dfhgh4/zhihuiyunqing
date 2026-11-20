@@ -10,6 +10,7 @@ import { Icon, type IconName } from "./icons";
 const NAV: Array<{ href: string; label: string; icon: IconName }> = [
   { href: "/", label: "首页", icon: "home" },
   { href: "/path", label: "学习路径", icon: "route" },
+  { href: "/api/deeptutor/sso", label: "AI 学习空间", icon: "book" },
   { href: "/assignments", label: "我的作业", icon: "book" },
   { href: "/teacher", label: "教师台", icon: "user" },
   { href: "/admin", label: "机构后台", icon: "report" },
@@ -45,17 +46,24 @@ export function AppShell({ children }: { children: ReactNode }) {
         <Brand />
 
         <nav className="side-nav" aria-label="主导航">
-          {NAV.map((item) => (
-            <Link
-              className={`side-link${isActive(item.href) ? " is-active" : ""}`}
-              href={item.href}
-              key={item.href}
-              aria-current={isActive(item.href) ? "page" : undefined}
-            >
-              <Icon name={item.icon} size={18} />
-              {item.label}
-            </Link>
-          ))}
+          {NAV.map((item) =>
+            item.href.startsWith("/api/") ? (
+              <a className="side-link" href={item.href} key={item.href}>
+                <Icon name={item.icon} size={18} />
+                {item.label}
+              </a>
+            ) : (
+              <Link
+                className={`side-link${isActive(item.href) ? " is-active" : ""}`}
+                href={item.href}
+                key={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
+              >
+                <Icon name={item.icon} size={18} />
+                {item.label}
+              </Link>
+            ),
+          )}
         </nav>
 
         <div className="side-foot">

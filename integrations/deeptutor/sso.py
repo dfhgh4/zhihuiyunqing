@@ -1,0 +1,121 @@
+"""External SSO for the K12 main application.
+
+The main app signs a short-lived HS256 ticket; this endpoint verifies it,
+maps the external user to a DeepTutor account and sets the normal ``dt_token``
+cookie. DeepTutor remains the owner of its sessions, memory and knowledge
+bases, while the main app owns identity and curriculum data.
+"""
+
+from __future__ import annotations
+
+import os
+import secrets
+from urllib.parse import urlparse
+
+from fastapi import APIRouter, HTTPException, Query, Request, status
+from fastapi.responses import RedirectResponse
+from jose import JWTError, jwt
+
+from deeptutor.api.routers.auth import _COOKIE_MAX_AGE, _cookie_attrs
+from deeptutor.multi_user.identity import get_user, save_user
+from deeptutor.services.auth import AUTH_ENABLED, create_token, hash_password, set_role
+
+router = APIRouter()
+
+
+def _sso_secret() -> str:
+    return os.environ.get("K12_SSO_SECRET", "").strip()
+
+
+def _admin_emails() -> set[str]:
+    raw = os.environ.get("K12_SSO_ADMIN_EMAILS", "")
+    return {item.strip().lower() for item in raw.split(",") if item.strip()}
+
+
+def _allowed_redirect_origins(request: Request) -> set[str]:
+    raw = os.environ.get("K12_SSO_REDIRECT_ORIGINS", "")
+    origins = {
+        item.strip().rstrip("/")
+        for item in raw.split(",")
+        if item.strip().startswith(("http://", "https://"))
+    }
+    origins.add(str(request.base_url).rstrip("/"))
+    return origins
+
+
+def _safe_redirect(request: Request, target: str | None) -> str:
+    if not target:
+        return "/"
+    parsed = urlparse(target)
+    if parsed.scheme not in {"http", "https"}:
+        return "/"
+    origin = f"{parsed.scheme}://{parsed.netloc}"
+    if origin.rstrip("/") not in _allowed_redirect_origins(request):
+        return "/"
+    return target
+
+
+@router.get("/sso")
+async def external_sso(
+    request: Request,
+    ticket: str = Query(..., min_length=20),
+    redirect: str | None = Query(default=None),
+) -> RedirectResponse:
+    """Verify a main-app ticket and establish a DeepTutor session."""
+    if not AUTH_ENABLED:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="DeepTutor auth is disabled; enable auth before using SSO",
+        )
+
+    secret = _sso_secret()
+    if not secret:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="K12_SSO_SECRET is not configured",
+        )
+
+    try:
+        payload = jwt.decode(
+            ticket,
+            secret,
+            algorithms=["HS256"],
+            audience="deeptutor",
+            issuer="k12",
+        )
+    except JWTError as error:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid or expired SSO ticket",
+        ) from error
+
+    subject = str(payload.get("sub") or "").strip()
+    email = str(payload.get("email") or "").strip().lower()
+    if not subject:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="SSO ticket is missing subject",
+        )
+
+    username = email or f"k12_{subject}"
+    existing = get_user(username)
+    if existing is None:
+        save_user(
+            username,
+            hash_password(secrets.token_urlsafe(32)),
+            role="user",
+            preset="standard",
+        )
+        # The first account is auto-promoted by the shared user store; SSO
+        # accounts stay normal users unless explicitly allowlisted.
+        desired_role = "admin" if email in _admin_emails() else "user"
+        set_role(username, desired_role)
+
+    record = get_user(username) or {}
+    role = str(record.get("role") or "user")
+    token = create_token(username, role, str(record.get("id") or ""))
+
+    response = RedirectResponse(_safe_redirect(request, redirect), status_code=302)
+    response.set_cookie(value=token, max_age=_COOKIE_MAX_AGE, **_cookie_attrs())
+    response.headers["Cache-Control"] = "no-store"
+    return response

@@ -31,6 +31,7 @@ function frameSources(): string[] {
   const configured = [
     process.env.NEXT_PUBLIC_LIVEBOOK_ORIGIN,
     process.env.NEXT_PUBLIC_OPENMAIC_ORIGIN,
+    process.env.NEXT_PUBLIC_DEEPTUTOR_ORIGIN,
   ]
     .filter(Boolean)
     .flatMap((value) => value!.split(","))
@@ -41,6 +42,8 @@ function frameSources(): string[] {
     "http://localhost:4020",
     "http://127.0.0.1:3010",
     "http://localhost:3010",
+    "http://127.0.0.1:3020",
+    "http://localhost:3020",
   ];
   const valid = [...configured, ...defaults].filter((value) => {
     try {
