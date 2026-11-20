@@ -83,3 +83,12 @@ def get_binding(username: str | None) -> dict[str, Any] | None:
     if not username:
         return None
     return _read_all().get(username.strip().lower())
+
+
+def remove_binding(username: str | None) -> None:
+    """Drop one account's main-app identity mapping after deletion."""
+    if not username:
+        return
+    data = _read_all()
+    if data.pop(username.strip().lower(), None) is not None:
+        _write_all(data)

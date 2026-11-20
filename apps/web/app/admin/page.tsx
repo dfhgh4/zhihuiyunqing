@@ -22,6 +22,13 @@ type Entitlement = {
 
 type Usage = { feature: string; costMicros: number; entries: number };
 type Me = { role: string; activeOrgId: string };
+type Member = {
+  id: string;
+  name: string;
+  email: string | null;
+  role: string;
+  status: string;
+};
 
 const FEATURE_LABEL: Record<string, string> = {
   diagnosis: "诊断",
@@ -41,6 +48,8 @@ export default function AdminPage() {
   const [me, setMe] = useState<Me | null>(null);
   const [entitlements, setEntitlements] = useState<Entitlement[]>([]);
   const [usage, setUsage] = useState<Usage[]>([]);
+  const [members, setMembers] = useState<Member[]>([]);
+  const [currentUserId, setCurrentUserId] = useState("");
   const [feature, setFeature] = useState("diagnosis");
   const [quota, setQuota] = useState("100");
   const [loading, setLoading] = useState(true);
@@ -49,13 +58,16 @@ export default function AdminPage() {
   const [status, setStatus] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    const [meData, entitlementData] = await Promise.all([
+    const [meData, entitlementData, memberData] = await Promise.all([
       api<Me>("/api/me"),
       api<{ entitlements: Entitlement[]; usage: Usage[] }>("/api/admin/entitlements"),
+      api<{ users: Member[]; currentUserId: string }>("/api/admin/users"),
     ]);
     setMe(meData);
     setEntitlements(entitlementData.entitlements);
     setUsage(entitlementData.usage);
+    setMembers(memberData.users);
+    setCurrentUserId(memberData.currentUserId);
   }, []);
 
   useEffect(() => {
@@ -86,6 +98,25 @@ export default function AdminPage() {
       setStatus("权益已保存（本月生效，可覆盖同来源配额）");
     } catch (err) {
       setError(err instanceof Error ? err.message : "保存权益失败");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function removeMember(member: Member) {
+    const label = member.name || member.email || member.id;
+    if (!window.confirm(`删除成员「${label}」？将同时清理其 AI 学习空间数据。`)) {
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    setStatus(null);
+    try {
+      await api(`/api/admin/users/${member.id}`, { method: "DELETE" });
+      await load();
+      setStatus(`已删除 ${label}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "删除成员失败");
     } finally {
       setBusy(false);
     }
@@ -205,6 +236,45 @@ export default function AdminPage() {
             ))}
           </ul>
         )}
+      </section>
+
+      <section className="sheet sheet-spaced">
+        <div className="sheet-head">
+          <h2 className="sheet-title">成员</h2>
+          <span className="sheet-note">{members.length} 人</span>
+        </div>
+        {members.length === 0 ? (
+          <p className="hint">暂无成员。</p>
+        ) : (
+          <ul className="version-list">
+            {members.map((member) => (
+              <li className="version-item" key={member.id}>
+                <div className="version-head">
+                  <strong>{member.name || member.email || member.id}</strong>
+                  <span className="candidate-meta">
+                    {member.role} · {member.status}
+                    {member.id === currentUserId ? " · 当前账号" : ""}
+                  </span>
+                </div>
+                {member.id !== currentUserId && (
+                  <div className="content-actions">
+                    <button
+                      className="btn btn-ghost btn-sm"
+                      type="button"
+                      onClick={() => removeMember(member)}
+                      disabled={busy}
+                    >
+                      删除
+                    </button>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="hint">
+          有题目、内容或作业的成员需先转移或归档；删除会同步清理 DeepTutor 账号与学习空间。
+        </p>
       </section>
     </div>
   );

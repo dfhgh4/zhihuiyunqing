@@ -1,5 +1,9 @@
 import { createHmac, randomUUID } from "node:crypto";
 
+import { AppError } from "@k12/domain";
+
+import { deeptutorSyncConfigured, signDeeptutorSyncRequest } from "./deeptutor-sync";
+
 export type DeeptutorTicketInput = {
   userId: string;
   orgId: string;
@@ -70,4 +74,46 @@ export function deeptutorSsoUrl(ticket: string): string | null {
   url.searchParams.set("ticket", ticket);
   url.searchParams.set("redirect", web);
   return url.toString();
+}
+
+export type DeeptutorCleanupResult = { skipped: boolean; deleted: boolean };
+
+/**
+ * 主应用删除用户时清理 DeepTutor 账号、工作区与权限。
+ * 未配置时跳过；已配置但清理失败时抛错，让主应用中止删除，避免残留账号。
+ */
+export async function deleteDeeptutorUser(
+  username: string,
+): Promise<DeeptutorCleanupResult> {
+  const api = process.env.DEEPTUTOR_API_URL?.trim();
+  if (!api || !deeptutorSyncConfigured()) {
+    return { skipped: true, deleted: false };
+  }
+
+  const path = `/api/k12/users/${encodeURIComponent(username)}`;
+  const header = signDeeptutorSyncRequest("DELETE", path, Math.floor(Date.now() / 1000));
+
+  let response: Response;
+  try {
+    response = await fetch(new URL(path, api), {
+      method: "DELETE",
+      headers: { "x-deeptutor-sync-key": header },
+      signal: AbortSignal.timeout(5000),
+    });
+  } catch {
+    throw new AppError("AI_UNAVAILABLE", "DeepTutor 账号清理失败，请稍后重试", 502);
+  }
+
+  if (!response.ok) {
+    throw new AppError(
+      "AI_UNAVAILABLE",
+      `DeepTutor 账号清理失败（${response.status}）`,
+      502,
+    );
+  }
+
+  const payload = (await response.json().catch(() => ({}))) as {
+    deleted?: boolean;
+  };
+  return { skipped: false, deleted: Boolean(payload.deleted) };
 }

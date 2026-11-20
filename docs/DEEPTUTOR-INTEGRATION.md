@@ -57,6 +57,7 @@
 | 已发布内容 | 主应用 | 主 → DeepTutor | 仅 `published`；可见范围为 public 或本机构 |
 | 聊天/记忆/知识库/书籍 | DeepTutor | 不出 DeepTutor | 个人数据，按用户隔离 |
 | DeepTutor 生成内容 | DeepTutor | DeepTutor → 主应用 | 以 `draft` 进入审核，不自动发布 |
+| 账号删除 | 主应用 | 主 → DeepTutor | 先检查教学资产；DeepTutor 清理失败则中止 |
 
 ### 双写冲突规则
 
@@ -134,6 +135,19 @@ POST /api/integrations/deeptutor/entitlements/consume
 - 新注册 C 端用户在个人空间创建时获得 `ai_tutor: 100 次/月`。
 - DeepTutor 每个聊天回合在 `start_turn` 前扣减一次；额度用尽返回 `entitlement_exhausted`，主应用不可达时默认放行（`K12_ENTITLEMENT_FAIL_CLOSED=1` 可改为拒绝）。
 
+### 4.6 用户删除联动
+
+```http
+DELETE /api/admin/users/{userId}     # 主应用管理员接口
+DELETE /api/k12/users/{username}     # DeepTutor 服务接口（HMAC）
+```
+
+- 删除前检查教学资产：题目、内容、内容版本、审核记录、作业任一存在时返回 409，要求先转移或归档。
+- 系统级引用置空：题目/误区审核人、Prompt 版本创建人、作业批改人、用量与 AI 运行归属。
+- 学习数据随主应用账号级联删除（练习、掌握度、会话、成员关系、权益等）。
+- DeepTutor 侧删除账号记录、模型授权、用户工作区与 K12 绑定；接口幂等，用户不存在时返回 `deleted=false`。
+- DeepTutor 清理失败时主应用中止删除，避免残留账号。
+
 ## 5. 安全与合规
 
 - SSO 票据 60 秒有效，单次使用；生产环境可加 `jti` 重放表。
@@ -180,7 +194,7 @@ DeepTutor 需开启鉴权（`data/user/settings/auth.json` 中 `enabled=true`）
 | P2 | 课程/题库快照 API 与 DeepTutor 只读同步 | 已完成：1001 知识点 / 1459 先修边 / 3622 题；版本缓存命中 |
 | P3 | 学习事件双写与掌握度回写 | 已完成：主应用判分、attempts 幂等写入、掌握度重算 |
 | P4 | 生成内容回传审核、C 端权益 | 已完成：`draft` 回传 + 个人权益查询/幂等扣减 + 聊天前限额 |
-| P5 | B/C 机构作用域、共享知识库、数据删除与备份 | B/C 作用域与共享已发布内容已完成；备份脚本已完成；删除钩子待主应用用户删除入口 |
+| P5 | B/C 机构作用域、共享知识库、数据删除与备份 | 已完成：B/C 作用域、共享已发布内容、用户删除联动、数据备份 |
 
 ## 8. 联调记录（2026-11-21）
 
@@ -233,7 +247,22 @@ DeepTutor 需开启鉴权（`data/user/settings/auth.json` 中 `enabled=true`）
 
 报告：`docs/reports/deeptutor-sync-e2e.json`、`docs/reports/deeptutor-sync-dt-e2e.json`。
 
-下一步：补 P5 的用户删除联动（主应用增加删除入口后调用 DeepTutor 清理），并把同步状态/权益入口接到 DeepTutor Web 界面。
+### 8.2 用户删除联调（2026-11-21）
+
+脚本：`node scripts/deeptutor-user-delete-e2e.mjs`（10/10 通过）
+
+| 检查 | 结果 |
+|---|---|
+| 成员列表包含目标账号 | 通过 |
+| 不能删除自己 | 400 |
+| 有教学资产时拒绝删除 | 409，`questions=1` |
+| 删除成员并联动 DeepTutor | 200，`deeptutor.deleted=true` |
+| 主应用账号已删除 | 通过 |
+| DeepTutor 账号 / 工作区 / K12 绑定已清理 | 通过 |
+
+报告：`docs/reports/deeptutor-user-delete-e2e.json`。
+
+下一步：把同步状态/权益入口接到 DeepTutor Web 界面。
 
 ## 9. 未决问题
 
@@ -241,6 +270,6 @@ DeepTutor 需开启鉴权（`data/user/settings/auth.json` 中 `enabled=true`）
 2. C 端个人生成内容不回传，仅 B 端机构教职工可回传并进入审核；C 端权益默认 100 次/月，可按用户升级。
 3. 双写失败时的重试与告警渠道（当前计划：主应用 outbox + 定时重试）。
 4. DeepTutor 升级策略：SSO 端点与同步适配器需独立成 patch，避免与上游冲突。
-5. 用户删除联动：主应用尚无用户删除入口，接入后需调用 DeepTutor 管理接口清理 `users/<uid>`。
+5. 用户删除联动已完成；DeepTutor JWT 为无状态令牌，删除账号后旧令牌最长 24 小时仍有效，生产可增加 token 版本校验。
 6. 备份：主应用已有 `db:backup`；DeepTutor 使用 `integrations/deeptutor/backup.py` 生成一致性 ZIP（SQLite 在线快照 + 用户工作区），归档含模型密钥，需加密保存。
 

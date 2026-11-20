@@ -9,13 +9,14 @@ from __future__ import annotations
 import json
 import logging
 import os
+import shutil
 import tempfile
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pydantic import BaseModel, Field
 
 from deeptutor.api.routers.auth import require_auth
@@ -30,6 +31,8 @@ from deeptutor.k12_sync import (
     post_content_item,
     sync_configured,
 )
+from deeptutor.k12_sync.bindings import remove_binding
+from deeptutor.k12_sync.security import verify_sync_request
 from deeptutor.multi_user.paths import get_current_path_service
 
 logger = logging.getLogger(__name__)
@@ -335,3 +338,37 @@ async def k12_consume_entitlement(
         )
     except K12SyncError as exc:
         raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
+
+
+@router.delete("/users/{username}")
+async def k12_delete_user(username: str, request: Request) -> dict[str, Any]:
+    """Delete a DeepTutor account, grants and workspace on main-app request."""
+    verify_sync_request(request)
+
+    from deeptutor.multi_user.identity import delete_avatar_file, delete_user, get_user
+    from deeptutor.services.path_service import PathService
+
+    record = get_user(username)
+    if record is None:
+        remove_binding(username)
+        return {"ok": True, "deleted": False, "username": username}
+
+    user_id = str(record.get("id") or "")
+    delete_user(username)
+
+    if user_id:
+        data_root = PathService.get_instance().workspace_root
+        grants = data_root / "system" / "grants" / f"{user_id}.json"
+        try:
+            grants.unlink(missing_ok=True)
+        except OSError:
+            logger.warning("Could not remove grants for %s", user_id)
+        shutil.rmtree(data_root / "users" / user_id, ignore_errors=True)
+        try:
+            delete_avatar_file(user_id)
+        except Exception:
+            logger.warning("Could not remove avatar for %s", user_id, exc_info=True)
+
+    remove_binding(username)
+    logger.info("Deleted DeepTutor account %s (%s) at main-app request", username, user_id)
+    return {"ok": True, "deleted": True, "username": username, "user_id": user_id}

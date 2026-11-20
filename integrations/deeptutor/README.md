@@ -107,6 +107,7 @@ deeptutor serve --port 8010
 | `POST /api/k12/entitlements/consume` | 扣减一次额度；`event_id` 幂等 |
 | `POST /api/k12/events` | 回写练习作答；主应用判分、写 attempts、重算掌握度 |
 | `POST /api/k12/content` | 回传生成内容；主应用写入 `content_items` 且状态为 `draft` |
+| `DELETE /api/k12/users/{username}` | 主应用删除账号时清理 DeepTutor 账号、授权、工作区与绑定（HMAC） |
 
 聊天回合在 `unified_ws` 的 `start_turn` 前调用 `check_chat_entitlement`，额度用尽返回
 `error_code=entitlement_exhausted`，前端应提示用户到主应用升级或查看权益。
@@ -122,6 +123,11 @@ deeptutor serve --port 8010
 3. 重复使用同一票据应返回 401（`exp` 60 秒）。
 4. 登录后 `POST /api/k12/sync` 返回知识点与题目数量，且 `workspace/k12/curriculum.json` 落盘。
 5. 主应用仓库运行 `node scripts/deeptutor-sync-dt-e2e.mjs`，19 项检查全部通过。
+6. 删除联调运行 `node scripts/deeptutor-user-delete-e2e.mjs`，验证资产保护与 DeepTutor 清理。
+
+删除接口使用 `x-deeptutor-sync-key` 签名（与同步共用 `K12_SYNC_SECRET`），成功后清理
+`data/system/auth/users.json`、`data/system/grants/<uid>.json`、`data/users/<uid>` 与
+`data/user/settings/k12_bindings.json` 中的账号映射。
 
 ## 7. 数据备份
 
