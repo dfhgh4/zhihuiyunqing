@@ -81,3 +81,28 @@ export async function putObject(input: {
   );
   return { stored: true };
 }
+
+/**
+ * 生成短期可读 URL；未配置对象存储时返回 null。
+ * 有效期默认 15 分钟，限制在 60 秒至 1 小时。
+ */
+export async function getSignedObjectUrl(input: {
+  key: string;
+  expiresInSeconds?: number;
+}): Promise<string | null> {
+  const settings = objectStorageSettings();
+  if (!settings) return null;
+  const requested = Number(input.expiresInSeconds ?? 900);
+  const expiresIn = Number.isFinite(requested)
+    ? Math.min(3600, Math.max(60, Math.floor(requested)))
+    : 900;
+
+  const { GetObjectCommand } = await import("@aws-sdk/client-s3");
+  const { getSignedUrl } = await import("@aws-sdk/s3-request-presigner");
+  const client = await clientFor(settings);
+  return getSignedUrl(
+    client,
+    new GetObjectCommand({ Bucket: settings.bucket, Key: input.key }),
+    { expiresIn },
+  );
+}

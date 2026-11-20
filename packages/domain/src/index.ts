@@ -24,6 +24,7 @@ export type AppErrorCode =
   | "CONFLICT"
   | "QUOTA_EXCEEDED"
   | "RATE_LIMITED"
+  | "FEATURE_DISABLED"
   | "AI_UNAVAILABLE"
   | "AI_TIMEOUT"
   | "INTERNAL_ERROR";

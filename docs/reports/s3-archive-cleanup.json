@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-11-20T08:35:14.947Z",
+  "mode": "dry-run",
+  "prefix": "openmaic/",
+  "retentionDays": 90,
+  "cutoff": "2026-08-22T08:35:14.946Z",
+  "configured": true,
+  "scanned": 14,
+  "matched": 0,
+  "deleted": 0,
+  "bytes": 0,
+  "keys": [],
+  "error": null
+}

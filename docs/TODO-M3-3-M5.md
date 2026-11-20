@@ -85,8 +85,9 @@ curl http://127.0.0.1:3010/api/health
 - [ ] **数据库**
   - 现成表：`openmaic_owner_bindings`、`external_refs`、`content_items`、`content_versions`、`jobs`、`audit_log`
   - 预计无需新表；若需保存生成步骤/警告明细，新增迁移并同步 RLS、跨租户测试、`org_id` 索引
-- [ ] **功能开关**
-  - `FEATURE_OPENMAIC_GENERATION` 默认关闭；契约验收通过后再开
+- [x] **功能开关**
+  - `FEATURE_OPENMAIC_GENERATION` 默认关闭；生成与 retry 接口未开启时返回 503（FEATURE_DISABLED）
+  - 本地 `.env` 已显式设为 `true`；新部署默认 `false`
 
 ### 1.2 所需资产
 
@@ -116,7 +117,9 @@ curl http://127.0.0.1:3010/api/health
 - [x] owner 绑定管理（API 或运维脚本）+ secret 引用校验
 - [x] OpenMAIC HTTP 客户端：上传、生成、轮询、详情、retry
 - [x] 轮询任务与幂等键；重启恢复；禁止重复提交生成（`node scripts/openmaic-restart-e2e.mjs` 16/16；报告 `docs/reports/m3-3-restart-recovery.json`）
-- [x] 结果落库：只保存上游真实字段；素材/课堂文档已支持 S3/MinIO 转存（失败只记审计、不阻塞；成功路径待真实 S3 环境联调）
+- [x] 结果落库：只保存上游真实字段；素材/课堂文档已支持 S3/MinIO 转存（失败只记审计、不阻塞；成功路径已用真实生成验证）
+- [x] 素材库：上传记录落审计，`GET /api/openmaic/materials` 列表 + `/internal/openmaic/materials` 页面
+- [x] S3 签名 URL（默认 15 分钟，60–3600s）与归档清理脚本 `pnpm s3:cleanup`（默认保留 90 天）
 - [x] 状态映射与 warning 处理；失败重试上限
 - [x] 内容审核 → 发布链路复用 `content_items/content_versions`
 - [x] 契约测试（契约桩）+ A/B owner 隔离测试
@@ -202,7 +205,7 @@ curl http://127.0.0.1:3010/api/health
 - [x] M5-2：livebook iframe 页面与 `postMessage` adapter
 - [x] M5-2：session token、origin/source/seq/session 校验
 - [x] M5-2：完成度门槛与可信学习时长（服务端 `interactive_events`）
-- [x] M5-2：sandbox/CSP/资源白名单（生产签名 URL 待 livebook 环境）
+- [x] M5-2：sandbox/iframe 白名单与主应用 CSP（`frame-src` 白名单）；媒体短期签名 URL 待 livebook 生产环境
 - [ ] M5-3：分学科教研审核与发布（待科学内容）
 - [x] 安全测试：伪造事件、重复 seq、缺失交互、非白名单地址
 - [x] 弱网/离线测试与降级（只显示“已打开”）；恢复网络后可重试加载
@@ -271,6 +274,8 @@ curl http://127.0.0.1:3010/api/health
 - [x] livebook `InteractiveFrame`：sandbox、白名单、postMessage/session/seq 校验
 - [x] 必要交互完成门槛：服务端记录交互后才允许完成
 - [x] 10 项 livebook E2E（伪造事件、重复 seq、缺失交互、非白名单地址、离线降级与恢复）；报告 `docs/reports/m5-livebook-security.json`
+- [x] 主应用 CSP：`frame-src` 按 `NEXT_PUBLIC_LIVEBOOK_ORIGIN` / `NEXT_PUBLIC_OPENMAIC_ORIGIN` 白名单，附加 `object-src 'none'`、`frame-ancestors 'none'`
+- [x] 素材库列表 API 与页面；上传 → 列表 → 转存状态端到端验证通过
 - [x] 物理/化学教材结构 ETL：5 册 / 130 个知识点（物理 93、化学 37），幂等导入；报告 `docs/reports/m5-livebook-etl-report.json`
 - [x] 学科功能开关：`FEATURE_SUBJECT_PHYSICS` / `FEATURE_SUBJECT_CHEMISTRY` 默认关闭，练习接口对未开放学科返回 403；4 项单测
 
@@ -299,5 +304,6 @@ node scripts/openmaic-failure-e2e.mjs
 node scripts/openmaic-restart-e2e.mjs
 pnpm e2e:livebook
 pnpm db:etl:livebook:dry
+pnpm s3:cleanup -- --dry-run
 pnpm gate0:smoke   # 61 表 / 61 RLS / 105 策略
 ```

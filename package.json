@@ -26,6 +26,7 @@
     "db:etl:taxonomy:dry": "pnpm --filter @k12/db exec tsx src/etl/taxonomy.ts --dry-run",
     "db:etl:livebook": "pnpm --filter @k12/db etl:livebook",
     "db:etl:livebook:dry": "pnpm --filter @k12/db exec tsx src/etl/livebook.ts --dry-run",
+    "s3:cleanup": "node apps/web/scripts/s3-archive-cleanup.mjs",
     "e2e:annotation": "node scripts/annotation-e2e.mjs",
     "e2e:content": "node scripts/content-e2e.mjs",
     "e2e:lesson": "node scripts/lesson-e2e.mjs",

@@ -2,12 +2,22 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { archiveOpenmaicMaterial } from "../lib/openmaic-archive";
 import {
+  getSignedObjectUrl,
   objectStorageSettings,
   putObject,
   sanitizeObjectKeyPart,
 } from "../lib/object-storage";
 
 const s3 = vi.hoisted(() => ({ send: vi.fn() }));
+const presigner = vi.hoisted(() => ({
+  getSignedUrl: vi.fn(
+    async (
+      _client: unknown,
+      command: { input: Record<string, unknown> },
+      options: { expiresIn: number },
+    ) => `https://signed.example/${String(command.input.Key)}?ttl=${options.expiresIn}`,
+  ),
+}));
 
 vi.mock("@aws-sdk/client-s3", () => ({
   S3Client: class {
@@ -21,6 +31,16 @@ vi.mock("@aws-sdk/client-s3", () => ({
       this.input = input;
     }
   },
+  GetObjectCommand: class {
+    readonly input: Record<string, unknown>;
+    constructor(input: Record<string, unknown>) {
+      this.input = input;
+    }
+  },
+}));
+
+vi.mock("@aws-sdk/s3-request-presigner", () => ({
+  getSignedUrl: presigner.getSignedUrl,
 }));
 
 const S3_KEYS = [
@@ -109,5 +129,26 @@ describe("OpenMAIC 对象存储转存", () => {
   it("对象键只保留安全字符", () => {
     expect(sanitizeObjectKeyPart("../../etc/passwd")).toBe(".._.._etc_passwd");
     expect(sanitizeObjectKeyPart("")).toBe("item");
+  });
+
+  it("未配置对象存储时不生成签名 URL", async () => {
+    await expect(getSignedObjectUrl({ key: "openmaic/a.json" })).resolves.toBeNull();
+  });
+
+  it("签名 URL 默认 15 分钟并限制在 60–3600 秒", async () => {
+    process.env.S3_ENDPOINT = "http://127.0.0.1:9000";
+    process.env.S3_BUCKET = "k12-test";
+    process.env.S3_ACCESS_KEY = "minio";
+    process.env.S3_SECRET_KEY = "secret";
+
+    await expect(
+      getSignedObjectUrl({ key: "openmaic/a.json" }),
+    ).resolves.toBe("https://signed.example/openmaic/a.json?ttl=900");
+    await expect(
+      getSignedObjectUrl({ key: "openmaic/a.json", expiresInSeconds: 5 }),
+    ).resolves.toBe("https://signed.example/openmaic/a.json?ttl=60");
+    await expect(
+      getSignedObjectUrl({ key: "openmaic/a.json", expiresInSeconds: 99999 }),
+    ).resolves.toBe("https://signed.example/openmaic/a.json?ttl=3600");
   });
 });

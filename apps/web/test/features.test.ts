@@ -1,10 +1,14 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { isSubjectEnabled } from "../lib/features";
+import {
+  isOpenmaicGenerationEnabled,
+  isSubjectEnabled,
+} from "../lib/features";
 
 const saved = {
   physics: process.env.FEATURE_SUBJECT_PHYSICS,
   chemistry: process.env.FEATURE_SUBJECT_CHEMISTRY,
+  openmaic: process.env.FEATURE_OPENMAIC_GENERATION,
 };
 
 afterEach(() => {
@@ -12,6 +16,8 @@ afterEach(() => {
   else process.env.FEATURE_SUBJECT_PHYSICS = saved.physics;
   if (saved.chemistry === undefined) delete process.env.FEATURE_SUBJECT_CHEMISTRY;
   else process.env.FEATURE_SUBJECT_CHEMISTRY = saved.chemistry;
+  if (saved.openmaic === undefined) delete process.env.FEATURE_OPENMAIC_GENERATION;
+  else process.env.FEATURE_OPENMAIC_GENERATION = saved.openmaic;
 });
 
 describe("isSubjectEnabled", () => {
@@ -42,5 +48,21 @@ describe("isSubjectEnabled", () => {
 
   it("未定义开关的其他学科保持关闭", () => {
     expect(isSubjectEnabled("geography")).toBe(false);
+  });
+});
+
+describe("isOpenmaicGenerationEnabled", () => {
+  it("默认关闭", () => {
+    delete process.env.FEATURE_OPENMAIC_GENERATION;
+    expect(isOpenmaicGenerationEnabled()).toBe(false);
+  });
+
+  it("仅 true / 1 视为开启", () => {
+    process.env.FEATURE_OPENMAIC_GENERATION = "true";
+    expect(isOpenmaicGenerationEnabled()).toBe(true);
+    process.env.FEATURE_OPENMAIC_GENERATION = "1";
+    expect(isOpenmaicGenerationEnabled()).toBe(true);
+    process.env.FEATURE_OPENMAIC_GENERATION = "yes";
+    expect(isOpenmaicGenerationEnabled()).toBe(false);
   });
 });

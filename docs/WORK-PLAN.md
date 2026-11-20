@@ -108,13 +108,13 @@
 | M3-4 审计/支持/PIA | `/api/admin/audit` 与 `/admin/audit`；家长授权审计触发器；激活码重发；`pnpm support:drill` 13 项；`docs/RUNBOOK-SUPPORT.md`、`docs/PIA-DATA-FLOW.md` |
 | M3-5 学校生命周期 | 升班/转班/教师交接 dry-run API；`pnpm lifecycle:drill` 19 项；`docs/reports/m3-5-lifecycle-drill.json` |
 | M4 权益/状态/申诉 | `app_consume_entitlement` 原子配额、`/admin` 权益后台、`/status`、内容申诉 API 与页面；`pnpm m4:drill` 12 项；支付/催缴按个人自用跳过 |
-| M3-3 OpenMAIC 适配器 | owner 绑定、素材上传、生成、轮询、retry、内容落库与审核；`pnpm e2e:openmaic` 15 项；失败注入 17 项（500/429/malformed/连接重置/缺字段/超时、轮询恢复、retry、warning）；重启恢复 16 项（杀进程后复用原 run 继续轮询，上游只生成一次）；真实 OpenMAIC 1.5.0-rc.2 + DeepSeek 完成 9/9 生成（scene 8 超时暂停后 retry 续跑），内容进入 `review`；方舟 Agent Plan 真实生成 3/3 场景成功（slide，内容 `review`，课堂文档 64KB 已转存）；真实 warning 6/6（图像媒体失败 → `succeeded_with_warning`，内容 `review`）；A/B 上游 owner 隔离 22/22（双实例）；报告 `docs/reports/m3-3-real-openmaic.json`、`m3-3-real-openmaic-ark.json`、`m3-3-warning.json`、`m3-3-owner-isolation.json`、`openmaic-failure-injection.json`、`m3-3-restart-recovery.json` |
-| M5-2 livebook iframe | `interactive_events` 迁移 0007、必要交互完成校验、`postMessage` 校验与 sandbox/CSP、断网/加载失败降级与恢复；`pnpm e2e:livebook` 10 项；报告 `docs/reports/m5-livebook-security.json` |
+| M3-3 OpenMAIC 适配器 | owner 绑定、素材上传、生成、轮询、retry、内容落库与审核；`pnpm e2e:openmaic` 15 项；失败注入 17 项（500/429/malformed/连接重置/缺字段/超时、轮询恢复、retry、warning）；重启恢复 16 项（杀进程后复用原 run 继续轮询，上游只生成一次）；素材库列表 API 与 `/internal/openmaic/materials` 页面；真实 OpenMAIC 1.5.0-rc.2 + DeepSeek 完成 9/9 生成（scene 8 超时暂停后 retry 续跑），内容进入 `review`；方舟 Agent Plan 真实生成 3/3 场景成功（slide，内容 `review`，课堂文档 64KB 已转存）；真实 warning 6/6（图像媒体失败 → `succeeded_with_warning`，内容 `review`）；A/B 上游 owner 隔离 22/22（双实例）；报告 `docs/reports/m3-3-real-openmaic.json`、`m3-3-real-openmaic-ark.json`、`m3-3-warning.json`、`m3-3-owner-isolation.json`、`openmaic-failure-injection.json`、`m3-3-restart-recovery.json` |
+| M5-2 livebook iframe | `interactive_events` 迁移 0007、必要交互完成校验、`postMessage` 校验与 sandbox/CSP、断网/加载失败降级与恢复；主应用 CSP `frame-src` 白名单；`pnpm e2e:livebook` 10 项；报告 `docs/reports/m5-livebook-security.json` |
 | M5 内容资产盘点 | `pnpm m5:inventory`：12 册 / 162 个互动活页，其中物理 93、化学 37；`pnpm db:etl:livebook` 导入物理/化学教材结构 130 个知识点（物理 93 / 化学 37），报告 `docs/reports/m5-livebook-inventory.json`、`m5-livebook-etl-report.json` |
 | M5 学科开关 | `FEATURE_SUBJECT_PHYSICS` / `FEATURE_SUBJECT_CHEMISTRY` 默认关闭；练习接口对未开放学科返回 403；4 项单测 |
 | 端到端冒烟 | 注册 → 校准 → 错题 → 诊断（证据不足）→ 补测 → ready → 路径 5 节点 → 周报 |
 | M1-7 AI 网关 | `packages/domain/src/ai/gateway.ts`（8s 超时、1 次重试、连续失败熔断）、`diagnosis_explain@v1`、`ai_runs`/`usage_ledger` 成本落库、诊断解释 API 与模板降级；`scripts/m1-7-smoke.mjs` 7/7（降级 + 成功 + 成本 180 micros）；方舟 Agent Plan（`/api/plan/v3`，`ark-code-latest`）真实调用 7/7，报告 `docs/reports/m1-7-ai-gateway-ark.json` |
-| OpenMAIC 转存与启动校验 | 素材与课堂文档转存 S3/MinIO（失败只记审计、不阻塞）、`OPENMAIC_UPSTREAM_VERSION` 启动期校验；本机 S3 兼容联调通过（素材 68B、课堂文档 161KB/9 场景）；报告 `docs/reports/m1-7-ai-gateway*.json`、`m1-7-s3-archive.json`、`m1-7-s3-classroom.json` |
+| OpenMAIC 转存与启动校验 | 素材与课堂文档转存 S3/MinIO（失败只记审计、不阻塞）、S3 签名 URL（默认 15 分钟）、`pnpm s3:cleanup` 归档清理（默认 90 天）、`OPENMAIC_UPSTREAM_VERSION` 启动期校验；本机 S3 兼容联调通过（素材 68B、课堂文档 64KB/3 场景）；报告 `docs/reports/m1-7-s3-archive.json`、`m1-7-s3-classroom.json`、`s3-archive-cleanup.json` |
 
 ### 2.2 未完成
 
@@ -849,6 +849,8 @@ reportCorrectRate: 0
 | `pnpm e2e:livebook` | 10 项通过（sandbox、必要交互、伪造事件、重复 seq、白名单、断网降级与恢复） |
 | `pnpm m5:inventory` | 12 册 / 162 个互动活页；物理 93、化学 37；报告 `docs/reports/m5-livebook-inventory.json` |
 | `pnpm db:etl:livebook:dry` | 5 册 / 130 个知识点（物理 93、化学 37）；报告 `docs/reports/m5-livebook-etl-report.json` |
+| `pnpm s3:cleanup -- --dry-run` | 扫描 14 个归档对象，0 个超过 90 天；报告 `docs/reports/s3-archive-cleanup.json` |
+| 素材库 API | 上传 → `GET /api/openmaic/materials` 返回素材与转存状态；页面 `/internal/openmaic/materials` 200 |
 
 产物：
 
@@ -866,7 +868,7 @@ reportCorrectRate: 0
 - `docs/reports/m3-4-support-drill.json`、`m3-5-lifecycle-drill.json`、`m4-drill.json`
 - `docs/reports/m5-livebook-inventory.json`、`m5-livebook-security.json`、`m5-livebook-etl-report.json`
 - `docs/reports/m3-3-real-openmaic.json`、`m3-3-real-openmaic-ark.json`、`m3-3-warning.json`、`m3-3-owner-isolation.json`、`m3-3-baseline-restored.json`、`openmaic-failure-injection.json`、`m3-3-restart-recovery.json`
-- `docs/reports/m1-7-ai-gateway.json`、`m1-7-ai-gateway-success.json`、`m1-7-s3-archive.json`、`m1-7-s3-classroom.json`
+- `docs/reports/m1-7-ai-gateway.json`、`m1-7-ai-gateway-success.json`、`m1-7-s3-archive.json`、`m1-7-s3-classroom.json`、`m1-7-ai-gateway-ark.json`、`s3-archive-cleanup.json`
 - `docs/TEST-PLAN-M3-3-REMAINING.md`
 
 外部未闭环项：M3-3 已完成真实 OpenMAIC + DeepSeek 与方舟 Agent Plan 两条生成链路、真实 warning、A/B 上游 owner 隔离与重启恢复；M1-7 AI 网关已完成；OpenMAIC 转存与物理/化学教材结构 ETL 已完成。M5-1 题库/先修/课标与 M5-3 教研审核仍待外部资产与签字。G0-2 已于 2026-11-18 由刘天驰逐行签字，40/40 通过。

@@ -21,6 +21,7 @@ import {
 } from "@k12/domain";
 
 import { writeAudit } from "./audit";
+import { isOpenmaicGenerationEnabled } from "./features";
 import {
   createContentItem,
   submitContentReview,
@@ -376,6 +377,9 @@ export async function createGeneration(
   input: { title: string; requirement: string; materialIds?: string[] },
 ): Promise<OpenmaicGenerationView> {
   requireContentRole(ctx);
+  if (!isOpenmaicGenerationEnabled()) {
+    throw new AppError("FEATURE_DISABLED", "互动课生成未开启", 503);
+  }
   const binding = await loadBinding(ctx);
   const materialIds = input.materialIds ?? [];
 
@@ -641,6 +645,9 @@ export async function retryGeneration(
   jobId: string,
 ): Promise<OpenmaicGenerationView> {
   requireContentRole(ctx);
+  if (!isOpenmaicGenerationEnabled()) {
+    throw new AppError("FEATURE_DISABLED", "互动课生成未开启", 503);
+  }
   const row = await loadJob(ctx, jobId);
   if (row.status !== "failed") {
     throw new AppError("CONFLICT", "只有失败的任务可以重试", 409);

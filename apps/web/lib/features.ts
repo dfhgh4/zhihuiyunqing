@@ -13,3 +13,9 @@ export function isSubjectEnabled(subjectId: string): boolean {
         : undefined;
   return flag === "true" || flag === "1";
 }
+
+/** OpenMAIC 生成总开关；默认关闭，契约与上游验收通过后再开。 */
+export function isOpenmaicGenerationEnabled(): boolean {
+  const flag = process.env.FEATURE_OPENMAIC_GENERATION;
+  return flag === "true" || flag === "1";
+}

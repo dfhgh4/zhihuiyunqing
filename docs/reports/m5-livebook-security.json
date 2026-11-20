@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-18T11:14:50.262Z",
+  "generatedAt": "2026-11-20T08:37:08.890Z",
   "fixture": true,
   "note": "基于 fake-livebook 夹具与本地 CSP/sandbox 配置；正式内容包到位后需对真实 livebook origin 复跑。",
   "livebookBase": "http://127.0.0.1:4020",
@@ -8,7 +8,7 @@
     {
       "name": "创建并发布互动课",
       "ok": true,
-      "detail": "lesson=e95a2b2e-286a-4ea7-8d4d-a4c3f9e690b3"
+      "detail": "lesson=ba1f4300-a8b4-45fe-abf0-d982b320ac3c"
     },
     {
       "name": "iframe sandbox 仅允许脚本",
