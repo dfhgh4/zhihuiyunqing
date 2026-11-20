@@ -11,7 +11,7 @@ import {
 import { withSessionTenant } from "@/lib/tenant";
 
 const schema = z.object({
-  feature: z.enum(["diagnosis", "practice", "ai"]),
+  feature: z.enum(["diagnosis", "practice", "ai", "ai_tutor"]),
   quota: z.number().int().min(0).max(1_000_000).nullable(),
 });
 

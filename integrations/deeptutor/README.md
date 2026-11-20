@@ -83,8 +83,12 @@ K12_SSO_ADMIN_EMAILS=
 K12_API_URL=http://127.0.0.1:3000
 K12_SYNC_SECRET=<与主应用 DEEPTUTOR_SYNC_SECRET 相同>
 K12_SYNC_TIMEOUT_SECONDS=30
+K12_ENTITLEMENT_FEATURE=ai_tutor
+K12_ENTITLEMENT_FAIL_CLOSED=0
 CORS_ORIGINS=http://127.0.0.1:3020
 ```
+
+`K12_ENTITLEMENT_FAIL_CLOSED=1` 时主应用不可达会拒绝聊天；默认 `0` 为放行，避免主应用抖动阻断 C 端使用。
 
 启动（避开主应用 3000 端口）：
 
@@ -97,10 +101,15 @@ deeptutor serve --port 8010
 
 | 接口 | 说明 |
 |---|---|
-| `GET /api/k12/status` | 配置、账号绑定、C 端/B 端作用域、缓存状态 |
+| `GET /api/k12/status` | 配置、账号绑定、C 端/B 端作用域、剩余权益、缓存状态 |
 | `POST /api/k12/sync` | 拉取课程/题库/掌握度快照到用户工作区 `workspace/k12/` |
+| `GET /api/k12/entitlements` | 查询当前账号生效权益（个人优先，其次机构） |
+| `POST /api/k12/entitlements/consume` | 扣减一次额度；`event_id` 幂等 |
 | `POST /api/k12/events` | 回写练习作答；主应用判分、写 attempts、重算掌握度 |
 | `POST /api/k12/content` | 回传生成内容；主应用写入 `content_items` 且状态为 `draft` |
+
+聊天回合在 `unified_ws` 的 `start_turn` 前调用 `check_chat_entitlement`，额度用尽返回
+`error_code=entitlement_exhausted`，前端应提示用户到主应用升级或查看权益。
 
 账号绑定在 SSO 时写入 `data/user/settings/k12_bindings.json`（主应用 `sub/orgId/orgType`）。
 

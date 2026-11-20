@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-20T17:21:55.968Z",
+  "generatedAt": "2026-11-20T17:38:03.118Z",
   "app": "http://127.0.0.1:3000",
   "deeptutorApi": "http://127.0.0.1:8010",
   "deeptutorWeb": "http://127.0.0.1:3020",
-  "email": "deeptutor-sync-e2e-1795195309166@test.local",
+  "email": "deeptutor-sync-e2e-1795196269946@test.local",
   "checks": [
     {
       "name": "主应用 OTP 发送",
@@ -14,6 +14,11 @@
       "name": "主应用登录",
       "ok": true,
       "detail": "status=200"
+    },
+    {
+      "name": "C 端权益接口返回个人权益",
+      "ok": true,
+      "detail": "status=200 target=user remaining=100"
     },
     {
       "name": "SSO 签发并跳转 DeepTutor",
@@ -28,12 +33,27 @@
     {
       "name": "同步状态显示已绑定",
       "ok": true,
-      "detail": "status=200 orgId=5a72ae0e-1c8d-4ff0-9865-f918f9cdf87f"
+      "detail": "status=200 orgId=2c4336f9-df71-4532-a5ef-8b6c0f935402"
     },
     {
       "name": "识别 C 端个人空间作用域",
       "ok": true,
       "detail": "scope=c_end orgType=personal"
+    },
+    {
+      "name": "C 端默认权益 100 次",
+      "ok": true,
+      "detail": "source=user remaining=100"
+    },
+    {
+      "name": "AI 权益扣减一次",
+      "ok": true,
+      "detail": "status=200 remaining=99"
+    },
+    {
+      "name": "重复权益扣减幂等",
+      "ok": true,
+      "detail": "status=200 remaining=99"
     },
     {
       "name": "DeepTutor 拉取课程/题库/掌握度",
@@ -43,12 +63,12 @@
     {
       "name": "重复同步命中版本缓存",
       "ok": true,
-      "detail": "status=200 snapshot=v1-afeb7349cf48c7917943"
+      "detail": "status=200 snapshot=v1-ce47d62d2b8120a3bf83"
     },
     {
       "name": "快照已落盘",
       "ok": true,
-      "detail": "syncedAt=2026-11-20T17:21:53.452361+00:00"
+      "detail": "syncedAt=2026-11-20T17:37:58.837274+00:00"
     },
     {
       "name": "找到可自动判分的题目",
@@ -58,27 +78,27 @@
     {
       "name": "学习事件回写并重算掌握度",
       "ok": true,
-      "detail": "status=200 attempt=509ca22f-2b08-4d83-8f75-1f145837a3e1 mastery=1"
+      "detail": "status=200 attempt=90cb5fa4-09d5-4f58-858b-88f453e187f0 mastery=1"
     },
     {
       "name": "重复事件幂等返回同一条记录",
       "ok": true,
-      "detail": "status=200 attempt=509ca22f-2b08-4d83-8f75-1f145837a3e1"
+      "detail": "status=200 attempt=90cb5fa4-09d5-4f58-858b-88f453e187f0"
     },
     {
       "name": "生成内容回传为 draft",
       "ok": true,
-      "detail": "status=200 content=c18bee85-bd85-4b82-afa2-fa185a5b0c7e"
+      "detail": "status=200 content=fd19ce4b-9f90-45d3-9035-a449c925d7a8"
     },
     {
       "name": "重复内容回传幂等",
       "ok": true,
-      "detail": "status=200 content=c18bee85-bd85-4b82-afa2-fa185a5b0c7e"
+      "detail": "status=200 content=fd19ce4b-9f90-45d3-9035-a449c925d7a8"
     }
   ],
   "summary": {
-    "total": 14,
-    "passed": 14,
+    "total": 18,
+    "passed": 18,
     "failed": 0
   }
 }

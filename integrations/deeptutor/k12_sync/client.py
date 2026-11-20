@@ -7,6 +7,7 @@ import hmac
 import json
 import os
 import time
+import uuid
 from typing import Any
 from urllib.parse import urlencode
 
@@ -131,3 +132,34 @@ async def post_content_item(content: dict[str, Any]) -> dict[str, Any]:
     """Submit generated content as a draft for main-app review."""
     body = json.dumps(content, ensure_ascii=False, separators=(",", ":")).encode()
     return await _request("POST", "/api/integrations/deeptutor/content", body=body)
+
+
+async def fetch_entitlement(
+    org_id: str,
+    user_id: str,
+    feature: str = "ai_tutor",
+) -> dict[str, Any]:
+    """Read the effective C-end entitlement (personal first, then org)."""
+    query = {"orgId": org_id, "userId": user_id, "feature": feature}
+    return await _request("GET", f"/api/integrations/deeptutor/entitlements?{urlencode(query)}")
+
+
+async def consume_entitlement(
+    org_id: str,
+    user_id: str,
+    feature: str = "ai_tutor",
+    event_id: str | None = None,
+) -> dict[str, Any]:
+    """Consume one entitlement unit; ``event_id`` makes the call idempotent."""
+    payload = {
+        "eventId": event_id or str(uuid.uuid4()),
+        "orgId": org_id,
+        "userId": user_id,
+        "feature": feature,
+    }
+    body = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode()
+    return await _request(
+        "POST",
+        "/api/integrations/deeptutor/entitlements/consume",
+        body=body,
+    )

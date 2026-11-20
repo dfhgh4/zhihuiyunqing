@@ -27,6 +27,7 @@ const FEATURE_LABEL: Record<string, string> = {
   diagnosis: "诊断",
   practice: "练习",
   ai: "AI 解释",
+  ai_tutor: "AI 学习空间",
 };
 
 function formatDate(value: string): string {
@@ -162,6 +163,7 @@ export default function AdminPage() {
               <option value="diagnosis">诊断</option>
               <option value="practice">练习</option>
               <option value="ai">AI 解释</option>
+              <option value="ai_tutor">AI 学习空间</option>
             </select>
           </label>
           <label className="field">

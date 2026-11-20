@@ -78,6 +78,19 @@ async function main() {
   const sessionCookie = setCookieValue(verify.headers, "k12_session");
   check("主应用登录", verify.status === 200 && Boolean(sessionCookie), `status=${verify.status}`);
 
+  const myEntitlements = await fetch(`${APP}/api/entitlements`, {
+    headers: { cookie: sessionCookie ?? "" },
+  });
+  const myEntitlementsJson = await myEntitlements.json().catch(() => null);
+  const aiRow = (myEntitlementsJson?.entitlements ?? []).find(
+    (item) => item.feature === "ai_tutor",
+  );
+  check(
+    "C 端权益接口返回个人权益",
+    myEntitlements.status === 200 && aiRow?.target === "user" && aiRow?.remaining === 100,
+    `status=${myEntitlements.status} target=${aiRow?.target ?? ""} remaining=${aiRow?.remaining ?? ""}`,
+  );
+
   const sso = await fetch(`${APP}/api/deeptutor/sso`, {
     headers: { cookie: sessionCookie ?? "" },
     redirect: "manual",
@@ -114,6 +127,42 @@ async function main() {
     "识别 C 端个人空间作用域",
     statusJson?.scope === "c_end",
     `scope=${statusJson?.scope ?? ""} orgType=${statusJson?.orgType ?? ""}`,
+  );
+  check(
+    "C 端默认权益 100 次",
+    statusJson?.entitlement?.source === "user" &&
+      statusJson?.entitlement?.remaining === 100,
+    `source=${statusJson?.entitlement?.source ?? ""} remaining=${statusJson?.entitlement?.remaining ?? ""}`,
+  );
+
+  const entitlementEventId = randomUUID();
+  const consume = await fetch(`${DT_API}/api/k12/entitlements/consume`, {
+    method: "POST",
+    headers: { ...headers, "content-type": "application/json" },
+    body: JSON.stringify({ event_id: entitlementEventId }),
+  });
+  const consumed = await consume.json().catch(() => null);
+  check(
+    "AI 权益扣减一次",
+    consume.status === 200 &&
+      consumed?.allowed === true &&
+      consumed?.duplicate === false &&
+      consumed?.remaining === 99,
+    `status=${consume.status} remaining=${consumed?.remaining}`,
+  );
+
+  const consumeReplay = await fetch(`${DT_API}/api/k12/entitlements/consume`, {
+    method: "POST",
+    headers: { ...headers, "content-type": "application/json" },
+    body: JSON.stringify({ event_id: entitlementEventId }),
+  });
+  const consumeReplayJson = await consumeReplay.json().catch(() => null);
+  check(
+    "重复权益扣减幂等",
+    consumeReplay.status === 200 &&
+      consumeReplayJson?.duplicate === true &&
+      consumeReplayJson?.remaining === 99,
+    `status=${consumeReplay.status} remaining=${consumeReplayJson?.remaining}`,
   );
 
   const sync = await fetch(`${DT_API}/api/k12/sync`, {

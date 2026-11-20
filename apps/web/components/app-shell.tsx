@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import { Brand } from "./brand";
 import { Icon, type IconName } from "./icons";
@@ -22,6 +22,35 @@ const NAV: Array<{ href: string; label: string; icon: IconName }> = [
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
+  const [aiRemaining, setAiRemaining] = useState<number | null | undefined>(undefined);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/entitlements")
+      .then((response) => (response.ok ? response.json() : null))
+      .then(
+        (
+          data: {
+            entitlements?: Array<{
+              feature: string;
+              target: string;
+              remaining: number | null;
+            }>;
+          } | null,
+        ) => {
+          if (!active || !data?.entitlements) return;
+          const rows = data.entitlements;
+          const row =
+            rows.find((item) => item.feature === "ai_tutor" && item.target === "user") ??
+            rows.find((item) => item.feature === "ai_tutor");
+          setAiRemaining(row ? row.remaining : null);
+        },
+      )
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   if (pathname === "/login" || pathname === "/student-login") {
     return <>{children}</>;
@@ -51,6 +80,11 @@ export function AppShell({ children }: { children: ReactNode }) {
               <a className="side-link" href={item.href} key={item.href}>
                 <Icon name={item.icon} size={18} />
                 {item.label}
+                {item.href === "/api/deeptutor/sso" && aiRemaining !== undefined && (
+                  <span className="side-count">
+                    {aiRemaining === null ? "不限" : `剩余 ${aiRemaining}`}
+                  </span>
+                )}
               </a>
             ) : (
               <Link

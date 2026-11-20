@@ -8,7 +8,9 @@ snapshots from the main app over an HMAC-signed service channel.
 from .bindings import get_binding, save_binding
 from .client import (
     K12SyncError,
+    consume_entitlement,
     fetch_curriculum,
+    fetch_entitlement,
     fetch_mastery,
     post_attempt_event,
     post_content_item,
@@ -17,7 +19,9 @@ from .client import (
 
 __all__ = [
     "K12SyncError",
+    "consume_entitlement",
     "fetch_curriculum",
+    "fetch_entitlement",
     "fetch_mastery",
     "get_binding",
     "post_attempt_event",

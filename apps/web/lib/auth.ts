@@ -207,7 +207,7 @@ async function ensurePersonalOrg(user: SessionUser): Promise<{ orgId: string; ro
       priceCents: 0,
       currency: "CNY",
       billingPeriod: "month",
-      features: { diagnosis: 100, practice: null },
+      features: { diagnosis: 100, practice: null, ai_tutor: 100 },
       active: true,
     })
     .onConflictDoNothing();
@@ -231,11 +231,24 @@ async function ensurePersonalOrg(user: SessionUser): Promise<{ orgId: string; ro
     status: "active",
   });
 
-  const periodStart = new Date();
+  // 回拨 5 分钟，避免应用与数据库时钟偏差导致新权益在创建瞬间不生效。
+  const periodStart = new Date(Date.now() - 5 * 60 * 1000);
   const periodEnd = new Date(periodStart.getTime() + 30 * 24 * 60 * 60 * 1000);
   await db.insert(entitlements).values({
     orgId: org.id,
     feature: "diagnosis",
+    quota: 100,
+    used: 0,
+    quotaPeriod: "month",
+    periodStart: periodStart.toISOString(),
+    periodEnd: periodEnd.toISOString(),
+    source: "plan",
+  });
+
+  // C 端 AI 学习空间按个人发放：个人权益优先于机构配额。
+  await db.insert(entitlements).values({
+    userId: user.id,
+    feature: "ai_tutor",
     quota: 100,
     used: 0,
     quotaPeriod: "month",

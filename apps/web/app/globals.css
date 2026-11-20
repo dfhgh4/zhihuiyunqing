@@ -229,6 +229,13 @@ a:hover {
   color: var(--red);
 }
 
+.side-count {
+  margin-left: auto;
+  color: rgba(242, 241, 236, 0.48);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
 .side-link:focus-visible,
 .side-logout:focus-visible,
 .brand:focus-visible {

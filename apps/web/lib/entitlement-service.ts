@@ -1,4 +1,4 @@
-import { and, desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, or, sql } from "drizzle-orm";
 
 import {
   entitlements,
@@ -22,6 +22,7 @@ export type EntitlementView = {
   periodStart: string;
   periodEnd: string;
   source: string;
+  target: "org" | "user";
 };
 
 export type UsageSummary = {
@@ -60,11 +61,16 @@ export async function consumeEntitlement(
 export async function listEntitlements(
   tx: RuntimeTransaction,
   ctx: TenantContext,
+  options: { includeUser?: boolean } = {},
 ): Promise<EntitlementView[]> {
+  const scope = options.includeUser
+    ? or(eq(entitlements.orgId, ctx.orgId), eq(entitlements.userId, ctx.userId))
+    : eq(entitlements.orgId, ctx.orgId);
+
   const rows = await tx
     .select()
     .from(entitlements)
-    .where(eq(entitlements.orgId, ctx.orgId))
+    .where(scope)
     .orderBy(entitlements.feature, desc(entitlements.periodStart));
 
   return rows.map((row) => ({
@@ -77,6 +83,7 @@ export async function listEntitlements(
     periodStart: row.periodStart,
     periodEnd: row.periodEnd,
     source: row.source,
+    target: row.userId ? "user" : "org",
   }));
 }
 
@@ -158,5 +165,6 @@ export async function grantEntitlement(
     periodStart: row.periodStart,
     periodEnd: row.periodEnd,
     source: row.source,
+    target: "org",
   };
 }

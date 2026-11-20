@@ -21,7 +21,9 @@ from pydantic import BaseModel, Field
 from deeptutor.api.routers.auth import require_auth
 from deeptutor.k12_sync import (
     K12SyncError,
+    consume_entitlement as consume_k12_entitlement,
     fetch_curriculum,
+    fetch_entitlement,
     fetch_mastery,
     get_binding,
     post_attempt_event,
@@ -67,6 +69,11 @@ class ContentSubmissionRequest(BaseModel):
     subject_id: str = Field(default="math", max_length=40)
     visibility: Literal["private", "org"] = "private"
     payload: dict[str, Any] = Field(default_factory=dict)
+
+
+class EntitlementConsumeRequest(BaseModel):
+    feature: str = Field(default="ai_tutor", max_length=40)
+    event_id: str | None = None
 
 
 def _require_binding(payload) -> dict[str, str]:
@@ -127,12 +134,22 @@ async def k12_sync_status(payload=Depends(require_auth)) -> dict[str, Any]:
     binding = get_binding(getattr(payload, "username", None))
     org_type = str((binding or {}).get("orgType") or "")
     scope = "c_end" if org_type == "personal" else "b_end" if org_type else "unknown"
+    entitlement = None
+    if binding and sync_configured():
+        try:
+            entitlement = await fetch_entitlement(
+                str(binding.get("orgId") or ""),
+                str(binding.get("userId") or ""),
+            )
+        except K12SyncError as exc:
+            logger.warning("K12 entitlement status unavailable: %s", exc)
     return {
         "configured": sync_configured(),
         "bound": binding is not None,
         "scope": scope,
         "orgType": org_type or None,
         "binding": binding,
+        "entitlement": entitlement,
         "cached": meta,
         "hasCurriculum": (directory / _CURRICULUM_FILE).exists(),
         "hasMastery": (directory / _MASTERY_FILE).exists(),
@@ -272,5 +289,40 @@ async def k12_submit_content(
 
     try:
         return await post_content_item(content)
+    except K12SyncError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
+
+
+@router.get("/entitlements")
+async def k12_entitlement_status(
+    feature: str = "ai_tutor",
+    payload=Depends(require_auth),
+) -> dict[str, Any]:
+    """Read the effective C-end entitlement for the current account."""
+    binding = _require_binding(payload)
+    try:
+        return await fetch_entitlement(
+            str(binding.get("orgId") or ""),
+            str(binding.get("userId") or ""),
+            feature,
+        )
+    except K12SyncError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
+
+
+@router.post("/entitlements/consume")
+async def k12_consume_entitlement(
+    body: EntitlementConsumeRequest,
+    payload=Depends(require_auth),
+) -> dict[str, Any]:
+    """Consume one unit of a C-end entitlement; ``event_id`` is idempotent."""
+    binding = _require_binding(payload)
+    try:
+        return await consume_k12_entitlement(
+            str(binding.get("orgId") or ""),
+            str(binding.get("userId") or ""),
+            body.feature,
+            body.event_id,
+        )
     except K12SyncError as exc:
         raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
