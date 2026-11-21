@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>回归测试报告 · DeepTutor K12 学习空间设置页</title>
+<style>
+  :root {
+    --ink: #1b1a17;
+    --muted: #6f6a60;
+    --paper: #f5f2ea;
+    --card: #fffdf8;
+    --line: #ded7c9;
+    --red: #c8442f;
+    --green: #2f7d4f;
+    --green-soft: #e7f2eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    line-height: 1.7;
+  }
+  .page { max-width: 960px; margin: 0 auto; padding: 48px 32px 64px; }
+  header { border-bottom: 2px solid var(--ink); padding-bottom: 24px; margin-bottom: 32px; }
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 32px; line-height: 1.25; margin: 0 0 10px; }
+  .subtitle { color: var(--muted); margin: 0; font-size: 15px; }
+  .verdict {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--green);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 0 0 32px;
+  }
+  .verdict strong { font-size: 22px; color: var(--green); }
+  .verdict .meta { color: var(--muted); font-size: 14px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--green-soft);
+    color: var(--green);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  h2 { font-size: 19px; margin: 36px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  p { margin: 8px 0; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 14px; }
+  th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #efe9dc; font-size: 13px; letter-spacing: 0.02em; }
+  tr:last-child td { border-bottom: none; }
+  td.pass { color: var(--green); font-weight: 600; white-space: nowrap; }
+  code {
+    background: #efe9dc;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: Consolas, "SFMono-Regular", monospace;
+    font-size: 13px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .stat .num { font-size: 26px; font-weight: 700; }
+  .stat .label { color: var(--muted); font-size: 13px; }
+  .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .panel h3 { margin: 0 0 10px; font-size: 15px; }
+  ul { margin: 8px 0; padding-left: 20px; }
+  li { margin: 6px 0; }
+  .muted { color: var(--muted); }
+  .note { border-left: 3px solid var(--red); padding-left: 14px; color: var(--muted); font-size: 14px; }
+  footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  @media (max-width: 720px) { .columns { grid-template-columns: 1fr; } h1 { font-size: 26px; } .page { padding: 28px 18px 48px; } }
+  @media print { body { background: #fff; } .page { max-width: none; padding: 0; } .verdict, table, .panel, .stat { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <span class="kicker">Regression Report · 回归测试报告</span>
+    <h1>DeepTutor K12 学习空间设置页</h1>
+    <p class="subtitle">验证主应用课程/题库同步、C 端权益与快照状态在 DeepTutor Web 设置页的正确呈现</p>
+  </header>
+
+  <section class="verdict">
+    <div>
+      <strong>通过</strong>
+      <div class="meta">6 项检查全部通过，0 失败</div>
+    </div>
+    <span class="badge">PASS 6 / 6</span>
+    <div class="meta">执行时间：2026-11-21 09:15（Asia/Shanghai）</div>
+  </section>
+
+  <h2>执行信息</h2>
+  <table>
+    <tbody>
+      <tr><th style="width:180px">执行命令</th><td><code>pnpm e2e:deeptutor:k12-ui</code></td></tr>
+      <tr><th>测试脚本</th><td>scripts/deeptutor-k12-settings-e2e.mjs（Playwright Chromium，无头模式）</td></tr>
+      <tr><th>主应用</th><td>http://127.0.0.1:3000（Next.js 15，开发模式）</td></tr>
+      <tr><th>DeepTutor Web</th><td>http://127.0.0.1:3020（Next.js，开发模式）</td></tr>
+      <tr><th>DeepTutor API</th><td>http://127.0.0.1:8010（FastAPI）</td></tr>
+      <tr><th>数据库</th><td>PostgreSQL 16 · WSL · 127.0.0.1:55432 / k12</td></tr>
+      <tr><th>关联提交</th><td><code>2a37f76</code> 设置页接入 · <code>233d1bc</code> 回归报告更新</td></tr>
+    </tbody>
+  </table>
+
+  <h2>测试结果</h2>
+  <table>
+    <thead>
+      <tr><th style="width:44px">#</th><th>检查项</th><th>预期</th><th style="width:96px">结果</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>测试账号建立 DeepTutor 会话</td><td>SSO 票据换取 dt_token 成功</td><td class="pass">PASS</td></tr>
+      <tr><td>2</td><td>设置页出现 K12 学习空间</td><td>“设置 → 功能与集成”入口可访问并渲染标题</td><td class="pass">PASS</td></tr>
+      <tr><td>3</td><td>显示空间作用域</td><td>C 端个人空间显示为 Personal (C-end)</td><td class="pass">PASS</td></tr>
+      <tr><td>4</td><td>显示默认 AI 额度</td><td>新用户个人权益 100 次，显示“剩余 100 / 100”</td><td class="pass">PASS</td></tr>
+      <tr><td>5</td><td>显示课程快照</td><td>展示知识点与题目数量区块</td><td class="pass">PASS</td></tr>
+      <tr><td>6</td><td>刷新同步按钮可用</td><td>已绑定且已配置时按钮可用</td><td class="pass">PASS</td></tr>
+    </tbody>
+  </table>
+
+  <h2>覆盖范围</h2>
+  <div class="columns">
+    <div class="panel">
+      <h3>已覆盖</h3>
+      <ul>
+        <li>主应用 OTP 登录 → DeepTutor SSO → dt_token 全链路</li>
+        <li>设置页路由 <code>/settings/k12</code> 与侧边栏入口注册</li>
+        <li>C 端作用域识别（个人空间）</li>
+        <li>个人权益读取（100 次/月默认额度）</li>
+        <li>课程/题库快照区块渲染</li>
+        <li>刷新按钮的可用性判定（绑定 + 配置）</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>未覆盖（由接口级回归保障）</h3>
+      <ul>
+        <li>点击刷新后的快照版本变化（本次仅验证按钮可用）</li>
+        <li>真实聊天回合的额度扣减（已由聊天门禁实测覆盖）</li>
+        <li>B 端机构作用域显示（需机构账号，接口级已覆盖）</li>
+        <li>移动端/多浏览器矩阵</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>数据与清理</h2>
+  <p>测试使用一次性账号 <code>k12-ui-…@test.local</code>，脚本结束后自动清理：</p>
+  <div class="grid">
+    <div class="stat"><div class="num">1</div><div class="label">主应用测试账号与个人机构</div></div>
+    <div class="stat"><div class="num">1</div><div class="label">DeepTutor 账号、工作区与 K12 绑定</div></div>
+    <div class="stat"><div class="num">0</div><div class="label">遗留测试数据</div></div>
+  </div>
+  <p class="note">验证过程只读取状态，不消耗 AI 额度，不影响现有用户数据。</p>
+
+  <h2>关联回归</h2>
+  <table>
+    <thead><tr><th>回归项</th><th>命令</th><th>最近结果</th></tr></thead>
+    <tbody>
+      <tr><td>同步 / 权益 / 事件 / 内容接口</td><td><code>pnpm e2e:deeptutor:dt</code></td><td class="pass">19 / 19</td></tr>
+      <tr><td>用户删除联动</td><td><code>pnpm e2e:deeptutor:delete</code></td><td class="pass">10 / 10</td></tr>
+      <tr><td>同步 API 签名与隔离</td><td><code>pnpm e2e:deeptutor</code></td><td class="pass">6 / 6</td></tr>
+      <tr><td>本次设置页 UI</td><td><code>pnpm e2e:deeptutor:k12-ui</code></td><td class="pass">6 / 6</td></tr>
+    </tbody>
+  </table>
+
+  <h2>结论与建议</h2>
+  <ul>
+    <li><strong>结论：</strong>DeepTutor 设置页的 K12 同步状态与 C 端权益入口工作正常，可以进入生产化准备。</li>
+    <li>建议将该脚本纳入 CI（启动主应用、DeepTutor API/Web 后运行），作为设置页回归门禁。</li>
+    <li>生产部署需切换 HTTPS：DeepTutor Cookie 使用 <code>SameSite=None; Secure</code>，并配置正式 CORS 白名单。</li>
+    <li>后续可补充“点击刷新后计数更新”的断言，以及移动端视口截图对比。</li>
+  </ul>
+
+  <h2>证据文件</h2>
+  <ul>
+    <li>原始结果：<a href="./deeptutor-k12-settings-ui.json">deeptutor-k12-settings-ui.json</a></li>
+    <li>测试脚本：<a href="../../scripts/deeptutor-k12-settings-e2e.mjs">scripts/deeptutor-k12-settings-e2e.mjs</a></li>
+    <li>接入文档：<a href="../DEEPTUTOR-INTEGRATION.md">docs/DEEPTUTOR-INTEGRATION.md</a></li>
+    <li>前端补丁：<a href="../../integrations/deeptutor/web/features/settings/sections/K12SettingsSection.tsx">K12SettingsSection.tsx</a></li>
+  </ul>
+
+  <footer>
+    <span>K12 教学平台 · DeepTutor 集成回归</span>
+    <span>生成于 2026-11-21 · 基于实际执行结果</span>
+  </footer>
+</div>
+</body>
+</html>
