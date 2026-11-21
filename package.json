@@ -44,6 +44,8 @@
     "openmaic:real": "node scripts/openmaic-real-smoke.mjs",
     "review:g0-2": "node scripts/g0-2-review-status.mjs",
     "m3:isolation": "vitest run packages/db/test/m3-isolation.test.ts",
+    "db:rls": "wsl -d Ubuntu -u root -- bash infra/scripts/db-apply-rls.sh",
+    "db:rls:all": "wsl -d Ubuntu -u root -- bash infra/scripts/db-apply-rls.sh k12 --all",
     "db:backup": "wsl -d Ubuntu -u root -- bash infra/scripts/db-backup.sh",
     "db:restore": "wsl -d Ubuntu -u root -- bash infra/scripts/db-restore.sh",
     "db:roundtrip": "wsl -d Ubuntu -u root -- bash infra/scripts/db-roundtrip-check.sh",

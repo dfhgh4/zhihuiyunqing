@@ -148,6 +148,15 @@ DELETE /api/k12/users/{username}     # DeepTutor 服务接口（HMAC）
 - DeepTutor 侧删除账号记录、模型授权、用户工作区与 K12 绑定；接口幂等，用户不存在时返回 `deleted=false`。
 - DeepTutor 清理失败时主应用中止删除，避免残留账号。
 
+部署（SQL 均幂等，可重复执行）：
+
+```bash
+pnpm db:rls        # 仅用户删除函数（WSL 开发环境）
+pnpm db:rls:all    # 权益函数 + 角色授权 + 用户删除函数
+# 生产 Linux 可直接运行：
+bash infra/scripts/db-apply-rls.sh <数据库名> --all
+```
+
 ## 5. 安全与合规
 
 - SSO 票据 60 秒有效，单次使用；生产环境可加 `jti` 重放表。
