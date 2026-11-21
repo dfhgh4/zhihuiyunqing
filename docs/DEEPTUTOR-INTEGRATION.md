@@ -157,6 +157,17 @@ pnpm db:rls:all    # 权益函数 + 角色授权 + 用户删除函数
 bash infra/scripts/db-apply-rls.sh <数据库名> --all
 ```
 
+### 4.7 DeepTutor Web 入口
+
+设置 → 功能与集成 → **K12 学习空间**（`/settings/k12`）展示：
+
+- 连接状态与空间作用域（C 端个人 / B 端机构）
+- 当前生效权益与剩余额度
+- 最近同步时间、知识点/题目/已发布内容数量
+- 「刷新同步」按钮（调用 `POST /api/k12/sync`，未绑定或未配置时禁用）
+
+前端补丁位于 `integrations/deeptutor/web/`，语言键见 `web/locale-keys.json`。
+
 ## 5. 安全与合规
 
 - SSO 票据 60 秒有效，单次使用；生产环境可加 `jti` 重放表。
@@ -271,7 +282,21 @@ DeepTutor 需开启鉴权（`data/user/settings/auth.json` 中 `enabled=true`）
 
 报告：`docs/reports/deeptutor-user-delete-e2e.json`。
 
-下一步：把同步状态/权益入口接到 DeepTutor Web 界面。
+### 8.3 设置页联调（2026-11-21）
+
+脚本：`node scripts/deeptutor-k12-settings-e2e.mjs`（6/6 通过）
+
+| 检查 | 结果 |
+|---|---|
+| 设置页出现 K12 学习空间 | 通过 |
+| 显示空间作用域 | C 端个人 |
+| 显示默认 AI 额度 | 剩余 100 / 100 |
+| 显示课程快照 | 知识点/题目 |
+| 刷新同步按钮可用 | 通过 |
+
+报告：`docs/reports/deeptutor-k12-settings-ui.json`。
+
+下一步：生产化（HTTPS/Cookie、正式 CORS、完整依赖与模块）。
 
 ## 9. 未决问题
 

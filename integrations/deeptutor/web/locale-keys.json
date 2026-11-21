@@ -1,0 +1,28 @@
+[
+  { "key": "K12 learning space", "zh": "K12 学习空间" },
+  {
+    "key": "Curriculum, shared content and AI quota from the main app.",
+    "zh": "来自主应用的课程、共享内容与 AI 额度。"
+  },
+  { "key": "Refresh sync", "zh": "刷新同步" },
+  { "key": "Syncing...", "zh": "同步中…" },
+  { "key": "Connected", "zh": "已连接" },
+  { "key": "Not linked to the main app", "zh": "未绑定主应用账号" },
+  { "key": "Connection", "zh": "连接状态" },
+  { "key": "Space", "zh": "空间类型" },
+  { "key": "Personal (C-end)", "zh": "个人空间（C 端）" },
+  { "key": "Organization (B-end)", "zh": "机构空间（B 端）" },
+  { "key": "Unknown", "zh": "未知" },
+  { "key": "AI quota", "zh": "AI 额度" },
+  { "key": "Unlimited", "zh": "不限" },
+  { "key": "No quota configured", "zh": "未配置额度" },
+  { "key": "Remaining", "zh": "剩余" },
+  { "key": "Snapshot", "zh": "课程快照" },
+  { "key": "Knowledge points", "zh": "知识点" },
+  { "key": "Questions", "zh": "题目" },
+  { "key": "Published content", "zh": "已发布内容" },
+  { "key": "Last synced", "zh": "最近同步" },
+  { "key": "Not synced yet", "zh": "尚未同步" },
+  { "key": "Sync service unavailable", "zh": "同步服务不可用" },
+  { "key": "Sync failed", "zh": "同步失败" }
+]

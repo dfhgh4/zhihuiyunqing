@@ -39,6 +39,7 @@
     "e2e:deeptutor": "node scripts/deeptutor-sync-e2e.mjs",
     "e2e:deeptutor:dt": "node scripts/deeptutor-sync-dt-e2e.mjs",
     "e2e:deeptutor:delete": "node scripts/deeptutor-user-delete-e2e.mjs",
+    "e2e:deeptutor:k12-ui": "node scripts/deeptutor-k12-settings-e2e.mjs",
     "e2e:livebook": "node scripts/livebook-e2e.mjs",
     "m5:inventory": "node scripts/livebook-inventory.mjs",
     "openmaic:real": "node scripts/openmaic-real-smoke.mjs",

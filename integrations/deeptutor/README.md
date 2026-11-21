@@ -46,7 +46,16 @@ npm run dev -- -p 3020
 integrations/deeptutor/sso.py            -> deeptutor/api/routers/sso.py
 integrations/deeptutor/k12_sync_router.py -> deeptutor/api/routers/k12_sync.py
 integrations/deeptutor/k12_sync/*.py      -> deeptutor/k12_sync/*.py
+integrations/deeptutor/web/features/settings/sections/K12SettingsSection.tsx
+  -> web/features/settings/sections/K12SettingsSection.tsx
+integrations/deeptutor/web/features/settings/navigation/settings-pages.ts
+  -> web/features/settings/navigation/settings-pages.ts
+integrations/deeptutor/web/components/settings/SettingsPageContent.tsx
+  -> web/components/settings/SettingsPageContent.tsx
 ```
+
+Web 设置页把 `integrations/deeptutor/web/locale-keys.json` 的键合并到
+`web/locales/en/app.json` 与 `web/locales/zh/app.json`（其他语言可回退英文）。
 
 ## 2. 注册路由
 
@@ -124,6 +133,7 @@ deeptutor serve --port 8010
 4. 登录后 `POST /api/k12/sync` 返回知识点与题目数量，且 `workspace/k12/curriculum.json` 落盘。
 5. 主应用仓库运行 `node scripts/deeptutor-sync-dt-e2e.mjs`，19 项检查全部通过。
 6. 删除联调运行 `node scripts/deeptutor-user-delete-e2e.mjs`，验证资产保护与 DeepTutor 清理。
+7. 设置页联调运行 `node scripts/deeptutor-k12-settings-e2e.mjs`，验证「设置 → K12 学习空间」展示作用域、额度、快照与刷新按钮。
 
 删除接口使用 `x-deeptutor-sync-key` 签名（与同步共用 `K12_SYNC_SECRET`），成功后清理
 `data/system/auth/users.json`、`data/system/grants/<uid>.json`、`data/users/<uid>` 与

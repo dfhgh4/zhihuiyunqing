@@ -1,0 +1,43 @@
+{
+  "generatedAt": "2026-11-21T01:06:13.951Z",
+  "app": "http://127.0.0.1:3000",
+  "deeptutorWeb": "http://127.0.0.1:3020",
+  "email": "k12-ui-1795223170396@test.local",
+  "checks": [
+    {
+      "name": "测试账号建立 DeepTutor 会话",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "设置页出现 K12 学习空间",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "显示空间作用域",
+      "ok": true,
+      "detail": "C-end"
+    },
+    {
+      "name": "显示默认 AI 额度",
+      "ok": true,
+      "detail": "Remaining 100 / 100"
+    },
+    {
+      "name": "显示课程快照",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "刷新同步按钮可用",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  }
+}
