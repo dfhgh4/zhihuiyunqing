@@ -27,8 +27,10 @@ import {
 } from "@k12/domain";
 
 import { createGradedAttempt } from "./attempt-service";
+import { studentVisibleQuestionCondition } from "./question-visibility";
 
-export const GRAPH_VERSION = process.env.GRAPH_VERSION ?? "taxonomy@402572c";
+export const GRAPH_VERSION =
+  process.env.GRAPH_VERSION ?? "taxonomy@402572c+question-bank-rule@v1.0";
 
 export type DiagnosisRow = typeof diagnoses.$inferSelect;
 
@@ -518,12 +520,19 @@ export async function getProbeQuestions(
 
   for (const kpId of kpIds) {
     const [kp] = await contentDb
-      .select({ name: knowledgePoints.name })
+      .select({
+        name: knowledgePoints.name,
+        subjectId: knowledgePoints.subjectId,
+      })
       .from(knowledgePoints)
       .where(eq(knowledgePoints.id, kpId))
       .limit(1);
     if (!kp) continue;
 
+    const sources =
+      kp.subjectId === "math"
+        ? ["taxonomy"]
+        : ["imported", "livebook", "taxonomy"];
     const rows = await contentDb
       .select({
         id: questions.id,
@@ -542,10 +551,15 @@ export async function getProbeQuestions(
         and(
           eq(questionKnowledgePoints.knowledgePointId, kpId),
           eq(questionKnowledgePoints.isPrimary, true),
-          eq(questions.subjectId, "math"),
-          eq(questions.source, "taxonomy"),
-          inArray(questions.status, ["draft", "published"]),
-          inArray(questions.type, ["fill_blank", "single_choice", "calculation"]),
+          eq(questions.subjectId, kp.subjectId),
+          inArray(questions.source, sources),
+          studentVisibleQuestionCondition(),
+          inArray(questions.type, [
+            "fill_blank",
+            "single_choice",
+            "multi_choice",
+            "calculation",
+          ]),
         ),
       )
       .orderBy(questions.difficulty)

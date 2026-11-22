@@ -1,0 +1,179 @@
+{
+  "generatedAt": "2026-11-22T08:22:04.494Z",
+  "dryRun": false,
+  "policy": "C_batch_verify",
+  "decision": "批量审核并记录审核人，保留多学科练习可用；后续由 R1-5 完成逐题/抽检审核。",
+  "source": "imported",
+  "sourceVersion": "v1.0",
+  "reviewer": {
+    "id": "e232f4c3-8afd-470c-ac17-a8086d6caf4d",
+    "name": "1340509892",
+    "email": "1340509892@qq.com"
+  },
+  "subjects": [
+    "biology",
+    "chemistry",
+    "chinese",
+    "english",
+    "geography",
+    "history",
+    "math",
+    "morals",
+    "physics",
+    "science"
+  ],
+  "before": [
+    {
+      "total": 500,
+      "archived": 0,
+      "subjectId": "biology",
+      "missingReviewer": 500,
+      "publishedVerified": 500
+    },
+    {
+      "total": 500,
+      "archived": 0,
+      "subjectId": "chemistry",
+      "missingReviewer": 500,
+      "publishedVerified": 500
+    },
+    {
+      "total": 500,
+      "archived": 0,
+      "subjectId": "chinese",
+      "missingReviewer": 500,
+      "publishedVerified": 500
+    },
+    {
+      "total": 500,
+      "archived": 0,
+      "subjectId": "english",
+      "missingReviewer": 500,
+      "publishedVerified": 500
+    },
+    {
+      "total": 500,
+      "archived": 0,
+      "subjectId": "geography",
+      "missingReviewer": 500,
+      "publishedVerified": 500
+    },
+    {
+      "total": 500,
+      "archived": 0,
+      "subjectId": "history",
+      "missingReviewer": 500,
+      "publishedVerified": 500
+    },
+    {
+      "total": 500,
+      "archived": 0,
+      "subjectId": "math",
+      "missingReviewer": 500,
+      "publishedVerified": 500
+    },
+    {
+      "total": 500,
+      "archived": 0,
+      "subjectId": "morals",
+      "missingReviewer": 500,
+      "publishedVerified": 500
+    },
+    {
+      "total": 500,
+      "archived": 0,
+      "subjectId": "physics",
+      "missingReviewer": 500,
+      "publishedVerified": 500
+    },
+    {
+      "total": 500,
+      "archived": 0,
+      "subjectId": "science",
+      "missingReviewer": 500,
+      "publishedVerified": 500
+    }
+  ],
+  "after": [
+    {
+      "total": 500,
+      "archived": 0,
+      "subjectId": "biology",
+      "missingReviewer": 0,
+      "publishedVerified": 500
+    },
+    {
+      "total": 500,
+      "archived": 0,
+      "subjectId": "chemistry",
+      "missingReviewer": 0,
+      "publishedVerified": 500
+    },
+    {
+      "total": 500,
+      "archived": 0,
+      "subjectId": "chinese",
+      "missingReviewer": 0,
+      "publishedVerified": 500
+    },
+    {
+      "total": 500,
+      "archived": 0,
+      "subjectId": "english",
+      "missingReviewer": 0,
+      "publishedVerified": 500
+    },
+    {
+      "total": 500,
+      "archived": 0,
+      "subjectId": "geography",
+      "missingReviewer": 0,
+      "publishedVerified": 500
+    },
+    {
+      "total": 500,
+      "archived": 0,
+      "subjectId": "history",
+      "missingReviewer": 0,
+      "publishedVerified": 500
+    },
+    {
+      "total": 500,
+      "archived": 0,
+      "subjectId": "math",
+      "missingReviewer": 0,
+      "publishedVerified": 500
+    },
+    {
+      "total": 500,
+      "archived": 0,
+      "subjectId": "morals",
+      "missingReviewer": 0,
+      "publishedVerified": 500
+    },
+    {
+      "total": 500,
+      "archived": 0,
+      "subjectId": "physics",
+      "missingReviewer": 0,
+      "publishedVerified": 500
+    },
+    {
+      "total": 500,
+      "archived": 0,
+      "subjectId": "science",
+      "missingReviewer": 0,
+      "publishedVerified": 500
+    }
+  ],
+  "auditId": "536",
+  "notes": [
+    "批量审核记录写入 questions.verified_by/verified_at 与 audit_log。",
+    "archived 题目保持归档，不重新发布。",
+    "source='taxonomy' 的数学题保留既有 draft/published 白名单，由 R1-5 统一处理。",
+    "本策略不等同于逐题教研审核；M5-3 与 R1-5 仍需签字与抽检。"
+  ],
+  "updated": true,
+  "reusedExistingAudit": true,
+  "policyAppliedAt": "2026-11-22 16:21:15.642424+08"
+}

@@ -112,11 +112,17 @@ export async function buildAndSavePath(
   const hints = await contentDb
     .select({
       kpId: knowledgePoints.id,
+      subjectId: knowledgePoints.subjectId,
       grade: knowledgePoints.grade,
       semester: knowledgePoints.semester,
     })
     .from(knowledgePoints)
     .where(inArray(knowledgePoints.id, kpIds));
+
+  const targetHint = hints.find((hint) => hint.kpId === targetKpId);
+  if (!targetHint) {
+    throw new AppError("NOT_FOUND", "目标知识点不存在", 404);
+  }
 
   const planned = planLearningPath({
     targetKpId,
@@ -131,9 +137,12 @@ export async function buildAndSavePath(
     .values({
       orgId: ctx.orgId,
       userId: ctx.userId,
-      subjectId: "math",
+      subjectId: targetHint.subjectId,
       targetKpId,
-      graphVersion: process.env.GRAPH_VERSION ?? "taxonomy@402572c",
+      graphVersion:
+        targetHint.subjectId === "math"
+          ? (process.env.GRAPH_VERSION ?? "taxonomy@402572c")
+          : "question-bank-rule@v1.0",
       algorithmVersion: "path-v1",
       status: "active",
       createdBy: "system",

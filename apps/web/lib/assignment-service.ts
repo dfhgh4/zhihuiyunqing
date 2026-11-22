@@ -19,6 +19,7 @@ import { AppError } from "@k12/domain";
 import { writeAudit } from "./audit";
 import { createGradedAttempt } from "./attempt-service";
 import { AUTO_GRADABLE_TYPES, getPracticeQuestions } from "./practice";
+import { studentVisibleQuestionCondition } from "./question-visibility";
 
 const STAFF_ROLES = ["owner", "admin", "teacher", "content_editor"] as const;
 
@@ -95,9 +96,8 @@ async function loadQuestions(
     .where(
       and(
         inArray(questions.id, questionIds),
-        eq(questions.subjectId, "math"),
         inArray(questions.type, [...AUTO_GRADABLE_TYPES]),
-        inArray(questions.status, ["draft", "published"]),
+        studentVisibleQuestionCondition(),
       ),
     );
 
@@ -169,7 +169,7 @@ export async function createAssignment(
   if (loaded.length !== unique.length) {
     throw new AppError(
       "VALIDATION_ERROR",
-      "作业只支持可自动判分的数学客观题",
+      "作业只支持可自动判分的客观题",
       400,
     );
   }

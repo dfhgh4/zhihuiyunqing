@@ -10,6 +10,7 @@ import { Icon, type IconName } from "./icons";
 const NAV: Array<{ href: string; label: string; icon: IconName }> = [
   { href: "/", label: "首页", icon: "home" },
   { href: "/path", label: "学习路径", icon: "route" },
+  { href: "/practice", label: "题库练习", icon: "book" },
   { href: "/api/deeptutor/sso", label: "AI 学习空间", icon: "book" },
   { href: "/assignments", label: "我的作业", icon: "book" },
   { href: "/teacher", label: "教师台", icon: "user" },

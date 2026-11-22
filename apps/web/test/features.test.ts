@@ -6,16 +6,22 @@ import {
 } from "../lib/features";
 
 const saved = {
+  chinese: process.env.FEATURE_SUBJECT_CHINESE,
   physics: process.env.FEATURE_SUBJECT_PHYSICS,
   chemistry: process.env.FEATURE_SUBJECT_CHEMISTRY,
+  geography: process.env.FEATURE_SUBJECT_GEOGRAPHY,
   openmaic: process.env.FEATURE_OPENMAIC_GENERATION,
 };
 
 afterEach(() => {
+  if (saved.chinese === undefined) delete process.env.FEATURE_SUBJECT_CHINESE;
+  else process.env.FEATURE_SUBJECT_CHINESE = saved.chinese;
   if (saved.physics === undefined) delete process.env.FEATURE_SUBJECT_PHYSICS;
   else process.env.FEATURE_SUBJECT_PHYSICS = saved.physics;
   if (saved.chemistry === undefined) delete process.env.FEATURE_SUBJECT_CHEMISTRY;
   else process.env.FEATURE_SUBJECT_CHEMISTRY = saved.chemistry;
+  if (saved.geography === undefined) delete process.env.FEATURE_SUBJECT_GEOGRAPHY;
+  else process.env.FEATURE_SUBJECT_GEOGRAPHY = saved.geography;
   if (saved.openmaic === undefined) delete process.env.FEATURE_OPENMAIC_GENERATION;
   else process.env.FEATURE_OPENMAIC_GENERATION = saved.openmaic;
 });
@@ -47,7 +53,20 @@ describe("isSubjectEnabled", () => {
   });
 
   it("未定义开关的其他学科保持关闭", () => {
+    delete process.env.FEATURE_SUBJECT_GEOGRAPHY;
     expect(isSubjectEnabled("geography")).toBe(false);
+  });
+
+  it("其他学科按各自的 FEATURE_SUBJECT_* 开关启用", () => {
+    delete process.env.FEATURE_SUBJECT_CHINESE;
+    delete process.env.FEATURE_SUBJECT_GEOGRAPHY;
+    expect(isSubjectEnabled("chinese")).toBe(false);
+    expect(isSubjectEnabled("geography")).toBe(false);
+
+    process.env.FEATURE_SUBJECT_CHINESE = "true";
+    process.env.FEATURE_SUBJECT_GEOGRAPHY = "1";
+    expect(isSubjectEnabled("chinese")).toBe(true);
+    expect(isSubjectEnabled("geography")).toBe(true);
   });
 });
 

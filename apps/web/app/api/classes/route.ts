@@ -7,6 +7,7 @@ import { withSessionTenant } from "@/lib/tenant";
 const createSchema = z.object({
   name: z.string().trim().min(2).max(60),
   grade: z.number().int().min(1).max(12),
+  subjectId: z.string().trim().min(1).max(40).optional(),
   academicYear: z.string().trim().max(20).optional(),
 });
 

@@ -11,6 +11,7 @@ import { QuestionBlock } from "@/components/question-block";
 import { QuestionSheet } from "@/components/question-sheet";
 import { ErrorState, LoadingState } from "@/components/states";
 import { api } from "@/lib/client-api";
+import { SUBJECTS } from "@/lib/subjects";
 
 type Question = {
   id: string;
@@ -24,17 +25,20 @@ type Question = {
 export default function OnboardingPage() {
   const router = useRouter();
   const [questions, setQuestions] = useState<Question[]>([]);
+  const [subjectId, setSubjectId] = useState("math");
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [results, setResults] = useState<Record<string, boolean>>({});
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  const loadCalibration = useCallback(async () => {
+  const loadCalibration = useCallback(async (subject: string) => {
     setLoading(true);
     setError(null);
     try {
-      const data = await api<{ questions: Question[] }>("/api/onboarding/calibration");
+      const data = await api<{ questions: Question[] }>(
+        `/api/onboarding/calibration?subject=${encodeURIComponent(subject)}`,
+      );
       setQuestions(data.questions);
     } catch (err) {
       setError(err instanceof Error ? err.message : "加载失败");
@@ -44,8 +48,8 @@ export default function OnboardingPage() {
   }, []);
 
   useEffect(() => {
-    void loadCalibration();
-  }, [loadCalibration]);
+    void loadCalibration(subjectId);
+  }, [subjectId, loadCalibration]);
 
   async function submit() {
     setBusy(true);
@@ -70,7 +74,10 @@ export default function OnboardingPage() {
         nextResults[question.id] = result.attempt.isCorrect === true;
       }
       setResults(nextResults);
-      setTimeout(() => router.push("/path"), 900);
+      setTimeout(
+        () => router.push(subjectId === "math" ? "/path" : "/practice"),
+        900,
+      );
     } catch (err) {
       setError(err instanceof Error ? err.message : "提交失败");
     } finally {
@@ -94,21 +101,53 @@ export default function OnboardingPage() {
         }
       />
 
+      <div className="toolbar">
+        <div className="field">
+          <label className="label" htmlFor="calibration-subject">
+            学科
+          </label>
+          <select
+            className="input"
+            id="calibration-subject"
+            value={subjectId}
+            onChange={(event) => {
+              setSubjectId(event.target.value);
+              setAnswers({});
+              setResults({});
+            }}
+          >
+            {SUBJECTS.map((subject) => (
+              <option value={subject.id} key={subject.id}>
+                {subject.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
       {loading && (
         <QuestionSheet>
           <LoadingState label="正在加载校准题…" lines={5} />
         </QuestionSheet>
       )}
 
-      {error && <ErrorState message={error} onRetry={loadCalibration} />}
+      {error && (
+        <ErrorState
+          message={error}
+          onRetry={() => void loadCalibration(subjectId)}
+        />
+      )}
 
       {!loading && !error && questions.length === 0 && (
         <EmptyState
           title="暂时没有可用的校准题"
-          description="题库还没有可自动判分的七上题目；先返回学习路径，或检查数据导入。"
+          description="题库还没有该学科可自动判分的题目；先返回题库，或检查数据导入。"
           action={
-            <Link className="btn btn-ghost" href="/path">
-              返回学习路径
+            <Link
+              className="btn btn-ghost"
+              href={subjectId === "math" ? "/path" : "/practice"}
+            >
+              返回题库
             </Link>
           }
         />

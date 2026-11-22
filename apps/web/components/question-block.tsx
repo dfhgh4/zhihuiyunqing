@@ -37,6 +37,14 @@ export function QuestionBlock({
   headingLevel?: 2 | 3;
 }) {
   const hasOptions = Array.isArray(question.options) && question.options.length > 0;
+  const isMultiChoice = question.type === "multi_choice";
+  const selectedKeys = new Set(
+    answer
+      .toUpperCase()
+      .replace(/[^A-Z]/g, "")
+      .split("")
+      .filter(Boolean),
+  );
   const Heading = headingLevel === 3 ? "h3" : "h2";
 
   return (
@@ -65,12 +73,23 @@ export function QuestionBlock({
           {question.options!.map((option) => (
             <label className="option" key={option.key}>
               <input
-                type="radio"
-                name={question.id}
+                type={isMultiChoice ? "checkbox" : "radio"}
+                name={isMultiChoice ? undefined : question.id}
                 value={option.key}
-                checked={answer === option.key}
+                checked={
+                  isMultiChoice ? selectedKeys.has(option.key) : answer === option.key
+                }
                 disabled={disabled}
-                onChange={(event) => onAnswerChange(event.target.value)}
+                onChange={(event) => {
+                  if (!isMultiChoice) {
+                    onAnswerChange(option.key);
+                    return;
+                  }
+                  const next = new Set(selectedKeys);
+                  if (event.target.checked) next.add(option.key);
+                  else next.delete(option.key);
+                  onAnswerChange([...next].sort().join(""));
+                }}
               />
               <span>
                 {option.key}. {option.text}

@@ -6,11 +6,19 @@ import Link from "next/link";
 import { DataRow } from "@/components/data-row";
 import { EmptyState } from "@/components/empty-state";
 import { MasteryBar } from "@/components/mastery-bar";
+import { PageActions } from "@/components/page-actions";
 import { PageHeader } from "@/components/page-header";
 import { ErrorState, LoadingState } from "@/components/states";
 import { api } from "@/lib/client-api";
+import { subjectName } from "@/lib/subjects";
 
-type Kp = { id: string; name: string; chapter: string | null; domain: string | null };
+type Kp = {
+  id: string;
+  name: string;
+  subjectId?: string;
+  chapter: string | null;
+  domain: string | null;
+};
 type PathItem = {
   id: string;
   knowledgePointId: string;
@@ -39,6 +47,7 @@ type MasteryRow = {
 
 export default function PathPage() {
   const [kps, setKps] = useState<Kp[]>([]);
+  const [subjectId, setSubjectId] = useState("math");
   const [targetKpId, setTargetKpId] = useState("");
   const [path, setPath] = useState<PathResponse | null>(null);
   const [mastery, setMastery] = useState<MasteryRow[]>([]);
@@ -52,14 +61,36 @@ export default function PathPage() {
     try {
       const params = new URLSearchParams(window.location.search);
       const target = params.get("target");
-      const data = await api<{ knowledgePoints: Kp[] }>(
-        "/api/knowledge-points?grade=7&semester=上",
-      );
-      setKps(data.knowledgePoints);
+      const explicitSubject = params.get("subject");
+
+      let targetKp: Kp | null = null;
+      if (target) {
+        const extra = await api<{ knowledgePoints: Kp[] }>(
+          `/api/knowledge-points?ids=${encodeURIComponent(target)}`,
+        ).catch(() => ({ knowledgePoints: [] }));
+        targetKp = extra.knowledgePoints[0] ?? null;
+      }
+
+      // 诊断页只带 target 时，按目标知识点反推学科，避免把其他学科误标成数学。
+      const subject = explicitSubject ?? targetKp?.subjectId ?? "math";
+      setSubjectId(subject);
+
+      const query =
+        subject === "math"
+          ? "/api/knowledge-points?subject=math&source=taxonomy&grade=7&semester=上"
+          : `/api/knowledge-points?subject=${encodeURIComponent(subject)}&source=imported`;
+      const data = await api<{ knowledgePoints: Kp[] }>(query);
+
+      let list = data.knowledgePoints;
+      if (targetKp && !list.some((kp) => kp.id === targetKp.id)) {
+        list = [targetKp, ...list];
+      }
+
+      setKps(list);
       if (target) {
         setTargetKpId(target);
-      } else if (data.knowledgePoints[0]) {
-        setTargetKpId(data.knowledgePoints[0].id);
+      } else if (list[0]) {
+        setTargetKpId(list[0].id);
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "加载知识点失败");
@@ -123,8 +154,19 @@ export default function PathPage() {
       <PageHeader
         title="学习路径"
         lede="选择目标知识点，系统按先修闭包生成路径。已掌握且证据足够的节点跳过；掌握度未知的节点先做校准。"
-        actions={<span className="tag">先修闭包 · 最多 10 项</span>}
+        actions={
+          <>
+            <span className="tag">{subjectName(subjectId)}</span>
+            <span className="tag">先修闭包 · 最多 10 项</span>
+          </>
+        }
       />
+
+      <PageActions className="page-actions-before">
+        <Link className="btn btn-ghost btn-sm" href="/practice">
+          返回题库
+        </Link>
+      </PageActions>
 
       {error && (
         <ErrorState
@@ -262,6 +304,11 @@ export default function PathPage() {
             <p className="hint hint-spaced">
               路径按拓扑序生成；年级和学期只用于同层排序，不会破坏先修依赖。
             </p>
+            {subjectId !== "math" && (
+              <p className="hint">
+                当前学科使用覆盖表顺序生成的规则先修边（soft），非教研确认。
+              </p>
+            )}
           </aside>
         </div>
       )}

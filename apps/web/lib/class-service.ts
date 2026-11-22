@@ -21,6 +21,7 @@ import {
   generateActivationCode,
   hashActivationCode,
 } from "./student-auth";
+import { SUBJECT_NAME } from "./subjects";
 
 const ADMIN_ROLES = ["owner", "admin"] as const;
 
@@ -28,6 +29,7 @@ export type ClassView = {
   id: string;
   name: string;
   grade: number;
+  subjectId: string | null;
   academicYear: string | null;
   joinCode: string | null;
   status: string;
@@ -51,6 +53,7 @@ function toClassView(row: typeof classes.$inferSelect): ClassView {
     id: row.id,
     name: row.name,
     grade: row.grade,
+    subjectId: row.subjectId,
     academicYear: row.academicYear,
     joinCode: row.joinCode,
     status: row.status,
@@ -77,10 +80,20 @@ function createJoinCode(): string {
 export async function createClass(
   tx: RuntimeTransaction,
   ctx: TenantContext,
-  input: { name: string; grade: number; academicYear?: string | null },
+  input: {
+    name: string;
+    grade: number;
+    subjectId?: string | null;
+    academicYear?: string | null;
+  },
 ): Promise<ClassView> {
   if (!isAdmin(ctx)) {
     throw new AppError("FORBIDDEN", "只有机构管理员可以创建班级", 403);
+  }
+
+  const subjectId = input.subjectId ?? "math";
+  if (!SUBJECT_NAME[subjectId]) {
+    throw new AppError("VALIDATION_ERROR", "未知学科", 400);
   }
 
   let created: typeof classes.$inferSelect | undefined;
@@ -91,7 +104,7 @@ export async function createClass(
         orgId: ctx.orgId,
         name: input.name,
         grade: input.grade,
-        subjectId: "math",
+        subjectId,
         academicYear: input.academicYear ?? null,
         joinCode: createJoinCode(),
         status: "active",

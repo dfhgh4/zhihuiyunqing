@@ -9,15 +9,18 @@ import {
 import { AppError } from "@k12/domain";
 
 import { isSubjectEnabled } from "./features";
+import { studentVisibleQuestionCondition } from "./question-visibility";
 
 export const AUTO_GRADABLE_TYPES = [
   "fill_blank",
   "single_choice",
+  "multi_choice",
   "calculation",
 ] as const;
 
 export type PracticeQuestion = {
   id: string;
+  subjectId: string;
   stem: string;
   type: string;
   options: unknown;
@@ -41,10 +44,11 @@ export async function getPracticeQuestions(
     throw new AppError("FORBIDDEN", "该学科尚未开放", 403);
   }
 
-  const sources = kp.subjectId === "math" ? ["taxonomy"] : ["taxonomy", "livebook", "imported"];
+  const sources = kp.subjectId === "math" ? ["taxonomy", "imported"] : ["taxonomy", "livebook", "imported"];
   const rows = await contentDb
     .select({
       id: questions.id,
+      subjectId: questions.subjectId,
       stem: questions.stem,
       type: questions.type,
       options: questions.options,
@@ -63,7 +67,7 @@ export async function getPracticeQuestions(
         eq(questions.subjectId, kp.subjectId),
         inArray(questions.source, sources),
         inArray(questions.type, [...AUTO_GRADABLE_TYPES]),
-        inArray(questions.status, ["draft", "published"]),
+        studentVisibleQuestionCondition(),
       ),
     )
     .orderBy(asc(questions.difficulty))
@@ -80,15 +84,34 @@ export async function getPracticeQuestions(
   return result;
 }
 
-export async function getCalibrationQuestions(limit = 5): Promise<PracticeQuestion[]> {
+export async function getCalibrationQuestions(
+  limit = 5,
+  subjectId = "math",
+): Promise<PracticeQuestion[]> {
+  const isMath = subjectId === "math";
+  const conditions = [
+    eq(knowledgePoints.subjectId, subjectId),
+    eq(questions.subjectId, subjectId),
+    eq(questions.source, isMath ? "taxonomy" : "imported"),
+    inArray(questions.type, [...AUTO_GRADABLE_TYPES]),
+    studentVisibleQuestionCondition(),
+  ];
+  if (isMath) {
+    conditions.push(eq(knowledgePoints.grade, 7));
+    conditions.push(eq(knowledgePoints.semester, "上"));
+  }
+
   const rows = await contentDb
     .select({
       id: questions.id,
+      subjectId: questions.subjectId,
       stem: questions.stem,
       type: questions.type,
       options: questions.options,
       difficulty: questions.difficulty,
       figureSvg: questions.figureSvg,
+      grade: knowledgePoints.grade,
+      semester: knowledgePoints.semester,
       chapter: knowledgePoints.chapter,
     })
     .from(questions)
@@ -100,26 +123,23 @@ export async function getCalibrationQuestions(limit = 5): Promise<PracticeQuesti
       knowledgePoints,
       eq(knowledgePoints.id, questionKnowledgePoints.knowledgePointId),
     )
-    .where(
-      and(
-        eq(knowledgePoints.grade, 7),
-        eq(knowledgePoints.semester, "上"),
-        eq(questions.subjectId, "math"),
-        eq(questions.source, "taxonomy"),
-        inArray(questions.type, [...AUTO_GRADABLE_TYPES]),
-        inArray(questions.status, ["draft", "published"]),
-      ),
-    )
-    .orderBy(asc(knowledgePoints.chapter), asc(questions.difficulty));
+    .where(and(...conditions))
+    .orderBy(
+      asc(knowledgePoints.grade),
+      asc(knowledgePoints.semester),
+      asc(knowledgePoints.chapter),
+      asc(questions.difficulty),
+    );
 
   const chapters = new Set<string>();
   const result: PracticeQuestion[] = [];
   for (const row of rows) {
-    const chapter = row.chapter ?? "未分章";
-    if (chapters.has(chapter)) continue;
-    chapters.add(chapter);
+    const chapterKey = `${row.grade}:${row.semester ?? ""}:${row.chapter ?? "未分章"}`;
+    if (chapters.has(chapterKey)) continue;
+    chapters.add(chapterKey);
     result.push({
       id: row.id,
+      subjectId: row.subjectId,
       stem: row.stem,
       type: row.type,
       options: row.options,
@@ -149,7 +169,12 @@ export async function getQuestionForGrading(questionId: string): Promise<{
       solution: questions.solution,
     })
     .from(questions)
-    .where(eq(questions.id, questionId))
+    .where(
+      and(
+        eq(questions.id, questionId),
+        studentVisibleQuestionCondition(),
+      ),
+    )
     .limit(1);
 
   if (!row) {

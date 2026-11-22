@@ -15,6 +15,7 @@ import { api } from "@/lib/client-api";
 
 type Question = {
   id: string;
+  subjectId: string;
   stem: string;
   type: string;
   options: Array<{ key: string; text: string }> | null;
@@ -135,6 +136,9 @@ export default function PracticePage() {
       />
 
       <PageActions className="page-actions-before">
+        <Link className="btn btn-ghost btn-sm" href="/practice">
+          返回题库
+        </Link>
         <Link className="btn btn-ghost btn-sm" href="/path">
           返回路径
         </Link>

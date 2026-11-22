@@ -1,16 +1,25 @@
 /**
  * 学科功能开关。
- * 数学为既有学科始终可用；物理/化学默认关闭，验收通过后再打开。
- * 其他学科暂无题库与诊断规则，保持关闭。
+ * 数学为既有学科始终可用；其他学科按各自 FEATURE_SUBJECT_* 开关启用。
+ * 题库已导入的学科可在验收后逐科打开；未配置时保持关闭。
  */
+const SUBJECT_FLAG_KEYS: Record<string, string> = {
+  chinese: "FEATURE_SUBJECT_CHINESE",
+  english: "FEATURE_SUBJECT_ENGLISH",
+  physics: "FEATURE_SUBJECT_PHYSICS",
+  chemistry: "FEATURE_SUBJECT_CHEMISTRY",
+  biology: "FEATURE_SUBJECT_BIOLOGY",
+  history: "FEATURE_SUBJECT_HISTORY",
+  geography: "FEATURE_SUBJECT_GEOGRAPHY",
+  morals: "FEATURE_SUBJECT_MORALS",
+  science: "FEATURE_SUBJECT_SCIENCE",
+};
+
 export function isSubjectEnabled(subjectId: string): boolean {
   if (subjectId === "math") return true;
-  const flag =
-    subjectId === "physics"
-      ? process.env.FEATURE_SUBJECT_PHYSICS
-      : subjectId === "chemistry"
-        ? process.env.FEATURE_SUBJECT_CHEMISTRY
-        : undefined;
+  const key = SUBJECT_FLAG_KEYS[subjectId];
+  if (!key) return false;
+  const flag = process.env[key];
   return flag === "true" || flag === "1";
 }
 

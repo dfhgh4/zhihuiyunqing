@@ -1,11 +1,18 @@
+import { AppError } from "@k12/domain";
+
 import { apiHandler, ok } from "@/lib/http";
+import { isSubjectEnabled } from "@/lib/features";
 import { getCalibrationQuestions } from "@/lib/practice";
 import { requireSession } from "@/lib/auth";
 
-export async function GET(): Promise<Response> {
+export async function GET(request: Request): Promise<Response> {
   return apiHandler(async ({ requestId }) => {
     await requireSession();
-    const questions = await getCalibrationQuestions(5);
+    const subjectId = new URL(request.url).searchParams.get("subject") ?? "math";
+    if (!isSubjectEnabled(subjectId)) {
+      throw new AppError("FORBIDDEN", "该学科尚未开放", 403);
+    }
+    const questions = await getCalibrationQuestions(5, subjectId);
     return ok({ questions }, requestId);
   });
 }

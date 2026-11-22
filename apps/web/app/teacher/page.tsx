@@ -7,6 +7,7 @@ import { PageActions } from "@/components/page-actions";
 import { PageHeader } from "@/components/page-header";
 import { ErrorState, LoadingState } from "@/components/states";
 import { api } from "@/lib/client-api";
+import { SUBJECTS, subjectName } from "@/lib/subjects";
 
 type Workspace = {
   id: string;
@@ -26,6 +27,7 @@ type ClassView = {
   id: string;
   name: string;
   grade: number;
+  subjectId: string | null;
   academicYear: string | null;
   joinCode: string | null;
   status: string;
@@ -121,11 +123,13 @@ export default function TeacherPage() {
   const [orgSlug, setOrgSlug] = useState("");
   const [className, setClassName] = useState("");
   const [grade, setGrade] = useState(7);
+  const [classSubjectId, setClassSubjectId] = useState("math");
   const [studentName, setStudentName] = useState("");
   const [studentCode, setStudentCode] = useState("");
   const [teacherEmail, setTeacherEmail] = useState("");
   const [invite, setInvite] = useState<InviteResult | null>(null);
   const [assignmentTitle, setAssignmentTitle] = useState("");
+  const [assignmentSubjectId, setAssignmentSubjectId] = useState("math");
   const [kpId, setKpId] = useState("");
   const [questionCount, setQuestionCount] = useState(5);
   const [gradingId, setGradingId] = useState<string | null>(null);
@@ -169,25 +173,29 @@ export default function TeacherPage() {
   const isInstitution =
     activeWorkspace?.type === "school" || activeWorkspace?.type === "training";
 
+  const loadKps = useCallback(async (subject: string) => {
+    const query =
+      subject === "math"
+        ? "/api/knowledge-points?subject=math&source=taxonomy&grade=7&semester=上"
+        : `/api/knowledge-points?subject=${encodeURIComponent(subject)}&source=imported`;
+    const data = await api<{ knowledgePoints: Kp[] }>(query);
+    setKps(data.knowledgePoints);
+    setKpId(data.knowledgePoints[0]?.id ?? "");
+  }, []);
+
   useEffect(() => {
     if (!isInstitution) return;
-    void (async () => {
-      try {
-        const [kpData] = await Promise.all([
-          api<{ knowledgePoints: Kp[] }>(
-            "/api/knowledge-points?grade=7&semester=上",
-          ),
-          loadClasses(),
-        ]);
-        setKps(kpData.knowledgePoints);
-        if (kpData.knowledgePoints[0]) {
-          setKpId((current) => current || kpData.knowledgePoints[0]!.id);
-        }
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "加载教学数据失败");
-      }
-    })();
+    void loadClasses().catch((err) => {
+      setError(err instanceof Error ? err.message : "加载教学数据失败");
+    });
   }, [isInstitution, loadClasses]);
+
+  useEffect(() => {
+    if (!isInstitution) return;
+    void loadKps(assignmentSubjectId).catch((err) => {
+      setError(err instanceof Error ? err.message : "加载知识点失败");
+    });
+  }, [isInstitution, assignmentSubjectId, loadKps]);
 
   async function createOrg() {
     if (!orgName.trim() || !orgSlug.trim()) return;
@@ -222,7 +230,11 @@ export default function TeacherPage() {
     try {
       const result = await api<{ class: ClassView }>("/api/classes", {
         method: "POST",
-        body: JSON.stringify({ name: className.trim(), grade }),
+        body: JSON.stringify({
+          name: className.trim(),
+          grade,
+          subjectId: classSubjectId,
+        }),
       });
       setClassName("");
       await loadClasses();
@@ -492,7 +504,8 @@ export default function TeacherPage() {
                       onClick={() => void loadClass(item.id)}
                     >
                       <span>
-                        {item.name} · {item.grade} 年级
+                        {item.name} · {item.grade} 年级 ·{" "}
+                        {subjectName(item.subjectId ?? "math")}
                       </span>
                       <span className="candidate-meta">
                         班级码 {item.joinCode ?? "—"}
@@ -523,6 +536,20 @@ export default function TeacherPage() {
                   value={grade}
                   onChange={(event) => setGrade(Number(event.target.value))}
                 />
+              </label>
+              <label className="field">
+                <span className="label">学科</span>
+                <select
+                  className="input"
+                  value={classSubjectId}
+                  onChange={(event) => setClassSubjectId(event.target.value)}
+                >
+                  {SUBJECTS.map((subject) => (
+                    <option value={subject.id} key={subject.id}>
+                      {subject.name}
+                    </option>
+                  ))}
+                </select>
               </label>
               <div className="content-actions">
                 <button
@@ -673,6 +700,22 @@ export default function TeacherPage() {
                     onChange={(event) => setAssignmentTitle(event.target.value)}
                     placeholder="例如：有理数加法巩固"
                   />
+                </label>
+                <label className="field">
+                  <span className="label">学科</span>
+                  <select
+                    className="input"
+                    value={assignmentSubjectId}
+                    onChange={(event) =>
+                      setAssignmentSubjectId(event.target.value)
+                    }
+                  >
+                    {SUBJECTS.map((subject) => (
+                      <option value={subject.id} key={subject.id}>
+                        {subject.name}
+                      </option>
+                    ))}
+                  </select>
                 </label>
                 <label className="field">
                   <span className="label">知识点</span>
