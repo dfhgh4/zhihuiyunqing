@@ -82,6 +82,13 @@ function stringSet(input: string): string[] {
     .sort();
 }
 
+/** 多选题答案：支持 "AC"、"A,C"、"A C"；统一拆分并排序。 */
+function multiChoiceSet(input: string): string[] {
+  const compact = input.replace(/[,\s]+/g, "");
+  if (/^[a-z]+$/.test(compact)) return compact.split("").sort();
+  return stringSet(input);
+}
+
 /**
  * 确定性判分：只处理可自动判分的客观题。
  * short_answer / proof 返回 null，不进入掌握度。
@@ -115,11 +122,11 @@ export function gradeAnswer(question: GradableQuestion, rawAnswer: unknown): Gra
   }
 
   if (type === "multi_choice") {
-    const submitted = stringSet(normalized);
+    const submitted = multiChoiceSet(normalized);
     const expectedValues = [expected.value, ...expected.accept]
       .map((item) => normalizeAnswerText(item))
       .filter((item): item is string => Boolean(item))
-      .map(stringSet);
+      .map(multiChoiceSet);
     const correct = expectedValues.some(
       (candidate) =>
         candidate.length === submitted.length &&

@@ -20,6 +20,8 @@ import {
 } from "@k12/db";
 import { AppError } from "@k12/domain";
 
+import { sendOtpMail } from "./mailer";
+
 export type OtpChannel = "email" | "phone";
 
 export type SessionUser = {
@@ -123,6 +125,24 @@ export async function sendOtp(input: {
     process.env.AUTH_OTP_DEV_CODE === "true";
   if (dev) {
     console.info(`[otp] ${normalized.channel}:${normalized.subject} code=${code}`);
+  }
+
+  const shouldSendMail =
+    process.env.NODE_ENV === "production" ||
+    process.env.AUTH_OTP_SEND_MAIL === "true";
+  if (normalized.channel === "email" && shouldSendMail) {
+    const mail = await sendOtpMail({
+      to: normalized.subject,
+      code,
+      expiresInSeconds: OTP_TTL_MINUTES * 60,
+    });
+    if (!mail.delivered) {
+      if (dev) {
+        console.warn(`[otp] 邮件未投递（${mail.reason ?? "unknown"}），继续使用开发验证码`);
+      } else {
+        throw new AppError("INTERNAL_ERROR", "验证码发送失败，请稍后重试", 502);
+      }
+    }
   }
 
   return {

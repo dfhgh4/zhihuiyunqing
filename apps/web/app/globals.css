@@ -1434,6 +1434,102 @@ select.input {
   margin-left: auto;
 }
 
+.detail-grid {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.data-row.is-active {
+  background: var(--green-soft);
+  border-color: var(--green);
+}
+
+.textbook-content {
+  display: grid;
+  gap: 18px;
+  padding: 8px 0 16px;
+}
+
+.textbook-chunk {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--ink-2);
+}
+
+@media (max-width: 820px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.heatmap-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.heatmap {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.heatmap th,
+.heatmap td {
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  padding: 6px 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.heatmap thead th {
+  position: sticky;
+  top: 0;
+  background: var(--paper-deep);
+  color: var(--ink-2);
+  font-weight: 600;
+  max-width: 90px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.heatmap tbody th {
+  position: sticky;
+  left: 0;
+  background: var(--sheet);
+  text-align: left;
+  font-weight: 500;
+}
+
+.heat-cell {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.heat-low {
+  background: #f3d2cb;
+}
+
+.heat-mid {
+  background: #f5ecd9;
+}
+
+.heat-high {
+  background: #dcebe0;
+}
+
+.heat-na {
+  background: var(--paper-deep);
+  color: var(--ink-3);
+}
+
 .bank-grade + .bank-grade {
   margin-top: 24px;
 }

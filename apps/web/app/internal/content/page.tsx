@@ -299,6 +299,9 @@ export default function InternalContentPage() {
       />
 
       <PageActions className="page-actions-before">
+        <Link className="btn btn-ghost btn-sm" href="/internal/questions">
+          题库审核
+        </Link>
         <Link className="btn btn-ghost btn-sm" href="/internal/openmaic/materials">
           素材库
         </Link>

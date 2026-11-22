@@ -1,0 +1,44 @@
+{
+  "generatedAt": "2026-11-22T08:54:12.064Z",
+  "baseUrl": "http://localhost:3000",
+  "total": 7,
+  "passed": 7,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "教材库页面可打开",
+      "ok": true,
+      "detail": "url=http://localhost:3000/textbook"
+    },
+    {
+      "name": "教材库有平台教材",
+      "ok": true,
+      "detail": "包含数学教材"
+    },
+    {
+      "name": "数学教材阅读器可打开",
+      "ok": true,
+      "detail": "url=http://localhost:3000/textbook/0e9d15a3-791a-5ed7-8cd7-8ea411cca0b3"
+    },
+    {
+      "name": "数学教材有正文切片",
+      "ok": true,
+      "detail": "chunks=1"
+    },
+    {
+      "name": "教材阅读器无横向溢出",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "name": "物理教材空态可降级",
+      "ok": true,
+      "detail": "显示解析空态"
+    },
+    {
+      "name": "无控制台错误",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

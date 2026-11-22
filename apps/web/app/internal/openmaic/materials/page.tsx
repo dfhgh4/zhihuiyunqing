@@ -96,6 +96,9 @@ export default function OpenmaicMaterialsPage() {
       />
 
       <PageActions className="page-actions-before">
+        <Link className="btn btn-ghost btn-sm" href="/internal/openmaic">
+          互动课生成
+        </Link>
         <Link className="btn btn-ghost btn-sm" href="/internal/content">
           内容管理
         </Link>

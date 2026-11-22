@@ -1,0 +1,119 @@
+{
+  "generatedAt": "2026-11-22T08:36:23.938Z",
+  "baseUrl": "http://localhost:3000",
+  "subjects": [
+    "math",
+    "physics",
+    "chinese"
+  ],
+  "total": 21,
+  "passed": 21,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "math 取到可练习知识点",
+      "ok": true,
+      "detail": "kp=cnm_001"
+    },
+    {
+      "name": "math 提交错误作答",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "math 创建诊断",
+      "ok": true,
+      "detail": "status=200 state=insufficient_evidence"
+    },
+    {
+      "name": "math 诊断补测可取题",
+      "ok": true,
+      "detail": "count=5"
+    },
+    {
+      "name": "math 诊断可评估",
+      "ok": true,
+      "detail": "status=200 state=insufficient_evidence"
+    },
+    {
+      "name": "math 生成学习路径",
+      "ok": true,
+      "detail": "items=10 status=200"
+    },
+    {
+      "name": "math 路径学科正确",
+      "ok": true,
+      "detail": "subjectId=math"
+    },
+    {
+      "name": "physics 取到可练习知识点",
+      "ok": true,
+      "detail": "kp=qbank-physics-ph-12"
+    },
+    {
+      "name": "physics 提交错误作答",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "physics 创建诊断",
+      "ok": true,
+      "detail": "status=200 state=insufficient_evidence"
+    },
+    {
+      "name": "physics 诊断补测可取题",
+      "ok": true,
+      "detail": "count=5"
+    },
+    {
+      "name": "physics 诊断可评估",
+      "ok": true,
+      "detail": "status=200 state=insufficient_evidence"
+    },
+    {
+      "name": "physics 生成学习路径",
+      "ok": true,
+      "detail": "items=6 status=200"
+    },
+    {
+      "name": "physics 路径学科正确",
+      "ok": true,
+      "detail": "subjectId=physics"
+    },
+    {
+      "name": "chinese 取到可练习知识点",
+      "ok": true,
+      "detail": "kp=qbank-chinese-yw-05"
+    },
+    {
+      "name": "chinese 提交错误作答",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "chinese 创建诊断",
+      "ok": true,
+      "detail": "status=200 state=insufficient_evidence"
+    },
+    {
+      "name": "chinese 诊断补测可取题",
+      "ok": true,
+      "detail": "count=5"
+    },
+    {
+      "name": "chinese 诊断可评估",
+      "ok": true,
+      "detail": "status=200 state=insufficient_evidence"
+    },
+    {
+      "name": "chinese 生成学习路径",
+      "ok": true,
+      "detail": "items=5 status=200"
+    },
+    {
+      "name": "chinese 路径学科正确",
+      "ok": true,
+      "detail": "subjectId=chinese"
+    }
+  ]
+}

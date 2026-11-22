@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-11-22T08:36:47.624Z",
+  "baseUrl": "http://localhost:3000",
+  "total": 6,
+  "passed": 6,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "审核列表可读",
+      "ok": true,
+      "detail": "status=200 total=5000"
+    },
+    {
+      "name": "打回草稿",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "草稿队列可检索",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "通过并发布",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "发布队列可检索",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "批量审核必须确认",
+      "ok": true,
+      "detail": "status=400"
+    }
+  ]
+}

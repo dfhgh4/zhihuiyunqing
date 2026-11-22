@@ -23,7 +23,7 @@
 |---|---|
 | Monorepo、Next.js、TypeScript strict、CI | `package.json`、`pnpm-workspace.yaml`、`infra/scripts/ci.sh` |
 | 日志、请求上下文、统一错误响应 | `apps/web/lib/logger.ts`、`request-context.ts`、`http.ts` |
-| PostgreSQL 16 + pgvector、59 表、99 条 RLS 策略 | `packages/db/src/schema.ts`、`gate0:smoke` |
+| PostgreSQL 16 + pgvector、65 表、108 条 RLS 策略 | `packages/db/src/schema.ts`、`gate0:smoke` |
 | 注册、personal org、运行时 RLS | `apps/web/lib/auth.ts`、`tenant.ts` |
 | 判分、attempt 幂等、练习取题 | `packages/domain/src/grading.ts`、`apps/web/lib/attempt-service.ts` |
 | 校准入口 | `/api/onboarding/calibration` |
@@ -38,8 +38,8 @@
 
 | 项 | 影响 |
 |---|---|
-| M5-1 科学数据 | 物理/化学 taxonomy、题库、课标映射、分学科诊断评测待外部资产 |
-| M5-3 教研审核 | 分学科内容教研签字与发布待 M5-1 |
+| M5-1 科学数据 | 全学科题库 5000 题已导入并批量审核；规则先修边 423 条；非数学课标映射、分学科诊断案例与评测待外部数据 |
+| M5-3 教研审核 | 分学科内容教研签字与发布待科学内容 |
 | 生产 S3 运维 | 转存成功路径已用 S3 兼容服务验证；正式 MinIO/S3 的签名 URL、生命周期与权限策略仍待部署环境确认 |
 
 已完成：G0-2、G0-4、D2、E3、12 道带图题、M1-7 AI 网关、M2–M4（支付/催缴按个人自用跳过）、M3-3 真实上游验收与产物转存、契约版本启动校验、S3 兼容联调。
@@ -317,7 +317,7 @@
 | 第二批 M2 | 完成 | 版本不可变、时长可信、家长撤回生效 |
 | 第三批 M3 | 完成 | 跨租户隔离、作业闭环、OpenMAIC 可恢复（真实 9/9 + warning + A/B owner 隔离） |
 | 第四批 M4 | 完成（支付/催缴跳过） | 备份恢复/升级回滚演练通过 |
-| 第五批 M5 | 进行中（可选） | M5-2 iframe 安全完成；M5-1/M5-3 待外部资产与签字 |
+| 第五批 M5 | 进行中（可选） | M5-2 iframe 安全完成；全学科题库已导入；课标/分学科评测/教研签字待外部资产 |
 
 ### 立即执行清单
 

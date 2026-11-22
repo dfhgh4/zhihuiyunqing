@@ -1,0 +1,233 @@
+{
+  "reportVersion": 1,
+  "generatedAt": "2026-11-22T08:38:21.944Z",
+  "dryRun": false,
+  "scope": {
+    "stage": null,
+    "subject": null,
+    "edition": null,
+    "editionId": "0e9d15a3-791a-5ed7-8cd7-8ea411cca0b3",
+    "grade": null,
+    "semester": null
+  },
+  "totals": {
+    "books": 1,
+    "sections": 29,
+    "chunks": 206,
+    "mappings": 24,
+    "knowledgePoints": 61,
+    "unmappedKnowledgePoints": 37
+  },
+  "books": [
+    {
+      "editionId": "0e9d15a3-791a-5ed7-8cd7-8ea411cca0b3",
+      "title": "（根据2022年版课程标准修订）义务教育教科书•数学七年级上册",
+      "edition": "华东师大版",
+      "audience": "普通",
+      "grade": "七年级",
+      "semester": "上",
+      "pageCount": 216,
+      "textChars": 104808,
+      "lowTextPages": 3,
+      "tocSource": "toc",
+      "sections": 29,
+      "chunks": 206,
+      "mappings": 24,
+      "knowledgePoints": 61,
+      "unmappedKnowledgePoints": 37,
+      "unmapped": [
+        {
+          "id": "cnm_025",
+          "name": "用字母表示数",
+          "chapter": "七上 第三章 代数式 3.1"
+        },
+        {
+          "id": "cnm_026",
+          "name": "代数式的概念与书写规范",
+          "chapter": "七上 第三章 代数式 3.1"
+        },
+        {
+          "id": "cnm_027",
+          "name": "列代数式",
+          "chapter": "七上 第三章 代数式 3.1"
+        },
+        {
+          "id": "cnm_028",
+          "name": "解释代数式的实际意义",
+          "chapter": "七上 第三章 代数式 3.1"
+        },
+        {
+          "id": "cnm_030",
+          "name": "用代数式表示规律",
+          "chapter": "七上 第三章 代数式 3.1/3.2"
+        },
+        {
+          "id": "cnm_029",
+          "name": "代数式的值",
+          "chapter": "七上 第三章 代数式 3.2"
+        },
+        {
+          "id": "cnm_039",
+          "name": "方程与方程的解",
+          "chapter": "七上 第五章 一元一次方程 5.1.1"
+        },
+        {
+          "id": "cnm_040",
+          "name": "等式的性质",
+          "chapter": "七上 第五章 一元一次方程 5.1.2"
+        },
+        {
+          "id": "cnm_041",
+          "name": "一元一次方程的概念",
+          "chapter": "七上 第五章 一元一次方程 5.1.2"
+        },
+        {
+          "id": "cnm_042",
+          "name": "移项与合并同类项解方程",
+          "chapter": "七上 第五章 一元一次方程 5.2"
+        },
+        {
+          "id": "cnm_043",
+          "name": "含括号的一元一次方程",
+          "chapter": "七上 第五章 一元一次方程 5.2"
+        },
+        {
+          "id": "cnm_044",
+          "name": "含分母的一元一次方程",
+          "chapter": "七上 第五章 一元一次方程 5.2"
+        },
+        {
+          "id": "cnm_045",
+          "name": "列一元一次方程解应用题的步骤",
+          "chapter": "七上 第五章 一元一次方程 5.3"
+        },
+        {
+          "id": "cnm_046",
+          "name": "配套与工程问题",
+          "chapter": "七上 第五章 一元一次方程 5.3"
+        },
+        {
+          "id": "cnm_047",
+          "name": "行程问题（相遇与追及）",
+          "chapter": "七上 第五章 一元一次方程 5.3"
+        },
+        {
+          "id": "cnm_048",
+          "name": "销售与利润问题",
+          "chapter": "七上 第五章 一元一次方程 5.3"
+        },
+        {
+          "id": "cnm_049",
+          "name": "分段计费与方案选择",
+          "chapter": "七上 第五章 一元一次方程 5.3"
+        },
+        {
+          "id": "cnm_050",
+          "name": "立体图形与平面图形",
+          "chapter": "七上 第六章 几何图形初步 6.1.1"
+        },
+        {
+          "id": "cnm_051",
+          "name": "从不同方向看与立体图形的展开图",
+          "chapter": "七上 第六章 几何图形初步 6.1.1"
+        },
+        {
+          "id": "cnm_052",
+          "name": "点、线、面、体",
+          "chapter": "七上 第六章 几何图形初步 6.1.2"
+        },
+        {
+          "id": "cnm_053",
+          "name": "直线、射线、线段",
+          "chapter": "七上 第六章 几何图形初步 6.2.1"
+        },
+        {
+          "id": "cnm_054",
+          "name": "直线与线段的基本事实",
+          "chapter": "七上 第六章 几何图形初步 6.2.1"
+        },
+        {
+          "id": "cnm_055",
+          "name": "线段的比较与运算",
+          "chapter": "七上 第六章 几何图形初步 6.2.2"
+        },
+        {
+          "id": "cnm_056",
+          "name": "角的概念与表示",
+          "chapter": "七上 第六章 几何图形初步 6.3.1"
+        },
+        {
+          "id": "cnm_057",
+          "name": "度、分、秒及其换算",
+          "chapter": "七上 第六章 几何图形初步 6.3.1"
+        },
+        {
+          "id": "cnm_058",
+          "name": "角的比较与运算（含角平分线）",
+          "chapter": "七上 第六章 几何图形初步 6.3.2"
+        },
+        {
+          "id": "cnm_059",
+          "name": "余角和补角",
+          "chapter": "七上 第六章 几何图形初步 6.3.3"
+        },
+        {
+          "id": "cnm_060",
+          "name": "同角（等角）的余角、补角相等",
+          "chapter": "七上 第六章 几何图形初步 6.3.3"
+        },
+        {
+          "id": "cnm_061",
+          "name": "综合与实践：设计学校田径运动会比赛场地",
+          "chapter": "七上 第六章 几何图形初步 综合与实践"
+        },
+        {
+          "id": "cnm_031",
+          "name": "单项式",
+          "chapter": "七上 第四章 整式的加减 4.1"
+        },
+        {
+          "id": "cnm_032",
+          "name": "多项式与整式",
+          "chapter": "七上 第四章 整式的加减 4.1"
+        },
+        {
+          "id": "cnm_033",
+          "name": "同类项",
+          "chapter": "七上 第四章 整式的加减 4.2"
+        },
+        {
+          "id": "cnm_034",
+          "name": "合并同类项",
+          "chapter": "七上 第四章 整式的加减 4.2"
+        },
+        {
+          "id": "cnm_035",
+          "name": "去括号法则",
+          "chapter": "七上 第四章 整式的加减 4.2"
+        },
+        {
+          "id": "cnm_036",
+          "name": "整式的加减",
+          "chapter": "七上 第四章 整式的加减 4.2"
+        },
+        {
+          "id": "cnm_037",
+          "name": "整式化简求值",
+          "chapter": "七上 第四章 整式的加减 4.2"
+        },
+        {
+          "id": "cnm_038",
+          "name": "整式加减的应用",
+          "chapter": "七上 第四章 整式的加减 4.2"
+        }
+      ],
+      "warnings": []
+    }
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  }
+}

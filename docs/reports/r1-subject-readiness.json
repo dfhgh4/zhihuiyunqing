@@ -1,0 +1,372 @@
+{
+  "generatedAt": "2026-11-22T08:34:57.913Z",
+  "thresholds": {
+    "questionReviewCoverage": 0.95,
+    "prerequisiteCoverage": 0.8,
+    "standardCoverage": 0.8,
+    "diagnosisCases": 20
+  },
+  "totals": {
+    "subjects": 10,
+    "ready": 0,
+    "blocked": 10
+  },
+  "subjects": [
+    {
+      "subjectId": "biology",
+      "name": "生物",
+      "knowledgePoints": 50,
+      "questions": {
+        "total": 500,
+        "autoGradable": 500,
+        "publishedVerifiedReviewer": 500,
+        "reviewCoverage": 1
+      },
+      "prerequisites": {
+        "edges": 49,
+        "connectedKnowledgePoints": 49,
+        "coverage": 0.98
+      },
+      "standards": {
+        "standards": 0,
+        "mappedKnowledgePoints": 0,
+        "coverage": 0
+      },
+      "diagnosisEval": {
+        "cases": 0
+      },
+      "checks": {
+        "questionReview": true,
+        "prerequisites": true,
+        "standards": false,
+        "diagnosisEval": false
+      },
+      "ready": false,
+      "blockedBy": [
+        "standards",
+        "diagnosisEval"
+      ]
+    },
+    {
+      "subjectId": "chemistry",
+      "name": "化学",
+      "knowledgePoints": 84,
+      "questions": {
+        "total": 500,
+        "autoGradable": 500,
+        "publishedVerifiedReviewer": 500,
+        "reviewCoverage": 1
+      },
+      "prerequisites": {
+        "edges": 46,
+        "connectedKnowledgePoints": 46,
+        "coverage": 0.5476
+      },
+      "standards": {
+        "standards": 0,
+        "mappedKnowledgePoints": 0,
+        "coverage": 0
+      },
+      "diagnosisEval": {
+        "cases": 0
+      },
+      "checks": {
+        "questionReview": true,
+        "prerequisites": false,
+        "standards": false,
+        "diagnosisEval": false
+      },
+      "ready": false,
+      "blockedBy": [
+        "prerequisites",
+        "standards",
+        "diagnosisEval"
+      ]
+    },
+    {
+      "subjectId": "chinese",
+      "name": "语文",
+      "knowledgePoints": 44,
+      "questions": {
+        "total": 500,
+        "autoGradable": 500,
+        "publishedVerifiedReviewer": 500,
+        "reviewCoverage": 1
+      },
+      "prerequisites": {
+        "edges": 43,
+        "connectedKnowledgePoints": 43,
+        "coverage": 0.9773
+      },
+      "standards": {
+        "standards": 0,
+        "mappedKnowledgePoints": 0,
+        "coverage": 0
+      },
+      "diagnosisEval": {
+        "cases": 0
+      },
+      "checks": {
+        "questionReview": true,
+        "prerequisites": true,
+        "standards": false,
+        "diagnosisEval": false
+      },
+      "ready": false,
+      "blockedBy": [
+        "standards",
+        "diagnosisEval"
+      ]
+    },
+    {
+      "subjectId": "english",
+      "name": "英语",
+      "knowledgePoints": 48,
+      "questions": {
+        "total": 500,
+        "autoGradable": 500,
+        "publishedVerifiedReviewer": 500,
+        "reviewCoverage": 1
+      },
+      "prerequisites": {
+        "edges": 47,
+        "connectedKnowledgePoints": 47,
+        "coverage": 0.9792
+      },
+      "standards": {
+        "standards": 0,
+        "mappedKnowledgePoints": 0,
+        "coverage": 0
+      },
+      "diagnosisEval": {
+        "cases": 0
+      },
+      "checks": {
+        "questionReview": true,
+        "prerequisites": true,
+        "standards": false,
+        "diagnosisEval": false
+      },
+      "ready": false,
+      "blockedBy": [
+        "standards",
+        "diagnosisEval"
+      ]
+    },
+    {
+      "subjectId": "geography",
+      "name": "地理",
+      "knowledgePoints": 47,
+      "questions": {
+        "total": 500,
+        "autoGradable": 500,
+        "publishedVerifiedReviewer": 500,
+        "reviewCoverage": 1
+      },
+      "prerequisites": {
+        "edges": 46,
+        "connectedKnowledgePoints": 46,
+        "coverage": 0.9787
+      },
+      "standards": {
+        "standards": 0,
+        "mappedKnowledgePoints": 0,
+        "coverage": 0
+      },
+      "diagnosisEval": {
+        "cases": 0
+      },
+      "checks": {
+        "questionReview": true,
+        "prerequisites": true,
+        "standards": false,
+        "diagnosisEval": false
+      },
+      "ready": false,
+      "blockedBy": [
+        "standards",
+        "diagnosisEval"
+      ]
+    },
+    {
+      "subjectId": "history",
+      "name": "历史",
+      "knowledgePoints": 50,
+      "questions": {
+        "total": 500,
+        "autoGradable": 500,
+        "publishedVerifiedReviewer": 500,
+        "reviewCoverage": 1
+      },
+      "prerequisites": {
+        "edges": 49,
+        "connectedKnowledgePoints": 49,
+        "coverage": 0.98
+      },
+      "standards": {
+        "standards": 0,
+        "mappedKnowledgePoints": 0,
+        "coverage": 0
+      },
+      "diagnosisEval": {
+        "cases": 0
+      },
+      "checks": {
+        "questionReview": true,
+        "prerequisites": true,
+        "standards": false,
+        "diagnosisEval": false
+      },
+      "ready": false,
+      "blockedBy": [
+        "standards",
+        "diagnosisEval"
+      ]
+    },
+    {
+      "subjectId": "math",
+      "name": "数学",
+      "knowledgePoints": 924,
+      "questions": {
+        "total": 4122,
+        "autoGradable": 4099,
+        "publishedVerifiedReviewer": 500,
+        "reviewCoverage": 0.122
+      },
+      "prerequisites": {
+        "edges": 1459,
+        "connectedKnowledgePoints": 869,
+        "coverage": 0.9405
+      },
+      "standards": {
+        "standards": 855,
+        "mappedKnowledgePoints": 868,
+        "coverage": 0.9394
+      },
+      "diagnosisEval": {
+        "cases": 20
+      },
+      "checks": {
+        "questionReview": false,
+        "prerequisites": true,
+        "standards": true,
+        "diagnosisEval": true
+      },
+      "ready": false,
+      "blockedBy": [
+        "questionReview"
+      ]
+    },
+    {
+      "subjectId": "morals",
+      "name": "道德与法治",
+      "knowledgePoints": 50,
+      "questions": {
+        "total": 500,
+        "autoGradable": 500,
+        "publishedVerifiedReviewer": 500,
+        "reviewCoverage": 1
+      },
+      "prerequisites": {
+        "edges": 49,
+        "connectedKnowledgePoints": 49,
+        "coverage": 0.98
+      },
+      "standards": {
+        "standards": 0,
+        "mappedKnowledgePoints": 0,
+        "coverage": 0
+      },
+      "diagnosisEval": {
+        "cases": 0
+      },
+      "checks": {
+        "questionReview": true,
+        "prerequisites": true,
+        "standards": false,
+        "diagnosisEval": false
+      },
+      "ready": false,
+      "blockedBy": [
+        "standards",
+        "diagnosisEval"
+      ]
+    },
+    {
+      "subjectId": "physics",
+      "name": "物理",
+      "knowledgePoints": 149,
+      "questions": {
+        "total": 500,
+        "autoGradable": 500,
+        "publishedVerifiedReviewer": 500,
+        "reviewCoverage": 1
+      },
+      "prerequisites": {
+        "edges": 55,
+        "connectedKnowledgePoints": 55,
+        "coverage": 0.3691
+      },
+      "standards": {
+        "standards": 0,
+        "mappedKnowledgePoints": 0,
+        "coverage": 0
+      },
+      "diagnosisEval": {
+        "cases": 0
+      },
+      "checks": {
+        "questionReview": true,
+        "prerequisites": false,
+        "standards": false,
+        "diagnosisEval": false
+      },
+      "ready": false,
+      "blockedBy": [
+        "prerequisites",
+        "standards",
+        "diagnosisEval"
+      ]
+    },
+    {
+      "subjectId": "science",
+      "name": "科学",
+      "knowledgePoints": 40,
+      "questions": {
+        "total": 500,
+        "autoGradable": 500,
+        "publishedVerifiedReviewer": 500,
+        "reviewCoverage": 1
+      },
+      "prerequisites": {
+        "edges": 39,
+        "connectedKnowledgePoints": 39,
+        "coverage": 0.975
+      },
+      "standards": {
+        "standards": 0,
+        "mappedKnowledgePoints": 0,
+        "coverage": 0
+      },
+      "diagnosisEval": {
+        "cases": 0
+      },
+      "checks": {
+        "questionReview": true,
+        "prerequisites": true,
+        "standards": false,
+        "diagnosisEval": false
+      },
+      "ready": false,
+      "blockedBy": [
+        "standards",
+        "diagnosisEval"
+      ]
+    }
+  ],
+  "notes": [
+    "ready 只代表练习/诊断/路径的代码与数据门禁，不代表教研签字。",
+    "非数学课标与诊断案例需外部数据；当前会显示为 blockedBy=standards/diagnosisEval。",
+    "规则先修边为 soft，不是教研确认；物理/化学的 livebook 知识点尚未接入先修图。"
+  ]
+}

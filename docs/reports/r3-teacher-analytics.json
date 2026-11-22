@@ -1,0 +1,44 @@
+{
+  "generatedAt": "2026-11-22T08:57:47.793Z",
+  "baseUrl": "http://localhost:3000",
+  "total": 7,
+  "passed": 7,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "创建机构工作区",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "创建班级",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "班级学情 API 可读",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "学情包含知识点维度",
+      "ok": true,
+      "detail": "kps=24"
+    },
+    {
+      "name": "班级报告 CSV 可导出",
+      "ok": true,
+      "detail": "status=200 bytes=307"
+    },
+    {
+      "name": "学情页可打开",
+      "ok": true,
+      "detail": "url=http://localhost:3000/teacher/classes/d423d7b5-f183-442b-8cd4-32b32d908f12"
+    },
+    {
+      "name": "学情页无控制台错误",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

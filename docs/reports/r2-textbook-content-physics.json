@@ -1,0 +1,47 @@
+{
+  "reportVersion": 1,
+  "generatedAt": "2026-11-22T08:39:36.326Z",
+  "dryRun": false,
+  "scope": {
+    "stage": null,
+    "subject": null,
+    "edition": null,
+    "editionId": "9dc64a7a-58c1-57f0-9f6b-d20c6b11e71a",
+    "grade": null,
+    "semester": null
+  },
+  "totals": {
+    "books": 1,
+    "sections": 6,
+    "chunks": 0,
+    "mappings": 0,
+    "knowledgePoints": 49,
+    "unmappedKnowledgePoints": 0
+  },
+  "books": [
+    {
+      "editionId": "9dc64a7a-58c1-57f0-9f6b-d20c6b11e71a",
+      "title": "（根据2022年版课程标准修订）义务教育教科书·物理八年级上册",
+      "edition": "人教版",
+      "audience": "普通",
+      "grade": "八年级",
+      "semester": "上",
+      "pageCount": 170,
+      "textChars": 84364,
+      "lowTextPages": 3,
+      "tocSource": "toc",
+      "sections": 6,
+      "chunks": 0,
+      "mappings": 0,
+      "knowledgePoints": 49,
+      "unmappedKnowledgePoints": 0,
+      "unmapped": [],
+      "warnings": []
+    }
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  }
+}

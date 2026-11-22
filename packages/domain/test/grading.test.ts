@@ -28,6 +28,35 @@ describe("gradeAnswer", () => {
     expect(gradeAnswer(question, "B").isCorrect).toBe(false);
   });
 
+  it("判分多选题：全对才对，少选/多选/错选均判错", () => {
+    const question = {
+      id: "q2m",
+      type: "multi_choice",
+      answer: { value: "AC" },
+      options: [
+        { key: "A", text: "1" },
+        { key: "B", text: "2" },
+        { key: "C", text: "3" },
+      ],
+    };
+    expect(gradeAnswer(question, "AC").isCorrect).toBe(true);
+    expect(gradeAnswer(question, "CA").isCorrect).toBe(true);
+    expect(gradeAnswer(question, "A").isCorrect).toBe(false);
+    expect(gradeAnswer(question, "ABC").isCorrect).toBe(false);
+    expect(gradeAnswer(question, "AB").isCorrect).toBe(false);
+  });
+
+  it("多选题支持 accept 备选组合", () => {
+    const question = {
+      id: "q2ma",
+      type: "multi_choice",
+      answer: { value: "AC", accept: ["BD"] },
+    };
+    expect(gradeAnswer(question, "BD").isCorrect).toBe(true);
+    expect(gradeAnswer(question, "DB").isCorrect).toBe(true);
+    expect(gradeAnswer(question, "AD").isCorrect).toBe(false);
+  });
+
   it("支持 accept 备选答案", () => {
     const question = {
       id: "q3",

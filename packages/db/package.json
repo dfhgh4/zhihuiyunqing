@@ -19,12 +19,15 @@
     "db:review:g0-2": "tsx src/export/review-sample.ts",
     "db:etl:student-cases": "tsx src/etl/student-cases.ts",
     "db:eval:diagnosis": "tsx src/eval/diagnosis-eval.ts",
+    "db:eval:subject-readiness": "tsx src/eval/subject-readiness.ts",
     "etl:taxonomy": "tsx src/etl/taxonomy.ts",
     "etl:livebook": "tsx src/etl/livebook.ts",
     "etl:textbooks": "tsx src/etl/textbooks.ts",
     "etl:textbook-content": "tsx src/etl/textbook-content.ts",
     "etl:question-bank": "tsx src/etl/question-bank.ts",
     "etl:question-bank-publish": "tsx src/etl/question-bank-publish.ts",
+    "etl:prerequisites": "tsx src/etl/prerequisites.ts",
+    "etl:curriculum-standards": "tsx src/etl/curriculum-standards.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

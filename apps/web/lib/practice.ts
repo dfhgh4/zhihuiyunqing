@@ -6,17 +6,12 @@ import {
   questionKnowledgePoints,
   questions,
 } from "@k12/db";
-import { AppError } from "@k12/domain";
+import { AppError, AUTO_GRADABLE_QUESTION_TYPES } from "@k12/domain";
 
 import { isSubjectEnabled } from "./features";
 import { studentVisibleQuestionCondition } from "./question-visibility";
 
-export const AUTO_GRADABLE_TYPES = [
-  "fill_blank",
-  "single_choice",
-  "multi_choice",
-  "calculation",
-] as const;
+export const AUTO_GRADABLE_TYPES = AUTO_GRADABLE_QUESTION_TYPES;
 
 export type PracticeQuestion = {
   id: string;

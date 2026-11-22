@@ -511,6 +511,12 @@ export default function TeacherPage() {
                         班级码 {item.joinCode ?? "—"}
                       </span>
                     </button>
+                    <Link
+                      className="btn btn-ghost btn-sm"
+                      href={`/teacher/classes/${item.id}`}
+                    >
+                      学情
+                    </Link>
                   </li>
                 ))}
               </ul>

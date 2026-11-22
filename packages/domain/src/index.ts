@@ -63,3 +63,4 @@ export * from "./learning";
 export * from "./mastery";
 export * from "./openmaic";
 export * from "./path";
+export * from "./question-types";

@@ -1,0 +1,115 @@
+{
+  "generatedAt": "2026-11-22T08:29:50.168Z",
+  "mode": "validate-existing",
+  "csvPath": null,
+  "subjects": [
+    "biology",
+    "chemistry",
+    "chinese",
+    "english",
+    "geography",
+    "history",
+    "math",
+    "morals",
+    "physics",
+    "science"
+  ],
+  "errors": [],
+  "csv": null,
+  "totals": {
+    "edges": 1882,
+    "subjects": 10,
+    "cycles": []
+  },
+  "bySubject": {
+    "biology": {
+      "total": 49,
+      "hard": 0,
+      "soft": 49,
+      "knowledgePoints": 50,
+      "isolatedKnowledgePoints": 0,
+      "coverage": 1
+    },
+    "chemistry": {
+      "total": 46,
+      "hard": 0,
+      "soft": 46,
+      "knowledgePoints": 84,
+      "isolatedKnowledgePoints": 37,
+      "coverage": 0.5595
+    },
+    "chinese": {
+      "total": 43,
+      "hard": 0,
+      "soft": 43,
+      "knowledgePoints": 44,
+      "isolatedKnowledgePoints": 0,
+      "coverage": 1
+    },
+    "english": {
+      "total": 47,
+      "hard": 0,
+      "soft": 47,
+      "knowledgePoints": 48,
+      "isolatedKnowledgePoints": 0,
+      "coverage": 1
+    },
+    "geography": {
+      "total": 46,
+      "hard": 0,
+      "soft": 46,
+      "knowledgePoints": 47,
+      "isolatedKnowledgePoints": 0,
+      "coverage": 1
+    },
+    "history": {
+      "total": 49,
+      "hard": 0,
+      "soft": 49,
+      "knowledgePoints": 50,
+      "isolatedKnowledgePoints": 0,
+      "coverage": 1
+    },
+    "math": {
+      "total": 1459,
+      "hard": 1219,
+      "soft": 240,
+      "knowledgePoints": 924,
+      "isolatedKnowledgePoints": 54,
+      "coverage": 0.9416
+    },
+    "morals": {
+      "total": 49,
+      "hard": 0,
+      "soft": 49,
+      "knowledgePoints": 50,
+      "isolatedKnowledgePoints": 0,
+      "coverage": 1
+    },
+    "physics": {
+      "total": 55,
+      "hard": 0,
+      "soft": 55,
+      "knowledgePoints": 149,
+      "isolatedKnowledgePoints": 93,
+      "coverage": 0.3758
+    },
+    "science": {
+      "total": 39,
+      "hard": 0,
+      "soft": 39,
+      "knowledgePoints": 40,
+      "isolatedKnowledgePoints": 0,
+      "coverage": 1
+    }
+  },
+  "bySource": {
+    "question-bank-rule@v1.0": 423,
+    "taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d": 1459
+  },
+  "notes": [
+    "from_kp_id = 先修知识点，to_kp_id = 后续知识点。",
+    "规则先修边（question-bank-rule@v1.0）为覆盖表顺序，非教研确认。",
+    "非数学课标映射与教研先修边仍待外部数据。"
+  ]
+}

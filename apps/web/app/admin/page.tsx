@@ -141,6 +141,9 @@ export default function AdminPage() {
         <Link className="btn btn-ghost btn-sm" href="/admin/audit">
           审计日志
         </Link>
+        <Link className="btn btn-ghost btn-sm" href="/admin/lifecycle">
+          学校生命周期
+        </Link>
         <Link className="btn btn-ghost btn-sm" href="/appeals">
           内容申诉
         </Link>

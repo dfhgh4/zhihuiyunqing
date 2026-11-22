@@ -1,0 +1,102 @@
+{
+  "generatedAt": "2026-11-22T08:30:57.711Z",
+  "mode": "coverage-only",
+  "csvPath": null,
+  "subjects": [
+    "biology",
+    "chemistry",
+    "chinese",
+    "english",
+    "geography",
+    "history",
+    "math",
+    "morals",
+    "physics",
+    "science"
+  ],
+  "errors": [],
+  "csv": null,
+  "totals": {
+    "standards": 855,
+    "mappedStandards": 289,
+    "mappings": 1000,
+    "lowConfidenceMappings": 323
+  },
+  "bySubject": {
+    "biology": {
+      "knowledgePoints": 50,
+      "mappedKnowledgePoints": 0,
+      "standards": 0,
+      "mappedStandards": 0,
+      "coverage": 0
+    },
+    "chemistry": {
+      "knowledgePoints": 84,
+      "mappedKnowledgePoints": 0,
+      "standards": 0,
+      "mappedStandards": 0,
+      "coverage": 0
+    },
+    "chinese": {
+      "knowledgePoints": 44,
+      "mappedKnowledgePoints": 0,
+      "standards": 0,
+      "mappedStandards": 0,
+      "coverage": 0
+    },
+    "english": {
+      "knowledgePoints": 48,
+      "mappedKnowledgePoints": 0,
+      "standards": 0,
+      "mappedStandards": 0,
+      "coverage": 0
+    },
+    "geography": {
+      "knowledgePoints": 47,
+      "mappedKnowledgePoints": 0,
+      "standards": 0,
+      "mappedStandards": 0,
+      "coverage": 0
+    },
+    "history": {
+      "knowledgePoints": 50,
+      "mappedKnowledgePoints": 0,
+      "standards": 0,
+      "mappedStandards": 0,
+      "coverage": 0
+    },
+    "math": {
+      "knowledgePoints": 924,
+      "mappedKnowledgePoints": 868,
+      "standards": 855,
+      "mappedStandards": 289,
+      "coverage": 0.9394
+    },
+    "morals": {
+      "knowledgePoints": 50,
+      "mappedKnowledgePoints": 0,
+      "standards": 0,
+      "mappedStandards": 0,
+      "coverage": 0
+    },
+    "physics": {
+      "knowledgePoints": 149,
+      "mappedKnowledgePoints": 0,
+      "standards": 0,
+      "mappedStandards": 0,
+      "coverage": 0
+    },
+    "science": {
+      "knowledgePoints": 40,
+      "mappedKnowledgePoints": 0,
+      "standards": 0,
+      "mappedStandards": 0,
+      "coverage": 0
+    }
+  },
+  "notes": [
+    "非数学课标条目需外部数据；本报告不会推断缺失课标。",
+    "confidence < 0.8 的映射计入待人工确认。",
+    "数学课标现有 855 条 / 1,000 条映射，来自 taxonomy ETL。"
+  ]
+}

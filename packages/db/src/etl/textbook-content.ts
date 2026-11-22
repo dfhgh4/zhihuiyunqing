@@ -49,6 +49,21 @@ const CHINESE_DIGITS: Record<string, number> = {
 };
 
 const FOOTER_KEYWORDS = ["仅供个人学习使用", "侵权必究", "人民教育出版社"];
+
+/** 教材目录使用中文学科名，知识点表使用 subject_id。 */
+const SUBJECT_ID_BY_NAME: Record<string, string> = {
+  数学: "math",
+  语文: "chinese",
+  英语: "english",
+  物理: "physics",
+  化学: "chemistry",
+  生物学: "biology",
+  生物: "biology",
+  历史: "history",
+  地理: "geography",
+  道德与法治: "morals",
+  科学: "science",
+};
 const MAX_CHUNK_CHARS = 1400;
 const CHUNK_OVERLAP = 100;
 
@@ -744,19 +759,23 @@ async function buildBookPlan(edition: EditionRow, root: string): Promise<BookPla
   assertUniqueChunks(chunks);
 
   const prefix = bookPrefix(edition.grade_level, edition.semester);
+  const subjectId = SUBJECT_ID_BY_NAME[edition.subject] ?? null;
   const kps =
-    edition.grade_level === null
+    edition.grade_level === null || subjectId === null
       ? []
       : (
           await queryClient<Array<{ id: string; name: string; chapter: string | null }>>`
             select id, name, chapter
             from knowledge_points
-            where subject_id = 'math'
+            where subject_id = ${subjectId}
               and grade = ${edition.grade_level}
               and (${edition.semester}::text is null or semester = ${edition.semester})
             order by chapter, id
           `
-        ).filter((kp) => !prefix || parseKpChapter(kp.chapter).prefix === prefix);
+        ).filter((kp) => {
+          const parsed = parseKpChapter(kp.chapter);
+          return !prefix || parsed.prefix === null || parsed.prefix === prefix;
+        });
 
   const { mappings, unmapped } = buildMappings(sections, kps, prefix);
 
