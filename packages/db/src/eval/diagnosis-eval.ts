@@ -1,12 +1,16 @@
 /**
- * 20 案例诊断评测
+ * 分学科诊断评测（R1-6）。
  *
- * 用法：tsx src/eval/diagnosis-eval.ts
+ * 用法：
+ *   tsx src/eval/diagnosis-eval.ts                  # 数学，兼容原报告
+ *   tsx src/eval/diagnosis-eval.ts --subject=physics
+ *   tsx src/eval/diagnosis-eval.ts --subject=chemistry --report=<path>
  *
- * 读取 eval_datasets(name='m1-student-cases', version='1.0')，
- * 用 diagnosis-rules-v1 重新计算，输出：
- *   docs/reports/m1-diagnosis-eval.json
- *   eval_runs / eval_results
+ * 读取 eval_datasets(name='m1-student-cases', version='1.0' 或 '1.0-<subject>')，
+ * 用 diagnosis-rules-v1[-<subject>] 重新计算，输出：
+ *   docs/reports/m1-diagnosis-eval.json（数学）
+ *   docs/reports/r1-subject-eval-<subject>.json（其他学科）
+ * 并写入 eval_runs / eval_results。
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -31,13 +35,27 @@ import {
 } from "../schema";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const REPORT_PATH = resolve(
-  HERE,
-  "../../../../docs/reports/m1-diagnosis-eval.json",
-);
+const SUBJECT_ID = argValue("subject") ?? "math";
 const DATASET_NAME = "m1-student-cases";
-const DATASET_VERSION = "1.0";
-const RULES_VERSION = "diagnosis-rules-v1";
+const DATASET_VERSION =
+  argValue("version") ?? (SUBJECT_ID === "math" ? "1.0" : `1.0-${SUBJECT_ID}`);
+const RULES_VERSION =
+  SUBJECT_ID === "math"
+    ? "diagnosis-rules-v1"
+    : `diagnosis-rules-v1-${SUBJECT_ID}`;
+const REPORT_FILE =
+  SUBJECT_ID === "math"
+    ? "m1-diagnosis-eval.json"
+    : `r1-subject-eval-${SUBJECT_ID}.json`;
+const REPORT_PATH = argValue("report")
+  ? resolve(argValue("report")!)
+  : resolve(HERE, "../../../../docs/reports", REPORT_FILE);
+
+function argValue(name: string): string | null {
+  const prefix = `--${name}=`;
+  const hit = process.argv.find((arg) => arg.startsWith(prefix));
+  return hit ? hit.slice(prefix.length) : null;
+}
 
 type CasePayload = {
   caseId: string;
@@ -79,7 +97,7 @@ async function main() {
     .limit(1);
   if (!dataset) {
     throw new Error(
-      `未找到数据集 ${DATASET_NAME}@${DATASET_VERSION}，请先运行 db:etl:student-cases`,
+      `未找到数据集 ${DATASET_NAME}@${DATASET_VERSION}（学科 ${SUBJECT_ID}），请先运行 db:etl:student-cases -- --subject=${SUBJECT_ID}`,
     );
   }
 
@@ -238,6 +256,7 @@ async function main() {
   const report = {
     reportVersion: 1,
     generatedAt: new Date().toISOString(),
+    subjectId: SUBJECT_ID,
     dataset: {
       id: dataset.id,
       name: dataset.name,
@@ -245,6 +264,7 @@ async function main() {
       rulesVersion: RULES_VERSION,
       graphVersion: (dataset.sourceManifest as { graphVersion?: string })
         ?.graphVersion ?? null,
+      manifest: dataset.sourceManifest,
     },
     metrics,
     thresholds,

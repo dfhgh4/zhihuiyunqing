@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-22T08:30:57.711Z",
+  "generatedAt": "2026-11-22T16:20:24.553Z",
   "mode": "coverage-only",
-  "csvPath": null,
+  "inputs": [],
   "subjects": [
     "biology",
     "chemistry",
@@ -15,7 +15,15 @@
     "science"
   ],
   "errors": [],
-  "csv": null,
+  "warnings": [],
+  "intake": {
+    "files": 0,
+    "rows": 0,
+    "appliedStandards": 0,
+    "appliedMappings": 0,
+    "missingKnowledgePoints": [],
+    "subjectMismatch": []
+  },
   "totals": {
     "standards": 855,
     "mappedStandards": 289,
@@ -28,75 +36,137 @@
       "mappedKnowledgePoints": 0,
       "standards": 0,
       "mappedStandards": 0,
-      "coverage": 0
+      "coverage": 0,
+      "gatePassed": false
     },
     "chemistry": {
       "knowledgePoints": 84,
       "mappedKnowledgePoints": 0,
       "standards": 0,
       "mappedStandards": 0,
-      "coverage": 0
+      "coverage": 0,
+      "gatePassed": false
     },
     "chinese": {
       "knowledgePoints": 44,
       "mappedKnowledgePoints": 0,
       "standards": 0,
       "mappedStandards": 0,
-      "coverage": 0
+      "coverage": 0,
+      "gatePassed": false
     },
     "english": {
       "knowledgePoints": 48,
       "mappedKnowledgePoints": 0,
       "standards": 0,
       "mappedStandards": 0,
-      "coverage": 0
+      "coverage": 0,
+      "gatePassed": false
     },
     "geography": {
       "knowledgePoints": 47,
       "mappedKnowledgePoints": 0,
       "standards": 0,
       "mappedStandards": 0,
-      "coverage": 0
+      "coverage": 0,
+      "gatePassed": false
     },
     "history": {
       "knowledgePoints": 50,
       "mappedKnowledgePoints": 0,
       "standards": 0,
       "mappedStandards": 0,
-      "coverage": 0
+      "coverage": 0,
+      "gatePassed": false
     },
     "math": {
       "knowledgePoints": 924,
       "mappedKnowledgePoints": 868,
       "standards": 855,
       "mappedStandards": 289,
-      "coverage": 0.9394
+      "coverage": 0.9394,
+      "gatePassed": true
     },
     "morals": {
       "knowledgePoints": 50,
       "mappedKnowledgePoints": 0,
       "standards": 0,
       "mappedStandards": 0,
-      "coverage": 0
+      "coverage": 0,
+      "gatePassed": false
     },
     "physics": {
       "knowledgePoints": 149,
       "mappedKnowledgePoints": 0,
       "standards": 0,
       "mappedStandards": 0,
-      "coverage": 0
+      "coverage": 0,
+      "gatePassed": false
     },
     "science": {
       "knowledgePoints": 40,
       "mappedKnowledgePoints": 0,
       "standards": 0,
       "mappedStandards": 0,
-      "coverage": 0
+      "coverage": 0,
+      "gatePassed": false
     }
+  },
+  "gate": {
+    "threshold": 0.8,
+    "passed": false,
+    "failingSubjects": [
+      {
+        "subjectId": "biology",
+        "coverage": 0,
+        "reason": "没有课标数据"
+      },
+      {
+        "subjectId": "chemistry",
+        "coverage": 0,
+        "reason": "没有课标数据"
+      },
+      {
+        "subjectId": "chinese",
+        "coverage": 0,
+        "reason": "没有课标数据"
+      },
+      {
+        "subjectId": "english",
+        "coverage": 0,
+        "reason": "没有课标数据"
+      },
+      {
+        "subjectId": "geography",
+        "coverage": 0,
+        "reason": "没有课标数据"
+      },
+      {
+        "subjectId": "history",
+        "coverage": 0,
+        "reason": "没有课标数据"
+      },
+      {
+        "subjectId": "morals",
+        "coverage": 0,
+        "reason": "没有课标数据"
+      },
+      {
+        "subjectId": "physics",
+        "coverage": 0,
+        "reason": "没有课标数据"
+      },
+      {
+        "subjectId": "science",
+        "coverage": 0,
+        "reason": "没有课标数据"
+      }
+    ]
   },
   "notes": [
     "非数学课标条目需外部数据；本报告不会推断缺失课标。",
     "confidence < 0.8 的映射计入待人工确认。",
+    "支持 CSV 与 JSON；--dir 可批量扫描 data/incoming。",
     "数学课标现有 855 条 / 1,000 条映射，来自 taxonomy ETL。"
   ]
 }

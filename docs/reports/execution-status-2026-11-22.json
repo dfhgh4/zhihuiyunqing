@@ -27,7 +27,11 @@
       "weeklyScheduler": "72/72 pass; rerun keeps 72 notifications",
       "misconceptions": "6/6 pass",
       "notifications": "9/9 pass",
-      "observability": "13/13 pass"
+      "observability": "13/13 pass",
+      "subjectCasesPhysics": "20 cases, 5 cross-grade; ready blocked by soft edges",
+      "subjectCasesChemistry": "20 cases, 0 cross-grade; ready blocked by soft edges",
+      "subjectEvalPhysics": "status 1.0, abstention 1.0, no_issue 1.0; Top-1/Top-3 N/A (no ready cases)",
+      "subjectEvalChemistry": "status 1.0, abstention 1.0, no_issue 1.0; Top-1/Top-3 N/A (no ready cases)"
     }
   },
   "completed": [
@@ -54,8 +58,13 @@
   "partial": [
     {
       "task": "R1-2",
-      "reason": "non-math curriculum standards data missing",
-      "evidence": "docs/reports/r1-multi-subject-standards.json (math 855 standards / 93.94% coverage; other subjects 0)"
+      "reason": "external standards intake pipeline ready (CSV/JSON/dir, template, gate); non-math standards files still missing",
+      "evidence": "docs/reports/r1-multi-subject-standards.json (math 855 standards / 93.94% coverage; non-math 0; gate failingSubjects listed)"
+    },
+    {
+      "task": "R1-6",
+      "reason": "per-subject case/eval pipeline ready; non-math prerequisite edges are all soft, so synthetic baseline cannot produce ready cases; real reviewed cases missing",
+      "evidence": "docs/reports/r1-subject-cases-physics.json, r1-subject-cases-chemistry.json, r1-subject-eval-physics.json, r1-subject-eval-chemistry.json (20 cases each; status/abstention/no_issue pass, Top-1/Top-3 N/A)"
     },
     {
       "task": "R4-2",
@@ -74,7 +83,6 @@
     }
   ],
   "blocked": [
-    { "task": "R1-6", "reason": "needs 20 diagnosis cases per subject and教研 sign-off" },
     { "task": "R2-3", "reason": "needs embedding provider/cost decision and labeled retrieval set" },
     { "task": "R2-6", "reason": "needs science content and教研 signatures" },
     { "task": "R5-1", "reason": "needs external DeepTutor deployment, outbox migration and token invalidation" },
@@ -89,7 +97,9 @@
   "notes": [
     "R1-8 样例错因来自 packages/db/seeds/misconceptions.sample.json，已记录审核人；正式内容仍需教研按学科补充。",
     "R1-1 的 423 条非数学先修边是规则边（soft），不是教研确认；物理/化学 livebook 知识点仍未接入先修图。",
-    "R1-2 的非数学课标为 0，未伪造数据；需外部课标条目后运行 pnpm db:etl:standards。",
+    "R1-2 的非数学课标为 0，未伪造数据；外部数据可放到 data/incoming 后运行 pnpm db:etl:standards:intake，CSV/JSON 契约见 ETL 文件头。",
+    "R1-6 已支持 --subject 与外部案例 --file；物理 20 案例含 5 个跨年级，化学 20 案例跨年级为 0。",
+    "R1-6 非数学先修边全部为 soft，ready 依赖 hard 路径，因此物理/化学 Top-1/Top-3 为 N/A；需外部教研先修边或真实审核案例。",
     "R2-1 已应用数学 29 节 / 206 切片、物理 12 节 / 554 切片、化学 15 节 / 506 切片。",
     "R2-4 AI 不可用时降级为模板草稿（degraded=true），不阻塞审核链路。",
     "R4-4 通知通过 dedupe_key 去重；重复生成同一周周报不会重复推送。",

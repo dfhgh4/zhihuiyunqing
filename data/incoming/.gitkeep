@@ -1,0 +1,2 @@
+# 外部数据投放目录
+# 课标 CSV/JSON 放这里后运行：pnpm db:etl:standards:intake
