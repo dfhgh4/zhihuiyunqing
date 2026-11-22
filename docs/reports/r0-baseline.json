@@ -1,0 +1,59 @@
+{
+  "task": "R0-1 / R0-4",
+  "generatedAt": "2026-11-22T16:30:00+08:00",
+  "baselineCommit": "fb663f6",
+  "workingTree": "clean",
+  "database": {
+    "tables": 65,
+    "rlsEnabledTables": 65,
+    "policies": 108,
+    "questions": {
+      "total": 8622,
+      "imported": 5000,
+      "importedPublishedVerified": 5000,
+      "importedMissingReviewer": 0,
+      "taxonomyMathDraft": 3621,
+      "visibleToStudentGate": 8621
+    },
+    "prerequisiteEdges": {
+      "taxonomy": 1459,
+      "questionBankRule": 423
+    },
+    "curriculumStandards": 855,
+    "knowledgePointStandards": 1000
+  },
+  "policy": {
+    "name": "C_batch_verify",
+    "reviewer": "1340509892@qq.com",
+    "auditId": "536",
+    "report": "docs/reports/r0-question-publish-policy.json"
+  },
+  "checks": {
+    "typecheck": "pass",
+    "lint": "pass",
+    "tests": {
+      "files": 14,
+      "tests": 99,
+      "status": "pass"
+    },
+    "build": "pass",
+    "gate0Smoke": {
+      "status": "pass",
+      "tables": 65,
+      "rlsEnabled": 65,
+      "policies": 108,
+      "platformQuestionsVisible": 5001,
+      "crossOrgQuestions": 0
+    }
+  },
+  "commits": [
+    "a8fd3cf feat: 导入全学科题库与教材目录并补齐数据门禁",
+    "e868a4d feat: 接入多学科练习与题库审核人可见门禁",
+    "fb663f6 docs: 新增剩余开发计划 R0-R6"
+  ],
+  "notes": [
+    "source='taxonomy' 的数学题保留 draft/published 白名单，R1-5 再统一审核。",
+    "source='imported' 的 5000 题已按策略 C 批量审核并记录 verified_by/verified_at。",
+    "docs/previews 与 .trae-html-share-packages 为生成产物，已加入 .gitignore。"
+  ]
+}
