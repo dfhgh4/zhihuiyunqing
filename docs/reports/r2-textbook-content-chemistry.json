@@ -1,6 +1,6 @@
 {
   "reportVersion": 1,
-  "generatedAt": "2026-11-22T08:39:42.021Z",
+  "generatedAt": "2026-11-22T14:49:29.872Z",
   "dryRun": false,
   "scope": {
     "stage": null,
@@ -12,11 +12,11 @@
   },
   "totals": {
     "books": 1,
-    "sections": 0,
-    "chunks": 0,
-    "mappings": 0,
+    "sections": 15,
+    "chunks": 506,
+    "mappings": 8,
     "knowledgePoints": 46,
-    "unmappedKnowledgePoints": 0
+    "unmappedKnowledgePoints": 38
   },
   "books": [
     {
@@ -30,14 +30,205 @@
       "textChars": 106630,
       "lowTextPages": 3,
       "tocSource": "toc",
-      "sections": 0,
-      "chunks": 0,
-      "mappings": 0,
+      "sections": 15,
+      "chunks": 506,
+      "mappings": 8,
       "knowledgePoints": 46,
-      "unmappedKnowledgePoints": 0,
-      "unmapped": [],
+      "unmappedKnowledgePoints": 38,
+      "unmapped": [
+        {
+          "id": "lb_huaxue-9s_oxygenprep",
+          "name": "高锰酸钾分解制取氧气的装置",
+          "chapter": "实验活动1 氧气的实验室制取与性质"
+        },
+        {
+          "id": "lb_huaxue-9s_co2prep",
+          "name": "制取二氧化碳的装置",
+          "chapter": "实验活动3 二氧化碳的实验室制取与性质"
+        },
+        {
+          "id": "qbank-chemistry-che-24",
+          "name": "燃烧的条件与灭火",
+          "chapter": "第七单元 燃料及其利用"
+        },
+        {
+          "id": "qbank-chemistry-che-25",
+          "name": "易燃易爆物的安全知识",
+          "chapter": "第七单元 燃料及其利用"
+        },
+        {
+          "id": "qbank-chemistry-che-26",
+          "name": "化石燃料与新能源",
+          "chapter": "第七单元 燃料及其利用"
+        },
+        {
+          "id": "qbank-chemistry-che-03",
+          "name": "空气的组成与测定",
+          "chapter": "第二单元 我们周围的空气"
+        },
+        {
+          "id": "qbank-chemistry-che-04",
+          "name": "空气的污染与防治",
+          "chapter": "第二单元 我们周围的空气"
+        },
+        {
+          "id": "qbank-chemistry-che-05",
+          "name": "氧气的性质与用途",
+          "chapter": "第二单元 我们周围的空气"
+        },
+        {
+          "id": "qbank-chemistry-che-06",
+          "name": "氧气的制取",
+          "chapter": "第二单元 我们周围的空气"
+        },
+        {
+          "id": "qbank-chemistry-che-07",
+          "name": "实验现象的观察与描述",
+          "chapter": "第二单元 我们周围的空气"
+        },
+        {
+          "id": "qbank-chemistry-che-14",
+          "name": "质量守恒定律",
+          "chapter": "第五单元 化学方程式"
+        },
+        {
+          "id": "qbank-chemistry-che-15",
+          "name": "化学方程式的书写与配平",
+          "chapter": "第五单元 化学方程式"
+        },
+        {
+          "id": "qbank-chemistry-che-16",
+          "name": "根据化学方程式的计算",
+          "chapter": "第五单元 化学方程式"
+        },
+        {
+          "id": "qbank-chemistry-che-20",
+          "name": "碳的单质",
+          "chapter": "第六单元 碳和碳的氧化物"
+        },
+        {
+          "id": "qbank-chemistry-che-21",
+          "name": "二氧化碳的性质与用途",
+          "chapter": "第六单元 碳和碳的氧化物"
+        },
+        {
+          "id": "qbank-chemistry-che-22",
+          "name": "一氧化碳的性质",
+          "chapter": "第六单元 碳和碳的氧化物"
+        },
+        {
+          "id": "qbank-chemistry-che-23",
+          "name": "二氧化碳的实验室制取与检验",
+          "chapter": "第六单元 碳和碳的氧化物"
+        },
+        {
+          "id": "qbank-chemistry-che-17",
+          "name": "水的组成",
+          "chapter": "第四单元 自然界的水"
+        },
+        {
+          "id": "qbank-chemistry-che-18",
+          "name": "水的净化与硬水软水",
+          "chapter": "第四单元 自然界的水"
+        },
+        {
+          "id": "qbank-chemistry-che-19",
+          "name": "爱护水资源",
+          "chapter": "第四单元 自然界的水"
+        },
+        {
+          "id": "lb_huaxue-9s_ammonia",
+          "name": "分子运动现象的实验",
+          "chapter": "课题1 分子和原子"
+        },
+        {
+          "id": "lb_huaxue-9s_pinkdiff",
+          "name": "品红在水中扩散",
+          "chapter": "课题1 分子和原子"
+        },
+        {
+          "id": "lb_huaxue-9s_airoxygen",
+          "name": "探究空气中氧气含量的装置",
+          "chapter": "课题1 我们周围的空气"
+        },
+        {
+          "id": "lb_huaxue-9s_lavoisier",
+          "name": "拉瓦锡研究空气成分",
+          "chapter": "课题1 我们周围的空气"
+        },
+        {
+          "id": "lb_huaxue-9s_distill",
+          "name": "制取蒸馏水的简易装置",
+          "chapter": "课题1 水资源及其利用"
+        },
+        {
+          "id": "lb_huaxue-9s_combustion",
+          "name": "探究燃烧的条件实验示意图",
+          "chapter": "课题1 燃料的燃烧"
+        },
+        {
+          "id": "lb_huaxue-9s_cuored",
+          "name": "用木炭还原氧化铜",
+          "chapter": "课题1 碳单质的多样性"
+        },
+        {
+          "id": "lb_huaxue-9s_masscons",
+          "name": "铜与氧气反应前后质量的测定",
+          "chapter": "课题1 质量守恒定律"
+        },
+        {
+          "id": "lb_huaxue-9s_candle",
+          "name": "验证蜡烛燃烧的产物",
+          "chapter": "课题2 化学是一门以实验为基础的科学"
+        },
+        {
+          "id": "lb_huaxue-9s_oxygen",
+          "name": "木炭分别在空气和氧气中燃烧",
+          "chapter": "课题2 氧气"
+        },
+        {
+          "id": "lb_huaxue-9s_electrolysis",
+          "name": "电解水实验探究",
+          "chapter": "课题2 水的组成"
+        },
+        {
+          "id": "lb_huaxue-9s_h2burn",
+          "name": "检验氢气的纯度",
+          "chapter": "课题2 水的组成"
+        },
+        {
+          "id": "lb_huaxue-9s_cao",
+          "name": "生石灰与水反应",
+          "chapter": "课题2 燃料的合理利用与开发"
+        },
+        {
+          "id": "lb_huaxue-9s_methane",
+          "name": "甲烷燃烧",
+          "chapter": "课题2 燃料的合理利用与开发"
+        },
+        {
+          "id": "lb_huaxue-9s_co2bottle",
+          "name": "二氧化碳的溶解性实验",
+          "chapter": "课题2 碳的氧化物"
+        },
+        {
+          "id": "lb_huaxue-9s_co2litmus",
+          "name": "二氧化碳与水反应的实验示意图",
+          "chapter": "课题2 碳的氧化物"
+        },
+        {
+          "id": "lb_huaxue-9s_co2pour",
+          "name": "倾倒二氧化碳",
+          "chapter": "课题2 碳的氧化物"
+        },
+        {
+          "id": "lb_huaxue-9s_mno2",
+          "name": "过氧化氢分解实验示意图",
+          "chapter": "课题3 制取氧气"
+        }
+      ],
       "warnings": [
-        "目录页未解析出章节条目"
+        "书签为空，已从目录页文本解析 15 条"
       ]
     }
   ],

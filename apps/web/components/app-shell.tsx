@@ -17,6 +17,7 @@ const NAV: Array<{ href: string; label: string; icon: IconName }> = [
   { href: "/teacher", label: "教师台", icon: "user" },
   { href: "/admin", label: "机构后台", icon: "report" },
   { href: "/report", label: "每周报告", icon: "report" },
+  { href: "/notifications", label: "站内通知", icon: "alert" },
   { href: "/guardian", label: "家长授权", icon: "user" },
   { href: "/parent/reports", label: "家长周报", icon: "book" },
 ];
@@ -25,6 +26,21 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [aiRemaining, setAiRemaining] = useState<number | null | undefined>(undefined);
+  const [notificationUnread, setNotificationUnread] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/notifications?unread=1&limit=1")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data: { unread?: number } | null) => {
+        if (!active || typeof data?.unread !== "number") return;
+        setNotificationUnread(data.unread);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
 
   useEffect(() => {
     let active = true;
@@ -97,6 +113,9 @@ export function AppShell({ children }: { children: ReactNode }) {
               >
                 <Icon name={item.icon} size={18} />
                 {item.label}
+                {item.href === "/notifications" && notificationUnread > 0 && (
+                  <span className="side-count">{notificationUnread}</span>
+                )}
               </Link>
             ),
           )}

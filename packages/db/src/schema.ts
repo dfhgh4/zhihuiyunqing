@@ -1244,6 +1244,36 @@ export const aiRuns = pgTable("ai_runs", {
 	check("ai_runs_status_check", sql`status = ANY (ARRAY['success'::text, 'error'::text, 'timeout'::text, 'blocked'::text])`),
 ]);
 
+export const notifications = pgTable("notifications", {
+	id: uuid().defaultRandom().primaryKey().notNull(),
+	orgId: uuid("org_id").notNull(),
+	userId: uuid("user_id").notNull(),
+	type: text().notNull(),
+	title: text().notNull(),
+	body: text(),
+	link: text(),
+	dedupeKey: text("dedupe_key"),
+	readAt: timestamp("read_at", { withTimezone: true, mode: 'string' }),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+}, (table) => [
+	index("notifications_user_idx").using("btree", table.orgId.asc().nullsLast().op("timestamptz_ops"), table.userId.asc().nullsLast().op("uuid_ops"), table.createdAt.desc().nullsFirst().op("uuid_ops")),
+	index("notifications_unread_idx").using("btree", table.orgId.asc().nullsLast().op("uuid_ops"), table.userId.asc().nullsLast().op("uuid_ops")).where(sql`(read_at IS NULL)`),
+	foreignKey({
+			columns: [table.orgId],
+			foreignColumns: [orgs.id],
+			name: "notifications_org_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.userId],
+			foreignColumns: [users.id],
+			name: "notifications_user_id_fkey"
+		}).onDelete("cascade"),
+	unique("notifications_dedupe_uq").on(table.orgId, table.userId, table.dedupeKey),
+	pgPolicy("rls_notifications_select", { as: "permissive", for: "select", to: ["app_runtime"], using: sql`((org_id = app_current_org_id()) AND (user_id = app_current_user_id()))` }),
+	pgPolicy("rls_notifications_insert", { as: "permissive", for: "insert", to: ["app_runtime"], withCheck: sql`((org_id = app_current_org_id()) AND ((user_id = app_current_user_id()) OR app_is_staff()))` }),
+	pgPolicy("rls_notifications_update", { as: "permissive", for: "update", to: ["app_runtime"], using: sql`((org_id = app_current_org_id()) AND (user_id = app_current_user_id()))`, withCheck: sql`((org_id = app_current_org_id()) AND (user_id = app_current_user_id()))` }),
+]);
+
 export const eventLog = pgTable("event_log", {
 	id: bigserial({ mode: "bigint" }).primaryKey().notNull(),
 	orgId: uuid("org_id"),

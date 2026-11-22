@@ -323,6 +323,7 @@ export async function createContentItem(
     description?: string;
     visibility?: (typeof VISIBILITIES)[number];
     source?: ContentSource;
+    subjectId?: string;
     license?: string;
     blocks: ContentBlock[];
   },
@@ -358,7 +359,7 @@ export async function createContentItem(
     type: input.type,
     title: input.title,
     description: input.description ?? null,
-    subjectId: "math",
+    subjectId: input.subjectId ?? "math",
     visibility,
     status: "draft",
     source,

@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-11-22T14:54:28.518Z",
+  "baseUrl": "http://localhost:3000",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "result": {
+    "contentId": "0c598b6c-8b5b-4319-8024-af62c40fa591",
+    "title": "E2E 微课草稿 1795359238303",
+    "degraded": true,
+    "reason": "AI_CALL_FAILED",
+    "model": null,
+    "sections": 5
+  },
+  "checks": [
+    {
+      "name": "取到数学知识点",
+      "ok": true,
+      "detail": "cnm_001"
+    },
+    {
+      "name": "生成草稿 API 可用",
+      "ok": true,
+      "detail": "status=201 contentId=0c598b6c-8b5b-4319-8024-af62c40fa591"
+    },
+    {
+      "name": "草稿包含分块",
+      "ok": true,
+      "detail": "sections=5"
+    }
+  ]
+}

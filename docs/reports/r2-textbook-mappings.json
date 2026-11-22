@@ -1,0 +1,38 @@
+{
+  "generatedAt": "2026-11-22T15:16:45.375Z",
+  "baseUrl": "http://localhost:3000",
+  "total": 5,
+  "passed": 5,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "教研可读取待确认映射",
+      "ok": true,
+      "detail": "status=200 total=868"
+    },
+    {
+      "name": "确认映射成功",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "verified 过滤包含已确认映射",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "撤销确认成功",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "撤销后不再出现在 verified 列表",
+      "ok": true,
+      "detail": "count=0"
+    }
+  ],
+  "notes": [
+    "只有 verified 映射应参与后续内容关联；E2E 结束后恢复为未确认，避免污染样例数据。",
+    "确认/撤销均写入 audit_log，记录操作者与前后状态。"
+  ]
+}

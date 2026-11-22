@@ -1,6 +1,6 @@
 {
   "reportVersion": 1,
-  "generatedAt": "2026-11-22T08:38:21.944Z",
+  "generatedAt": "2026-11-22T14:49:21.182Z",
   "dryRun": false,
   "scope": {
     "stage": null,
@@ -14,9 +14,9 @@
     "books": 1,
     "sections": 29,
     "chunks": 206,
-    "mappings": 24,
-    "knowledgePoints": 61,
-    "unmappedKnowledgePoints": 37
+    "mappings": 33,
+    "knowledgePoints": 73,
+    "unmappedKnowledgePoints": 40
   },
   "books": [
     {
@@ -32,10 +32,20 @@
       "tocSource": "toc",
       "sections": 29,
       "chunks": 206,
-      "mappings": 24,
-      "knowledgePoints": 61,
-      "unmappedKnowledgePoints": 37,
+      "mappings": 33,
+      "knowledgePoints": 73,
+      "unmappedKnowledgePoints": 40,
       "unmapped": [
+        {
+          "id": "qbank-math-cz-sx-13",
+          "name": "解一元一次方程",
+          "chapter": "一元一次方程"
+        },
+        {
+          "id": "qbank-math-cz-sx-14",
+          "name": "一元一次方程应用",
+          "chapter": "一元一次方程"
+        },
         {
           "id": "cnm_025",
           "name": "用字母表示数",
@@ -220,6 +230,11 @@
           "id": "cnm_038",
           "name": "整式加减的应用",
           "chapter": "七上 第四章 整式的加减 4.2"
+        },
+        {
+          "id": "qbank-math-cz-sx-53",
+          "name": "余角与补角",
+          "chapter": "几何图形初步"
         }
       ],
       "warnings": []

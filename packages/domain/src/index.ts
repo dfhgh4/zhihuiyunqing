@@ -61,6 +61,7 @@ export * from "./diagnosis";
 export * from "./grading";
 export * from "./learning";
 export * from "./mastery";
+export * from "./misconceptions";
 export * from "./openmaic";
 export * from "./path";
 export * from "./question-types";

@@ -28,6 +28,7 @@
     "etl:question-bank-publish": "tsx src/etl/question-bank-publish.ts",
     "etl:prerequisites": "tsx src/etl/prerequisites.ts",
     "etl:curriculum-standards": "tsx src/etl/curriculum-standards.ts",
+    "etl:misconceptions": "tsx src/etl/misconceptions.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

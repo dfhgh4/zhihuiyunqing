@@ -18,6 +18,7 @@ import { AppError } from "@k12/domain";
 
 import { writeAudit } from "./audit";
 import { createGradedAttempt } from "./attempt-service";
+import { createNotification } from "./notification-service";
 import { AUTO_GRADABLE_TYPES, getPracticeQuestions } from "./practice";
 import { studentVisibleQuestionCondition } from "./question-visibility";
 
@@ -288,6 +289,27 @@ export async function publishAssignment(
     classId: updated.classId,
     questionCount: Number(count.total),
   });
+
+  const students = await tx
+    .select({ userId: classMembers.userId })
+    .from(classMembers)
+    .where(
+      and(
+        eq(classMembers.classId, updated.classId),
+        eq(classMembers.role, "student"),
+      ),
+    );
+
+  for (const student of students) {
+    await createNotification(tx, ctx, {
+      userId: student.userId,
+      type: "assignment",
+      title: `新作业：${updated.title}`,
+      body: existing.className ? `${existing.className} · 共 ${Number(count.total)} 题` : null,
+      link: "/assignments",
+      dedupeKey: `assignment:${assignmentId}`,
+    });
+  }
 
   return {
     ...updated,

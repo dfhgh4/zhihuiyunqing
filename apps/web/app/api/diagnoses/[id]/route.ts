@@ -21,6 +21,7 @@ export async function GET(
         rootKpName: detail.rootKpName,
         evidenceLinks: detail.evidenceLinks,
         candidates: detail.candidates,
+        misconceptions: detail.misconceptions,
       },
       requestId,
     );

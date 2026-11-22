@@ -1,0 +1,44 @@
+{
+  "generatedAt": "2026-11-22T15:14:32.696Z",
+  "baseUrl": "http://localhost:3000",
+  "targetKp": "qbank-math-cz-sx-13",
+  "total": 6,
+  "passed": 6,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "目标知识点有可见题目",
+      "ok": true,
+      "detail": "status=200 count=5"
+    },
+    {
+      "name": "错误作答创建诊断",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "诊断详情返回已验证错因",
+      "ok": true,
+      "detail": "status=200 count=1"
+    },
+    {
+      "name": "错因绑定到目标知识点",
+      "ok": true,
+      "detail": "移项不变号"
+    },
+    {
+      "name": "错因包含描述与来源",
+      "ok": true,
+      "detail": "seed_v1 / 解一元一次方程时，移项后忘记改变符号，导致等式两"
+    },
+    {
+      "name": "错因不替代诊断状态字段",
+      "ok": true,
+      "detail": "status=insufficient_evidence candidates=0"
+    }
+  ],
+  "notes": [
+    "仅 verified 错因参与匹配；错因只作解释与补救建议，不改变根因排序。",
+    "样例错因来自 packages/db/seeds/misconceptions.sample.json，正式内容需教研补充。"
+  ]
+}

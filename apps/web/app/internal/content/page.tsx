@@ -302,6 +302,12 @@ export default function InternalContentPage() {
         <Link className="btn btn-ghost btn-sm" href="/internal/questions">
           题库审核
         </Link>
+        <Link className="btn btn-ghost btn-sm" href="/internal/textbook-mappings">
+          教材映射
+        </Link>
+        <Link className="btn btn-ghost btn-sm" href="/internal/content/generate">
+          AI 微课草稿
+        </Link>
         <Link className="btn btn-ghost btn-sm" href="/internal/openmaic/materials">
           素材库
         </Link>

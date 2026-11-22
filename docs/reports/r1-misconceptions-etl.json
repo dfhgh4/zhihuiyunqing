@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-11-22T15:13:57.590Z",
+  "dryRun": false,
+  "verify": true,
+  "file": "E:/kecheng/k12/packages/db/seeds/misconceptions.sample.json",
+  "version": "seed-v1",
+  "source": "seed_v1",
+  "reviewer": {
+    "id": "e232f4c3-8afd-470c-ac17-a8086d6caf4d",
+    "email": "1340509892@qq.com",
+    "name": "1340509892"
+  },
+  "total": 3,
+  "items": [
+    {
+      "kpId": "qbank-math-cz-sx-13",
+      "kpName": "解一元一次方程",
+      "label": "移项不变号",
+      "rules": [
+        "wrong_attempt_on_kp"
+      ]
+    },
+    {
+      "kpId": "qbank-math-cz-sx-01",
+      "kpName": "相反数与绝对值",
+      "label": "绝对值符号遗漏",
+      "rules": [
+        "wrong_attempt_on_kp"
+      ]
+    },
+    {
+      "kpId": "qbank-math-cz-sx-05",
+      "kpName": "数轴上两点间的距离",
+      "label": "数轴距离未取绝对值",
+      "rules": [
+        "wrong_attempt_on_kp"
+      ]
+    }
+  ],
+  "inserted": 3,
+  "updated": 0,
+  "verified": 3,
+  "auditId": "565",
+  "notes": [
+    "样例错因仅用于打通链路，不代表教研结论。",
+    "只有 verified 错因参与诊断解释；错因不改变根因排序。"
+  ]
+}

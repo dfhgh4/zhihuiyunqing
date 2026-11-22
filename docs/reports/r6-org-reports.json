@@ -1,0 +1,19 @@
+{
+  "generatedAt": "2026-11-22T15:05:30.984Z",
+  "baseUrl": "http://localhost:3000",
+  "total": 2,
+  "passed": 2,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "创建机构",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "机构报表 CSV 可导出",
+      "ok": true,
+      "detail": "status=200 bytes=161"
+    }
+  ]
+}

@@ -144,6 +144,9 @@ export default function AdminPage() {
         <Link className="btn btn-ghost btn-sm" href="/admin/lifecycle">
           学校生命周期
         </Link>
+        <a className="btn btn-ghost btn-sm" href="/api/admin/org-report?format=csv">
+          导出机构报表
+        </a>
         <Link className="btn btn-ghost btn-sm" href="/appeals">
           内容申诉
         </Link>

@@ -37,12 +37,23 @@ type ProbeQuestion = {
   kpName: string;
 };
 
+type Misconception = {
+  id: string;
+  kpId: string;
+  label: string;
+  description: string;
+  remediation: string | null;
+  source: string | null;
+  matchedBy: string;
+};
+
 type DetailResponse = {
   diagnosis: Diagnosis;
   targetKpName: string | null;
   rootKpName: string | null;
   evidenceLinks: EvidenceLink[];
   candidates: Candidate[];
+  misconceptions: Misconception[];
 };
 
 export default function DiagnosisPage() {
@@ -54,6 +65,7 @@ export default function DiagnosisPage() {
   const [rootKpName, setRootKpName] = useState<string | null>(null);
   const [evidenceLinks, setEvidenceLinks] = useState<EvidenceLink[]>([]);
   const [candidates, setCandidates] = useState<Candidate[]>([]);
+  const [misconceptions, setMisconceptions] = useState<Misconception[]>([]);
   const [probes, setProbes] = useState<ProbeQuestion[]>([]);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [explanation, setExplanation] = useState<{
@@ -74,6 +86,7 @@ export default function DiagnosisPage() {
       setRootKpName(data.rootKpName);
       setEvidenceLinks(data.evidenceLinks);
       setCandidates(data.candidates);
+      setMisconceptions(data.misconceptions ?? []);
 
       const shouldProbe =
         data.diagnosis.status !== "ready" &&
@@ -267,6 +280,27 @@ export default function DiagnosisPage() {
           ))
         )}
       </section>
+
+      {misconceptions.length > 0 && (
+        <section className="sheet">
+          <div className="sheet-head">
+            <h2 className="sheet-title">可能错因</h2>
+            <span className="sheet-note">
+              已验证错因 · 仅作解释与补救参考，不改变根因排序
+            </span>
+          </div>
+          {misconceptions.map((item) => (
+            <div className="data-row" key={item.id}>
+              <span className="data-label">{item.label}</span>
+              <span className="data-value">
+                {item.description}
+                {item.remediation ? ` 补救建议：${item.remediation}` : ""}
+                {item.source ? `（来源：${item.source}）` : ""}
+              </span>
+            </div>
+          ))}
+        </section>
+      )}
 
       <section className="sheet">
         <div className="sheet-head">

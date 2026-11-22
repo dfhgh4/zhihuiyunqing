@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray, isNotNull, isNull } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNotNull, isNull, or } from "drizzle-orm";
 
 import {
   attemptAnnotations,
@@ -8,6 +8,7 @@ import {
   diagnoses,
   knowledgePoints,
   mastery,
+  misconceptions,
   prerequisiteEdges,
   questionKnowledgePoints,
   questions,
@@ -18,10 +19,12 @@ import {
   AppError,
   assessDiagnosis,
   findRootCauseCandidates,
+  matchMisconceptions,
   type DiagnosisAssessment,
   type DiagnosisExplainFacts,
   type EvidenceItem,
   type MasteryRow,
+  type MisconceptionMatch,
   type PrerequisiteEdge,
   type RootCauseCandidate,
 } from "@k12/domain";
@@ -614,6 +617,7 @@ export type DiagnosisDetail = {
     needsProbe: boolean;
     reason: string;
   }>;
+  misconceptions: MisconceptionMatch[];
 };
 
 /**
@@ -669,6 +673,7 @@ export async function getDiagnosisDetail(
           .select({
             id: attempts.id,
             isCorrect: attempts.isCorrect,
+            answer: attempts.answer,
             createdAt: attempts.createdAt,
           })
           .from(attempts)
@@ -767,6 +772,39 @@ export async function getDiagnosisDetail(
     kpName: kpNameById.get(row.kpId) ?? null,
   }));
 
+  const wrongAttempts = links.flatMap((link) => {
+    const attempt = attemptById.get(link.attemptId);
+    if (!attempt || attempt.isCorrect !== false) return [];
+    return [{ kpId: link.kpId, answer: attempt.answer }];
+  });
+
+  const misconceptionRows =
+    kpIds.length > 0
+      ? await contentDb
+          .select({
+            id: misconceptions.id,
+            knowledgePointId: misconceptions.knowledgePointId,
+            label: misconceptions.label,
+            description: misconceptions.description,
+            remediation: misconceptions.remediation,
+            source: misconceptions.source,
+            evidenceRules: misconceptions.evidenceRules,
+          })
+          .from(misconceptions)
+          .where(
+            and(
+              inArray(misconceptions.knowledgePointId, kpIds),
+              eq(misconceptions.verified, true),
+              or(isNull(misconceptions.orgId), eq(misconceptions.orgId, ctx.orgId)),
+            ),
+          )
+      : [];
+
+  const misconceptionMatches = matchMisconceptions({
+    misconceptions: misconceptionRows,
+    wrongAttempts,
+  });
+
   return {
     diagnosis,
     targetKpName: diagnosis.targetKpId
@@ -777,6 +815,7 @@ export async function getDiagnosisDetail(
       : null,
     evidenceLinks,
     candidates,
+    misconceptions: misconceptionMatches,
   };
 }
 

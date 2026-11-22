@@ -179,8 +179,14 @@ function normalizeHeading(text: string): string {
 }
 
 function titleCore(title: string): string {
-  return title
-    .replace(/^第\s*(\d+|[一二三四五六七八九十百]+)\s*章/, "")
+  const combined = title.match(/^(.*?)(第\s*\d+\s*节.*)$/);
+  const base = combined ? combined[1]! : title;
+  return base
+    .replace(/^第\s*(\d+|[一二三四五六七八九十百]+)\s*(章|单元)/, "")
+    .replace(/^第\s*(\d+|[一二三四五六七八九十百]+)\s*节/, "")
+    .replace(/^课题\s*\d+/, "")
+    .replace(/^实验活动\s*\d+/, "")
+    .replace(/^跨学科实践活动\s*\d+/, "")
     .replace(/^[一二三四五六七八九十]+[、．.]/, "")
     .replace(/^\d+(?:\.\d+)+/, "")
     .replace(/^综合与实践/, "")
@@ -198,6 +204,11 @@ function chapterNumber(raw: string | null): number | null {
     return high * 10 + low;
   }
   return CHINESE_DIGITS[raw] ?? null;
+}
+
+/** 章键必须唯一：章号可能重复（如“绪论”与第一单元），加 order 兜底。 */
+function chapterKey(number: number | null, order: number): string {
+  return `ch${number ?? "x"}-${order}`;
 }
 
 function bookPrefix(gradeLevel: number | null, semester: string | null): string | null {
@@ -220,6 +231,92 @@ function pdfPageFor(entry: TocEntry, offset: number | null, pages: PdfExtract["p
   return null;
 }
 
+const CHAPTER_TITLE = /^第\s*([0-9一二三四五六七八九十百]+)\s*(章|单元)\s*(.+)$/;
+const SECTION_TITLE =
+  /^(?:第\s*([0-9一二三四五六七八九十百]+)\s*节|课题\s*(\d+)|实验活动\s*(\d+)|跨学科实践活动\s*(\d+))\s*(.+)$/;
+
+/** 从标题文本识别章/节；支持“第一章”“第一单元”“课题1”“第1节”。 */
+function parseEntryTitle(title: string): TocEntry | null {
+  const clean = title.trim();
+  const chapter = clean.match(CHAPTER_TITLE);
+  if (chapter) {
+    return {
+      kind: "chapter",
+      number: chapter[1] ?? null,
+      title: clean,
+      page: 0,
+    };
+  }
+  const section = clean.match(SECTION_TITLE);
+  if (section) {
+    const isPractice = Boolean(section[3] || section[4]);
+    return {
+      kind: isPractice ? "practice" : "section",
+      number: section[1] ?? section[2] ?? section[3] ?? section[4] ?? null,
+      title: clean,
+      page: 0,
+    };
+  }
+  if (/^(绪论|导言|前言)/.test(clean)) {
+    return { kind: "chapter", number: null, title: clean, page: 0 };
+  }
+  return null;
+}
+
+/** 书签缺失时，从目录页文本解析“标题 + 页码”对。 */
+function parseTocTextEntries(extract: PdfExtract): TocEntry[] {
+  const entries: TocEntry[] = [];
+  for (const tocPage of extract.tocPages) {
+    const page = extract.pages[tocPage - 1];
+    if (!page) continue;
+    const lines = page.text
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean);
+    let buffer: string[] = [];
+    for (const line of lines) {
+      if (/^\d{1,3}$/.test(line)) {
+        const title = buffer.join(" ").trim();
+        buffer = [];
+        if (!title || /目录|仅供个人|侵权必究/.test(title)) continue;
+        const parsed = parseEntryTitle(title);
+        if (parsed) entries.push({ ...parsed, page: Number(line) });
+        continue;
+      }
+      if (/目录|仅供个人|侵权必究/.test(line)) continue;
+      buffer.push(line);
+      if (buffer.length > 4) buffer = buffer.slice(-2);
+    }
+  }
+  return entries;
+}
+
+/** 物理书签常把“第一章 机械运动 第1节 …”合并成一条，拆成章 + 节。 */
+function expandCombinedEntries(entries: TocEntry[]): TocEntry[] {
+  const expanded: TocEntry[] = [];
+  for (const entry of entries) {
+    if (entry.kind !== "chapter") {
+      expanded.push(entry);
+      continue;
+    }
+    const sectionIndex = entry.title.search(/第\s*\d+\s*节/);
+    if (sectionIndex <= 0) {
+      expanded.push(entry);
+      continue;
+    }
+    const chapterTitle = entry.title.slice(0, sectionIndex).trim();
+    const sectionTitle = entry.title.slice(sectionIndex).trim();
+    expanded.push({ ...entry, title: chapterTitle });
+    expanded.push({
+      kind: "section",
+      number: sectionTitle.match(/第\s*(\d+)\s*节/)?.[1] ?? null,
+      title: sectionTitle,
+      page: entry.page,
+    });
+  }
+  return expanded;
+}
+
 /** 正文结束页：遇到后记/附录/封底等非正文页时提前截止。 */
 function findContentEndPage(extract: PdfExtract, startPdfPage: number): number {
   for (let page = Math.max(1, startPdfPage); page <= extract.pageCount; page += 1) {
@@ -237,7 +334,15 @@ function findContentEndPage(extract: PdfExtract, startPdfPage: number): number {
 function buildSections(extract: PdfExtract): { sections: SectionDraft[]; warnings: string[] } {
   const warnings: string[] = [];
   const kindRank: Record<TocEntry["kind"], number> = { chapter: 0, section: 1, practice: 2 };
-  const entries = extract.tocEntries
+  let tocEntries = extract.tocEntries;
+  if (tocEntries.length === 0 && extract.tocPages.length > 0) {
+    tocEntries = parseTocTextEntries(extract);
+    if (tocEntries.length > 0) {
+      warnings.push(`书签为空，已从目录页文本解析 ${tocEntries.length} 条`);
+    }
+  }
+  tocEntries = expandCombinedEntries(tocEntries);
+  const entries = tocEntries
     .filter((entry) => entry.page > 0)
     .sort((a, b) => a.page - b.page || kindRank[a.kind] - kindRank[b.kind]);
 
@@ -276,17 +381,17 @@ function buildSections(extract: PdfExtract): { sections: SectionDraft[]; warning
 
     if (kind === "chapter") {
       const numberValue = chapterNumber(number);
-      key = `ch${numberValue ?? order}`;
+      key = chapterKey(numberValue, order);
       level = 1;
     } else if (kind === "section") {
-      key = `s${number}`;
+      key = `s${chapter?.key ?? "ch0"}-${number}`;
       level = 2;
       parentKey = chapter?.key ?? null;
     } else {
-      const chapterKey = chapter?.key ?? "ch0";
-      const count = (practiceCount.get(chapterKey) ?? 0) + 1;
-      practiceCount.set(chapterKey, count);
-      key = `p${chapterKey}${count > 1 ? `-${count}` : ""}`;
+      const chapterKeyValue = chapter?.key ?? "ch0";
+      const count = (practiceCount.get(chapterKeyValue) ?? 0) + 1;
+      practiceCount.set(chapterKeyValue, count);
+      key = `p${chapterKeyValue}${count > 1 ? `-${count}` : ""}`;
       level = 2;
       parentKey = chapter?.key ?? null;
     }
@@ -319,7 +424,7 @@ function buildSections(extract: PdfExtract): { sections: SectionDraft[]; warning
       const number = chapterNumber(entry.number);
       currentChapter = {
         number: number ?? 0,
-        key: `ch${number ?? order + 1}`,
+        key: chapterKey(number ?? null, order + 1),
         title: entry.title,
         page: entry.page,
       };
@@ -343,7 +448,10 @@ function buildSections(extract: PdfExtract): { sections: SectionDraft[]; warning
       const bookmarkEnd =
         extract.offset !== null ? Math.max(1, contentEndPdf - extract.offset) : contentEndPdf;
       draft.pageEnd = end !== null ? Math.max(draft.pageStart ?? 1, end) : bookmarkEnd;
-      draft.pdfPageEnd = extract.offset === null ? null : Math.min(extract.pageCount, draft.pageEnd + extract.offset);
+      draft.pdfPageEnd =
+        draft.pageEnd === null
+          ? null
+          : Math.min(extract.pageCount, draft.pageEnd + (extract.offset ?? 0));
       continue;
     }
     const next = sectionDrafts[index + 1];
@@ -361,16 +469,19 @@ function buildSections(extract: PdfExtract): { sections: SectionDraft[]; warning
     }
     draft.pageEnd = end !== null ? Math.max(draft.pageStart ?? 1, end) : null;
     draft.pdfPageEnd =
-      extract.offset === null || draft.pageEnd === null
+      draft.pageEnd === null
         ? null
-        : Math.min(extract.pageCount, draft.pageEnd + extract.offset);
+        : Math.min(extract.pageCount, draft.pageEnd + (extract.offset ?? 0));
   }
 
   for (const draft of sectionDrafts) {
     const entry = entries.find((item) => item.title === draft.title && item.page === draft.pageStart);
     draft.pdfPageStart = entry ? pdfPageFor(entry, extract.offset, extract.pages) : null;
-    if (draft.pdfPageStart === null && draft.pageStart !== null && extract.offset !== null) {
-      draft.pdfPageStart = Math.min(extract.pageCount, draft.pageStart + extract.offset);
+    if (draft.pdfPageStart === null && draft.pageStart !== null) {
+      draft.pdfPageStart =
+        extract.offset !== null
+          ? Math.min(extract.pageCount, draft.pageStart + extract.offset)
+          : Math.min(extract.pageCount, draft.pageStart);
     }
     if (draft.pdfPageEnd !== null && draft.pdfPageStart !== null && draft.pdfPageEnd < draft.pdfPageStart) {
       draft.pdfPageEnd = draft.pdfPageStart;
@@ -571,7 +682,7 @@ function buildMappings(
 
   for (const kp of kps) {
     const parsed = parseKpChapter(kp.chapter);
-    if (prefix && parsed.prefix !== prefix) continue;
+    if (prefix && parsed.prefix !== null && parsed.prefix !== prefix) continue;
 
     let chapter = parsed.chapter !== null ? chaptersByNumber.get(parsed.chapter) : undefined;
     let matchedByTitle = false;

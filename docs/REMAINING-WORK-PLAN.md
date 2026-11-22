@@ -1185,39 +1185,39 @@ R0 → R1-1 → R1-2 → R1-3 → R1-4 → R1-5 → R1-6 → R1-7
 | R1 | R1-1 学科先修边 | P0 | 完成（规则边） | `docs/reports/r1-multi-subject-prerequisites.json` |
 | R1 | R1-2 学科课标映射 | P0 | 进行中（待外部课标） | `docs/reports/r1-multi-subject-standards.json` |
 | R1 | R1-3 去数学硬编码 | P0 | 完成 | `docs/reports/r1-multi-subject-e2e.json`（21/21） |
-| R1 | R1-4 多选与题型统一 | P0 | 完成 | 101 个单测通过 |
+| R1 | R1-4 多选与题型统一 | P0 | 完成 | 106 个单测通过 |
 | R1 | R1-5 题库审核与发布门禁 | P0 | 完成 | `docs/reports/r1-question-review.json`（6/6） |
 | R1 | R1-6 分学科诊断评测 | P0 | 待开始（待教研案例） | `r1-subject-eval-*.json` |
 | R1 | R1-7 学科练习/诊断上线门禁 | P0 | 完成 | `docs/SUBJECT-ONBOARDING.md`、`r1-subject-readiness.json` |
-| R1 | R1-8 错因库接入 | P2 | 待开始 | `r1-misconceptions.json` |
-| R2 | R2-1 教材正文全量解析 | P1 | 进行中（数学已应用，物理/化学目录待修） | `docs/reports/r2-textbook-content-*.json` |
+| R1 | R1-8 错因库接入 | P2 | 完成 | `docs/reports/r1-misconceptions.json`（6/6）、`r1-misconceptions-etl.json` |
+| R2 | R2-1 教材正文全量解析 | P1 | 完成（数学/物理/化学 3 本） | `docs/reports/r2-textbook-content-*.json` |
 | R2 | R2-2 教材阅读器 | P1 | 完成 | `docs/reports/r2-textbook-reader.json`（7/7） |
-| R2 | R2-3 教材检索/RAG | P2 | 待开始 | `r2-textbook-rag.json` |
-| R2 | R2-4 AI 微课草稿 | P1 | 待开始 | `r2-ai-micro-lesson.json` |
-| R2 | R2-5 教材映射人工确认 | P1 | 待开始 | `r2-textbook-mappings.json` |
+| R2 | R2-3 教材检索/RAG | P2 | 待开始（待嵌入与标注集） | `r2-textbook-rag.json` |
+| R2 | R2-4 AI 微课草稿 | P1 | 完成（模板降级） | `docs/reports/r2-ai-micro-lesson.json`（3/3） |
+| R2 | R2-5 教材映射人工确认 | P1 | 完成 | `docs/reports/r2-textbook-mappings.json`（5/5） |
 | R2 | R2-6 科学内容教研审核 | P1 | 待开始（待内容与签字） | `r2-science-content-review.json` |
 | R3 | R3-1 班级学情聚合 API | P1 | 完成 | `docs/reports/r3-teacher-analytics.json` |
 | R3 | R3-2 热力图 | P1 | 完成 | 同上 |
 | R3 | R3-3 共性错题 | P1 | 完成 | 同上 |
 | R3 | R3-4 备课建议 | P1 | 完成（规则推荐） | 同上 |
 | R3 | R3-5 班级报告导出 | P2 | 完成（CSV） | 同上 |
-| R4 | R4-1 Worker/队列 | P1 | 待开始 | `r4-worker-queue.json` |
+| R4 | R4-1 Worker/队列 | P1 | 完成 | `packages/db/src/worker.ts` |
 | R4 | R4-2 邮件/短信 | P1 | 进行中（代码完成，SMTP 未联调） | `apps/web/lib/mailer.ts` |
-| R4 | R4-3 周报定时 | P1 | 待开始 | `r4-weekly-scheduler.json` |
-| R4 | R4-4 站内通知 | P2 | 待开始 | `r4-notifications.json` |
-| R4 | R4-5 Sentry | P1 | 待开始 | `r4-observability.json` |
+| R4 | R4-3 周报定时 | P1 | 完成 | `docs/reports/r4-weekly-scheduler.json`（72/72，重复执行不重复推送） |
+| R4 | R4-4 站内通知 | P2 | 完成 | `docs/reports/r4-notifications.json`（9/9） |
+| R4 | R4-5 Sentry | P1 | 完成（轻量 Envelope，无 DSN 自动禁用） | `docs/reports/r4-observability.json`（13/13） |
 | R4 | R4-6 对象存储备份 | P1 | 进行中（代码完成，S3 未联调） | `apps/web/scripts/s3-backup.mjs` |
 | R5 | R5-1 DeepTutor 生产化 | P1 | 待开始（外部部署） | `r5-deeptutor-production.json` |
 | R5 | R5-2 S3 正式环境 | P1 | 待开始（外部环境） | `r5-s3-production.json` |
 | R5 | R5-3 OpenMAIC 生产接入 | P2 | 进行中（生成 UI 完成，真实实例未跑） | `apps/web/app/internal/openmaic/page.tsx` |
 | R5 | R5-4 livebook 正式内容包 | P2 | 待开始（外部内容） | `r5-livebook-content.json` |
 | R6 | R6-1 生命周期 UI | P2 | 完成 | `docs/reports/m3-5-lifecycle-drill.json`（19/19） |
-| R6 | R6-2 机构数据导出 | P2 | 进行中（班级 CSV 完成，机构导出未做） | `docs/reports/r3-teacher-analytics.json` |
-| R6 | R6-3 班级/机构报表 | P2 | 待开始 | `r6-org-reports.json` |
+| R6 | R6-2 机构数据导出 | P2 | 完成（班级 CSV + 机构 CSV） | `docs/reports/r6-org-reports.json` |
+| R6 | R6-3 班级/机构报表 | P2 | 完成 | `docs/reports/r6-org-reports.json`（2/2） |
 | R6 | R6-4 支付/订单 | N/A | 不适用 | 保留 entitlements |
 | R6 | R6-5 套餐/订阅 UI | N/A | 不适用 | 随 R6-4 |
 
-> 2026-11-22 执行快照：已完成 R0-2、R1-1/R1-3/R1-4/R1-5/R1-7、R2-2、R3、R6-1；部分完成 R1-2、R2-1、R4-2、R4-6、R5-3、R6-2；阻塞与原因见 [execution-status-2026-11-22.json](./reports/execution-status-2026-11-22.json)。
+> 2026-11-22 执行快照：R0、R1-1/R1-3/R1-4/R1-5/R1-7/R1-8、R2-1/R2-2/R2-4/R2-5、R3、R4-1/R4-3/R4-4/R4-5、R6-1/R6-2/R6-3 已完成；部分完成 R1-2、R4-2、R4-6、R5-3；R1-6、R2-3、R2-6、R5-1/R5-2/R5-4 因外部数据/环境阻塞，见 [execution-status-2026-11-22.json](./reports/execution-status-2026-11-22.json)。
 
 ---
 

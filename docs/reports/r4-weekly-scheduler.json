@@ -1,0 +1,519 @@
+{
+  "generatedAt": "2026-11-22T15:15:42.769Z",
+  "weekStart": "2026-11-16",
+  "weekEnd": "2026-11-22",
+  "users": 72,
+  "generated": 72,
+  "failed": 0,
+  "results": [
+    {
+      "orgId": "01095276-f877-4f3f-ac23-db0c71ba34eb",
+      "userId": "5e68d8fe-a3f0-4f92-9775-512cfc98dd14",
+      "reportId": "7c9f80e4-a446-4020-909a-4d2b2d9a3fd5",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "0428cadb-d86f-45a0-8db3-c17a9bf1fc86",
+      "userId": "dfa7be13-bcfb-4091-8870-f47591c5a422",
+      "reportId": "0dd3cbe4-2e6b-4de4-a762-413f60eeb0b8",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "085cfd79-6955-4729-bb76-feeb176b056d",
+      "userId": "a6aa9c16-d029-4a3f-99f7-4432a5453c97",
+      "reportId": "bc23ad7b-86fb-44c8-a960-5ac977ee1728",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "097fa500-7821-4d8b-9059-32d2c7d568f9",
+      "userId": "87955201-b690-4f3a-88af-1fa37b2f8e79",
+      "reportId": "32885951-c205-4676-b935-f4ad871d9ce2",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "0c0b895e-bbad-4d72-b739-c095f0fe4e67",
+      "userId": "3693b03f-e3f9-4171-8d4a-9f01d3265aa5",
+      "reportId": "4707e917-642b-47ee-9583-9e4d35c8c024",
+      "attempts": 3,
+      "status": "ok"
+    },
+    {
+      "orgId": "0e2c3649-76ef-4e2e-8795-f364fa3c2bf2",
+      "userId": "ba5f5b50-656a-4c33-8c9c-f91675cb81f5",
+      "reportId": "dcb380fd-dc2a-42e7-ab49-e0e91dd666b3",
+      "attempts": 3,
+      "status": "ok"
+    },
+    {
+      "orgId": "101f8b7e-52c2-403a-9cef-a1b8f78980a5",
+      "userId": "e2785878-8159-4ce2-870d-36ad5bbbc164",
+      "reportId": "af1f2c29-df02-4612-bfd8-bfcca9a0c50e",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "10be75cf-87a8-473a-80fb-f8855f5d5aeb",
+      "userId": "10f0dfcd-b837-4de3-ba31-47bd2224b3ea",
+      "reportId": "81f9d24c-7270-46e0-847e-e330f58639d9",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "126e8f6d-0e30-4dba-9fc7-eaf973a5333c",
+      "userId": "0eb9d5d2-f39f-4788-9e7c-3731469a59b4",
+      "reportId": "b5264f84-d4c7-480b-b1a6-57be174a131c",
+      "attempts": 6,
+      "status": "ok"
+    },
+    {
+      "orgId": "13c526a5-a662-46a2-b66c-af911af47836",
+      "userId": "ef3f694e-76ea-4084-9430-a5ee286e5d3d",
+      "reportId": "75b2c80d-f5b2-4ddf-8ca2-4abd1ac4e5ba",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "16446f11-b93b-4596-a425-2506f5580727",
+      "userId": "d6a61792-474b-4a97-9113-1ea9201ed820",
+      "reportId": "a2adb2cb-3e0f-4aad-a746-47a6fa932916",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "1aa72048-baf5-4b52-953e-339403dac7e0",
+      "userId": "5dd2a5a5-c1c9-4a6b-ac60-e981e92a60ba",
+      "reportId": "8d923eb2-2780-4d68-b41a-0b75e5b103e6",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "1d9f3a5c-cc16-40e8-aac9-5be2d02fce99",
+      "userId": "795ed93f-bc6b-4d0a-8867-0cd09ec6ce1c",
+      "reportId": "37c4b481-0afe-4408-b347-0b83860524dd",
+      "attempts": 2,
+      "status": "ok"
+    },
+    {
+      "orgId": "26592847-fa21-4fcc-85f3-b26896705b70",
+      "userId": "584e4f6c-2af2-43c5-b161-2b173c16729d",
+      "reportId": "a6e43372-8fed-44f7-a4f1-50b04e935ed3",
+      "attempts": 2,
+      "status": "ok"
+    },
+    {
+      "orgId": "29ecda9d-7ce3-46e4-83f6-3c77a0ee7578",
+      "userId": "1c61b471-677d-43a5-b27d-86aa97dd92dc",
+      "reportId": "144e3216-d43b-4cad-a3e7-5b8cbb547337",
+      "attempts": 2,
+      "status": "ok"
+    },
+    {
+      "orgId": "2ae80a71-18a1-44ba-9ede-f446ea513476",
+      "userId": "b1f43176-55c4-4085-861f-81963fbca8df",
+      "reportId": "30c5612a-6022-4075-a8de-bacd869402f5",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "2c4336f9-df71-4532-a5ef-8b6c0f935402",
+      "userId": "2b067738-dcd0-4179-9a9e-9f28f58a0e19",
+      "reportId": "7610f855-eb5a-4a5e-af26-bb9ac6cd0cb8",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "2df5b4ee-0bac-4480-bc54-f7dec62dae2f",
+      "userId": "67aa6a91-8924-488e-a6d0-55bbac724b51",
+      "reportId": "a96b3b0c-2728-4399-a2eb-ba88c31194f9",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "317033a5-2c69-4b0e-b0b4-da31ac4459f5",
+      "userId": "3ceac44b-4073-429d-96de-014fbf1d8d17",
+      "reportId": "3fd01872-f86c-4c4f-a538-48fc546a2b66",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "32f30099-4f46-4ea8-a384-8e85bf7d669e",
+      "userId": "ebb72422-fc0b-431e-a2e0-518f8afeeccd",
+      "reportId": "a9352c33-069b-4a23-9541-d835e03cf28a",
+      "attempts": 2,
+      "status": "ok"
+    },
+    {
+      "orgId": "38db1abe-89e2-4bd8-b7fa-e19806c9e6e5",
+      "userId": "ed287f69-c958-4a99-8fcd-15122272f1ba",
+      "reportId": "15345662-073b-4e64-8d63-c6e110ce6459",
+      "attempts": 2,
+      "status": "ok"
+    },
+    {
+      "orgId": "3aaadb19-83db-4f0b-b9fe-49ce941f1a5d",
+      "userId": "4a91b6b1-e924-4000-92e1-66e649de070b",
+      "reportId": "f5b30787-453f-48d7-829d-07e51095d983",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "3e1daa2d-b8a1-45e3-aacf-53be2f1085d5",
+      "userId": "ff8f4a4c-294f-4c31-ab82-6117330e563c",
+      "reportId": "345f4da9-56b5-408d-a5f1-208cc962430e",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "4bd3447a-0498-4270-9935-d535651c9b4d",
+      "userId": "7588683e-b6e3-445f-b5ae-7258554e32bc",
+      "reportId": "cf5a41df-e1ac-4573-aa74-2472d32c62d6",
+      "attempts": 2,
+      "status": "ok"
+    },
+    {
+      "orgId": "4e342122-1ab8-499d-b034-abf400e2868a",
+      "userId": "9313f789-ca9a-4fbc-a7c9-33df2796bcda",
+      "reportId": "e009a142-d38c-4dc2-a216-5f9f9460575f",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "53539dda-7481-42aa-b107-0a762c060cc1",
+      "userId": "604af760-e8c0-4eaa-9998-36bf17826c06",
+      "reportId": "50c8ef85-85c5-4c28-aba2-843af504fac7",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "5a72ae0e-1c8d-4ff0-9865-f918f9cdf87f",
+      "userId": "5a6a7a4f-dc96-4277-9c59-187e12cedb36",
+      "reportId": "c65e995e-4559-4809-8678-62b6d3abcd0f",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "5b989306-ad3c-4f80-b3b3-67112598a65d",
+      "userId": "e3796953-ec08-413e-984a-3640219f2375",
+      "reportId": "863f347c-ea77-41ae-85d7-643bacb1134d",
+      "attempts": 3,
+      "status": "ok"
+    },
+    {
+      "orgId": "5ba71c4b-a7cf-4c31-af9a-89c2c8896bc6",
+      "userId": "15369fc1-49c5-4462-bf3d-57af69632469",
+      "reportId": "83c98aee-e173-4ccc-aac0-225822a3adbd",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "5ea0a141-2fb3-436d-a7b9-023468a4c092",
+      "userId": "1bd1076a-b1db-4b0a-8da2-1724336e5f3f",
+      "reportId": "937e48e8-511e-4c3d-96c0-948202466d5c",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "6187cd25-98c6-47ea-9414-c199f3dcf2ff",
+      "userId": "bf7e121b-b3a5-45e9-9e9a-35ed07b92758",
+      "reportId": "1217f342-f2b4-40c8-ab14-3ceb41c60bb6",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "66256992-ccc9-452b-89c1-784efb14eb06",
+      "userId": "56d3ef78-f80b-4b1a-8e97-1d3dfe6c6e7d",
+      "reportId": "855a73a2-8c8f-4c26-a668-d0bba4e0257b",
+      "attempts": 2,
+      "status": "ok"
+    },
+    {
+      "orgId": "6eb23064-9328-49a2-bc0a-bf6c0f0516a2",
+      "userId": "abc04a87-d436-4e36-9f56-ecd66d1d7747",
+      "reportId": "ad3b88c4-2e1e-4505-b295-4be722e86034",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "704958fa-ae98-4476-9f51-967552234cec",
+      "userId": "fe4e12f7-ccd3-4a97-b3b2-5f18efd2c749",
+      "reportId": "f1e290cf-a052-4d7f-af17-22e0ad9ef558",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "8080bcde-9ee1-4d94-b1be-f94acb6c0860",
+      "userId": "84653612-00e5-443f-a20c-8fe6d78a0dea",
+      "reportId": "0804d639-2100-484f-9d4f-7c6243f1989b",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "847bb6a4-7041-48ee-ba08-54451ada73ee",
+      "userId": "be21ac29-6490-46b0-9388-e31a1a08d978",
+      "reportId": "957abfa8-7882-42df-8c9b-68f7e1045a84",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "875c8a29-4de0-4729-930d-ef0d3b7e936e",
+      "userId": "b7cb5800-3de6-4111-b119-76f87c0e0f95",
+      "reportId": "4babd8df-2c41-42f4-85ff-f65f518018c7",
+      "attempts": 2,
+      "status": "ok"
+    },
+    {
+      "orgId": "908b6a96-854a-4557-90a1-af574b0922ba",
+      "userId": "fe408acb-3beb-41ea-acf8-e7b3ee574311",
+      "reportId": "cd0b15c9-760a-4cd5-8afb-8db95e036165",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "9183c497-17e1-4188-a13a-fdf8ac64a39d",
+      "userId": "5975ebff-6f59-4610-8d58-4bc08ac1f2fb",
+      "reportId": "0278ef3b-1f4d-4000-9e93-a2d309301fc0",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "91ca04c4-eae4-4b24-a386-8bf6cfde8b46",
+      "userId": "a894d3e2-d492-43c2-b1c4-402a38a57acb",
+      "reportId": "4b22936e-e10d-4e19-a9d8-4d8336ced1f3",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "937c2d81-12e8-46a9-96b8-54fc998c4086",
+      "userId": "3a263b36-8903-4a60-b2bd-19e8e526d0fb",
+      "reportId": "fedb1876-4d81-431a-ad03-20e6d47b6e1a",
+      "attempts": 2,
+      "status": "ok"
+    },
+    {
+      "orgId": "976f36d6-031f-492c-af40-082df5d85c81",
+      "userId": "cdd124e3-1225-4c9f-8a17-064602fe0960",
+      "reportId": "6eaae6bc-659b-4e1e-9002-f5cda1996466",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "9a125e18-ed3b-4504-a5ef-7243296f0ccb",
+      "userId": "fc6a07e2-6475-47f3-8a68-3802049450a7",
+      "reportId": "f31043df-a7e3-4467-a83d-1e85d614c4fc",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "9a87aa18-2bec-4e34-b579-459267b4671f",
+      "userId": "2b7778ed-29e0-46cc-bbea-33bd78f94d17",
+      "reportId": "7570a634-cec1-4220-a0c7-2cf2aa5c43c6",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "9bb1236f-c428-413e-a8d4-6132dcdb371a",
+      "userId": "360a7c19-1d2d-40f2-8ba0-637dcba04556",
+      "reportId": "25c05498-b873-49bb-bdde-d686dee48330",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "9d513f89-5d07-46a0-83ef-fe7bfeb60032",
+      "userId": "f344fdd4-ed83-4860-b39b-140ce44c1c7b",
+      "reportId": "a1b01499-64d4-4cfe-a2b2-a1e59ce70b4d",
+      "attempts": 3,
+      "status": "ok"
+    },
+    {
+      "orgId": "b0072bb3-de6c-47a9-a16a-16b5b04dc877",
+      "userId": "e232f4c3-8afd-470c-ac17-a8086d6caf4d",
+      "reportId": "00699be9-3894-4134-915d-b64d37562ef5",
+      "attempts": 5,
+      "status": "ok"
+    },
+    {
+      "orgId": "b7dad490-35ad-4877-9a16-d84abea60723",
+      "userId": "4d7dbea7-27ff-43fb-a236-150956140aa5",
+      "reportId": "0179ff9e-2707-48f1-a8c2-763dae502825",
+      "attempts": 2,
+      "status": "ok"
+    },
+    {
+      "orgId": "c1785968-12b9-4f77-b96c-9a4de64e6521",
+      "userId": "8098ef24-909f-4c74-bbab-2a993522ab6f",
+      "reportId": "9711b5f0-df8c-42ac-9f5b-90cf2d36f369",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "c28ee9ea-060c-4f1e-94e1-3b1bf2db162c",
+      "userId": "6dc00504-e4bd-40ce-9b1d-f1f138cb06cb",
+      "reportId": "115eb2bb-da91-479a-8b5a-7ad3ba2a58a0",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "c31cb2f2-e27a-4fa2-9560-56026cb7a208",
+      "userId": "bfebc5cf-fe7c-4f1c-a28e-89d242f3d94b",
+      "reportId": "ddf4a02b-0b68-497d-87a6-96cfbfd9d942",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "c3773173-b84b-4b98-b322-43c4f0eaee72",
+      "userId": "526e8c53-d667-457d-9a9a-ed6c0ec5d5ee",
+      "reportId": "49f58b6f-edc7-4d00-ac7a-205cedf32fac",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "c57679c7-ca8a-451c-9e86-e14e94503a2b",
+      "userId": "8a70629d-d305-4608-a39e-02d4ccea795e",
+      "reportId": "4749bee0-aeaf-4d6b-969e-599181b8865f",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "cb3c903c-346a-4f4d-ba28-cafec79addbe",
+      "userId": "3742ea33-04ef-4c99-bb91-60778c866350",
+      "reportId": "7b35c833-9a11-4dbd-b421-ee0b90589ec7",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "cc903e50-77ce-42af-ac2b-4642f8022d25",
+      "userId": "4b43e2e6-30d5-47e5-8a78-55b90b703430",
+      "reportId": "99a8e90f-d341-4e2a-a734-4809a3a55d25",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "cd3d7169-60c0-4f87-b880-dd273417a689",
+      "userId": "fec0982b-8163-4a01-b044-f7b9f1620d7f",
+      "reportId": "8821deae-5bc0-4d51-91fc-13fe43505b64",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "cd7f3ab0-8530-421c-a804-566365e7a1da",
+      "userId": "996de7ae-b202-47cf-92c5-ef6bd3694664",
+      "reportId": "06ff9f1a-bc07-4701-b56e-317f746537bc",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "d42f5853-ab57-4ed3-84eb-58d9a6edf209",
+      "userId": "edbe5729-df91-4a33-bf55-20c2f06fef07",
+      "reportId": "40dfcb3f-541a-4165-bff4-0dee23a7813b",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "db6a2da4-e739-40ac-b472-518e9e8614fa",
+      "userId": "ea9b774a-64b1-43be-8302-8fe6d9dce0f2",
+      "reportId": "1b08d850-7070-45fb-b357-01ae566e5072",
+      "attempts": 2,
+      "status": "ok"
+    },
+    {
+      "orgId": "dfffbad5-302e-49bb-b958-804db44fa401",
+      "userId": "a33d4ed0-2036-4dbd-8dde-752d6a49d75e",
+      "reportId": "4d8f9eec-b6a2-45a4-a1a2-2fcab77e7649",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "e0bd3434-b7c9-4ef0-82d6-cd7cba657d4f",
+      "userId": "7514b975-dd6d-441f-8696-c89416e1b144",
+      "reportId": "1f3b5ef7-2b1f-46b8-9891-05f5fc5c88a0",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "e1648413-d20a-4441-b84d-bbac53bed6af",
+      "userId": "710d1a8a-5a76-46ce-8fb8-2c9d3693a135",
+      "reportId": "333893d5-7d60-4654-b10e-88a97acee3d2",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "e496d127-4739-4a07-b5b7-c4bf3e4e7fab",
+      "userId": "adb44439-4288-4473-9341-bd3005348106",
+      "reportId": "95dddfc6-ab7f-40fa-8047-d58efd50a67a",
+      "attempts": 2,
+      "status": "ok"
+    },
+    {
+      "orgId": "e95f728e-81d6-49ab-9626-8ad08cfc2e6f",
+      "userId": "83cb5636-d605-49f0-ae55-8798755e3f98",
+      "reportId": "20bec3eb-87f4-4081-8f05-4e442e87edf5",
+      "attempts": 2,
+      "status": "ok"
+    },
+    {
+      "orgId": "ebff5a29-35fd-4699-aa70-949d94842550",
+      "userId": "916a2f01-a963-4f00-b06c-746bd6240a11",
+      "reportId": "221a791e-7cf4-45ec-ac52-ebcf85677f22",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "ef342d45-be37-42d6-a5cb-86f3b9f97284",
+      "userId": "8250ed1e-986a-494d-a0e3-49da1655bc8d",
+      "reportId": "95409626-473c-4580-862b-625addae484f",
+      "attempts": 2,
+      "status": "ok"
+    },
+    {
+      "orgId": "f0a57b7f-81c7-4ff7-9cc1-dff18a2508aa",
+      "userId": "d8993cef-b482-49aa-aecd-8f5abf7015f5",
+      "reportId": "3b029526-e268-4051-90ac-e1dd9905a2dc",
+      "attempts": 3,
+      "status": "ok"
+    },
+    {
+      "orgId": "f1b16c49-8f83-4555-85e5-7a1ced86fa42",
+      "userId": "d3fb02f6-f069-4da5-92f4-efb99e24375a",
+      "reportId": "d1412a90-6238-48e9-9afd-9f798fb92088",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "f3cbad4e-2ddd-454d-ad05-74d4e637dadb",
+      "userId": "f32fa42e-feb4-42bc-ba5a-1c3d25473f3e",
+      "reportId": "eb7f6292-0a29-497e-8ec8-953ec502c282",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "orgId": "f63e9395-0433-49a8-b410-fa0de383f9c4",
+      "userId": "45cfd7d3-070b-4296-8b9c-e63cc5a803ca",
+      "reportId": "94d64dd7-a0ca-4a30-8c20-4ff507388690",
+      "attempts": 6,
+      "status": "ok"
+    },
+    {
+      "orgId": "f9162e64-d7e0-48ff-8b3c-64e5dc04ba98",
+      "userId": "9171ef18-5bce-4612-a5cb-2a5601450da4",
+      "reportId": "1df7c636-0a5a-4869-9407-a6d2aa72a679",
+      "attempts": 2,
+      "status": "ok"
+    },
+    {
+      "orgId": "fc5cb7f5-d91b-439c-bbfa-2874082e0d66",
+      "userId": "df890918-9f3a-432e-9e07-aa35cfbc4efa",
+      "reportId": "49bdfc1d-4277-432e-96d6-5faa610e208b",
+      "attempts": 1,
+      "status": "ok"
+    }
+  ],
+  "idempotent": true,
+  "notes": [
+    "同一周重复执行会删除并重建该用户周报，最终只保留一条。",
+    "当前只生成有已判分作答的学生周报；无数据用户跳过。"
+  ]
+}

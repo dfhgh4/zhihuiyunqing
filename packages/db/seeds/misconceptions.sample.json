@@ -1,0 +1,31 @@
+{
+  "version": "seed-v1",
+  "source": "seed_v1",
+  "notes": [
+    "样例错因数据，用于打通错因库 ETL、审核与诊断解释链路。",
+    "正式上线前需由教研按学科补充并签字；本文件不代表教研结论。"
+  ],
+  "items": [
+    {
+      "kpId": "qbank-math-cz-sx-13",
+      "label": "移项不变号",
+      "description": "解一元一次方程时，移项后忘记改变符号，导致等式两边的解不一致。",
+      "evidenceRules": [{ "kind": "wrong_attempt_on_kp" }],
+      "remediation": "移项要变号：把某项从等号一边移到另一边时，符号取反，并回代检验。"
+    },
+    {
+      "kpId": "qbank-math-cz-sx-01",
+      "label": "绝对值符号遗漏",
+      "description": "处理相反数或绝对值时漏写绝对值符号，或把相反数当成绝对值。",
+      "evidenceRules": [{ "kind": "wrong_attempt_on_kp" }],
+      "remediation": "先判断正负，再写绝对值；用数轴检查到原点的距离。"
+    },
+    {
+      "kpId": "qbank-math-cz-sx-05",
+      "label": "数轴距离未取绝对值",
+      "description": "求数轴上两点间距离时直接用坐标相减，忽略结果必须非负。",
+      "evidenceRules": [{ "kind": "wrong_attempt_on_kp" }],
+      "remediation": "两点距离等于坐标差的绝对值；先排序再相减，最后检查符号。"
+    }
+  ]
+}

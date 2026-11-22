@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-11-22T15:14:15.386Z",
+  "baseUrl": "http://localhost:3000",
+  "total": 9,
+  "passed": 9,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "A 注册机构并取得用户",
+      "ok": true,
+      "detail": "18b032b3-1c0d-49ff-ab00-b72308887434"
+    },
+    {
+      "name": "staff 可投递通知",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "重复 dedupeKey 不重复写入",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "本人可读通知且去重生效",
+      "ok": true,
+      "detail": "items=1 unread=1"
+    },
+    {
+      "name": "通知不包含敏感字段",
+      "ok": true,
+      "detail": "answers/email/phone 均未返回"
+    },
+    {
+      "name": "单条已读生效",
+      "ok": true,
+      "detail": "updated=1 unread=0"
+    },
+    {
+      "name": "全部标记已读",
+      "ok": true,
+      "detail": "updated=1 unread=0"
+    },
+    {
+      "name": "跨租户不可见",
+      "ok": true,
+      "detail": "items=0"
+    },
+    {
+      "name": "不能给其他机构用户发通知",
+      "ok": true,
+      "detail": "status=403"
+    }
+  ],
+  "notes": [
+    "通知只对本人可见；RLS 条件下跨租户查询返回 0 行。",
+    "作业发布与周报生成会写入通知；dedupe_key 保证重复执行不重复推送。"
+  ]
+}

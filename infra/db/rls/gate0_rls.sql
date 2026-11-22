@@ -66,7 +66,8 @@ BEGIN
     'ai_runs','prompt_versions','eval_datasets','eval_items','eval_runs','eval_results',
     'event_log','audit_log','jobs','lesson_progress','learning_sessions','interactive_events','external_refs',
     'openmaic_owner_bindings','payment_events','idempotency_keys','ai_feedback','feature_flags',
-    'textbook_editions','textbook_sections','content_chunks','kp_textbook_mappings'
+    'textbook_editions','textbook_sections','content_chunks','kp_textbook_mappings',
+    'notifications'
   ]) AS x(t)
   WHERE to_regclass('public.' || x.t) IS NULL;
 
@@ -507,7 +508,8 @@ BEGIN
     'ai_runs','prompt_versions','eval_datasets','eval_items','eval_runs','eval_results',
     'event_log','audit_log','jobs','lesson_progress','learning_sessions','interactive_events','external_refs',
     'openmaic_owner_bindings','payment_events','idempotency_keys','ai_feedback','feature_flags',
-    'textbook_editions','textbook_sections','content_chunks','kp_textbook_mappings'
+    'textbook_editions','textbook_sections','content_chunks','kp_textbook_mappings',
+    'notifications'
   ]
   LOOP
     EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', t);
@@ -885,8 +887,20 @@ CREATE POLICY rls_reports_select ON reports
 DROP POLICY IF EXISTS rls_reports_write ON reports;
 CREATE POLICY rls_reports_write ON reports
   FOR ALL TO app_runtime
-  USING (org_id = app_current_org_id() AND app_is_staff())
-  WITH CHECK (org_id = app_current_org_id() AND app_is_staff());
+  USING (
+    org_id = app_current_org_id()
+    AND (
+      app_is_staff()
+      OR (user_id = app_current_user_id() AND type = 'weekly')
+    )
+  )
+  WITH CHECK (
+    org_id = app_current_org_id()
+    AND (
+      app_is_staff()
+      OR (user_id = app_current_user_id() AND type = 'weekly')
+    )
+  );
 
 DROP POLICY IF EXISTS rls_lesson_progress_select ON lesson_progress;
 CREATE POLICY rls_lesson_progress_select ON lesson_progress

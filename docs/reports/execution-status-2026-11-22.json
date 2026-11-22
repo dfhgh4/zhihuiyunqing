@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-11-22T17:10:00+08:00",
+  "generatedAt": "2026-11-22T23:35:00+08:00",
   "plan": "docs/REMAINING-WORK-PLAN.md",
   "baselineCommit": "bfa16b9",
   "checks": {
     "typecheck": "pass",
     "lint": "pass",
-    "tests": { "files": 14, "tests": 101, "status": "pass" },
-    "build": { "status": "pass", "routes": 70 },
+    "tests": { "files": 15, "tests": 106, "status": "pass" },
+    "build": { "status": "pass", "staticPages": 80, "routes": 104 },
     "gate0Smoke": {
       "status": "pass",
-      "tables": 65,
-      "rlsEnabled": 65,
-      "policies": 108,
+      "tables": 66,
+      "rlsEnabled": 66,
+      "policies": 111,
       "platformQuestionsVisible": 5001,
       "crossOrgQuestions": 0
     },
@@ -20,30 +20,42 @@
       "questionReview": "6/6 pass",
       "textbookReader": "7/7 pass",
       "teacherAnalytics": "7/7 pass",
-      "lifecycleDrill": "19/19 pass"
+      "lifecycleDrill": "19/19 pass",
+      "textbookMappings": "5/5 pass",
+      "microLesson": "3/3 pass (degraded template)",
+      "orgReport": "2/2 pass",
+      "weeklyScheduler": "72/72 pass; rerun keeps 72 notifications",
+      "misconceptions": "6/6 pass",
+      "notifications": "9/9 pass",
+      "observability": "13/13 pass"
     }
   },
   "completed": [
     { "task": "R0-2", "evidence": "docs/ASSET-SOURCE-REGISTER.md; WORK-PLAN/FEATURE-PLAN updated" },
     { "task": "R1-1", "evidence": "docs/reports/r1-multi-subject-prerequisites.json; 1882 edges, 0 cycles" },
     { "task": "R1-3", "evidence": "docs/reports/r1-multi-subject-e2e.json; math/physics/chinese 21/21" },
-    { "task": "R1-4", "evidence": "packages/domain/src/question-types.ts; grading tests 101 pass" },
+    { "task": "R1-4", "evidence": "packages/domain/src/question-types.ts; 106 tests pass" },
     { "task": "R1-5", "evidence": "docs/reports/r1-question-review.json; /internal/questions + review gate" },
     { "task": "R1-7", "evidence": "docs/SUBJECT-ONBOARDING.md; docs/reports/r1-subject-readiness.json" },
+    { "task": "R1-8", "evidence": "docs/reports/r1-misconceptions.json (6/6); ETL + verified rules + diagnosis explanation" },
+    { "task": "R2-1", "evidence": "docs/reports/r2-textbook-content-{math,physics,chemistry}.json; 3 books applied" },
     { "task": "R2-2", "evidence": "docs/reports/r2-textbook-reader.json; /textbook + /textbook/[editionId]" },
+    { "task": "R2-4", "evidence": "docs/reports/r2-ai-micro-lesson.json (3/3); draft -> review -> publish" },
+    { "task": "R2-5", "evidence": "docs/reports/r2-textbook-mappings.json (5/5); verify/unverify + audit" },
     { "task": "R3-1 ~ R3-5", "evidence": "docs/reports/r3-teacher-analytics.json; heatmap/common mistakes/suggestions/CSV" },
-    { "task": "R6-1", "evidence": "apps/web/app/admin/lifecycle/page.tsx; lifecycle drill 19/19" }
+    { "task": "R4-1", "evidence": "packages/db/src/worker.ts; FOR UPDATE SKIP LOCKED + retry" },
+    { "task": "R4-3", "evidence": "docs/reports/r4-weekly-scheduler.json; 72/72, idempotent notifications" },
+    { "task": "R4-4", "evidence": "docs/reports/r4-notifications.json (9/9); migration 0012 + /notifications" },
+    { "task": "R4-5", "evidence": "docs/reports/r4-observability.json (13/13); Sentry envelope + PII scrubbing" },
+    { "task": "R6-1", "evidence": "apps/web/app/admin/lifecycle/page.tsx; lifecycle drill 19/19" },
+    { "task": "R6-2", "evidence": "class CSV + /api/admin/org-report CSV export with audit" },
+    { "task": "R6-3", "evidence": "docs/reports/r6-org-reports.json (2/2)" }
   ],
   "partial": [
     {
       "task": "R1-2",
       "reason": "non-math curriculum standards data missing",
       "evidence": "docs/reports/r1-multi-subject-standards.json (math 855 standards / 93.94% coverage; other subjects 0)"
-    },
-    {
-      "task": "R2-1",
-      "reason": "math grade 7 applied (206 chunks); physics/chem TOC parser returns 0 chunks",
-      "evidence": "docs/reports/r2-textbook-content-math.json, r2-textbook-content-physics.json, r2-textbook-content-chemistry.json"
     },
     {
       "task": "R4-2",
@@ -59,28 +71,15 @@
       "task": "R5-3",
       "reason": "generation UI ready; real OpenMAIC instance not run in this batch",
       "evidence": "apps/web/app/internal/openmaic/page.tsx"
-    },
-    {
-      "task": "R6-2",
-      "reason": "class CSV export done; org-wide export not done",
-      "evidence": "apps/web/app/api/teacher/classes/[id]/report/route.ts"
     }
   ],
   "blocked": [
     { "task": "R1-6", "reason": "needs 20 diagnosis cases per subject and教研 sign-off" },
-    { "task": "R1-8", "reason": "needs misconception labels and verified source data" },
     { "task": "R2-3", "reason": "needs embedding provider/cost decision and labeled retrieval set" },
-    { "task": "R2-4", "reason": "needs AI generation prompt review and content review workflow validation" },
-    { "task": "R2-5", "reason": "needs textbook mapping review UI +教研 confirmation" },
     { "task": "R2-6", "reason": "needs science content and教研 signatures" },
-    { "task": "R4-1", "reason": "worker/queue not implemented yet; current OpenMAIC polling remains request-triggered" },
-    { "task": "R4-3", "reason": "depends on R4-1 worker" },
-    { "task": "R4-4", "reason": "notification table/UI not implemented" },
-    { "task": "R4-5", "reason": "Sentry dependency/DSN not configured" },
     { "task": "R5-1", "reason": "needs external DeepTutor deployment, outbox migration and token invalidation" },
     { "task": "R5-2", "reason": "needs formal S3/MinIO credentials and lifecycle policy" },
-    { "task": "R5-4", "reason": "needs official livebook content package and authorization" },
-    { "task": "R6-3", "reason": "org-level reports not implemented" }
+    { "task": "R5-4", "reason": "needs official livebook content package and authorization" }
   ],
   "notApplicable": [
     { "task": "R6-4", "reason": "payment/orders skipped for personal use" },
@@ -88,9 +87,13 @@
     { "task": "R7", "reason": "OCR/VoiceStudio/multilingual/mini-program explicitly out of scope" }
   ],
   "notes": [
+    "R1-8 样例错因来自 packages/db/seeds/misconceptions.sample.json，已记录审核人；正式内容仍需教研按学科补充。",
     "R1-1 的 423 条非数学先修边是规则边（soft），不是教研确认；物理/化学 livebook 知识点仍未接入先修图。",
     "R1-2 的非数学课标为 0，未伪造数据；需外部课标条目后运行 pnpm db:etl:standards。",
-    "R2-1 的物理/化学章节解析需要继续修正 TOC 格式；当前阅读器对空内容显示降级空态。",
+    "R2-1 已应用数学 29 节 / 206 切片、物理 12 节 / 554 切片、化学 15 节 / 506 切片。",
+    "R2-4 AI 不可用时降级为模板草稿（degraded=true），不阻塞审核链路。",
+    "R4-4 通知通过 dedupe_key 去重；重复生成同一周周报不会重复推送。",
+    "R4-5 未配置 SENTRY_DSN 时监控完全禁用；上报前脱敏邮箱、手机号、姓名与答案。",
     "R4-2 与 R4-6 的代码已完成，但未在真实 SMTP/S3 环境联调。"
   ]
 }

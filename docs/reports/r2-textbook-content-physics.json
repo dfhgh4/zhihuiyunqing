@@ -1,6 +1,6 @@
 {
   "reportVersion": 1,
-  "generatedAt": "2026-11-22T08:39:36.326Z",
+  "generatedAt": "2026-11-22T14:49:25.521Z",
   "dryRun": false,
   "scope": {
     "stage": null,
@@ -12,11 +12,11 @@
   },
   "totals": {
     "books": 1,
-    "sections": 6,
-    "chunks": 0,
-    "mappings": 0,
+    "sections": 12,
+    "chunks": 554,
+    "mappings": 24,
     "knowledgePoints": 49,
-    "unmappedKnowledgePoints": 0
+    "unmappedKnowledgePoints": 25
   },
   "books": [
     {
@@ -30,12 +30,138 @@
       "textChars": 84364,
       "lowTextPages": 3,
       "tocSource": "toc",
-      "sections": 6,
-      "chunks": 0,
-      "mappings": 0,
+      "sections": 12,
+      "chunks": 554,
+      "mappings": 24,
       "knowledgePoints": 49,
-      "unmappedKnowledgePoints": 0,
-      "unmapped": [],
+      "unmappedKnowledgePoints": 25,
+      "unmapped": [
+        {
+          "id": "lb_wuli-8s_reflection",
+          "name": "探究光反射时的规律",
+          "chapter": "光的反射"
+        },
+        {
+          "id": "lb_wuli-8s_refraction",
+          "name": "光的折射",
+          "chapter": "光的折射"
+        },
+        {
+          "id": "lb_wuli-8s_pinhole",
+          "name": "小孔成像",
+          "chapter": "光的直线传播"
+        },
+        {
+          "id": "lb_wuli-8s_prism",
+          "name": "光的色散实验",
+          "chapter": "光的色散"
+        },
+        {
+          "id": "lb_wuli-8s_convex",
+          "name": "探究凸透镜成像规律的装置",
+          "chapter": "凸透镜成像的规律"
+        },
+        {
+          "id": "lb_wuli-8s_iodine",
+          "name": "观察碘的物态变化",
+          "chapter": "升华和凝华"
+        },
+        {
+          "id": "lb_wuli-8s_noise",
+          "name": "噪声的波形",
+          "chapter": "噪声的危害和控制"
+        },
+        {
+          "id": "lb_wuli-8s_sonar",
+          "name": "利用超声波定位",
+          "chapter": "声的利用"
+        },
+        {
+          "id": "lb_wuli-8s_vacuumbell",
+          "name": "真空罩中的闹钟",
+          "chapter": "声音的产生与传播"
+        },
+        {
+          "id": "lb_wuli-8s_rulerpitch",
+          "name": "钢尺振动",
+          "chapter": "声音的特性"
+        },
+        {
+          "id": "lb_wuli-8s_identify",
+          "name": "银饰品",
+          "chapter": "密度的应用"
+        },
+        {
+          "id": "lb_wuli-8s_planemirror",
+          "name": "探究平面镜成像的装置",
+          "chapter": "平面镜成像"
+        },
+        {
+          "id": "lb_wuli-8s_boiling",
+          "name": "观察水沸腾的实验装置",
+          "chapter": "汽化和液化"
+        },
+        {
+          "id": "lb_wuli-8s_cylinder",
+          "name": "用量筒测量形状不规则物体",
+          "chapter": "测量液体和固体的密度"
+        },
+        {
+          "id": "lb_wuli-8s_thermometer",
+          "name": "温度计的使用和读数方法",
+          "chapter": "温度"
+        },
+        {
+          "id": "lb_wuli-8s_melting",
+          "name": "观察熔化现象",
+          "chapter": "熔化和凝固"
+        },
+        {
+          "id": "lb_wuli-8s_camera",
+          "name": "凸透镜成实像的情景",
+          "chapter": "生活中的透镜"
+        },
+        {
+          "id": "lb_wuli-8s_eye",
+          "name": "近视眼及其矫正",
+          "chapter": "眼睛和眼镜"
+        },
+        {
+          "id": "lb_wuli-8s_reboil",
+          "name": "重新沸腾的水",
+          "chapter": "绪言"
+        },
+        {
+          "id": "lb_wuli-8s_telescope",
+          "name": "自制望远镜的结构",
+          "chapter": "跨学科：制作望远镜"
+        },
+        {
+          "id": "lb_wuli-8s_soundproof",
+          "name": "隔音房间模型",
+          "chapter": "跨学科：隔音房间模型"
+        },
+        {
+          "id": "lb_wuli-8s_speed",
+          "name": "汽车行驶示意图",
+          "chapter": "运动的快慢"
+        },
+        {
+          "id": "lb_wuli-8s_frame",
+          "name": "参照物的选择",
+          "chapter": "运动的描述"
+        },
+        {
+          "id": "lb_wuli-8s_avgspeed",
+          "name": "测量小车速度的实验装置",
+          "chapter": "速度的测量"
+        },
+        {
+          "id": "lb_wuli-8s_ruler",
+          "name": "刻度尺的读数",
+          "chapter": "长度和时间的测量"
+        }
+      ],
       "warnings": []
     }
   ],

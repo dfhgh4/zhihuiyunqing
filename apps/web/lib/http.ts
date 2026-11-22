@@ -4,6 +4,7 @@ import { ZodError } from "zod";
 import { AppError } from "@k12/domain";
 
 import { logger } from "./logger";
+import { captureException } from "./observability";
 import { newRequestId } from "./request-context";
 
 export type ApiContext = { requestId: string };
@@ -43,6 +44,11 @@ export async function apiHandler(
       return fail("VALIDATION_ERROR", "请求参数不合法", 400, requestId, error.flatten());
     }
     logger.error({ requestId, error }, "unhandled api error");
+    void captureException(error, {
+      requestId,
+      source: "server",
+      tags: { scope: "api" },
+    });
     return fail("INTERNAL_ERROR", "服务内部错误", 500, requestId);
   }
 }

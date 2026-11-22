@@ -35,6 +35,7 @@ GRANT SELECT ON
   kp_standards,
   questions,
   question_knowledge_points,
+  misconceptions,
   content_items,
   content_versions,
   content_knowledge_points,

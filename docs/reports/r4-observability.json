@@ -1,0 +1,78 @@
+{
+  "generatedAt": "2026-11-22T15:13:42.085Z",
+  "total": 13,
+  "passed": 13,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "未配置 DSN 时监控禁用",
+      "ok": true,
+      "detail": "SENTRY_DSN 为空"
+    },
+    {
+      "name": "未配置 DSN 时 capture 返回 false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "配置 DSN 后监控启用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "capture 成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Sentry 收到 envelope",
+      "ok": true,
+      "detail": "/api/42/envelope/"
+    },
+    {
+      "name": "envelope 含错误消息",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "envelope 含 requestId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "邮箱已脱敏",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "手机号已脱敏",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "姓名已脱敏",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "答案字段已脱敏",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "非敏感字段保留",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "认证头包含 sentry_version",
+      "ok": true,
+      "detail": "Sentry sentry_version=7, sentry_client=k12-web/1.0, sentry_key=public-key"
+    }
+  ],
+  "notes": [
+    "未配置 SENTRY_DSN 时监控完全禁用，不影响应用运行。",
+    "API 未处理错误经 apiHandler 上报；客户端错误经 /api/observability/client-error 上报。",
+    "上报前会脱敏邮箱、手机号、姓名、答案与 token 等字段。"
+  ]
+}
