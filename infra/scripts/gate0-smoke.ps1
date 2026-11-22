@@ -9,6 +9,9 @@ $Migration4 = Join-Path $Root "infra\db\migrations\0004_learning_session_pause.s
 $Migration5 = Join-Path $Root "infra\db\migrations\0005_content_source_values.sql"
 $Migration6 = Join-Path $Root "infra\db\migrations\0006_m3_tenant_constraints.sql"
 $Migration7 = Join-Path $Root "infra\db\migrations\0007_interactive_events.sql"
+$Migration8 = Join-Path $Root "infra\db\migrations\0008_ai_gateway.sql"
+$Migration9 = Join-Path $Root "infra\db\migrations\0009_textbook_catalog.sql"
+$Migration10 = Join-Path $Root "infra\db\migrations\0010_textbook_content.sql"
 $Seed = Join-Path $Root "infra\db\seed\0001_gate0_demo.sql"
 $Rls = Join-Path $Root "infra\db\rls\gate0_rls.sql"
 $M1Policies = Join-Path $Root "infra\db\rls\m1_policies.sql"
@@ -69,6 +72,14 @@ function Assert-Eq {
   Write-Host ("PASS {0} = {1}" -f $Name, $Actual)
 }
 
+function Assert-Min {
+  param([string]$Name, [string]$Actual, [int]$Min)
+  if ([int]$Actual -lt $Min) {
+    throw ("FAIL {0}: expected>={1} actual={2}" -f $Name, $Min, $Actual)
+  }
+  Write-Host ("PASS {0} >= {1} = {2}" -f $Name, $Min, $Actual)
+}
+
 Require-Command "docker"
 & docker compose version | Out-Null
 if ($LASTEXITCODE -ne 0) {
@@ -100,6 +111,9 @@ Invoke-SqlFile $Migration4
 Invoke-SqlFile $Migration5
 Invoke-SqlFile $Migration6
 Invoke-SqlFile $Migration7
+Invoke-SqlFile $Migration8
+Invoke-SqlFile $Migration9
+Invoke-SqlFile $Migration10
 
 Write-Host "==> Loading Gate 0 seed"
 Invoke-SqlFile $Seed
@@ -113,8 +127,8 @@ Invoke-SqlFile $M4Policies
 Invoke-SqlFile $M5Policies
 
 Write-Host "==> Checking schema and policies"
-Assert-Eq "tables" (Query "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE';") "61"
-Assert-Eq "rls_enabled" (Query "SELECT count(*) FROM pg_tables WHERE schemaname='public' AND rowsecurity=true;") "61"
+Assert-Eq "tables" (Query "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE';") "65"
+Assert-Eq "rls_enabled" (Query "SELECT count(*) FROM pg_tables WHERE schemaname='public' AND rowsecurity=true;") "65"
 
 $policyCount = [int](Query "SELECT count(*) FROM pg_policies WHERE schemaname='public';")
 if ($policyCount -lt 90) {
@@ -127,7 +141,9 @@ $ctxA1 = "SET ROLE app_runtime; SET app.org_id='$OrgA'; SET app.user_id='$UserA1
 Assert-Eq "A1_attempts" (Query ($ctxA1 + " SELECT count(*) FROM attempts;")) "1"
 Assert-Eq "A1_other_user_attempts" (Query ($ctxA1 + " SELECT count(*) FROM attempts WHERE user_id='$UserA2';")) "0"
 Assert-Eq "A1_orgs" (Query ($ctxA1 + " SELECT count(*) FROM orgs;")) "1"
-Assert-Eq "A1_questions" (Query ($ctxA1 + " SELECT count(*) FROM questions;")) "1"
+Assert-Eq "A1_seed_question" (Query ($ctxA1 + " SELECT count(*) FROM questions WHERE id='33333333-3333-3333-3333-333333333333';")) "1"
+Assert-Min "A1_platform_questions" (Query ($ctxA1 + " SELECT count(*) FROM questions WHERE visibility='platform' AND status='published' AND verified;")) 1
+Assert-Eq "A1_org_b_questions" (Query ($ctxA1 + " SELECT count(*) FROM questions WHERE owner_org_id='$OrgB';")) "0"
 Assert-Eq "A1_content_reviews" (Query ($ctxA1 + " SELECT count(*) FROM content_reviews;")) "0"
 
 Write-Host "==> Student B1 cannot cross org"

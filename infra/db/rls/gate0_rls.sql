@@ -65,7 +65,8 @@ BEGIN
     'submissions','reports','plans','orders','subscriptions','entitlements','usage_ledger',
     'ai_runs','prompt_versions','eval_datasets','eval_items','eval_runs','eval_results',
     'event_log','audit_log','jobs','lesson_progress','learning_sessions','interactive_events','external_refs',
-    'openmaic_owner_bindings','payment_events','idempotency_keys','ai_feedback','feature_flags'
+    'openmaic_owner_bindings','payment_events','idempotency_keys','ai_feedback','feature_flags',
+    'textbook_editions','textbook_sections','content_chunks','kp_textbook_mappings'
   ]) AS x(t)
   WHERE to_regclass('public.' || x.t) IS NULL;
 
@@ -505,7 +506,8 @@ BEGIN
     'submissions','reports','plans','orders','subscriptions','entitlements','usage_ledger',
     'ai_runs','prompt_versions','eval_datasets','eval_items','eval_runs','eval_results',
     'event_log','audit_log','jobs','lesson_progress','learning_sessions','interactive_events','external_refs',
-    'openmaic_owner_bindings','payment_events','idempotency_keys','ai_feedback','feature_flags'
+    'openmaic_owner_bindings','payment_events','idempotency_keys','ai_feedback','feature_flags',
+    'textbook_editions','textbook_sections','content_chunks','kp_textbook_mappings'
   ]
   LOOP
     EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', t);
@@ -645,6 +647,24 @@ BEGIN
 END $$;
 
 -- prompt_versions / eval_* 只允许内部角色，app_runtime 无策略 = 默认拒绝。
+
+-- 教材目录：平台教材对所有已认证用户只读；机构私有教材仅本机构可见。
+-- 写操作不向 app_runtime 开放，由内部 ETL/运营角色维护。
+DROP POLICY IF EXISTS rls_textbook_editions_select ON textbook_editions;
+CREATE POLICY rls_textbook_editions_select ON textbook_editions
+  FOR SELECT TO app_runtime
+  USING (visibility = 'platform' OR owner_org_id = app_current_org_id());
+
+-- 教材章节结构与非人工映射只读；正文切片仅内容服务（app_content）可读。
+DROP POLICY IF EXISTS rls_textbook_sections_select ON textbook_sections;
+CREATE POLICY rls_textbook_sections_select ON textbook_sections
+  FOR SELECT TO app_runtime
+  USING (true);
+
+DROP POLICY IF EXISTS rls_kp_textbook_mappings_select ON kp_textbook_mappings;
+CREATE POLICY rls_kp_textbook_mappings_select ON kp_textbook_mappings
+  FOR SELECT TO app_runtime
+  USING (true);
 
 -- ----------------------------------------------------------------------------
 -- 9. 策略：题库
@@ -1360,6 +1380,8 @@ GRANT SELECT (
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON student_credentials TO app_internal;
 GRANT SELECT ON users, orgs, memberships TO app_internal;
+GRANT SELECT ON textbook_editions TO app_runtime;
+GRANT SELECT ON textbook_sections, kp_textbook_mappings TO app_runtime;
 
 -- app_internal 是内部运营/服务角色，BYPASSRLS；为便于 Gate 0 内部任务，授予全表 DML。
 -- 生产环境请按任务拆分为更小的服务角色（auth/content/billing/ops）。

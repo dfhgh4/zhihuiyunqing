@@ -1886,6 +1886,163 @@ export const mastery = pgTable("mastery", {
 	check("mastery_score_check", sql`(score >= (0)::numeric) AND (score <= (1)::numeric)`),
 	check("mastery_evidence_state_check", sql`evidence_state = ANY (ARRAY['unknown'::text, 'estimated'::text, 'calibrated'::text])`),
 ]);
+
+export const textbookEditions = pgTable("textbook_editions", {
+	id: uuid().defaultRandom().primaryKey().notNull(),
+	ownerOrgId: uuid("owner_org_id"),
+	visibility: text().default('platform').notNull(),
+	stage: text().notNull(),
+	subject: text().notNull(),
+	subjectDetail: text("subject_detail"),
+	edition: text(),
+	grade: text(),
+	gradeLevel: smallint("grade_level"),
+	semester: text(),
+	volume: text(),
+	curriculum: text(),
+	audience: text().default('普通').notNull(),
+	title: text().notNull(),
+	relativePath: text("relative_path").notNull(),
+	fileName: text("file_name").notNull(),
+	sizeBytes: bigint("size_bytes", { mode: "number" }).notNull(),
+	sha256: text(),
+	pageCount: integer("page_count"),
+	source: text().default('local-library').notNull(),
+	metadata: jsonb().default({}).notNull(),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+	updatedAt: timestamp("updated_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+}, (table) => [
+	index("textbook_editions_stage_subject_idx").using("btree", table.stage.asc().nullsLast().op("text_ops"), table.subject.asc().nullsLast().op("text_ops")),
+	index("textbook_editions_edition_idx").using("btree", table.edition.asc().nullsLast().op("text_ops")),
+	index("textbook_editions_grade_idx").using("btree", table.gradeLevel.asc().nullsLast().op("int2_ops"), table.semester.asc().nullsLast().op("text_ops")),
+	index("textbook_editions_sha256_idx").using("btree", table.sha256.asc().nullsLast().op("text_ops")),
+	foreignKey({
+			columns: [table.ownerOrgId],
+			foreignColumns: [orgs.id],
+			name: "textbook_editions_owner_org_id_fkey"
+		}).onDelete("cascade"),
+	unique("textbook_editions_path_uq").on(table.relativePath),
+	pgPolicy("rls_textbook_editions_select", { as: "permissive", for: "select", to: ["app_runtime"], using: sql`((visibility = 'platform'::text) OR (owner_org_id = app_current_org_id()))` }),
+	check("textbook_editions_visibility_check", sql`(visibility = ANY (ARRAY['platform'::text, 'org'::text, 'private'::text])) AND (((visibility = 'platform'::text) AND (owner_org_id IS NULL)) OR ((visibility = ANY (ARRAY['org'::text, 'private'::text])) AND (owner_org_id IS NOT NULL)))`),
+	check("textbook_editions_stage_check", sql`stage = ANY (ARRAY['小学'::text, '初中'::text, '高中'::text])`),
+	check("textbook_editions_semester_check", sql`semester = ANY (ARRAY['上'::text, '下'::text, '全'::text])`),
+	check("textbook_editions_audience_check", sql`audience = ANY (ARRAY['普通'::text, '盲校'::text, '聋校'::text])`),
+	check("textbook_editions_size_bytes_check", sql`size_bytes >= 0`),
+	check("textbook_editions_sha256_check", sql`sha256 IS NULL OR sha256 ~ '^[0-9a-f]{64}$'`),
+	check("textbook_editions_page_count_check", sql`page_count IS NULL OR page_count > 0`),
+]);
+
+export const textbookSections = pgTable("textbook_sections", {
+	id: uuid().defaultRandom().primaryKey().notNull(),
+	textbookEditionId: uuid("textbook_edition_id").notNull(),
+	parentId: uuid("parent_id"),
+	sectionKey: text("section_key").notNull(),
+	level: smallint().notNull(),
+	number: text(),
+	title: text().notNull(),
+	pageStart: integer("page_start"),
+	pageEnd: integer("page_end"),
+	pdfPageStart: integer("pdf_page_start"),
+	pdfPageEnd: integer("pdf_page_end"),
+	orderIndex: integer("order_index").notNull(),
+	metadata: jsonb().default({}).notNull(),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+	updatedAt: timestamp("updated_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+}, (table) => [
+	index("textbook_sections_edition_idx").using("btree", table.textbookEditionId.asc().nullsLast().op("uuid_ops"), table.orderIndex.asc().nullsLast().op("int4_ops")),
+	index("textbook_sections_parent_idx").using("btree", table.parentId.asc().nullsLast().op("uuid_ops")),
+	foreignKey({
+			columns: [table.textbookEditionId],
+			foreignColumns: [textbookEditions.id],
+			name: "textbook_sections_textbook_edition_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.parentId],
+			foreignColumns: [table.id],
+			name: "textbook_sections_parent_id_fkey"
+		}).onDelete("cascade"),
+	unique("textbook_sections_key_uq").on(table.textbookEditionId, table.sectionKey),
+	pgPolicy("rls_textbook_sections_select", { as: "permissive", for: "select", to: ["app_runtime"], using: sql`true` }),
+	check("textbook_sections_level_check", sql`level >= 1 AND level <= 3`),
+	check("textbook_sections_range_check", sql`page_start IS NULL OR page_end IS NULL OR page_end >= page_start`),
+	check("textbook_sections_pdf_range_check", sql`pdf_page_start IS NULL OR pdf_page_end IS NULL OR pdf_page_end >= pdf_page_start`),
+]);
+
+export const contentChunks = pgTable("content_chunks", {
+	id: uuid().defaultRandom().primaryKey().notNull(),
+	textbookEditionId: uuid("textbook_edition_id").notNull(),
+	sectionId: uuid("section_id").notNull(),
+	chunkIndex: integer("chunk_index").notNull(),
+	headingPath: text("heading_path"),
+	pageStart: integer("page_start"),
+	pageEnd: integer("page_end"),
+	content: text().notNull(),
+	contentHash: text("content_hash").notNull(),
+	charCount: integer("char_count").notNull(),
+	metadata: jsonb().default({}).notNull(),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+}, (table) => [
+	index("content_chunks_edition_idx").using("btree", table.textbookEditionId.asc().nullsLast().op("uuid_ops")),
+	index("content_chunks_section_idx").using("btree", table.sectionId.asc().nullsLast().op("uuid_ops"), table.chunkIndex.asc().nullsLast().op("int4_ops")),
+	foreignKey({
+			columns: [table.textbookEditionId],
+			foreignColumns: [textbookEditions.id],
+			name: "content_chunks_textbook_edition_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.sectionId],
+			foreignColumns: [textbookSections.id],
+			name: "content_chunks_section_id_fkey"
+		}).onDelete("cascade"),
+	unique("content_chunks_index_uq").on(table.sectionId, table.chunkIndex),
+	check("content_chunks_chunk_index_check", sql`chunk_index >= 0`),
+	check("content_chunks_char_count_check", sql`char_count > 0`),
+]);
+
+export const kpTextbookMappings = pgTable("kp_textbook_mappings", {
+	id: uuid().defaultRandom().primaryKey().notNull(),
+	knowledgePointId: text("knowledge_point_id").notNull(),
+	sectionId: uuid("section_id").notNull(),
+	textbookEditionId: uuid("textbook_edition_id").notNull(),
+	confidence: numeric({ precision: 3, scale:  2 }).notNull(),
+	method: text().notNull(),
+	verified: boolean().default(false).notNull(),
+	verifiedBy: uuid("verified_by"),
+	verifiedAt: timestamp("verified_at", { withTimezone: true, mode: 'string' }),
+	note: text(),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+	updatedAt: timestamp("updated_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+}, (table) => [
+	index("kp_textbook_mappings_kp_idx").using("btree", table.knowledgePointId.asc().nullsLast().op("text_ops")),
+	index("kp_textbook_mappings_section_idx").using("btree", table.sectionId.asc().nullsLast().op("uuid_ops")),
+	index("kp_textbook_mappings_edition_idx").using("btree", table.textbookEditionId.asc().nullsLast().op("uuid_ops"), table.verified.asc().nullsLast().op("bool_ops")),
+	foreignKey({
+			columns: [table.knowledgePointId],
+			foreignColumns: [knowledgePoints.id],
+			name: "kp_textbook_mappings_knowledge_point_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.sectionId],
+			foreignColumns: [textbookSections.id],
+			name: "kp_textbook_mappings_section_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.textbookEditionId],
+			foreignColumns: [textbookEditions.id],
+			name: "kp_textbook_mappings_textbook_edition_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.verifiedBy],
+			foreignColumns: [users.id],
+			name: "kp_textbook_mappings_verified_by_fkey"
+		}),
+	unique("kp_textbook_mappings_uq").on(table.knowledgePointId, table.sectionId),
+	pgPolicy("rls_kp_textbook_mappings_select", { as: "permissive", for: "select", to: ["app_runtime"], using: sql`true` }),
+	check("kp_textbook_mappings_confidence_check", sql`confidence >= 0 AND confidence <= 1`),
+	check("kp_textbook_mappings_method_check", sql`method = ANY (ARRAY['rule_exact'::text, 'rule_hierarchical'::text, 'rule_fuzzy'::text, 'manual'::text])`),
+	check("kp_textbook_mappings_verified_check", sql`verified = false OR (verified_by IS NOT NULL AND verified_at IS NOT NULL)`),
+]);
+
 export const studentCredentialsSafe = pgView("student_credentials_safe", {	id: uuid(),
 	userId: uuid("user_id"),
 	orgId: uuid("org_id"),

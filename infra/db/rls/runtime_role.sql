@@ -38,6 +38,9 @@ GRANT SELECT ON
   content_items,
   content_versions,
   content_knowledge_points,
+  textbook_sections,
+  content_chunks,
+  kp_textbook_mappings,
   prompt_versions
 TO app_content;
 

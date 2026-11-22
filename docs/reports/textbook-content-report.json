@@ -1,0 +1,29 @@
+{
+  "reportVersion": 1,
+  "generatedAt": "2026-11-22T08:13:29.713Z",
+  "dryRun": true,
+  "scope": {
+    "stage": null,
+    "subject": null,
+    "edition": null,
+    "editionId": "8ce1d68a-3e7d-579a-9b97-bf720b26e08e",
+    "grade": null,
+    "semester": null
+  },
+  "totals": {
+    "books": 0,
+    "sections": 0,
+    "chunks": 0,
+    "mappings": 0,
+    "knowledgePoints": 0,
+    "unmappedKnowledgePoints": 0
+  },
+  "books": [],
+  "validation": {
+    "ok": false,
+    "errors": [
+      "初中/数学/湘教版/七年级/（根据2022年版课程标准修订）义务教育教科书•数学七年级上册.pdf: PDF 无有效页面（可能是占位文件）"
+    ],
+    "warnings": []
+  }
+}
