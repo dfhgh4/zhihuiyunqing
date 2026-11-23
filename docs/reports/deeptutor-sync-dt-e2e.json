@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-20T18:28:14.259Z",
+  "generatedAt": "2026-11-23T17:52:26.103Z",
   "app": "http://127.0.0.1:3000",
   "deeptutorApi": "http://127.0.0.1:8010",
   "deeptutorWeb": "http://127.0.0.1:3020",
-  "email": "deeptutor-sync-e2e-1795199285117@test.local",
+  "email": "deeptutor-sync-e2e-1795456326926@test.local",
   "checks": [
     {
       "name": "主应用 OTP 发送",
@@ -31,9 +31,14 @@
       "detail": "status=302 location=http://127.0.0.1:3020"
     },
     {
+      "name": "SSO 票据不可重放",
+      "ok": true,
+      "detail": "status=401"
+    },
+    {
       "name": "同步状态显示已绑定",
       "ok": true,
-      "detail": "status=200 orgId=f3cbad4e-2ddd-454d-ad05-74d4e637dadb"
+      "detail": "status=200 orgId=2654bd96-4dbc-4d51-85f1-134a778ebf32"
     },
     {
       "name": "识别 C 端个人空间作用域",
@@ -58,52 +63,52 @@
     {
       "name": "DeepTutor 拉取课程/题库/掌握度",
       "ok": true,
-      "detail": "status=200 kp=1001 questions=3622 mastery=0"
+      "detail": "status=200 kp=1486 questions=8622 mastery=0"
     },
     {
       "name": "重复同步命中版本缓存",
       "ok": true,
-      "detail": "status=200 snapshot=v1-61f4af4c0b153e559e06"
+      "detail": "status=200 snapshot=v1-abc9b5709b084efba5d9"
     },
     {
       "name": "快照已落盘",
       "ok": true,
-      "detail": "syncedAt=2026-11-20T18:28:11.178605+00:00"
+      "detail": "syncedAt=2026-11-23T17:52:20.614601+00:00"
     },
     {
       "name": "共享内容快照已同步",
       "ok": true,
-      "detail": "published=1"
+      "detail": "published=0"
     },
     {
       "name": "找到可自动判分的题目",
       "ok": true,
-      "detail": "question=0016cfc2-ddbe-58e4-8a2d-be17b9a5813f"
+      "detail": "question=001385a1-3972-544c-b092-5296fa700ae9"
     },
     {
       "name": "学习事件回写并重算掌握度",
       "ok": true,
-      "detail": "status=200 attempt=33a9ad0b-3eec-4790-ade2-63f5a15e4ef9 mastery=1"
+      "detail": "status=200 attempt=6cef36d3-3f91-482d-bd1b-4f8717aad330 mastery=1"
     },
     {
       "name": "重复事件幂等返回同一条记录",
       "ok": true,
-      "detail": "status=200 attempt=33a9ad0b-3eec-4790-ade2-63f5a15e4ef9"
+      "detail": "status=200 attempt=6cef36d3-3f91-482d-bd1b-4f8717aad330"
     },
     {
       "name": "生成内容回传为 draft",
       "ok": true,
-      "detail": "status=200 content=b5cc94c4-d97a-48ab-a723-146657bcab0f"
+      "detail": "status=200 content=932c2340-5aae-4931-af75-889edb3f2b28"
     },
     {
       "name": "重复内容回传幂等",
       "ok": true,
-      "detail": "status=200 content=b5cc94c4-d97a-48ab-a723-146657bcab0f"
+      "detail": "status=200 content=932c2340-5aae-4931-af75-889edb3f2b28"
     }
   ],
   "summary": {
-    "total": 19,
-    "passed": 19,
+    "total": 20,
+    "passed": 20,
     "failed": 0
   }
 }

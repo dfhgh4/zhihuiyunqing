@@ -1019,7 +1019,15 @@ pnpm db:etl:textbook-content -- --stage=初中 --subject=数学 --grade=七年�
   - JWT 增加 `token_version` 或 `jti` 黑名单，删除账号后旧令牌失效；
   - SSO 票据单次使用（`jti` 重放表）。
 
-**验收**：`scripts/deeptutor-production-e2e.mjs`：干净环境部署 → SSO → 同步 → 事件 → 内容回传 → 删除 → 旧令牌 401；CORS/HTTPS 检查通过。
+**本地真实联调（2026-11-24）**：DeepTutor v1.7.2 源码 + venv，后端 8010 / Web 3020 / 主应用 3000。
+
+- 同步/权益/事件/内容 E2E 20/20，新增 SSO 票据重放 401。
+- 删除链路 12/12，新增删除后旧 `dt_token` 401。
+- 设置页 6/6。
+- 修复：`decode_token` 在用户记录不存在时立即拒绝；`sso.py` 消费 `jti`，同一票据不可重放。
+- 仍待：正式 HTTPS/Cookie Secure/CORS 域名、多 worker 的 jti 共享存储、DeepTutor 备份加密与密钥托管。
+
+**验收**：`node scripts/deeptutor-sync-dt-e2e.mjs`（20/20）、`node scripts/deeptutor-user-delete-e2e.mjs`（12/12）、`node scripts/deeptutor-k12-settings-e2e.mjs`（6/6）。
 
 **证据**：`docs/reports/r5-deeptutor-production.json`。
 
@@ -1075,6 +1083,8 @@ pnpm db:etl:textbook-content -- --stage=初中 --subject=数学 --grade=七年�
 - 校验：`origin/source/session/lesson/version/递增 seq`；不支持的旧内容只显示“已打开”。
 - CSP：`frame-src` 白名单、`object-src 'none'`、`frame-ancestors 'none'`。
 - 浏览器矩阵：Chrome/Edge/Safari；弱网/离线。
+
+**本地真实内容检查（2026-11-24）**：livebook Vite 站启动正常；`public/books` 含物理/化学/地理 12 册 `book.json`；浏览器实测书架、物理八上打开、目录面板均正常。真实内容包尚未接入主应用的 `origin/source/session/lesson/version/seq` 事件契约，事件校验仍以 fake 内容包做回归。
 
 **验收**：正式内容包 E2E；伪造事件/重放/跨用户 session 全部拒绝；离线降级与恢复通过。
 
@@ -1381,19 +1391,21 @@ R0 → R1-1 → R1-2 → R1-3 → R1-4 → R1-5 → R1-6 → R1-7
 | R4 | R4-4 站内通知 | P2 | 完成 | `docs/reports/r4-notifications.json`（9/9） |
 | R4 | R4-5 Sentry | P1 | 完成（轻量 Envelope，无 DSN 自动禁用） | `docs/reports/r4-observability.json`（13/13） |
 | R4 | R4-6 对象存储备份 | P1 | 完成（本地 S3 roundtrip 3/3） | `apps/web/test/s3-backup.test.ts`、`docs/reports/r4-s3-backup.json` |
-| R5 | R5-1 DeepTutor 生产化 | P1 | 待开始（外部部署） | `r5-deeptutor-production.json` |
-| R5 | R5-2 S3 正式环境 | P1 | 待开始（外部环境） | `r5-s3-production.json` |
-| R5 | R5-3 OpenMAIC 生产接入 | P2 | 进行中（生成 UI 完成，真实实例未跑） | `apps/web/app/internal/openmaic/page.tsx` |
-| R5 | R5-4 livebook 正式内容包 | P2 | 待开始（外部内容） | `r5-livebook-content.json` |
+| R5 | R5-1 DeepTutor 生产化 | P1 | 进行中（本地真实部署 20/20、12/12、6/6；待正式 HTTPS/CORS） | `docs/reports/r5-deeptutor-production.json`、`deeptutor-sync-dt-e2e.json`、`deeptutor-user-delete-e2e.json` |
+| R5 | R5-2 S3 正式环境 | P1 | 待开始（需正式凭据；本地 S3 协议 roundtrip 已完成） | `docs/reports/r4-s3-backup.json` |
+| R5 | R5-3 OpenMAIC 生产接入 | P2 | 进行中（真实实例生成中） | `docs/reports/m3-3-real-openmaic.json` |
+| R5 | R5-4 livebook 正式内容包 | P2 | 进行中（真实内容站 12 册已验证；事件契约待正式包） | 浏览器实测 + `E:/kecheng/livebook/public/books/*/book.json` |
 | R6 | R6-1 生命周期 UI | P2 | 完成 | `docs/reports/m3-5-lifecycle-drill.json`（19/19） |
 | R6 | R6-2 机构数据导出 | P2 | 完成（班级 CSV + 机构 CSV） | `docs/reports/r6-org-reports.json` |
 | R6 | R6-3 班级/机构报表 | P2 | 完成 | `docs/reports/r6-org-reports.json`（2/2） |
 | R6 | R6-4 支付/订单 | N/A | 不适用 | 保留 entitlements |
 | R6 | R6-5 套餐/订阅 UI | N/A | 不适用 | 随 R6-4 |
 
-> 2026-11-24 执行快照：R0、R1-1/R1-3/R1-4/R1-5/R1-7/R1-8/R1-9/R1-10/R1-11/R1-12/R1-13/R1-14/R1-15/R1-16/R1-17/R1-18、R2-1/R2-2/R2-3/R2-4/R2-5、R3、R4-1/R4-2/R4-3/R4-4/R4-5/R4-6、R6-1/R6-2/R6-3 已完成；部分完成 R1-2（9 个非数学学科候选课标已导入，待教研确认）、R1-6（13 条临时 hard 边已导入）、R5-3；R2-6、R5-1/R5-2/R5-4 因外部数据/环境阻塞。
+> 2026-11-24 执行快照：R0、R1-1/R1-3/R1-4/R1-5/R1-7/R1-8/R1-9/R1-10/R1-11/R1-12/R1-13/R1-14/R1-15/R1-16/R1-17/R1-18、R2-1/R2-2/R2-3/R2-4/R2-5、R3、R4-1/R4-2/R4-3/R4-4/R4-5/R4-6、R6-1/R6-2/R6-3 已完成；部分完成 R1-2（9 个非数学学科候选课标已导入，待教研确认）、R1-6（13 条临时 hard 边已导入）、R5-1（本地真实部署 20/20、12/12、6/6；待正式 HTTPS/CORS）、R5-3（真实实例已创建生成并运行，长任务未在窗口内完成）、R5-4（真实内容站 12 册已验证，事件契约待接入）；R2-6、R5-2 因外部数据/凭据阻塞。
 >
-> 外部服务冒烟：OpenMAIC `15/15`、Livebook `10/10`、DeepTutor 同步 `6/6`；均使用本地 fake/共享密钥，不代表真实上游已部署。R4-2 使用本地 fake SMTP、R4-6 使用本地 S3 兼容服务完成真实协议联调，正式基础设施仍待 R5-1/R5-2。
+> 外部服务：本地真实 DeepTutor v1.7.2（8010/3020）完成同步、删除、设置页联调；真实 OpenMAIC 1.5.0-rc.2（3001）完成 health/工作区/绑定/素材上传并启动真实生成；真实 livebook 内容站（5188）浏览器验证通过。R4-2 使用本地 fake SMTP、R4-6 使用本地 S3 兼容服务完成真实协议联调，正式基础设施仍待 R5-2。
+>
+> R5-1 安全修复：DeepTutor `decode_token` 在用户记录不存在时立即拒绝，删除后旧 `dt_token` 返回 401；SSO `sso.py` 消费 `jti`，同一票据重复使用返回 401。
 >
 > 安全验收：全量 `pnpm test` 28 个文件、170 个用例通过；`pnpm typecheck`、`pnpm lint` 通过；`pnpm gate0:smoke` 70 表 / 70 RLS / 121 策略 / 跨租户隔离全部 PASS。R1-17 新增 4 个安全负向测试文件，并据测试结果修复批注 RLS 策略。
 

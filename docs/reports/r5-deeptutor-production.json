@@ -1,0 +1,67 @@
+{
+  "generatedAt": "2026-11-24T01:53:00+08:00",
+  "scope": "R5-1 DeepTutor 生产化（本地真实部署联调）",
+  "deployment": {
+    "host": "本机 Windows",
+    "deepTutorSource": "E:/kecheng/DeepTutor",
+    "deepTutorVersion": "v1.7.2",
+    "backend": "http://127.0.0.1:8010",
+    "web": "http://127.0.0.1:3020",
+    "mainApp": "http://127.0.0.1:3000",
+    "auth": "enabled",
+    "transport": "HTTP（本地）"
+  },
+  "results": {
+    "sync": {
+      "command": "node scripts/deeptutor-sync-dt-e2e.mjs",
+      "report": "docs/reports/deeptutor-sync-dt-e2e.json",
+      "total": 20,
+      "passed": 20,
+      "checks": [
+        "主应用 OTP 登录与个人权益",
+        "SSO 签发与 dt_token 换取",
+        "SSO 票据不可重放（401）",
+        "绑定状态与 C 端作用域",
+        "AI 权益扣减与幂等",
+        "课程/题库/掌握度同步与版本缓存",
+        "学习事件回写与掌握度重算",
+        "重复事件幂等",
+        "生成内容回传 draft 与幂等"
+      ]
+    },
+    "delete": {
+      "command": "node scripts/deeptutor-user-delete-e2e.mjs",
+      "report": "docs/reports/deeptutor-user-delete-e2e.json",
+      "total": 12,
+      "passed": 12,
+      "checks": [
+        "教学资产存在时拒绝删除（409）",
+        "删除主应用账号并联动清理 DeepTutor 账号/工作区/绑定",
+        "删除后旧 DeepTutor 令牌返回 401"
+      ]
+    },
+    "settingsUi": {
+      "command": "node scripts/deeptutor-k12-settings-e2e.mjs",
+      "report": "docs/reports/deeptutor-k12-settings-ui.json",
+      "total": 6,
+      "passed": 6
+    }
+  },
+  "fixes": [
+    {
+      "file": "integrations/deeptutor/sso.py",
+      "change": "校验并消费 jti；同一 SSO 票据第二次使用返回 401（单进程内存表，多 worker 需换共享存储）"
+    },
+    {
+      "file": "DeepTutor deeptutor/services/auth.py",
+      "change": "decode_token 校验用户记录仍存在；账号删除后旧 JWT 立即失效，不再依赖令牌自然过期"
+    }
+  ],
+  "remainingProductionWork": [
+    "正式域名 HTTPS、Cookie Secure、SameSite 与反向代理配置",
+    "CORS_ORIGINS 仅允许正式 Web 域名",
+    "多 worker 部署时将 jti 重放表替换为共享存储",
+    "DeepTutor 备份加密与密钥托管",
+    "同步为拉取模型且删除失败会中止主应用删除，未引入 outbox；若改为推送模型需补 outbox"
+  ]
+}

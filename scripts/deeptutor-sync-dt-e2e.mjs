@@ -114,6 +114,13 @@ async function main() {
     `status=${exchange.status} location=${exchange.headers.get("location") ?? ""}`,
   );
 
+  const replay = await fetch(location, { redirect: "manual" });
+  check(
+    "SSO 票据不可重放",
+    replay.status === 401,
+    `status=${replay.status}`,
+  );
+
   const headers = { cookie: dtCookie ?? "" };
 
   const statusResponse = await fetch(`${DT_API}/api/k12/status`, { headers });

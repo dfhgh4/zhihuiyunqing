@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import os
 import secrets
+import time
 from urllib.parse import urlparse
 
 from fastapi import APIRouter, HTTPException, Query, Request, status
@@ -22,6 +23,21 @@ from deeptutor.multi_user.identity import get_user, save_user
 from deeptutor.services.auth import AUTH_ENABLED, create_token, hash_password, set_role
 
 router = APIRouter()
+
+# 单进程内的 jti 重放表；票据本身只有 60 秒有效期，多 worker 部署时应换成共享存储。
+_USED_JTI: dict[str, float] = {}
+_JTI_TTL_SECONDS = 120
+
+
+def _consume_jti(jti: str) -> bool:
+    now = time.time()
+    for key, expires_at in list(_USED_JTI.items()):
+        if expires_at <= now:
+            _USED_JTI.pop(key, None)
+    if jti in _USED_JTI:
+        return False
+    _USED_JTI[jti] = now + _JTI_TTL_SECONDS
+    return True
 
 
 def _sso_secret() -> str:
@@ -96,6 +112,13 @@ async def external_sso(
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="SSO ticket is missing subject",
+        )
+
+    jti = str(payload.get("jti") or "").strip()
+    if not jti or not _consume_jti(jti):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="SSO ticket has already been used",
         )
 
     username = email or f"k12_{subject}"

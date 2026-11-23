@@ -1,78 +1,104 @@
 {
-  "generatedAt": "2026-11-18T06:37:11.217Z",
-  "mode": "retry",
-  "jobId": "b9f797d1-2693-4294-aa3b-27d63526df6c",
-  "orgId": "dc934fc0-4e41-464e-bf6a-80288d3bdc3b",
+  "generatedAt": "2026-11-23T17:45:14.655Z",
+  "base": "http://localhost:3000",
+  "upstream": "http://127.0.0.1:3001",
+  "health": {
+    "success": true,
+    "status": "ok",
+    "version": "1.5.0-rc.2",
+    "accessCodeConfigured": false,
+    "capabilities": {
+      "webSearch": false,
+      "imageGeneration": false,
+      "videoGeneration": false,
+      "tts": false
+    },
+    "generation": {
+      "parallelSceneConcurrency": 0
+    }
+  },
+  "materialId": "mat_bhqcw2bgrpcv9bqq1dhx1984s0",
+  "requirement": "为七年级学生生成一节关于勾股定理的互动课",
+  "expectWarning": false,
   "generation": {
-    "id": "b9f797d1-2693-4294-aa3b-27d63526df6c",
-    "status": "succeeded",
+    "status": 201,
+    "json": {
+      "generation": {
+        "id": "0d85b892-df47-4348-a351-77bf956fa526",
+        "status": "running",
+        "title": "真实 OpenMAIC 联调课",
+        "requirement": "为七年级学生生成一节关于勾股定理的互动课",
+        "materialIds": [],
+        "attempts": 0,
+        "maxAttempts": 3,
+        "error": null,
+        "runId": "run--G09uT7khu-VteR1",
+        "state": "pending",
+        "warning": null,
+        "retryable": false,
+        "classroomId": null,
+        "url": null,
+        "contentId": null,
+        "createdAt": "2026-11-24 01:33:16.526122+08"
+      }
+    }
+  },
+  "generationResult": {
+    "id": "0d85b892-df47-4348-a351-77bf956fa526",
+    "status": "running",
     "title": "真实 OpenMAIC 联调课",
     "requirement": "为七年级学生生成一节关于勾股定理的互动课",
     "materialIds": [],
-    "attempts": 1,
+    "attempts": 0,
     "maxAttempts": 3,
     "error": null,
-    "runId": "run-ejcOnPdFCZcC-j_p",
-    "state": "succeeded",
+    "runId": "run--G09uT7khu-VteR1",
+    "state": "pending",
     "warning": null,
     "retryable": false,
-    "classroomId": "stage--l-aOe8VRLw_",
-    "url": "http://127.0.0.1:3010/classroom/stage--l-aOe8VRLw_",
-    "contentId": "98197f2c-a0a7-4b25-b736-f207c2fcd55f",
-    "createdAt": "2026-11-18 13:50:10.681778+08"
+    "classroomId": null,
+    "url": null,
+    "contentId": null,
+    "createdAt": "2026-11-24 01:33:16.526122+08"
   },
-  "content": {
-    "content": {
-      "id": "98197f2c-a0a7-4b25-b736-f207c2fcd55f",
-      "title": "真实 OpenMAIC 联调课",
-      "type": "interactive_lesson",
-      "description": "OpenMAIC 生成的互动课，等待教研审核",
-      "status": "review",
-      "visibility": "org",
-      "source": "openmaic",
-      "license": "openmaic@2026-11-01",
-      "version": 1,
-      "publishedVersionId": null,
-      "publishedAt": null,
-      "updatedAt": "2026-11-18 14:37:07.602634+08",
-      "createdAt": "2026-11-18 14:37:07.602634+08",
-      "lessonId": "67349a75-622c-47a7-b564-d4b1fcfcbc7b",
-      "versions": [
-        {
-          "id": "240e0fbb-0cb6-41b1-b41d-c378b65b4aae",
-          "version": 1,
-          "snapshot": {
-            "type": "interactive_lesson",
-            "title": "真实 OpenMAIC 联调课",
-            "blocks": [
-              {
-                "text": "OpenMAIC 互动课：为七年级学生生成一节关于勾股定理的互动课",
-                "type": "text"
-              },
-              {
-                "url": "http://127.0.0.1:3010/classroom/stage--l-aOe8VRLw_",
-                "type": "interactive",
-                "warning": null,
-                "classroomId": "stage--l-aOe8VRLw_"
-              }
-            ],
-            "description": "OpenMAIC 生成的互动课，等待教研审核"
-          },
-          "contentHash": "ba65f8ec91ffe1f28df4f8378ec76b8b98332d1b511e01370f560f1aa0e16856",
-          "createdAt": "2026-11-18 14:37:07.602634+08"
-        }
-      ],
-      "reviews": [
-        {
-          "id": "f7480a52-b59b-452f-adfd-63d6ff2aba75",
-          "contentVersionId": "240e0fbb-0cb6-41b1-b41d-c378b65b4aae",
-          "status": "pending",
-          "comment": null,
-          "reviewerId": "1e44d6d7-73d0-415c-8c0c-5d2b3c998b38",
-          "createdAt": "2026-11-18 14:37:07.602634+08"
-        }
-      ]
+  "content": null,
+  "partialReason": null,
+  "upstreamProgress": {
+    "runId": "run--G09uT7khu-VteR1",
+    "state": "generating",
+    "step": "scene:3:content",
+    "scenesTotal": 8,
+    "scenesCompleted": 3,
+    "observedAt": "2026-11-24T02:00:56+08:00",
+    "note": "真实生成已进入第 4 幕；超出 smoke 脚本 10 分钟轮询窗口，任务仍在上游运行。"
+  },
+  "checks": [
+    {
+      "name": "真实 OpenMAIC health 可访问",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "创建联调工作区",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "保存真实服务绑定",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "真实素材上传成功",
+      "ok": true,
+      "detail": "status=201 material=mat_bhqcw2bgrpcv9bqq1dhx1984s0"
+    },
+    {
+      "name": "真实生成任务完成并落库",
+      "ok": false,
+      "detail": "status=running content=—"
     }
-  },
-  "completed": true
+  ],
+  "passed": 4,
+  "total": 5
 }

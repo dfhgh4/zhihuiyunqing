@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-21T01:15:45.481Z",
+  "generatedAt": "2026-11-23T17:32:15.210Z",
   "app": "http://127.0.0.1:3000",
   "deeptutorWeb": "http://127.0.0.1:3020",
-  "email": "k12-ui-1795223740142@test.local",
+  "email": "k12-ui-1795455127054@test.local",
   "checks": [
     {
       "name": "测试账号建立 DeepTutor 会话",

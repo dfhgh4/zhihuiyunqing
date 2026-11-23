@@ -24,6 +24,7 @@ function loadEnv() {
 loadEnv();
 
 const APP = (process.env.APP_BASE_URL ?? "http://127.0.0.1:3000").replace(/\/$/, "");
+const DT_API = (process.env.DEEPTUTOR_API_URL ?? "http://127.0.0.1:8010").replace(/\/$/, "");
 const DATA_DIR = resolve(
   process.env.DEEPTUTOR_DATA_DIR ?? "E:/kecheng/DeepTutor/data",
 );
@@ -149,7 +150,9 @@ async function main() {
     await sql`delete from questions where id = ${questionId}`;
     questionId = null;
 
-    await sso(target.cookie);
+    const exchange = await sso(target.cookie);
+    const dtCookie = setCookieValue(exchange.headers, "dt_token");
+    check("目标账号获得 DeepTutor 令牌", Boolean(dtCookie), `status=${exchange.status}`);
     const dtUsers = readJson(resolve(DATA_DIR, "system/auth/users.json")) ?? {};
     const dtUser = dtUsers[TARGET_EMAIL];
     const dtUserId = String(dtUser?.id ?? "");
@@ -186,6 +189,15 @@ async function main() {
       "K12 绑定已清理",
       bindings[TARGET_EMAIL] === undefined,
       `exists=${bindings[TARGET_EMAIL] !== undefined}`,
+    );
+
+    const oldToken = await fetch(`${DT_API}/api/k12/status`, {
+      headers: { cookie: dtCookie ?? "" },
+    });
+    check(
+      "删除后旧 DeepTutor 令牌失效",
+      oldToken.status === 401,
+      `status=${oldToken.status}`,
     );
   } finally {
     if (questionId) {

@@ -151,5 +151,7 @@ python E:\kecheng\k12\integrations\deeptutor\backup.py --data-dir data --output 
 ## 8. 说明
 
 - DeepTutor 升级后需重新应用本补丁。
+- 本补丁的 `sso.py` 会消费票据 `jti`，同一票据重复使用返回 401；当前为单进程内存表，多 worker 部署需换成共享存储。
+- `deeptutor/services/auth.py` 的 `decode_token` 需保留“用户记录不存在则拒绝”的校验，确保删除账号后旧 `dt_token` 立即失效（详见工作区已应用的改动；升级上游后需重新合入）。
 - 如需在 iframe 内嵌，需 HTTPS + `SameSite=None; Secure`，并确认反向代理保留 `Host`。
 - C 端个人生成内容留在 DeepTutor，不自动回传；B 端机构课程内容回传后进入主应用审核队列。

@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-11-20T19:08:45.997Z",
+  "generatedAt": "2026-11-23T17:51:26.063Z",
   "app": "http://127.0.0.1:3000",
-  "adminEmail": "delete-admin-1795201717967@test.local",
-  "targetEmail": "delete-target-1795201717967@test.local",
-  "orgId": "f281a6e7-f9e6-46fd-afbb-df388afe040f",
+  "adminEmail": "delete-admin-1795456283466@test.local",
+  "targetEmail": "delete-target-1795456283466@test.local",
+  "orgId": "cee9cd63-86c2-49c8-b3f1-8105918a8818",
   "checks": [
     {
       "name": "管理员与目标账号登录",
       "ok": true,
-      "detail": "org=f281a6e7-f9e6-46fd-afbb-df388afe040f"
+      "detail": "org=cee9cd63-86c2-49c8-b3f1-8105918a8818"
     },
     {
       "name": "成员列表包含目标账号",
@@ -26,9 +26,14 @@
       "detail": "status=409 questions=1"
     },
     {
+      "name": "目标账号获得 DeepTutor 令牌",
+      "ok": true,
+      "detail": "status=302"
+    },
+    {
       "name": "目标账号已建立 DeepTutor 会话",
       "ok": true,
-      "detail": "dtUser=u_ffbb2d40607545f390460652fa555b10"
+      "detail": "dtUser=u_20a4ba31ec9745fa8f90efbc062521e2"
     },
     {
       "name": "删除成员并联动 DeepTutor",
@@ -48,17 +53,22 @@
     {
       "name": "DeepTutor 工作区已删除",
       "ok": true,
-      "detail": "workspace=u_ffbb2d40607545f390460652fa555b10"
+      "detail": "workspace=u_20a4ba31ec9745fa8f90efbc062521e2"
     },
     {
       "name": "K12 绑定已清理",
       "ok": true,
       "detail": "exists=false"
+    },
+    {
+      "name": "删除后旧 DeepTutor 令牌失效",
+      "ok": true,
+      "detail": "status=401"
     }
   ],
   "summary": {
-    "total": 10,
-    "passed": 10,
+    "total": 12,
+    "passed": 12,
     "failed": 0
   }
 }
