@@ -314,7 +314,7 @@ pnpm db:etl:standards
 
 **证据**：`docs/reports/r1-multi-subject-standards.json`。
 
-**提示**：2026-11-23 已从教育部公开 PDF 抽取并导入全部 9 个非数学学科候选：生物 97 条/18 KP（36.0%）、化学 30/17（20.2%）、语文 82/10（22.7%）、英语 74/4（8.3%）、地理 70/7（14.9%）、历史 31/18（36.0%）、道德与法治 132/20（40.0%）、物理 56/31（20.8%）、科学 255/12（30.0%）。P0 预审已完成并落库（审核人 `lltjyc@gitee.com`）：物理 32/149 确认（21.5%）、化学 15/84 确认（17.9%），P0 候选映射已清零。剩余待办见 [STANDARDS-REVIEW-TODO.md](./STANDARDS-REVIEW-TODO.md)（157 条 P1/P2 候选映射 + 426 个未映射 KP，其中物理 117、化学 69 个未映射）；预审与落库记录见 [r1-p0-standards-prereview.md](./reports/r1-p0-standards-prereview.md)、[r1-p0-standards-application.json](./reports/r1-p0-standards-application.json)。
+**提示**：2026-11-23 已从教育部公开 PDF 抽取并导入全部 9 个非数学学科候选：生物 97 条/18 KP（36.0%）、化学 30/17（20.2%）、语文 82/10（22.7%）、英语 146/14（29.2%，含表5-表7 的 72 条主题子主题）、地理 70/7（14.9%）、历史 31/18（36.0%）、道德与法治 132/20（40.0%）、物理 56/31（20.8%）、科学 255/12（30.0%）。P0 预审已完成并落库（审核人 `lltjyc@gitee.com`）：物理 32/149 确认（21.5%）、化学 15/84 确认（17.9%），P0 候选映射已清零。剩余待办见 [STANDARDS-REVIEW-TODO.md](./STANDARDS-REVIEW-TODO.md)（210 条 P1/P2 候选映射 + 416 个未映射 KP，其中物理 117、化学 69 个未映射）；预审与落库记录见 [r1-p0-standards-prereview.md](./reports/r1-p0-standards-prereview.md)、[r1-p0-standards-application.json](./reports/r1-p0-standards-application.json)。
 
 **依赖**：R0、外部课标数据。
 

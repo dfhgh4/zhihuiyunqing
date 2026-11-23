@@ -25,7 +25,7 @@
     {
       "subjectId": "english",
       "url": "http://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582349487953.pdf",
-      "note": "PDF 为扫描件，使用 RapidOCR 识别；主题内容要求表格列错位严重，已丢弃第 21-24 页表格，仅保留可读条目。"
+      "note": "PDF 为扫描件，使用 RapidOCR 识别；表5-表7 主题内容要求已按官方表格结构恢复（72 条子主题），范畴/主题群按条目数回填。"
     },
     {
       "subjectId": "biology",
@@ -92,12 +92,12 @@
     },
     "english": {
       "pagesScanned": 30,
-      "standards": 74,
-      "withCandidateMappings": 2,
-      "mappingCandidates": 4,
-      "mappedKnowledgePoints": 4,
+      "standards": 146,
+      "withCandidateMappings": 49,
+      "mappingCandidates": 57,
+      "mappedKnowledgePoints": 14,
       "knowledgePoints": 48,
-      "candidateCoverage": 0.0833,
+      "candidateCoverage": 0.2917,
       "confirmedCoverage": 0,
       "report": "docs/reports/r1-public-standards-extraction-english.json",
       "data": "data/standards/english-2022.candidates.json"
@@ -165,7 +165,7 @@
     "method": "OCR 文本 + 字符 bigram/关键词包含；候选 confidence 统一低于 0.8",
     "reviewPolicy": "候选映射不计入 confirmedCoverage；需教研逐条确认后再提升 confidence。",
     "limitations": [
-      "英语课标主题内容要求为多列表格，OCR 列交错无法可靠还原，第 21-24 页主题表格已整体丢弃。",
+      "英语课标表5-表7 已按官方条目数恢复 72 条子主题；范畴/主题群由表格结构回填，关键词映射仍需教研复核。",
       "语文课标【教学提示】属于教学建议而非内容要求，已在解析阶段排除。",
       "历史课标跨学科主题学习无 N.M 编号内容要求，未纳入候选；其余 6 个板块已覆盖。",
       "科学课标按内容要求表的①-⑳条目解析，OCR 偶发把圈号识别为两位数字，已用规则纠正，仍需教研复核。",
@@ -312,10 +312,10 @@
   },
   "nextActions": [
     "P0 已落库（docs/reports/r1-p0-standards-application.json）：物理 confirmedCoverage 21.5%（32/149）、化学 17.9%（15/84）；继续补齐物理 117、化学 69 个未映射知识点后才能达到 80%。",
-    "按 docs/STANDARDS-REVIEW-TODO.md 逐条审核剩余 157 条 P1/P2 候选映射与 426 个未映射 KP，确认后把 confidence 提升到 >= 0.8。",
+    "按 docs/STANDARDS-REVIEW-TODO.md 逐条审核剩余 210 条 P1/P2 候选映射与 416 个未映射 KP，确认后把 confidence 提升到 >= 0.8。",
     "教研复核 13 条 textbook-order-v1 临时 hard 边；不通过时执行回滚 SQL（见 r1-hard-edge-application.json）。",
     "化学需补充跨年级案例或先修链；当前全部知识点为九年级，跨年级案例为 0。",
-    "英语主题内容要求表格需人工转录或更高质量 OCR，当前第 21-24 页未纳入。",
+    "英语主题表格已恢复 72 条子主题、57 条关键词候选映射待教研确认；其余 34 个英语 KP 仍无映射。",
     "历史跨学科主题学习、科学个别 OCR 误识别条目需教研复核或人工补录。",
     "为每科补充真实审核案例与 reviewerEmails，替代合成案例。"
   ]

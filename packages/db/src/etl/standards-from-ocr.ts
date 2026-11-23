@@ -165,6 +165,49 @@ const GENERIC_TERMS = [
   "初步",
 ];
 
+const ENGLISH_THEME_KP_RULES: Array<{ kpId: string; keywords: string[] }> = [
+  {
+    kpId: "qbank-english-eng-09",
+    keywords: ["学校", "课程", "课堂", "学习", "作业", "老师", "同学", "班级", "校园"],
+  },
+  {
+    kpId: "qbank-english-eng-10",
+    keywords: ["饮食", "食物", "三餐", "食品", "餐饮"],
+  },
+  {
+    kpId: "qbank-english-eng-11",
+    keywords: ["运动", "体育", "游戏", "休闲", "锻炼", "比赛"],
+  },
+  {
+    kpId: "qbank-english-eng-12",
+    keywords: ["天气", "季节", "气候", "四季"],
+  },
+  {
+    kpId: "qbank-english-eng-13",
+    keywords: ["交通", "出行", "旅行", "旅游", "道路", "交通工具"],
+  },
+  {
+    kpId: "qbank-english-eng-14",
+    keywords: ["健康", "生病", "就医", "身体", "卫生"],
+  },
+  {
+    kpId: "qbank-english-eng-15",
+    keywords: ["家庭", "家人", "父母", "朋友", "邻居", "亲属", "人物"],
+  },
+  {
+    kpId: "qbank-english-eng-16",
+    keywords: ["职业", "工作", "劳动", "理想", "工匠"],
+  },
+  {
+    kpId: "qbank-english-eng-17",
+    keywords: ["自然", "环境", "动物", "植物", "生态", "地球", "宇宙", "灾害", "环保", "种植", "养殖"],
+  },
+  {
+    kpId: "qbank-english-eng-18",
+    keywords: ["情感", "情绪", "性格", "感受", "心情", "态度", "自信", "乐观"],
+  },
+];
+
 function argValue(name: string): string | null {
   const prefix = `--${name}=`;
   const hit = process.argv.find((arg) => arg.startsWith(prefix));
@@ -1085,6 +1128,201 @@ function parseMoralsStandards(pages: OcrPage[]): {
   return { standards, skippedExamples: 0, skippedLines };
 }
 
+function parseEnglishThemeStandards(pages: OcrPage[]): {
+  standards: ParsedStandard[];
+  skippedExamples: number;
+  skippedLines: number;
+} {
+  const standards: ParsedStandard[] = [];
+  const seenCodes = new Set<string>();
+  const spec: Record<
+    string,
+    Array<{ category: string; groups: Array<[string, number]> }>
+  > = {
+    一级: [
+      {
+        category: "人与自我",
+        groups: [
+          ["生活与学习", 4],
+          ["做人与做事", 3],
+        ],
+      },
+      {
+        category: "人与社会",
+        groups: [
+          ["社会服务与人际沟通", 5],
+          ["文学、艺术与体育", 1],
+          ["历史、社会与文化", 3],
+        ],
+      },
+      {
+        category: "人与自然",
+        groups: [
+          ["自然生态", 2],
+          ["环境保护", 2],
+        ],
+      },
+    ],
+    二级: [
+      {
+        category: "人与自我",
+        groups: [
+          ["生活与学习", 6],
+          ["做人与做事", 3],
+        ],
+      },
+      {
+        category: "人与社会",
+        groups: [
+          ["社会服务与人际沟通", 3],
+          ["文学、艺术与体育", 2],
+          ["历史、社会与文化", 2],
+          ["科学与技术", 1],
+        ],
+      },
+      {
+        category: "人与自然",
+        groups: [
+          ["自然生态", 3],
+          ["环境保护", 1],
+          ["灾害防范", 1],
+          ["宇宙探索", 1],
+        ],
+      },
+    ],
+    三级: [
+      {
+        category: "人与自我",
+        groups: [
+          ["生活与学习", 5],
+          ["做人与做事", 4],
+        ],
+      },
+      {
+        category: "人与社会",
+        groups: [
+          ["社会服务与人际沟通", 5],
+          ["文学、艺术与体育", 4],
+          ["历史、社会与文化", 4],
+          ["科学与技术", 2],
+        ],
+      },
+      {
+        category: "人与自然",
+        groups: [
+          ["自然生态", 2],
+          ["环境保护", 1],
+          ["灾害防范", 1],
+          ["宇宙探索", 1],
+        ],
+      },
+    ],
+  };
+  const byLevel = new Map<string, ParsedStandard[]>();
+  let level: string | null = null;
+  let levelIndex = 0;
+  let itemCounter = 0;
+  let current: ParsedStandard | null = null;
+  let skippedLines = 0;
+
+  const flush = () => {
+    if (!current) return;
+    const text = current.text
+      .replace(/\s+/g, "")
+      .replace(/^[，。；：、]+|[，。；：、；]+$/g, "");
+    if (text.length >= 4 && text.length <= 300 && !seenCodes.has(current.code)) {
+      seenCodes.add(current.code);
+      const list = byLevel.get(current.stage) ?? [];
+      list.push({ ...current, text });
+      byLevel.set(current.stage, list);
+    }
+    current = null;
+  };
+
+  for (const page of pages) {
+    const sorted = [...page.lines].sort((a, b) => {
+      const ay = a.box?.[0]?.[1] ?? 0;
+      const by = b.box?.[0]?.[1] ?? 0;
+      if (Math.abs(ay - by) > 4) return ay - by;
+      const ax = a.box?.[0]?.[0] ?? 0;
+      const bx = b.box?.[0]?.[0] ?? 0;
+      return ax - bx;
+    });
+    for (const line of sorted) {
+      const text = normalizeLine(line.text);
+      if (!text) continue;
+      const levelMatch = /^表[567]\s*主题内容要求[（(]([一二三]级)[）)]/.exec(text);
+      if (levelMatch) {
+        flush();
+        level = levelMatch[1]!;
+        levelIndex += 1;
+        itemCounter = 0;
+        continue;
+      }
+      if (/^2[.．]\s*语篇/.test(text)) {
+        flush();
+        level = null;
+        continue;
+      }
+      if (!level) continue;
+      if (
+        /^义务教育.*课程标准/.test(text) ||
+        /^(四、课程内容|续表|范畴|主题群|子主题内容|\d{1,3})$/.test(text)
+      ) {
+        skippedLines += 1;
+        continue;
+      }
+      const x = line.box?.[0]?.[0] ?? 0;
+      // 范畴与主题群列由官方表格结构按条目数回填，避免竖排/居中标签错位。
+      if (x < 400) continue;
+      const item = /^(\d+)[.．]\s*(.+)$/.exec(text);
+      if (item) {
+        flush();
+        itemCounter += 1;
+        current = {
+          code: `en-theme-${levelIndex || 1}-${itemCounter}`,
+          text: item[2] ?? "",
+          stage: level,
+          page: page.page,
+          theme: null,
+          section: null,
+        };
+        continue;
+      }
+      if (current) {
+        current.text += text;
+      } else {
+        skippedLines += 1;
+      }
+    }
+  }
+  flush();
+
+  for (const [levelName, items] of byLevel) {
+    let index = 0;
+    for (const block of spec[levelName] ?? []) {
+      for (const [group, count] of block.groups) {
+        for (let hit = 0; hit < count && index < items.length; hit += 1) {
+          items[index]!.theme = block.category;
+          items[index]!.section = group;
+          index += 1;
+        }
+      }
+    }
+    const lastBlock = spec[levelName]?.at(-1);
+    if (lastBlock) {
+      const lastGroup = lastBlock.groups.at(-1)?.[0] ?? null;
+      for (; index < items.length; index += 1) {
+        items[index]!.theme = lastBlock.category;
+        items[index]!.section = lastGroup;
+      }
+    }
+    standards.push(...items);
+  }
+
+  return { standards, skippedExamples: 0, skippedLines };
+}
+
 async function main(): Promise<void> {
   const subjectId = argValue("subject") ?? "physics";
   const meta = SUBJECT_META[subjectId];
@@ -1097,18 +1335,33 @@ async function main(): Promise<void> {
     pageCount: number;
     pages: OcrPage[];
   };
-  const parsed =
-    subjectId === "chinese" || subjectId === "english"
-      ? parseOutlineStandards(raw.pages, subjectId)
-      : subjectId === "history"
-        ? parseHistoryStandards(raw.pages)
-        : subjectId === "geography"
-          ? parseGeographyStandards(raw.pages)
-          : subjectId === "science"
-            ? parseScienceStandards(raw.pages)
-            : subjectId === "morals"
-              ? parseMoralsStandards(raw.pages)
-              : parseStandards(raw.pages);
+  let parsed: {
+    standards: ParsedStandard[];
+    skippedExamples: number;
+    skippedLines: number;
+  };
+  if (subjectId === "chinese" || subjectId === "english") {
+    const outline = parseOutlineStandards(raw.pages, subjectId);
+    const theme =
+      subjectId === "english" ? parseEnglishThemeStandards(raw.pages) : null;
+    parsed = {
+      standards: theme
+        ? [...outline.standards, ...theme.standards]
+        : outline.standards,
+      skippedExamples: outline.skippedExamples + (theme?.skippedExamples ?? 0),
+      skippedLines: outline.skippedLines + (theme?.skippedLines ?? 0),
+    };
+  } else if (subjectId === "history") {
+    parsed = parseHistoryStandards(raw.pages);
+  } else if (subjectId === "geography") {
+    parsed = parseGeographyStandards(raw.pages);
+  } else if (subjectId === "science") {
+    parsed = parseScienceStandards(raw.pages);
+  } else if (subjectId === "morals") {
+    parsed = parseMoralsStandards(raw.pages);
+  } else {
+    parsed = parseStandards(raw.pages);
+  }
 
   const kpRows = await db
     .select({
@@ -1148,6 +1401,22 @@ async function main(): Promise<void> {
       confidence: Number(Math.min(0.79, 0.45 + row.score * 0.38).toFixed(2)),
       sourcePage: String(standard.page),
     }));
+    if (subjectId === "english" && standard.code.startsWith("en-theme-")) {
+      for (const rule of ENGLISH_THEME_KP_RULES) {
+        const hits = rule.keywords.filter((keyword) =>
+          standard.text.includes(keyword),
+        ).length;
+        if (hits === 0) continue;
+        if (mappings.some((mapping) => mapping.kpId === rule.kpId)) continue;
+        mappings.push({
+          kpId: rule.kpId,
+          confidence: Number(Math.min(0.79, 0.76 + hits * 0.01).toFixed(2)),
+          sourcePage: String(standard.page),
+        });
+      }
+      mappings.sort((a, b) => b.confidence - a.confidence);
+      mappings.splice(3);
+    }
     if (mappings.length > 0) withMappings += 1;
     for (const mapping of mappings) {
       mappingCount += 1;
@@ -1209,6 +1478,11 @@ async function main(): Promise<void> {
       "数据来自教育部公开课标 PDF 的 OCR 文本，页码为 PDF 页。",
       "映射为字符 bigram + 关键词包含规则，confidence 统一低于 0.8。",
       "confirmedCoverage 只有在人工确认并提升 confidence 后才会计入。",
+      ...(subjectId === "english"
+        ? [
+            "英语表5-表7 主题内容要求已按官方条目数恢复 72 条子主题，范畴/主题群由表格结构回填；主题条目另用英语词汇 KP 关键词映射。",
+          ]
+        : []),
     ],
   };
   mkdirSync(dirname(reportPath), { recursive: true });

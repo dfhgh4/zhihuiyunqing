@@ -3,7 +3,7 @@
   "sourceVersion": "义务教育英语课程标准（2022年版）",
   "sourceUrl": "http://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582349487953.pdf",
   "sourcePdf": "pdf/english.pdf",
-  "generatedAt": "2026-11-23T05:38:42.377Z",
+  "generatedAt": "2026-11-23T09:05:09.924Z",
   "note": "OCR + 规则匹配生成的待审候选；confidence < 0.8，需教研逐条确认。",
   "standards": [
     {
@@ -188,7 +188,7 @@
     },
     {
       "code": "en-16-5",
-      "text": "围绕相关主题学习并使用约1600个单词进行交流与表达（见附录3），另外可以根据实际情况接触并学习相关主题范围内100～300个单词，以及一定数量的习惯用语或固定搭配。20四、课程内容围绕相关主题接触并使用约1800个单词进行交流与表达，另外可以根",
+      "text": "围绕相关主题学习并使用约1600个单词进行交流与表达（见附录3），另外可以根据实际情况接触并学习相关主题范围内100～300个单词，以及一定数量的习惯用语或固定搭配。围绕相关主题接触并使用约1800个单词进行交流与表达，另外可以根",
       "stage": "三级",
       "theme": "三级",
       "section": null,
@@ -552,7 +552,7 @@
     },
     {
       "code": "en-31-5",
-      "text": "能意识到自己英语学习中的进步与不足，并作出适当调整。",
+      "text": "能意识到自己英语学习中的进步与不足，并作出适当调整",
       "stage": "一级",
       "theme": "一级",
       "section": null,
@@ -693,6 +693,966 @@
       "section": null,
       "sourcePage": "41",
       "mappings": []
+    },
+    {
+      "code": "en-theme-1-1",
+      "text": "身边的事物与环境",
+      "stage": "一级",
+      "theme": "人与自我",
+      "section": "生活与学习",
+      "sourcePage": "21",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-17",
+          "confidence": 0.77,
+          "sourcePage": "21"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-1-2",
+      "text": "时间管理",
+      "stage": "一级",
+      "theme": "人与自我",
+      "section": "生活与学习",
+      "sourcePage": "21",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-1-3",
+      "text": "生活自理与卫生习惯",
+      "stage": "一级",
+      "theme": "人与自我",
+      "section": "生活与学习",
+      "sourcePage": "21",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-14",
+          "confidence": 0.77,
+          "sourcePage": "21"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-1-4",
+      "text": "个人喜好与情感表达",
+      "stage": "一级",
+      "theme": "人与自我",
+      "section": "生活与学习",
+      "sourcePage": "21",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-18",
+          "confidence": 0.77,
+          "sourcePage": "21"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-1-5",
+      "text": "家庭与家庭生活",
+      "stage": "一级",
+      "theme": "人与自我",
+      "section": "做人与做事",
+      "sourcePage": "21",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-15",
+          "confidence": 0.77,
+          "sourcePage": "21"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-1-6",
+      "text": "学校、课程，学校生活与个人感受",
+      "stage": "一级",
+      "theme": "人与自我",
+      "section": "做人与做事",
+      "sourcePage": "21",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-09",
+          "confidence": 0.78,
+          "sourcePage": "21"
+        },
+        {
+          "kpId": "qbank-english-eng-18",
+          "confidence": 0.77,
+          "sourcePage": "21"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-1-7",
+      "text": "饮食与健康",
+      "stage": "一级",
+      "theme": "人与自我",
+      "section": "做人与做事",
+      "sourcePage": "21",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-10",
+          "confidence": 0.77,
+          "sourcePage": "21"
+        },
+        {
+          "kpId": "qbank-english-eng-14",
+          "confidence": 0.77,
+          "sourcePage": "21"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-1-8",
+      "text": "班级与学校规则，规则意识",
+      "stage": "一级",
+      "theme": "人与社会",
+      "section": "社会服务与人际沟通",
+      "sourcePage": "21",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-09",
+          "confidence": 0.78,
+          "sourcePage": "21"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-1-9",
+      "text": "团队活动与集体生活，参与意识与集体精神",
+      "stage": "一级",
+      "theme": "人与社会",
+      "section": "社会服务与人际沟通",
+      "sourcePage": "21",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-1-10",
+      "text": "校园、社区环境与设施，爱护公共设施",
+      "stage": "一级",
+      "theme": "人与社会",
+      "section": "社会服务与人际沟通",
+      "sourcePage": "21",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-09",
+          "confidence": 0.77,
+          "sourcePage": "21"
+        },
+        {
+          "kpId": "qbank-english-eng-17",
+          "confidence": 0.77,
+          "sourcePage": "21"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-1-11",
+      "text": "同伴交往，相互尊重，友好互助",
+      "stage": "一级",
+      "theme": "人与社会",
+      "section": "社会服务与人际沟通",
+      "sourcePage": "21",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-1-12",
+      "text": "尊长爱幼，懂得感恩",
+      "stage": "一级",
+      "theme": "人与社会",
+      "section": "社会服务与人际沟通",
+      "sourcePage": "21",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-1-13",
+      "text": "常见的体育运动项目，运动与健康",
+      "stage": "一级",
+      "theme": "人与社会",
+      "section": "文学、艺术与体育",
+      "sourcePage": "21",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-11",
+          "confidence": 0.78,
+          "sourcePage": "21"
+        },
+        {
+          "kpId": "qbank-english-eng-14",
+          "confidence": 0.77,
+          "sourcePage": "21"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-1-14",
+      "text": "交通法规，安全意识",
+      "stage": "一级",
+      "theme": "人与社会",
+      "section": "历史、社会与文化",
+      "sourcePage": "21",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-13",
+          "confidence": 0.77,
+          "sourcePage": "21"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-1-15",
+      "text": "常见职业与人们的生活",
+      "stage": "一级",
+      "theme": "人与社会",
+      "section": "历史、社会与文化",
+      "sourcePage": "21",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-16",
+          "confidence": 0.77,
+          "sourcePage": "21"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-1-16",
+      "text": "常见节假日，文化体验",
+      "stage": "一级",
+      "theme": "人与社会",
+      "section": "历史、社会与文化",
+      "sourcePage": "21",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-1-17",
+      "text": "天气与日常生活",
+      "stage": "一级",
+      "theme": "人与自然",
+      "section": "自然生态",
+      "sourcePage": "22",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-12",
+          "confidence": 0.77,
+          "sourcePage": "22"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-1-18",
+      "text": "季节的特征与变化，季节与生活",
+      "stage": "一级",
+      "theme": "人与自然",
+      "section": "自然生态",
+      "sourcePage": "22",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-12",
+          "confidence": 0.77,
+          "sourcePage": "22"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-1-19",
+      "text": "身边的自然现象与生态环境",
+      "stage": "一级",
+      "theme": "人与自然",
+      "section": "环境保护",
+      "sourcePage": "22",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-17",
+          "confidence": 0.79,
+          "sourcePage": "22"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-1-20",
+      "text": "常见的动物，动物的特征与生活环境",
+      "stage": "一级",
+      "theme": "人与自然",
+      "section": "环境保护",
+      "sourcePage": "22",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-17",
+          "confidence": 0.78,
+          "sourcePage": "22"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-2-1",
+      "text": "学习与生活的自我管理",
+      "stage": "二级",
+      "theme": "人与自我",
+      "section": "生活与学习",
+      "sourcePage": "22",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-09",
+          "confidence": 0.77,
+          "sourcePage": "22"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-2-2",
+      "text": "乐学善学，勤于反思，学会学习",
+      "stage": "二级",
+      "theme": "人与自我",
+      "section": "生活与学习",
+      "sourcePage": "22",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-09",
+          "confidence": 0.77,
+          "sourcePage": "22"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-2-3",
+      "text": "健康、文明的行为习惯与生活方式",
+      "stage": "二级",
+      "theme": "人与自我",
+      "section": "生活与学习",
+      "sourcePage": "22",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-14",
+          "confidence": 0.77,
+          "sourcePage": "22"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-2-4",
+      "text": "运动与游戏，安全与防护",
+      "stage": "二级",
+      "theme": "人与自我",
+      "section": "生活与学习",
+      "sourcePage": "22",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-11",
+          "confidence": 0.78,
+          "sourcePage": "22"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-2-5",
+      "text": "自信乐观，悦纳自我，有同理心",
+      "stage": "二级",
+      "theme": "人与自我",
+      "section": "生活与学习",
+      "sourcePage": "22",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-18",
+          "confidence": 0.78,
+          "sourcePage": "22"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-2-6",
+      "text": "情绪与情感，情绪与行为的调节与管理",
+      "stage": "二级",
+      "theme": "人与自我",
+      "section": "生活与学习",
+      "sourcePage": "22",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-18",
+          "confidence": 0.78,
+          "sourcePage": "22"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-2-7",
+      "text": "生活与学习中的困难、问题和解决方式",
+      "stage": "二级",
+      "theme": "人与自我",
+      "section": "做人与做事",
+      "sourcePage": "22",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-09",
+          "confidence": 0.77,
+          "sourcePage": "22"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-2-8",
+      "text": "零用钱的使用，合理消费，节约意识",
+      "stage": "二级",
+      "theme": "人与自我",
+      "section": "做人与做事",
+      "sourcePage": "22",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-2-9",
+      "text": "劳动习惯与技能，热爱劳动",
+      "stage": "二级",
+      "theme": "人与自我",
+      "section": "做人与做事",
+      "sourcePage": "22",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-16",
+          "confidence": 0.77,
+          "sourcePage": "22"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-2-10",
+      "text": "校园与社区环境保护，公益劳动与公共服务",
+      "stage": "二级",
+      "theme": "人与社会",
+      "section": "社会服务与人际沟通",
+      "sourcePage": "22",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-09",
+          "confidence": 0.77,
+          "sourcePage": "22"
+        },
+        {
+          "kpId": "qbank-english-eng-16",
+          "confidence": 0.77,
+          "sourcePage": "22"
+        },
+        {
+          "kpId": "qbank-english-eng-17",
+          "confidence": 0.77,
+          "sourcePage": "22"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-2-11",
+      "text": "自尊自律，文明礼貌，诚实守信，孝亲敬长",
+      "stage": "二级",
+      "theme": "人与社会",
+      "section": "社会服务与人际沟通",
+      "sourcePage": "22",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-2-12",
+      "text": "个人感受与见解，倾听、体谅他人，包容与宽容",
+      "stage": "二级",
+      "theme": "人与社会",
+      "section": "社会服务与人际沟通",
+      "sourcePage": "22",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-18",
+          "confidence": 0.77,
+          "sourcePage": "22"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-2-13",
+      "text": "运动、文艺等社团活动，潜能发掘",
+      "stage": "二级",
+      "theme": "人与社会",
+      "section": "文学、艺术与体育",
+      "sourcePage": "22",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-11",
+          "confidence": 0.77,
+          "sourcePage": "22"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-2-14",
+      "text": "对社会有突出贡献的人物及其事迹",
+      "stage": "二级",
+      "theme": "人与社会",
+      "section": "文学、艺术与体育",
+      "sourcePage": "22",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-15",
+          "confidence": 0.77,
+          "sourcePage": "22"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-2-15",
+      "text": "中外名胜古迹的相关知识和游览体验",
+      "stage": "二级",
+      "theme": "人与社会",
+      "section": "历史、社会与文化",
+      "sourcePage": "22",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-2-16",
+      "text": "世界主要国家的传统节日，文化体验",
+      "stage": "二级",
+      "theme": "人与社会",
+      "section": "历史、社会与文化",
+      "sourcePage": "22",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-2-17",
+      "text": "科学技术改变生活",
+      "stage": "二级",
+      "theme": "人与社会",
+      "section": "科学与技术",
+      "sourcePage": "22",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-2-18",
+      "text": "中国主要城市及家乡的地理位置与自然环境",
+      "stage": "二级",
+      "theme": "人与自然",
+      "section": "自然生态",
+      "sourcePage": "23",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-17",
+          "confidence": 0.78,
+          "sourcePage": "23"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-2-19",
+      "text": "世界主要国家的名称、地理位置与自然景观",
+      "stage": "二级",
+      "theme": "人与自然",
+      "section": "自然生态",
+      "sourcePage": "23",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-17",
+          "confidence": 0.77,
+          "sourcePage": "23"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-2-20",
+      "text": "人与自然相互依存，绿色生活的理念和行为",
+      "stage": "二级",
+      "theme": "人与自然",
+      "section": "自然生态",
+      "sourcePage": "23",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-17",
+          "confidence": 0.77,
+          "sourcePage": "23"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-2-21",
+      "text": "种植与养殖，热爱并善待生命",
+      "stage": "二级",
+      "theme": "人与自然",
+      "section": "环境保护",
+      "sourcePage": "23",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-17",
+          "confidence": 0.78,
+          "sourcePage": "23"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-2-22",
+      "text": "自然灾害与人身安全，灾害防范基本常识",
+      "stage": "二级",
+      "theme": "人与自然",
+      "section": "灾害防范",
+      "sourcePage": "23",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-17",
+          "confidence": 0.78,
+          "sourcePage": "23"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-2-23",
+      "text": "地球与宇宙探索",
+      "stage": "二级",
+      "theme": "人与自然",
+      "section": "宇宙探索",
+      "sourcePage": "23",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-17",
+          "confidence": 0.78,
+          "sourcePage": "23"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-3-1",
+      "text": "丰富、充实、积极向上的生活",
+      "stage": "三级",
+      "theme": "人与自我",
+      "section": "生活与学习",
+      "sourcePage": "23",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-3-2",
+      "text": "多彩、安全、有意义的学校生活",
+      "stage": "三级",
+      "theme": "人与自我",
+      "section": "生活与学习",
+      "sourcePage": "23",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-09",
+          "confidence": 0.77,
+          "sourcePage": "23"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-3-3",
+      "text": "身心健康，抗挫能力，珍爱生命的意识",
+      "stage": "三级",
+      "theme": "人与自我",
+      "section": "生活与学习",
+      "sourcePage": "23",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-14",
+          "confidence": 0.77,
+          "sourcePage": "23"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-3-4",
+      "text": "积极的学习体验，恰当的学习方法与策略，勤学善思",
+      "stage": "三级",
+      "theme": "人与自我",
+      "section": "生活与学习",
+      "sourcePage": "23",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-09",
+          "confidence": 0.77,
+          "sourcePage": "23"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-3-5",
+      "text": "自我认识，自我管理，自我提升",
+      "stage": "三级",
+      "theme": "人与自我",
+      "section": "生活与学习",
+      "sourcePage": "23",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-3-6",
+      "text": "职业启蒙，职业精神",
+      "stage": "三级",
+      "theme": "人与自我",
+      "section": "做人与做事",
+      "sourcePage": "23",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-16",
+          "confidence": 0.77,
+          "sourcePage": "23"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-3-7",
+      "text": "劳动实践，劳动品质与工匠精神",
+      "stage": "三级",
+      "theme": "人与自我",
+      "section": "做人与做事",
+      "sourcePage": "23",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-16",
+          "confidence": 0.78,
+          "sourcePage": "23"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-3-8",
+      "text": "货币常识，理财意识，理性消费，信用维护",
+      "stage": "三级",
+      "theme": "人与自我",
+      "section": "做人与做事",
+      "sourcePage": "23",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-3-9",
+      "text": "勤于动手，乐于实践，敢于创新",
+      "stage": "三级",
+      "theme": "人与自我",
+      "section": "做人与做事",
+      "sourcePage": "23",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-3-10",
+      "text": "良好的人际关系与人际交往",
+      "stage": "三级",
+      "theme": "人与社会",
+      "section": "社会服务与人际沟通",
+      "sourcePage": "23",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-3-11",
+      "text": "和谐家庭与社区生活",
+      "stage": "三级",
+      "theme": "人与社会",
+      "section": "社会服务与人际沟通",
+      "sourcePage": "23",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-15",
+          "confidence": 0.77,
+          "sourcePage": "23"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-3-12",
+      "text": "志愿服务与公共服务",
+      "stage": "三级",
+      "theme": "人与社会",
+      "section": "社会服务与人际沟通",
+      "sourcePage": "23",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-3-13",
+      "text": "交流与合作，团队精神",
+      "stage": "三级",
+      "theme": "人与社会",
+      "section": "社会服务与人际沟通",
+      "sourcePage": "23",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-3-14",
+      "text": "家乡和社会的变迁，历史的发展，对未来的畅想",
+      "stage": "三级",
+      "theme": "人与社会",
+      "section": "社会服务与人际沟通",
+      "sourcePage": "23",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-3-15",
+      "text": "跨文化沟通与交流，语言与文化",
+      "stage": "三级",
+      "theme": "人与社会",
+      "section": "文学、艺术与体育",
+      "sourcePage": "23",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-3-16",
+      "text": "中外影视、戏剧、音乐、舞蹈、绘画、建筑等艺术形式中的文化价值和作品赏析，优秀的艺术家及其艺术成就",
+      "stage": "三级",
+      "theme": "人与社会",
+      "section": "文学、艺术与体育",
+      "sourcePage": "23",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-3-17",
+      "text": "日常体育活动，重大体育赛事，体育精神",
+      "stage": "三级",
+      "theme": "人与社会",
+      "section": "文学、艺术与体育",
+      "sourcePage": "24",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-11",
+          "confidence": 0.77,
+          "sourcePage": "24"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-3-18",
+      "text": "中外文学史上有代表性的作家和作品",
+      "stage": "三级",
+      "theme": "人与社会",
+      "section": "文学、艺术与体育",
+      "sourcePage": "24",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-3-19",
+      "text": "世界主要国家的文化习俗与文化景观、节假日与庆祝活动",
+      "stage": "三级",
+      "theme": "人与社会",
+      "section": "历史、社会与文化",
+      "sourcePage": "24",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-3-20",
+      "text": "对世界、国家、人民和社会进步有突出贡献的人物",
+      "stage": "三级",
+      "theme": "人与社会",
+      "section": "历史、社会与文化",
+      "sourcePage": "24",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-15",
+          "confidence": 0.77,
+          "sourcePage": "24"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-3-21",
+      "text": "公共秩序与法律法规，个人信息安全与国家安全意识",
+      "stage": "三级",
+      "theme": "人与社会",
+      "section": "历史、社会与文化",
+      "sourcePage": "24",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-3-22",
+      "text": "身份认同与文化自信",
+      "stage": "三级",
+      "theme": "人与社会",
+      "section": "历史、社会与文化",
+      "sourcePage": "24",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-18",
+          "confidence": 0.77,
+          "sourcePage": "24"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-3-23",
+      "text": "社会热点与国际事务",
+      "stage": "三级",
+      "theme": "人与社会",
+      "section": "科学与技术",
+      "sourcePage": "24",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-3-24",
+      "text": "科学技术与工程，人类发明与创新",
+      "stage": "三级",
+      "theme": "人与社会",
+      "section": "科学与技术",
+      "sourcePage": "24",
+      "mappings": []
+    },
+    {
+      "code": "en-theme-3-25",
+      "text": "世界主要国家的地理位置，不同地区的生态特征与自然景观",
+      "stage": "三级",
+      "theme": "人与自然",
+      "section": "自然生态",
+      "sourcePage": "24",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-17",
+          "confidence": 0.78,
+          "sourcePage": "24"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-3-26",
+      "text": "热爱与敬畏自然，与自然和谐共生",
+      "stage": "三级",
+      "theme": "人与自然",
+      "section": "自然生态",
+      "sourcePage": "24",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-17",
+          "confidence": 0.77,
+          "sourcePage": "24"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-3-27",
+      "text": "环境污染及原因，环保意识和行为",
+      "stage": "三级",
+      "theme": "人与自然",
+      "section": "环境保护",
+      "sourcePage": "24",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-17",
+          "confidence": 0.78,
+          "sourcePage": "24"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-3-28",
+      "text": "自然灾害与防范措施，人身安全与自我保护",
+      "stage": "三级",
+      "theme": "人与自然",
+      "section": "灾害防范",
+      "sourcePage": "24",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-17",
+          "confidence": 0.78,
+          "sourcePage": "24"
+        }
+      ]
+    },
+    {
+      "code": "en-theme-3-29",
+      "text": "地球与宇宙探秘，航天事业发展",
+      "stage": "三级",
+      "theme": "人与自然",
+      "section": "宇宙探索",
+      "sourcePage": "24",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-17",
+          "confidence": 0.78,
+          "sourcePage": "24"
+        }
+      ]
     }
   ]
 }

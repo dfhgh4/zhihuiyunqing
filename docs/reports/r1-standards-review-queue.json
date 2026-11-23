@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T08:52:41.585Z",
+  "generatedAt": "2026-11-23T09:03:34.742Z",
   "scope": "R1-2 候选课标映射教研确认",
   "policy": {
     "coverageThreshold": 0.8,
@@ -15,9 +15,9 @@
   },
   "totals": {
     "subjects": 9,
-    "candidateMappings": 157,
-    "unmappedKnowledgePoints": 426,
-    "tasks": 583
+    "candidateMappings": 210,
+    "unmappedKnowledgePoints": 416,
+    "tasks": 626
   },
   "bySubject": [
     {
@@ -66,14 +66,14 @@
       "subjectId": "english",
       "subjectName": "英语",
       "priority": "P1",
-      "candidateMappings": 4,
+      "candidateMappings": 57,
       "confidenceBuckets": {
-        "high": 4,
+        "high": 57,
         "medium": 0,
         "low": 0
       },
-      "unmappedKnowledgePoints": 44,
-      "totalTasks": 48,
+      "unmappedKnowledgePoints": 34,
+      "totalTasks": 91,
       "csv": "E:/kecheng/k12/data/incoming/standards-review/english.csv"
     },
     {
