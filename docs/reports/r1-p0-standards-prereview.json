@@ -1,8 +1,9 @@
 {
   "generatedAt": "2026-11-23",
   "scope": "P0 学科（物理、化学）候选课标映射预审",
-  "status": "proposed_pending_human_signoff",
-  "note": "AI/规则预审建议，不是教研签字；未修改数据库，confirmedCoverage 仍为 0。",
+  "status": "applied",
+  "applicationReport": "docs/reports/r1-p0-standards-application.json",
+  "note": "AI/规则预审建议，由项目负责人指定审核人 lltjyc@gitee.com 落库；本记录不等同于外部教研机构签字。",
   "totals": {
     "mappings": 54,
     "confirm": 45,

@@ -1,0 +1,107 @@
+{
+  "generatedAt": "2026-11-23",
+  "scope": "P0 学科（物理、化学）候选课标映射预审落库",
+  "reviewer": "lltjyc@gitee.com",
+  "reviewerNote": "审核人身份由项目负责人指定；本记录不等同于外部教研机构签字。",
+  "status": "applied",
+  "source": "data/incoming/standards-review/p0-prereview.csv",
+  "confirmedCsv": "data/incoming/standards-review/p0-confirmed.csv",
+  "counts": {
+    "input": 54,
+    "confirmedAndRemappedRows": 49,
+    "appliedUniqueRows": 48,
+    "duplicateRows": 1,
+    "remapped": 4,
+    "rejected": 5,
+    "deletedOldMappings": 9
+  },
+  "notes": [
+    "化学 1.2.5 -> che-40 的 remap 与同一课标的 confirm 行重复，导入时按 (standard, kp) 去重，实际写入 48 条唯一映射。",
+    "旧映射删除前已备份到 backups/p0-deleted-mappings.csv（gitignored）。"
+  ],
+  "remaps": [
+    {
+      "subjectId": "physics",
+      "standardCode": "2.4.4",
+      "fromKpId": "lb_wuli-9_induction",
+      "toKpId": "qbank-physics-ph-52",
+      "reason": "课标为通电导线在磁场中受力（电动机原理）；当前 KP 位于“磁生电/电磁感应”，建议改映射到“电磁感应与电动机”（备选 lb_wuli-9_simplemotor）。"
+    },
+    {
+      "subjectId": "physics",
+      "standardCode": "3.4.5",
+      "fromKpId": "qbank-physics-ph-33",
+      "toKpId": "qbank-physics-ph-48",
+      "reason": "课标为电功和电功率；当前 KP 是机械功率（八年级功和机械能），建议改映射到“电功与电功率”。"
+    },
+    {
+      "subjectId": "chemistry",
+      "standardCode": "1.2.4",
+      "fromKpId": "qbank-chemistry-che-35",
+      "toKpId": "qbank-chemistry-che-36",
+      "reason": "课标为配制一定溶质质量分数的溶液；当前 KP 是溶质质量分数计算，建议改映射到“溶液的配制与稀释计算”。"
+    },
+    {
+      "subjectId": "chemistry",
+      "standardCode": "1.2.5",
+      "fromKpId": "qbank-chemistry-che-37",
+      "toKpId": "qbank-chemistry-che-40",
+      "reason": "课标为酸碱指示剂/pH 检验溶液酸碱性；当前 KP 为常见的酸，建议改映射到“溶液的酸碱性与 pH”。"
+    }
+  ],
+  "rejects": [
+    {
+      "subjectId": "physics",
+      "standardCode": "2.2.3",
+      "kpId": "lb_wuli-8x_buoyancy",
+      "reason": "课标为重力、弹力、摩擦力；KP 为浮力，主题不一致。"
+    },
+    {
+      "subjectId": "chemistry",
+      "standardCode": "2.2.1",
+      "kpId": "qbank-chemistry-che-22",
+      "reason": "课标只涉及空气、氧气、二氧化碳，未涉及一氧化碳。"
+    },
+    {
+      "subjectId": "chemistry",
+      "standardCode": "4.2.1",
+      "kpId": "qbank-chemistry-che-24",
+      "reason": "课标为化学变化特征与反应类型；燃烧条件属于另一条课标/知识点。"
+    },
+    {
+      "subjectId": "chemistry",
+      "standardCode": "1.2.4",
+      "kpId": "qbank-chemistry-che-13",
+      "reason": "课标为配制溶质质量分数溶液，与元素质量分数计算无关。"
+    },
+    {
+      "subjectId": "chemistry",
+      "standardCode": "3.2.3",
+      "kpId": "qbank-chemistry-che-17",
+      "reason": "课标为物质组成的表示（化学式、化合价、相对分子质量），与水的组成无关。"
+    }
+  ],
+  "verification": {
+    "command": "pnpm --filter @k12/db exec tsx src/etl/curriculum-standards.ts --file=E:\\\\kecheng\\\\k12\\\\data\\\\incoming\\\\standards-review\\\\p0-confirmed.csv",
+    "followUp": "pnpm --filter @k12/db exec tsx src/etl/curriculum-standards.ts",
+    "report": "docs/reports/r1-multi-subject-standards.json",
+    "db": {
+      "confirmedRows": {
+        "physics": 32,
+        "chemistry": 16
+      },
+      "confirmedCoverage": {
+        "physics": 0.2148,
+        "chemistry": 0.1786
+      },
+      "confirmedMappingsTotal": 1048,
+      "lowConfidenceMappingsTotal": 480,
+      "deletedOldMappingsRemaining": 0
+    }
+  },
+  "rollback": [
+    "备份表：执行前已把待删除的 9 条旧映射导出到 backups/p0-deleted-mappings.csv。",
+    "删除本次新增/确认的 48 条映射：delete from kp_standards where note like '%reviewer=lltjyc@gitee.com%';",
+    "恢复被删除的 9 条旧映射需从 backups/p0-deleted-mappings.csv 回灌。"
+  ]
+}

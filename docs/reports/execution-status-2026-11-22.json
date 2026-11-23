@@ -32,7 +32,7 @@
       "subjectCasesChemistry": "20 cases, 6 ready, 0 cross-grade; gate blocked by cross-grade/signature",
       "subjectEvalPhysics": "status 1.0, Top-1 1.0, Top-3 1.0, abstention 1.0, no_issue 1.0, review 1.0; passed",
       "subjectEvalChemistry": "status 1.0, Top-1 1.0, Top-3 1.0, abstention 1.0, no_issue 1.0, review 1.0; passed metrics, dataset gate blocked",
-      "publicStandards": "candidate KP coverage: biology 36.0%, chemistry 20.2%, chinese 22.7%, english 8.3%, geography 14.9%, history 36.0%, morals 40.0%, physics 20.8%, science 30.0%; math confirmed 93.9%; confirmed 0 for all non-math",
+      "publicStandards": "confirmed KP coverage: physics 32/149 (21.5%), chemistry 15/84 (17.9%); candidate coverage: biology 36.0%, chinese 22.7%, english 8.3%, geography 14.9%, history 36.0%, morals 40.0%, science 30.0%; math confirmed 93.9%; all non-math subjects remain below the 80% gate",
       "hardEdgeProposals": "59 proposals generated; 13 applied provisionally as source=textbook-order-v1 (physics 5, chemistry 8)",
       "proposalEvalPhysics": "20 cases incl. 5 ready; Top-1 1.0 / Top-3 1.0; dataset gate pass",
       "proposalEvalChemistry": "20 cases incl. 2 ready; Top-1 1.0 / Top-3 1.0; dataset cross-grade 0"
@@ -62,7 +62,7 @@
   "partial": [
     {
       "task": "R1-2",
-      "reason": "public MOE standards OCR extracted for all 9 non-math subjects; candidate mappings imported but pending teacher review (confidence < 0.8, confirmedCoverage 0)",
+      "reason": "P0 physics/chemistry candidate mappings applied (confirmed coverage 21.5%/17.9%); P1/P2 candidate mappings and unmapped KPs still pending teacher review",
       "evidence": "docs/STANDARDS-REVIEW-TODO.md; docs/reports/r1-standards-review-queue.json; docs/reports/r1-p0-standards-prereview.md; docs/reports/r1-p0-standards-prereview.json; docs/reports/r1-public-standards-extraction-{biology,chemistry,chinese,english,geography,history,morals,physics,science}.json; data/standards/*-2022.candidates.json; r1-multi-subject-standards.json"
     },
     {
@@ -101,7 +101,8 @@
   "notes": [
     "R1-8 样例错因来自 packages/db/seeds/misconceptions.sample.json，已记录审核人；正式内容仍需教研按学科补充。",
     "R1-1 的 423 条非数学先修边是规则边（soft），不是教研确认；物理/化学 livebook 知识点仍未接入先修图。",
-    "R1-2 已从教育部公开 PDF 抽取全部 9 个非数学学科课标候选并导入；候选映射 confidence < 0.8，confirmedCoverage 仍为 0，需教研确认。",
+    "R1-2 已从教育部公开 PDF 抽取全部 9 个非数学学科课标候选并导入；P0 物理/化学 54 条已完成预审并按指定审核人 lltjyc@gitee.com 落库：写入 48 条唯一映射（物理 32 行、化学 16 行），删除 9 条误映射。",
+    "R1-2 P0 落库后 confirmedCoverage：物理 32/149（21.5%）、化学 15/84（17.9%）；P0 候选映射已清零，剩余 157 条 P1/P2 候选映射与 426 个未映射 KP。",
     "R1-2 的公开 PDF 为扫描件，使用 RapidOCR 识别；来源 URL 与页码记录在 r1-public-standards-extraction-*.json。",
     "R1-2 语文已排除【教学提示】；英语主题内容要求表格 OCR 列交错，第 21-24 页已整体丢弃，仅保留可读条目。",
     "R1-2 生物/科学/历史/地理/道德与法治已按各科版式解析：生物按 7 个主题、科学按 13 个核心概念①-⑳、历史按 N.M 内容要求、地理按“主题+圆点”、道德与法治按表格列坐标过滤教学提示。",

@@ -2,7 +2,7 @@
 
 生成日期：2026-11-23
 
-> 这是 AI/规则预审建议，不是教研签字。数据库未修改，`confirmedCoverage` 仍为 0。
+> 这是 AI/规则预审建议，不是教研签字。预审结果已于 2026-11-23 按项目负责人指定的审核人 `lltjyc@gitee.com` 落库，见 [r1-p0-standards-application.json](./r1-p0-standards-application.json)。
 
 ## 汇总
 

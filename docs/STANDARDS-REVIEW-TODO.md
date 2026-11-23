@@ -1,13 +1,13 @@
 # 候选课标映射教研确认待办（R1-2）
 
-生成时间：2026-11-23T08:38:28.117Z
+生成时间：2026-11-23T08:52:41.585Z
 
 ## 范围与规则
 
 - 覆盖：9 个非数学学科。
-- 候选映射：211 条（confidence < 0.8）。
-- 未映射知识点：425 个。
-- 待办合计：636 条。
+- 候选映射：157 条（confidence < 0.8）。
+- 未映射知识点：426 个。
+- 待办合计：583 条。
 - 数学 `taxonomy*` 来源已视为已整理，不进入本清单。
 - 只有 `confidence >= 0.8` 且有审核人记录，才计入 `confirmedCoverage`。
 
@@ -15,8 +15,8 @@
 
 | 优先级 | 学科 | 候选映射 | 高置信 | 中置信 | 低置信 | 未映射 KP | 合计 | 清单 |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| P0 | 物理 (physics) | 33 | 31 | 2 | 0 | 118 | 151 | [physics.csv](../data/incoming/standards-review/physics.csv) |
-| P0 | 化学 (chemistry) | 21 | 18 | 3 | 0 | 67 | 88 | [chemistry.csv](../data/incoming/standards-review/chemistry.csv) |
+| P0 | 物理 (physics) | 0 | 0 | 0 | 0 | 117 | 117 | [physics.csv](../data/incoming/standards-review/physics.csv) |
+| P0 | 化学 (chemistry) | 0 | 0 | 0 | 0 | 69 | 69 | [chemistry.csv](../data/incoming/standards-review/chemistry.csv) |
 | P1 | 语文 (chinese) | 16 | 11 | 5 | 0 | 34 | 50 | [chinese.csv](../data/incoming/standards-review/chinese.csv) |
 | P1 | 英语 (english) | 4 | 4 | 0 | 0 | 44 | 48 | [english.csv](../data/incoming/standards-review/english.csv) |
 | P2 | 生物 (biology) | 26 | 20 | 6 | 0 | 32 | 58 | [biology.csv](../data/incoming/standards-review/biology.csv) |
@@ -24,7 +24,7 @@
 | P2 | 历史 (history) | 21 | 14 | 7 | 0 | 32 | 53 | [history.csv](../data/incoming/standards-review/history.csv) |
 | P2 | 地理 (geography) | 7 | 6 | 1 | 0 | 40 | 47 | [geography.csv](../data/incoming/standards-review/geography.csv) |
 | P2 | 道德与法治 (morals) | 45 | 32 | 13 | 0 | 30 | 75 | [morals.csv](../data/incoming/standards-review/morals.csv) |
-| 合计 | - | 211 | 159 | 52 | 0 | 425 | 636 | [standards-review-all.csv](../data/incoming/standards-review/standards-review-all.csv) |
+| 合计 | - | 157 | 110 | 47 | 0 | 426 | 583 | [standards-review-all.csv](../data/incoming/standards-review/standards-review-all.csv) |
 
 ## 使用方式
 

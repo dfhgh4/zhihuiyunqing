@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T08:38:28.117Z",
+  "generatedAt": "2026-11-23T08:52:41.585Z",
   "scope": "R1-2 候选课标映射教研确认",
   "policy": {
     "coverageThreshold": 0.8,
@@ -15,37 +15,37 @@
   },
   "totals": {
     "subjects": 9,
-    "candidateMappings": 211,
-    "unmappedKnowledgePoints": 425,
-    "tasks": 636
+    "candidateMappings": 157,
+    "unmappedKnowledgePoints": 426,
+    "tasks": 583
   },
   "bySubject": [
     {
       "subjectId": "physics",
       "subjectName": "物理",
       "priority": "P0",
-      "candidateMappings": 33,
+      "candidateMappings": 0,
       "confidenceBuckets": {
-        "high": 31,
-        "medium": 2,
+        "high": 0,
+        "medium": 0,
         "low": 0
       },
-      "unmappedKnowledgePoints": 118,
-      "totalTasks": 151,
+      "unmappedKnowledgePoints": 117,
+      "totalTasks": 117,
       "csv": "E:/kecheng/k12/data/incoming/standards-review/physics.csv"
     },
     {
       "subjectId": "chemistry",
       "subjectName": "化学",
       "priority": "P0",
-      "candidateMappings": 21,
+      "candidateMappings": 0,
       "confidenceBuckets": {
-        "high": 18,
-        "medium": 3,
+        "high": 0,
+        "medium": 0,
         "low": 0
       },
-      "unmappedKnowledgePoints": 67,
-      "totalTasks": 88,
+      "unmappedKnowledgePoints": 69,
+      "totalTasks": 69,
       "csv": "E:/kecheng/k12/data/incoming/standards-review/chemistry.csv"
     },
     {
