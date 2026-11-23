@@ -2,9 +2,9 @@
 
 生成日期：2026-11-23
 
-> 状态：方案与提案已生成，**未写数据库**。需复核后再应用。
+> 状态：**已按提案落库（2026-11-23）**。85 条 `math-fill-v1` soft 边已写入，数学业务孤立点为 0；校验记录见 [r1-math-fill-application.json](./r1-math-fill-application.json)。
 
-## 1. 现状
+## 1. 补边前现状
 
 - 数学知识点：924 个；先修边：1459 条；孤立知识点：54 个；先修覆盖率：94.16%。
 - 54 个孤立点中：
@@ -12,6 +12,7 @@
   - 1 个是 `cnm_gate0_001`（gate0 测试知识点）。
 - 54 个孤立点都已有题目链接（3–28 条），不是空节点。
 - 孤立原因：题库知识点没有和 `taxonomy@402572c` 的数学图谱对接，不是题目缺失。
+- 补边后：先修边 1,544 条（hard 1,219 / soft 325）；孤立知识点 1 个（`cnm_gate0_001`，测试点）；业务孤立点 0；先修覆盖率 99.89%。
 
 ## 2. 分类结果
 
@@ -90,10 +91,10 @@
 ## 7. 验收标准
 
 - 业务口径（排除 gate0 测试点）数学孤立知识点 = 0。
-- 数学先修覆盖 = 100%。
+- 数学先修覆盖 99.89%（923/924，`cnm_gate0_001` 按约定保留）。
 - 先修图环数 = 0。
 - 85 条新增边全部可追溯到来源知识点与目标点。
-- 题目链接数不变。
+- 题目链接数不变（4,122）。
 
 ## 8. 回滚
 
@@ -107,3 +108,11 @@ delete from prerequisite_edges where source = 'math-fill-v1';
 - near 边只表示“应用/子技能依赖基础点”，强度 soft，诊断会偏保守。
 - 统计与概率类（频数与频率、抽样调查、方差等）taxonomy 对应关系较弱，已标为 near，需重点复核。
 - `cnm_gate0_001` 是测试点，不应计入业务覆盖率，也不应为了凑 0 孤立点而强行补边。
+
+## 10. 落库结果（2026-11-23）
+
+- 写入：85 条 `source=math-fill-v1`、`strength=soft` 边，审核人 `lltjyc@gitee.com`。
+- 数学：1,544 条边（hard 1,219 / soft 325）；孤立知识点 1 个（`cnm_gate0_001`）；业务孤立点 0；覆盖 99.89%。
+- 全图：2,097 条边、0 环、0 自环、0 重复对；数学题目-知识点链接保持 4,122。
+- 校验记录：[r1-math-fill-application.json](./r1-math-fill-application.json)；图谱报告：[r1-multi-subject-prerequisites.json](./r1-multi-subject-prerequisites.json)；就绪度：[r1-subject-readiness.json](./r1-subject-readiness.json)。
+- 回滚：`delete from prerequisite_edges where source = 'math-fill-v1';`

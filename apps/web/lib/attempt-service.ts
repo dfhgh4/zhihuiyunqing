@@ -5,6 +5,7 @@ import { AppError, gradeAnswer } from "@k12/domain";
 
 import { recomputeMasteryForQuestion } from "./mastery-service";
 import { getQuestionForGrading } from "./practice";
+import { completeReviewTask, ensureReviewTaskForAttempt } from "./review-service";
 
 export type CreateAttemptInput = {
   questionId: string;
@@ -12,6 +13,8 @@ export type CreateAttemptInput = {
   clientAttemptId?: string;
   durationMs?: number;
   assignmentId?: string | null;
+  reviewTaskId?: string | null;
+  hintsUsed?: number;
   context: "personal" | "diagnostic" | "practice" | "assignment" | "review";
 };
 
@@ -32,7 +35,7 @@ export async function createGradedAttempt(
   ctx: TenantContext,
   input: CreateAttemptInput,
 ): Promise<CreateAttemptResult> {
-  const question = await getQuestionForGrading(input.questionId);
+  const question = await getQuestionForGrading(input.questionId, ctx);
   const graded = gradeAnswer(question, input.answer);
 
   if (graded.isCorrect === null) {
@@ -82,6 +85,7 @@ export async function createGradedAttempt(
       gradingMethod: graded.method,
       gradedAt: now.toISOString(),
       durationMs: input.durationMs ?? null,
+      hintsUsed: input.hintsUsed ?? 0,
     })
     .onConflictDoNothing()
     .returning();
@@ -111,6 +115,31 @@ export async function createGradedAttempt(
   }
 
   await recomputeMasteryForQuestion(tx, ctx, question.id, now);
+
+  if (input.context === "review") {
+    if (input.reviewTaskId) {
+      const hints = input.hintsUsed ?? 0;
+      try {
+        await completeReviewTask(tx, ctx, {
+          taskId: input.reviewTaskId,
+          outcome: graded.isCorrect
+            ? hints > 0
+              ? "hinted_correct"
+              : "independent_correct"
+            : "incorrect",
+          attemptId: created.id,
+          now,
+        });
+      } catch (error) {
+        // 任务已被另一次提交完成时，不影响本次作答落库。
+        if (!(error instanceof AppError && error.code === "NOT_FOUND")) {
+          throw error;
+        }
+      }
+    }
+  } else if (input.context !== "diagnostic") {
+    await ensureReviewTaskForAttempt(tx, ctx, question.id, created.id, now);
+  }
 
   return {
     attempt: created,

@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-11-24T01:22:14+08:00",
+  "command": "pnpm exec vitest run apps/web/test/mailer-smtp.test.ts",
+  "mode": "本地 fake SMTP（真实 SMTP 会话，无外部服务）",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "未配置 SMTP 时返回 SMTP_NOT_CONFIGURED",
+      "ok": true,
+      "detail": "不抛错，由调用方降级"
+    },
+    {
+      "name": "OTP 邮件经真实 SMTP 会话到达",
+      "ok": true,
+      "detail": "MAIL FROM/RCPT TO/DATA 完整；正文包含验证码 654321 与有效期"
+    },
+    {
+      "name": "家长邀请邮件经真实 SMTP 会话到达",
+      "ok": true,
+      "detail": "正文包含邀请链接与过期时间"
+    },
+    {
+      "name": "非生产环境未显式开启时不投递",
+      "ok": true,
+      "detail": "MAIL_NOTIFICATIONS 未设置时返回 MAIL_DISABLED"
+    }
+  ]
+}

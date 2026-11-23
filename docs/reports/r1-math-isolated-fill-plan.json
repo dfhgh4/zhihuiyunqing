@@ -1,6 +1,8 @@
 {
   "generatedAt": "2026-11-23T10:01:10.482Z",
-  "scope": "数学 54 个孤立知识点的补边方案（人工预审，仅提案，不写库）",
+  "scope": "数学 54 个孤立知识点的补边方案（人工预审）",
+  "status": "applied",
+  "applicationReport": "docs/reports/r1-math-fill-application.json",
   "reviewer": "lltjyc@gitee.com",
   "totals": {
     "isolated": 54,

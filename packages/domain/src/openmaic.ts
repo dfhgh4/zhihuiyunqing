@@ -170,6 +170,42 @@ export class OpenmaicContractError extends Error {
   }
 }
 
+const SECRET_REF_PATTERN = /^OPENMAIC_[A-Z0-9_]+$/;
+
+/**
+ * 只允许引用 OPENMAIC_ 前缀的环境变量；可通过 OPENMAIC_ALLOWED_SECRET_REFS
+ * 进一步收敛为显式白名单，避免把数据库/会话密钥当作上游凭据外发。
+ */
+export function isAllowedOpenmaicSecretRef(
+  ref: string,
+  allowlist?: string,
+): boolean {
+  const trimmed = ref.trim();
+  if (!SECRET_REF_PATTERN.test(trimmed)) return false;
+  const allowed = (allowlist ?? "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+  return allowed.length === 0 || allowed.includes(trimmed);
+}
+
+/**
+ * 轮询 URL 必须与上游同源：禁止上游返回绝对跨源地址后继续携带凭据请求。
+ */
+export function resolveSameOriginPollUrl(
+  baseUrl: string,
+  pollUrl: string,
+): string {
+  const base = new URL(baseUrl);
+  const resolved = new URL(pollUrl, `${baseUrl.replace(/\/$/, "")}/`);
+  if (resolved.origin !== base.origin) {
+    throw new OpenmaicContractError("OpenMAIC pollUrl 必须与上游同源", [
+      "cross_origin_poll_url",
+    ]);
+  }
+  return resolved.toString();
+}
+
 export function assertOwnerBinding(
   binding: OpenmaicOwnerBinding,
   expected: { orgId: string; contractVersion: string },

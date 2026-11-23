@@ -9,8 +9,10 @@ import { Icon, type IconName } from "./icons";
 
 const NAV: Array<{ href: string; label: string; icon: IconName }> = [
   { href: "/", label: "首页", icon: "home" },
+  { href: "/diagnosis", label: "单元诊断", icon: "route" },
   { href: "/path", label: "学习路径", icon: "route" },
   { href: "/practice", label: "题库练习", icon: "book" },
+  { href: "/review", label: "复习中心", icon: "route" },
   { href: "/textbook", label: "教材库", icon: "book" },
   { href: "/api/deeptutor/sso", label: "AI 学习空间", icon: "book" },
   { href: "/assignments", label: "我的作业", icon: "book" },

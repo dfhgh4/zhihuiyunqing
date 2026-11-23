@@ -145,6 +145,8 @@ a:hover {
   padding: 26px 18px 22px;
   background: var(--ink);
   color: var(--paper);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
 }
 
 .brand {
@@ -231,7 +233,7 @@ a:hover {
 
 .side-count {
   margin-left: auto;
-  color: rgba(242, 241, 236, 0.48);
+  color: rgba(242, 241, 236, 0.64);
   font-size: 12px;
   white-space: nowrap;
 }
@@ -251,7 +253,7 @@ a:hover {
 
 .side-note {
   margin: 0;
-  color: rgba(242, 241, 236, 0.5);
+  color: rgba(242, 241, 236, 0.66);
   font-size: 11px;
   line-height: 1.7;
 }
@@ -1224,6 +1226,14 @@ select.input {
   margin: 22px 0 10px;
   font-size: 14px;
   letter-spacing: 0.04em;
+}
+
+.parent-headline {
+  margin: 8px 0 12px;
+  font-size: clamp(18px, 2.2vw, 22px);
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .version-list {

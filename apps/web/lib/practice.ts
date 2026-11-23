@@ -1,4 +1,4 @@
-import { and, asc, eq, inArray } from "drizzle-orm";
+import { and, asc, eq, inArray, or } from "drizzle-orm";
 
 import {
   contentDb,
@@ -6,7 +6,7 @@ import {
   questionKnowledgePoints,
   questions,
 } from "@k12/db";
-import { AppError, AUTO_GRADABLE_QUESTION_TYPES } from "@k12/domain";
+import { AppError, AUTO_GRADABLE_QUESTION_TYPES, normalizeQuestionHints } from "@k12/domain";
 
 import { isSubjectEnabled } from "./features";
 import { studentVisibleQuestionCondition } from "./question-visibility";
@@ -21,6 +21,7 @@ export type PracticeQuestion = {
   options: unknown;
   difficulty: number;
   figureSvg: string | null;
+  hints: [string, string];
 };
 
 export async function getPracticeQuestions(
@@ -28,7 +29,7 @@ export async function getPracticeQuestions(
   limit = 5,
 ): Promise<PracticeQuestion[]> {
   const [kp] = await contentDb
-    .select({ subjectId: knowledgePoints.subjectId })
+    .select({ subjectId: knowledgePoints.subjectId, name: knowledgePoints.name })
     .from(knowledgePoints)
     .where(eq(knowledgePoints.id, knowledgePointId))
     .limit(1);
@@ -49,6 +50,7 @@ export async function getPracticeQuestions(
       options: questions.options,
       difficulty: questions.difficulty,
       figureSvg: questions.figureSvg,
+      hints: questions.hints,
     })
     .from(questions)
     .innerJoin(
@@ -73,7 +75,10 @@ export async function getPracticeQuestions(
   for (const row of rows) {
     if (seen.has(row.id)) continue;
     seen.add(row.id);
-    result.push(row);
+    result.push({
+      ...row,
+      hints: normalizeQuestionHints(row.hints, kp.name),
+    });
     if (result.length >= limit) break;
   }
   return result;
@@ -105,9 +110,11 @@ export async function getCalibrationQuestions(
       options: questions.options,
       difficulty: questions.difficulty,
       figureSvg: questions.figureSvg,
+      hints: questions.hints,
       grade: knowledgePoints.grade,
       semester: knowledgePoints.semester,
       chapter: knowledgePoints.chapter,
+      name: knowledgePoints.name,
     })
     .from(questions)
     .innerJoin(
@@ -140,13 +147,17 @@ export async function getCalibrationQuestions(
       options: row.options,
       difficulty: row.difficulty,
       figureSvg: row.figureSvg,
+      hints: normalizeQuestionHints(row.hints, row.name),
     });
     if (result.length >= limit) break;
   }
   return result;
 }
 
-export async function getQuestionForGrading(questionId: string): Promise<{
+export async function getQuestionForGrading(
+  questionId: string,
+  ctx: { orgId: string },
+): Promise<{
   id: string;
   type: string;
   answer: unknown;
@@ -168,6 +179,11 @@ export async function getQuestionForGrading(questionId: string): Promise<{
       and(
         eq(questions.id, questionId),
         studentVisibleQuestionCondition(),
+        // 平台题或本机构题；禁止拿外机构 UUID 读取答案与解析。
+        or(
+          eq(questions.visibility, "platform"),
+          eq(questions.ownerOrgId, ctx.orgId),
+        ),
       ),
     )
     .limit(1);

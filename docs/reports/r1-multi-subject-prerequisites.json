@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T09:44:49.081Z",
+  "generatedAt": "2026-11-23T10:04:19.366Z",
   "mode": "validate-existing",
   "csvPath": null,
   "subjects": [
@@ -17,7 +17,7 @@
   "errors": [],
   "csv": null,
   "totals": {
-    "edges": 2012,
+    "edges": 2097,
     "subjects": 10,
     "cycles": []
   },
@@ -71,12 +71,12 @@
       "coverage": 1
     },
     "math": {
-      "total": 1459,
+      "total": 1544,
       "hard": 1219,
-      "soft": 240,
+      "soft": 325,
       "knowledgePoints": 924,
-      "isolatedKnowledgePoints": 54,
-      "coverage": 0.9416
+      "isolatedKnowledgePoints": 1,
+      "coverage": 0.9989
     },
     "morals": {
       "total": 49,
@@ -105,6 +105,7 @@
   },
   "bySource": {
     "kg-fill-v1": 130,
+    "math-fill-v1": 85,
     "owner-approved-rule-v1": 47,
     "question-bank-rule@v1.0": 363,
     "taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d": 1459,

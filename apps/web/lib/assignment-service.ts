@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, or, sql } from "drizzle-orm";
 
 import {
   assignmentQuestions,
@@ -82,6 +82,7 @@ async function assertClassVisible(
 
 async function loadQuestions(
   questionIds: string[],
+  ctx: { orgId: string },
 ): Promise<AssignmentQuestionView[]> {
   if (questionIds.length === 0) return [];
   const rows = await contentDb
@@ -99,6 +100,10 @@ async function loadQuestions(
         inArray(questions.id, questionIds),
         inArray(questions.type, [...AUTO_GRADABLE_TYPES]),
         studentVisibleQuestionCondition(),
+        or(
+          eq(questions.visibility, "platform"),
+          eq(questions.ownerOrgId, ctx.orgId),
+        ),
       ),
     );
 
@@ -166,7 +171,7 @@ export async function createAssignment(
   }
 
   const unique = [...new Set(questionIds)];
-  const loaded = await loadQuestions(unique);
+  const loaded = await loadQuestions(unique, ctx);
   if (loaded.length !== unique.length) {
     throw new AppError(
       "VALIDATION_ERROR",
@@ -389,6 +394,7 @@ export async function getAssignmentDetail(
 
   const questionList = await loadQuestions(
     questionRows.map((item) => item.questionId),
+    ctx,
   );
 
   if (isStaff(ctx)) {
@@ -615,14 +621,24 @@ export async function gradeSubmission(
       id: submissions.id,
       studentId: submissions.studentId,
       scoreMax: submissions.scoreMax,
+      classId: assignments.classId,
     })
     .from(submissions)
-    .where(eq(submissions.id, submissionId))
+    .innerJoin(assignments, eq(assignments.id, submissions.assignmentId))
+    .where(
+      and(
+        eq(submissions.id, submissionId),
+        eq(submissions.orgId, ctx.orgId),
+      ),
+    )
     .limit(1);
 
   if (!existing) {
     throw new AppError("NOT_FOUND", "提交记录不存在或无权访问", 404);
   }
+
+  // 必须绑定到作业所属班级：仅“教过该学生”不足以批改其他班级作业。
+  await assertClassVisible(tx, ctx, existing.classId);
 
   const scoreMax = Number(existing.scoreMax);
   if (input.score < 0 || input.score > scoreMax) {

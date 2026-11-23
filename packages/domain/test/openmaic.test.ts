@@ -7,7 +7,9 @@ import {
   assertOwnerBinding,
   classifyRunSnapshot,
   decideRunRetry,
+  isAllowedOpenmaicSecretRef,
   nextPollDelayMs,
+  resolveSameOriginPollUrl,
   validateOwnerBinding,
 } from "../src/openmaic";
 
@@ -161,5 +163,37 @@ describe("OpenMAIC 轮询与重试", () => {
       retry: true,
       reason: "upstream_retry",
     });
+  });
+});
+
+describe("OpenMAIC 密钥与轮询安全", () => {
+  it("只允许 OPENMAIC_ 前缀的密钥引用", () => {
+    expect(isAllowedOpenmaicSecretRef("OPENMAIC_API_KEY")).toBe(true);
+    expect(isAllowedOpenmaicSecretRef("SESSION_SECRET")).toBe(false);
+    expect(isAllowedOpenmaicSecretRef("DATABASE_URL")).toBe(false);
+  });
+
+  it("显式白名单可以进一步收敛", () => {
+    expect(
+      isAllowedOpenmaicSecretRef("OPENMAIC_API_KEY", "OPENMAIC_OTHER"),
+    ).toBe(false);
+    expect(
+      isAllowedOpenmaicSecretRef("OPENMAIC_API_KEY", "OPENMAIC_API_KEY"),
+    ).toBe(true);
+  });
+
+  it("pollUrl 必须与上游同源", () => {
+    expect(
+      resolveSameOriginPollUrl(
+        "https://openmaic.example.com",
+        "/api/generation-runs/1",
+      ),
+    ).toBe("https://openmaic.example.com/api/generation-runs/1");
+    expect(() =>
+      resolveSameOriginPollUrl(
+        "https://openmaic.example.com",
+        "https://evil.example.net/steal",
+      ),
+    ).toThrow(OpenmaicContractError);
   });
 });

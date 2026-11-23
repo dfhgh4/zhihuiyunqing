@@ -11,7 +11,9 @@ import {
   type RuntimeTransaction,
   type TenantContext,
 } from "@k12/db";
-import { AppError } from "@k12/domain";
+import { AppError, LICENSE_STATUSES, isLicenseUsable, type LicenseStatus } from "@k12/domain";
+
+import { applyContentVersionTransition } from "./content-transition-service";
 
 export const CONTENT_TYPES = [
   "micro_lesson",
@@ -57,6 +59,7 @@ export type ContentItemSummary = {
   visibility: string;
   source: string;
   license: string | null;
+  licenseStatus: string;
   version: number;
   publishedVersionId: string | null;
   publishedAt: string | null;
@@ -107,6 +110,7 @@ function toSummary(row: ContentItemRow): ContentItemSummary {
     visibility: row.visibility,
     source: row.source,
     license: row.license,
+    licenseStatus: row.licenseStatus,
     version: row.version,
     publishedVersionId: row.publishedVersionId,
     publishedAt: row.publishedAt,
@@ -364,6 +368,7 @@ export async function createContentItem(
     status: "draft",
     source,
     license: input.license ?? null,
+    licenseStatus: source === "upstream" ? "unknown" : "valid",
     version: 1,
     createdBy: ctx.userId,
     payload: {},
@@ -514,6 +519,18 @@ export async function publishContent(
 ): Promise<ContentDetail> {
   requireContentRole(ctx);
   const item = await requireItem(tx, ctx, contentId);
+  if (
+    !isLicenseUsable(
+      item.licenseStatus,
+      process.env.CONTENT_USAGE_SCOPE ?? "personal",
+    )
+  ) {
+    throw new AppError(
+      "CONFLICT",
+      "许可状态未确认或不可用，不能发布；请先更新授权状态",
+      409,
+    );
+  }
   const version = await latestVersion(tx, item);
 
   const [approved] = await tx
@@ -532,6 +549,8 @@ export async function publishContent(
     throw new AppError("CONFLICT", "发布前必须先审核通过当前版本", 409);
   }
 
+  const previousVersionId = item.publishedVersionId;
+
   await tx
     .update(contentItems)
     .set({
@@ -542,6 +561,17 @@ export async function publishContent(
       updatedAt: new Date().toISOString(),
     })
     .where(eq(contentItems.id, item.id));
+
+  // 新版本发布：已开始的路径任务继续旧版本，未开始的指向新版本。
+  if (previousVersionId && previousVersionId !== version.id) {
+    await applyContentVersionTransition(tx, ctx, {
+      contentItemId: item.id,
+      fromVersionId: previousVersionId,
+      toVersionId: version.id,
+      mode: "continue",
+      reason: "publish_new_version",
+    });
+  }
 
   // 发布后把 lesson_blocks 同步到该版本；历史版本进度仍指向旧版本。
   const [lesson] = await tx
@@ -576,6 +606,27 @@ export async function archiveContent(
   await tx
     .update(contentItems)
     .set({ status: "archived", updatedAt: new Date().toISOString() })
+    .where(eq(contentItems.id, item.id));
+
+  return getContentDetail(tx, ctx, item.id);
+}
+
+/** 更新授权状态：与审核状态分开记录（PRD §14.3）。 */
+export async function setContentLicenseStatus(
+  tx: RuntimeTransaction,
+  ctx: TenantContext,
+  contentId: string,
+  licenseStatus: LicenseStatus,
+): Promise<ContentDetail> {
+  requireContentRole(ctx);
+  if (!LICENSE_STATUSES.includes(licenseStatus)) {
+    throw new AppError("VALIDATION_ERROR", "许可状态不合法", 400);
+  }
+  const item = await requireItem(tx, ctx, contentId);
+
+  await tx
+    .update(contentItems)
+    .set({ licenseStatus, updatedAt: new Date().toISOString() })
     .where(eq(contentItems.id, item.id));
 
   return getContentDetail(tx, ctx, item.id);

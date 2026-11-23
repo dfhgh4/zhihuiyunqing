@@ -16,6 +16,7 @@ import {
   assertOwnerBinding,
   classifyRunSnapshot,
   decideRunRetry,
+  isAllowedOpenmaicSecretRef,
   type OpenmaicContractError,
   type OpenmaicOwnerBinding,
 } from "@k12/domain";
@@ -284,6 +285,20 @@ export async function saveOpenmaicBinding(
     status: input.status ?? "active",
   };
   validateBinding(candidate);
+
+  if (
+    input.secretRef &&
+    !isAllowedOpenmaicSecretRef(
+      input.secretRef,
+      process.env.OPENMAIC_ALLOWED_SECRET_REFS,
+    )
+  ) {
+    throw new AppError(
+      "VALIDATION_ERROR",
+      "secretRef 只允许引用 OPENMAIC_ 前缀的白名单环境变量",
+      400,
+    );
+  }
 
   const [existing] = await db
     .select({ id: openmaicOwnerBindings.id })

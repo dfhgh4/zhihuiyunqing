@@ -24,7 +24,7 @@
 
 | 学科 | 题审覆盖 | 先修覆盖 | 课标覆盖 | 诊断案例 | 阻塞项 |
 |---|---|---|---|---|---|
-| 数学 math | 12.20% | 94.16% | 93.94% | 100 | questionReview（taxonomy 3,621 题仍为草稿） |
+| 数学 math | 12.20% | 99.89% | 93.94% | 100 | questionReview（taxonomy 3,621 题仍为草稿） |
 | 语文 chinese | 100% | 100% | 22.73% | 0 | standards、diagnosisEval |
 | 英语 english | 100% | 100% | 29.17% | 0 | standards、diagnosisEval |
 | 物理 physics | 100% | 100% | 21.48% | 0 | standards、diagnosisEval |
@@ -35,7 +35,7 @@
 | 道德与法治 morals | 100% | 100% | 40.00% | 0 | standards、diagnosisEval |
 | 科学 science | 100% | 100% | 30.00% | 0 | standards、diagnosisEval |
 
-> 说明：先修覆盖按 `topic_id` 与 `prerequisite_id` 两端去重统计；物理/化学 livebook 孤立知识点已通过 `kg-fill-v1` 接入先修图，当前两科孤立点均为 0。课标覆盖仍为候选/确认混合值，非数学学科尚未达到 80% 确认门禁。
+> 说明：先修覆盖按 `topic_id` 与 `prerequisite_id` 两端去重统计；物理/化学 livebook 孤立知识点已通过 `kg-fill-v1` 接入先修图，当前两科孤立点均为 0。数学 54 个孤立点已通过 `math-fill-v1` 补 85 条 soft 边，业务孤立点为 0，仅保留 gate0 测试点 `cnm_gate0_001`（不计业务覆盖）。课标覆盖仍为候选/确认混合值，非数学学科尚未达到 80% 确认门禁。
 
 ## 3. 打开开关前的操作
 
@@ -69,4 +69,4 @@ FEATURE_SUBJECT_<SUBJECT>=true
 
 - 10 个学科均未达到上线门禁；主要缺口是非数学课标、分学科诊断案例与教研签字。
 - 数学是唯一具备完整图谱与评测的学科，但 taxonomy 题目尚未完成 `published + verified + verified_by` 全量审核。
-- 物理/化学的先修图已补全（孤立点均为 0），当前仍需完成课标确认与分学科诊断评测。
+- 物理/化学的先修图已补全（孤立点均为 0），数学业务孤立点也已清零（保留 gate0 测试点，覆盖 99.89%），当前仍需完成课标确认与分学科诊断评测。

@@ -13,6 +13,12 @@ $Migration8 = Join-Path $Root "infra\db\migrations\0008_ai_gateway.sql"
 $Migration9 = Join-Path $Root "infra\db\migrations\0009_textbook_catalog.sql"
 $Migration10 = Join-Path $Root "infra\db\migrations\0010_textbook_content.sql"
 $Migration11 = Join-Path $Root "infra\db\migrations\0012_notifications.sql"
+$Migration12 = Join-Path $Root "infra\db\migrations\0013_review_tasks.sql"
+$Migration13 = Join-Path $Root "infra\db\migrations\0014_diagnostic_sessions.sql"
+$Migration14 = Join-Path $Root "infra\db\migrations\0015_question_hints.sql"
+$Migration15 = Join-Path $Root "infra\db\migrations\0016_content_version_transitions.sql"
+$Migration16 = Join-Path $Root "infra\db\migrations\0017_license_status.sql"
+$Migration17 = Join-Path $Root "infra\db\migrations\0018_textbook_search.sql"
 $Seed = Join-Path $Root "infra\db\seed\0001_gate0_demo.sql"
 $Rls = Join-Path $Root "infra\db\rls\gate0_rls.sql"
 $M1Policies = Join-Path $Root "infra\db\rls\m1_policies.sql"
@@ -116,6 +122,12 @@ Invoke-SqlFile $Migration8
 Invoke-SqlFile $Migration9
 Invoke-SqlFile $Migration10
 Invoke-SqlFile $Migration11
+Invoke-SqlFile $Migration12
+Invoke-SqlFile $Migration13
+Invoke-SqlFile $Migration14
+Invoke-SqlFile $Migration15
+Invoke-SqlFile $Migration16
+Invoke-SqlFile $Migration17
 
 Write-Host "==> Loading Gate 0 seed"
 Invoke-SqlFile $Seed
@@ -129,8 +141,8 @@ Invoke-SqlFile $M4Policies
 Invoke-SqlFile $M5Policies
 
 Write-Host "==> Checking schema and policies"
-Assert-Eq "tables" (Query "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE';") "66"
-Assert-Eq "rls_enabled" (Query "SELECT count(*) FROM pg_tables WHERE schemaname='public' AND rowsecurity=true;") "66"
+Assert-Eq "tables" (Query "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE';") "70"
+Assert-Eq "rls_enabled" (Query "SELECT count(*) FROM pg_tables WHERE schemaname='public' AND rowsecurity=true;") "70"
 
 $policyCount = [int](Query "SELECT count(*) FROM pg_policies WHERE schemaname='public';")
 if ($policyCount -lt 90) {

@@ -20,6 +20,7 @@ export type QuestionReviewView = {
   verifiedAt: string | null;
   source: string | null;
   sourceRef: string | null;
+  licenseStatus: string;
   answer: unknown;
   solution: string | null;
   updatedAt: string;
@@ -71,6 +72,7 @@ export async function listQuestionsForReview(
       verifiedAt: questions.verifiedAt,
       source: questions.source,
       sourceRef: questions.sourceRef,
+      licenseStatus: questions.licenseStatus,
       answer: questions.answer,
       solution: questions.solution,
       updatedAt: questions.updatedAt,
@@ -111,6 +113,8 @@ export async function reviewQuestion(
             verified: true,
             verifiedBy: ctx.userId,
             verifiedAt: now,
+            licenseStatus:
+              before.source === "taxonomy" ? "noncommercial" : "valid",
             updatedAt: now,
           }
         : action === "reject"
@@ -147,11 +151,13 @@ export async function reviewQuestion(
         status: before.status,
         verified: before.verified,
         verifiedBy: before.verifiedBy,
+        licenseStatus: before.licenseStatus,
       },
       after: {
         status: after.status,
         verified: after.verified,
         verifiedBy: after.verifiedBy,
+        licenseStatus: after.licenseStatus,
         note: note ?? null,
       },
     });
@@ -168,6 +174,7 @@ export async function reviewQuestion(
       verifiedAt: after.verifiedAt,
       source: after.source,
       sourceRef: after.sourceRef,
+      licenseStatus: after.licenseStatus,
       answer: after.answer,
       solution: after.solution,
       updatedAt: after.updatedAt,
@@ -204,6 +211,7 @@ export async function bulkReviewQuestions(
           verified: true,
           verifiedBy: ctx.userId,
           verifiedAt: now,
+          licenseStatus: sql`CASE WHEN ${questions.source} = 'taxonomy' THEN 'noncommercial' ELSE 'valid' END`,
           updatedAt: now,
         }
       : action === "reject"

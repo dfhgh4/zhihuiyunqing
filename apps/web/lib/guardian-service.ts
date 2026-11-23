@@ -266,7 +266,7 @@ export async function listGuardianStudents(
   }));
 }
 
-async function requireAuthorizedStudent(
+export async function requireAuthorizedStudent(
   tx: RuntimeTransaction,
   ctx: TenantContext,
   studentUserId: string,

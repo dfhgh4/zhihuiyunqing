@@ -52,6 +52,7 @@
     "s3:restore": "node apps/web/scripts/s3-backup.mjs",
     "weekly:report": "pnpm --filter @k12/web exec tsx scripts/weekly-report.ts",
     "worker:enqueue-weekly": "pnpm --filter @k12/db exec tsx src/worker.ts --enqueue-weekly",
+    "worker:enqueue-retention": "pnpm --filter @k12/db exec tsx src/worker.ts --enqueue-retention",
     "worker:once": "pnpm --filter @k12/db exec tsx src/worker.ts --once",
     "worker:loop": "pnpm --filter @k12/db exec tsx src/worker.ts --loop",
     "e2e:annotation": "node scripts/annotation-e2e.mjs",

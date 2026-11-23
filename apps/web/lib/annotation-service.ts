@@ -1,8 +1,9 @@
-import { and, asc, eq, isNull } from "drizzle-orm";
+import { and, asc, eq, isNull, sql } from "drizzle-orm";
 
 import {
   attemptAnnotations,
   attempts,
+  guardianLinks,
   type RuntimeTransaction,
   type TenantContext,
 } from "@k12/db";
@@ -72,12 +73,74 @@ async function requireVisibleAttempt(
   return row;
 }
 
+async function isGuardianOf(
+  tx: RuntimeTransaction,
+  ctx: TenantContext,
+  studentUserId: string,
+): Promise<boolean> {
+  const [row] = await tx
+    .select({ id: guardianLinks.id })
+    .from(guardianLinks)
+    .where(
+      and(
+        eq(guardianLinks.orgId, ctx.orgId),
+        eq(guardianLinks.guardianUserId, ctx.userId),
+        eq(guardianLinks.studentUserId, studentUserId),
+        eq(guardianLinks.status, "active"),
+      ),
+    )
+    .limit(1);
+  return Boolean(row);
+}
+
+async function isTeacherOf(
+  tx: RuntimeTransaction,
+  ctx: TenantContext,
+  studentUserId: string,
+): Promise<boolean> {
+  const rows = (await tx.execute(sql`
+    select 1
+    from class_members tm
+    join class_members sm on sm.class_id = tm.class_id
+    join classes c on c.id = tm.class_id
+    where tm.user_id = ${ctx.userId}::uuid
+      and tm.role = 'teacher'
+      and sm.user_id = ${studentUserId}::uuid
+      and c.org_id = ${ctx.orgId}::uuid
+    limit 1
+  `)) as unknown as Array<{ "?column?": number }>;
+  return rows.length > 0;
+}
+
+function canReadAnnotation(input: {
+  annotationUserId: string;
+  visibility: AnnotationVisibility;
+  viewerId: string;
+  studentUserId: string;
+  isGuardian: boolean;
+  isTeacher: boolean;
+}): boolean {
+  if (input.annotationUserId === input.viewerId) return true;
+  if (input.visibility === "private") return false;
+
+  const isStudent = input.viewerId === input.studentUserId;
+  if (input.visibility === "guardian") {
+    return isStudent || input.isGuardian;
+  }
+  return isStudent || input.isTeacher;
+}
+
 export async function listAttemptAnnotations(
   tx: RuntimeTransaction,
   ctx: TenantContext,
   attemptId: string,
 ): Promise<AnnotationView[]> {
-  await requireVisibleAttempt(tx, ctx, attemptId);
+  const attempt = await requireVisibleAttempt(tx, ctx, attemptId);
+  const studentUserId = attempt.userId;
+  const [guardian, teacher] = await Promise.all([
+    isGuardianOf(tx, ctx, studentUserId),
+    isTeacherOf(tx, ctx, studentUserId),
+  ]);
 
   const rows = await tx
     .select()
@@ -91,7 +154,18 @@ export async function listAttemptAnnotations(
     )
     .orderBy(asc(attemptAnnotations.createdAt));
 
-  return rows.map((row) => toView(row, ctx.userId));
+  return rows
+    .filter((row) =>
+      canReadAnnotation({
+        annotationUserId: row.userId,
+        visibility: toVisibility(row.visibility),
+        viewerId: ctx.userId,
+        studentUserId,
+        isGuardian: guardian,
+        isTeacher: teacher,
+      }),
+    )
+    .map((row) => toView(row, ctx.userId));
 }
 
 export async function createAttemptAnnotation(
@@ -178,6 +252,24 @@ export async function updateAttemptAnnotation(
     throw new AppError("VALIDATION_ERROR", "至少提供一个要修改的字段", 400);
   }
 
+  const [existing] = await tx
+    .select({ userId: attemptAnnotations.userId })
+    .from(attemptAnnotations)
+    .where(
+      and(
+        eq(attemptAnnotations.id, annotationId),
+        eq(attemptAnnotations.orgId, ctx.orgId),
+        isNull(attemptAnnotations.deletedAt),
+      ),
+    )
+    .limit(1);
+  if (!existing) {
+    throw new AppError("NOT_FOUND", "批注不存在", 404);
+  }
+  if (existing.userId !== ctx.userId) {
+    throw new AppError("FORBIDDEN", "只能修改自己的批注", 403);
+  }
+
   const [updated] = await tx
     .update(attemptAnnotations)
     .set(patch)
@@ -201,6 +293,24 @@ export async function deleteAttemptAnnotation(
   ctx: TenantContext,
   annotationId: string,
 ): Promise<void> {
+  const [existing] = await tx
+    .select({ userId: attemptAnnotations.userId })
+    .from(attemptAnnotations)
+    .where(
+      and(
+        eq(attemptAnnotations.id, annotationId),
+        eq(attemptAnnotations.orgId, ctx.orgId),
+        isNull(attemptAnnotations.deletedAt),
+      ),
+    )
+    .limit(1);
+  if (!existing) {
+    throw new AppError("NOT_FOUND", "批注不存在", 404);
+  }
+  if (existing.userId !== ctx.userId) {
+    throw new AppError("FORBIDDEN", "只能删除自己的批注", 403);
+  }
+
   const [deleted] = await tx
     .update(attemptAnnotations)
     .set({ deletedAt: new Date().toISOString() })

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-20T17:10:10.632Z",
+  "generatedAt": "2026-11-23T16:47:05.928Z",
   "base": "http://127.0.0.1:3000",
   "orgId": "b0072bb3-de6c-47a9-a16a-16b5b04dc877",
   "userId": "e232f4c3-8afd-470c-ac17-a8086d6caf4d",
@@ -12,17 +12,17 @@
     {
       "name": "课程/题库快照可拉取",
       "ok": true,
-      "detail": "status=200 kp=1001 questions=3622"
+      "detail": "status=200 kp=1486 questions=8622"
     },
     {
       "name": "快照包含知识点与题目",
       "ok": true,
-      "detail": "kp=1001 questions=3622 edges=1459"
+      "detail": "kp=1486 questions=8622 edges=2097"
     },
     {
       "name": "版本命中时返回 notModified",
       "ok": true,
-      "detail": "version=v1-0add2c6b14dead664227"
+      "detail": "version=v1-2f6d98d8802a192bc96e"
     },
     {
       "name": "掌握度快照可拉取",

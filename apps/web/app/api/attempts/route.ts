@@ -9,6 +9,8 @@ const schema = z.object({
   answer: z.string().min(1).max(2000),
   clientAttemptId: z.string().min(1).max(120).optional(),
   durationMs: z.number().int().min(300).max(1_800_000).optional(),
+  reviewTaskId: z.string().uuid().optional(),
+  hintsUsed: z.number().int().min(0).max(3).optional(),
   context: z
     .enum(["personal", "diagnostic", "practice", "assignment", "review"])
     .default("practice"),

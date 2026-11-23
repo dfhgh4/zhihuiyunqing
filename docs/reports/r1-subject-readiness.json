@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T09:47:09.706Z",
+  "generatedAt": "2026-11-23T10:04:37.651Z",
   "thresholds": {
     "questionReviewCoverage": 0.95,
     "prerequisiteCoverage": 0.8,
@@ -233,9 +233,9 @@
         "reviewCoverage": 0.122
       },
       "prerequisites": {
-        "edges": 1459,
-        "connectedKnowledgePoints": 870,
-        "coverage": 0.9416
+        "edges": 1544,
+        "connectedKnowledgePoints": 923,
+        "coverage": 0.9989
       },
       "standards": {
         "standards": 855,

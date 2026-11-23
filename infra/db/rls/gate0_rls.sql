@@ -67,7 +67,7 @@ BEGIN
     'event_log','audit_log','jobs','lesson_progress','learning_sessions','interactive_events','external_refs',
     'openmaic_owner_bindings','payment_events','idempotency_keys','ai_feedback','feature_flags',
     'textbook_editions','textbook_sections','content_chunks','kp_textbook_mappings',
-    'notifications'
+    'notifications','review_tasks','diagnostic_sessions','diagnostic_session_items','content_version_transitions'
   ]) AS x(t)
   WHERE to_regclass('public.' || x.t) IS NULL;
 
@@ -509,7 +509,7 @@ BEGIN
     'event_log','audit_log','jobs','lesson_progress','learning_sessions','interactive_events','external_refs',
     'openmaic_owner_bindings','payment_events','idempotency_keys','ai_feedback','feature_flags',
     'textbook_editions','textbook_sections','content_chunks','kp_textbook_mappings',
-    'notifications'
+    'notifications','review_tasks','diagnostic_sessions','diagnostic_session_items','content_version_transitions'
   ]
   LOOP
     EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', t);

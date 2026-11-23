@@ -1,0 +1,43 @@
+{
+  "generatedAt": "2026-11-23",
+  "scope": "数学 54 个孤立知识点补边落库",
+  "status": "applied",
+  "reviewer": "lltjyc@gitee.com",
+  "source": "data/incoming/math-isolated-fill-edges.csv",
+  "counts": {
+    "isolatedBefore": 54,
+    "alias": 33,
+    "near": 20,
+    "testArtifact": 1,
+    "appliedEdges": 85
+  },
+  "verification": {
+    "mathEdges": 1544,
+    "mathHardEdges": 1219,
+    "mathSoftEdges": 325,
+    "mathKnowledgePoints": 924,
+    "mathIsolatedAll": 1,
+    "mathIsolatedBusiness": 0,
+    "mathIsolatedTestArtifact": "cnm_gate0_001",
+    "mathCoverage": 0.9989,
+    "mathQuestionLinks": 4122,
+    "selfLoops": 0,
+    "duplicatePairs": 0,
+    "graphCycles": 0,
+    "graphEdgesTotal": 2097
+  },
+  "notes": [
+    "85 条均为 soft 边，source=math-fill-v1，可按 source 回滚。",
+    "cnm_gate0_001 为 gate0 测试知识点，仍保持孤立，不计入业务覆盖率。",
+    "alias 点复制了 taxonomy 目标点的入边；near 点挂到同章基础点。",
+    "题目-知识点链接数保持 4122，未重挂或删除知识点。"
+  ],
+  "rollback": [
+    "delete from prerequisite_edges where source = 'math-fill-v1';"
+  ],
+  "reports": [
+    "docs/reports/r1-multi-subject-prerequisites.json",
+    "docs/reports/r1-subject-readiness.json",
+    "docs/reports/r1-math-isolated-fill-plan.json"
+  ]
+}

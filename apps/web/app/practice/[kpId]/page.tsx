@@ -21,6 +21,7 @@ type Question = {
   options: Array<{ key: string; text: string }> | null;
   difficulty: number;
   figureSvg: string | null;
+  hints?: string[];
 };
 
 type AttemptResult = {
@@ -41,10 +42,16 @@ export default function PracticePage() {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [results, setResults] = useState<Record<string, AttemptResult>>({});
+  const [hintLevels, setHintLevels] = useState<Record<string, number>>({});
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [reviewTaskId, setReviewTaskId] = useState<string | null>(null);
   const attemptIds = useRef<Record<string, string>>({});
+
+  useEffect(() => {
+    setReviewTaskId(new URLSearchParams(window.location.search).get("reviewTaskId"));
+  }, []);
 
   const loadPractice = useCallback(async () => {
     setLoading(true);
@@ -90,7 +97,9 @@ export default function PracticePage() {
           questionId: question.id,
           answer,
           clientAttemptId: attemptId(question.id),
-          context: "practice",
+          context: reviewTaskId ? "review" : "practice",
+          reviewTaskId: reviewTaskId ?? undefined,
+          hintsUsed: hintLevels[question.id] ?? 0,
         }),
       });
       setResults((prev) => ({ ...prev, [question.id]: result }));
@@ -127,10 +136,16 @@ export default function PracticePage() {
     <div>
       <PageHeader
         title={kpName ? `练习 · ${kpName}` : "练习"}
-        lede="提交前只展示题干和选项；答案与解析在提交后返回。错误作答可以直接进入诊断。"
+        lede={
+          reviewTaskId
+            ? "这是一次复习任务：提交后会自动完成当前复习，并按答题表现安排下一次复习。"
+            : "提交前只展示题干和选项；答案与解析在提交后返回。错误作答可以直接进入诊断。"
+        }
         actions={
           !loading && !error ? (
-            <span className="tag">{questions.length} 题 · 客观题</span>
+            <span className="tag">
+              {questions.length} 题 · {reviewTaskId ? "复习" : "客观题"}
+            </span>
           ) : undefined
         }
       />
@@ -139,8 +154,8 @@ export default function PracticePage() {
         <Link className="btn btn-ghost btn-sm" href="/practice">
           返回题库
         </Link>
-        <Link className="btn btn-ghost btn-sm" href="/path">
-          返回路径
+        <Link className="btn btn-ghost btn-sm" href={reviewTaskId ? "/review" : "/path"}>
+          {reviewTaskId ? "返回复习中心" : "返回路径"}
         </Link>
         <Link className="btn btn-ghost btn-sm" href="/report">
           查看周报
@@ -173,59 +188,114 @@ export default function PracticePage() {
         <QuestionSheet>
           {questions.map((question, index) => {
             const result = results[question.id];
+            const hintLevel = hintLevels[question.id] ?? 0;
+            const hints = question.hints ?? [];
             return (
-              <QuestionBlock
-                key={question.id}
-                index={index}
-                question={question}
-                answer={answers[question.id] ?? ""}
-                onAnswerChange={(value) =>
-                  setAnswers((prev) => ({ ...prev, [question.id]: value }))
-                }
-                actions={
-                  <>
-                    <button
-                      className="btn"
-                      onClick={() => submit(question)}
-                      disabled={
-                        busyId === question.id || !answers[question.id]?.trim()
-                      }
-                      type="button"
-                    >
-                      {busyId === question.id ? "提交中…" : "提交答案"}
-                    </button>
-                    {result?.attempt.isCorrect === false && (
+              <div key={question.id}>
+                <QuestionBlock
+                  index={index}
+                  question={question}
+                  answer={answers[question.id] ?? ""}
+                  onAnswerChange={(value) =>
+                    setAnswers((prev) => ({ ...prev, [question.id]: value }))
+                  }
+                  actions={
+                    <>
                       <button
-                        className="btn btn-red"
-                        onClick={() => diagnose(question)}
+                        className="btn"
+                        onClick={() => submit(question)}
+                        disabled={
+                          busyId === question.id || !answers[question.id]?.trim()
+                        }
                         type="button"
                       >
-                        诊断这道题
+                        {busyId === question.id ? "提交中…" : "提交答案"}
                       </button>
-                    )}
-                  </>
-                }
-                result={
-                  result ? (
-                    <>
-                      <div
-                        className={`result${result.attempt.isCorrect ? " is-correct" : " is-wrong"}`}
-                      >
-                        <strong>
-                          {result.attempt.isCorrect ? "回答正确" : "回答错误"}
-                        </strong>
-                        {result.attempt.duplicate && (
-                          <span className="q-meta">（已幂等返回原记录）</span>
-                        )}
-                        {result.solution && (
-                          <p className="solution">解析：{result.solution}</p>
-                        )}
-                      </div>
-                      <AnnotationBox attemptId={result.attempt.id} />
+                      {result?.attempt.isCorrect === false && (
+                        <button
+                          className="btn btn-red"
+                          onClick={() => diagnose(question)}
+                          type="button"
+                        >
+                          诊断这道题
+                        </button>
+                      )}
                     </>
-                  ) : null
-                }
-              />
+                  }
+                  result={
+                    result ? (
+                      <>
+                        <div
+                          className={`result${result.attempt.isCorrect ? " is-correct" : " is-wrong"}`}
+                        >
+                          <strong>
+                            {result.attempt.isCorrect ? "回答正确" : "回答错误"}
+                          </strong>
+                          {result.attempt.duplicate && (
+                            <span className="q-meta">（已幂等返回原记录）</span>
+                          )}
+                          {hintLevel > 0 && (
+                            <span className="q-meta">
+                              （使用了 {hintLevel} 级提示，不计为独立正确）
+                            </span>
+                          )}
+                          {result.solution && (
+                            <p className="solution">解析：{result.solution}</p>
+                          )}
+                        </div>
+                        <AnnotationBox attemptId={result.attempt.id} />
+                      </>
+                    ) : null
+                  }
+                />
+
+                {!result && (
+                  <div className="hint-block">
+                    <div className="q-actions">
+                      <button
+                        className="btn btn-ghost btn-sm"
+                        onClick={() =>
+                          setHintLevels((prev) => ({
+                            ...prev,
+                            [question.id]: Math.max(prev[question.id] ?? 0, 1),
+                          }))
+                        }
+                        disabled={hintLevel >= 1}
+                        type="button"
+                      >
+                        提示 1：概念
+                      </button>
+                      <button
+                        className="btn btn-ghost btn-sm"
+                        onClick={() =>
+                          setHintLevels((prev) => ({
+                            ...prev,
+                            [question.id]: Math.max(prev[question.id] ?? 0, 2),
+                          }))
+                        }
+                        disabled={hintLevel < 1 || hintLevel >= 2}
+                        type="button"
+                      >
+                        提示 2：步骤
+                      </button>
+                      {hintLevel > 0 && (
+                        <span className="tag">已使用 {hintLevel} 级提示</span>
+                      )}
+                    </div>
+                    {hintLevel >= 1 && hints[0] && (
+                      <p className="hint">提示 1：{hints[0]}</p>
+                    )}
+                    {hintLevel >= 2 && hints[1] && (
+                      <p className="hint">提示 2：{hints[1]}</p>
+                    )}
+                    {hintLevel > 0 && (
+                      <p className="hint">
+                        完整解析在提交后显示；使用提示后的正确不会计为独立正确。
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
             );
           })}
         </QuestionSheet>

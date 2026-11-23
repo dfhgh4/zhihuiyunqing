@@ -12,7 +12,7 @@
  */
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
 
 import {
   GetObjectCommand,
@@ -65,7 +65,12 @@ async function listAll(client, bucket, prefix) {
 }
 
 function safePath(root, key) {
-  return join(root, ...key.split("/").filter(Boolean));
+  const base = resolve(root);
+  const target = resolve(base, ...key.split("/").filter(Boolean));
+  if (target !== base && !target.startsWith(`${base}${sep}`)) {
+    throw new Error(`对象键越界：${key}`);
+  }
+  return target;
 }
 
 async function streamToBuffer(body) {
@@ -140,8 +145,14 @@ async function restore() {
 }
 
 const restoreDir = argValue("restore");
-if (restoreDir) {
-  await restore();
-} else {
-  await backup();
+try {
+  if (restoreDir) {
+    await restore();
+  } else {
+    await backup();
+  }
+} catch (error) {
+  const message = error instanceof Error ? error.message : String(error);
+  console.error(`[s3-backup] ${message}`);
+  process.exitCode = message.startsWith("缺少环境变量") ? 2 : 1;
 }

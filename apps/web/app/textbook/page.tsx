@@ -8,6 +8,7 @@ import { EmptyState } from "@/components/empty-state";
 import { PageActions } from "@/components/page-actions";
 import { PageHeader } from "@/components/page-header";
 import { getSession } from "@/lib/auth";
+import { searchTextbookChunks } from "@/lib/textbook-search-service";
 
 export const dynamic = "force-dynamic";
 
@@ -21,11 +22,19 @@ function subjectRank(subject: string): number {
 export default async function TextbookCatalogPage({
   searchParams,
 }: {
-  searchParams: Promise<{ subject?: string; grade?: string }>;
+  searchParams: Promise<{ subject?: string; grade?: string; q?: string }>;
 }) {
   const session = await getSession();
   if (!session) redirect("/login");
   const query = await searchParams;
+  const searchResults = query.q?.trim()
+    ? await searchTextbookChunks({
+        orgId: session.orgId,
+        query: query.q,
+        subject: query.subject,
+        limit: 20,
+      })
+    : [];
 
   const conditions = [
     or(
@@ -89,6 +98,67 @@ export default async function TextbookCatalogPage({
           学习路径
         </Link>
       </PageActions>
+
+      <form className="toolbar" method="get">
+        <label className="field">
+          <span className="label">搜索教材</span>
+          <input
+            className="input"
+            name="q"
+            defaultValue={query.q ?? ""}
+            placeholder="输入关键词，例如“光的反射”"
+          />
+        </label>
+        <label className="field">
+          <span className="label">学科</span>
+          <select className="input" name="subject" defaultValue={query.subject ?? ""}>
+            <option value="">全部</option>
+            {SUBJECT_ORDER.map((subject) => (
+              <option value={subject} key={subject}>
+                {subject}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button className="btn btn-sm" type="submit">
+          搜索
+        </button>
+      </form>
+
+      {query.q?.trim() && (
+        <section className="sheet sheet-spaced" aria-label="教材搜索结果">
+          <div className="sheet-head">
+            <h2 className="sheet-title">搜索结果</h2>
+            <span className="tag">{searchResults.length} 条</span>
+          </div>
+          {searchResults.length === 0 ? (
+            <p className="hint">没有命中关键词，请换一个词或先筛选学科。</p>
+          ) : (
+            <ul className="version-list">
+              {searchResults.map((result) => (
+                <li className="version-item" key={result.chunkId}>
+                  <div className="version-head">
+                    <strong>{result.sectionTitle}</strong>
+                    <span className="candidate-meta">
+                      {result.editionTitle} ·{" "}
+                      {result.pageStart === null
+                        ? "页码未知"
+                        : `第 ${result.pageStart} 页`}
+                    </span>
+                  </div>
+                  <p className="hint">{result.snippet}</p>
+                  <Link
+                    className="btn btn-ghost btn-sm"
+                    href={`/textbook/${result.editionId}`}
+                  >
+                    打开教材
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
 
       <form className="toolbar" method="get">
         <label className="field">

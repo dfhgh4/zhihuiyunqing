@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-11-24T01:22:14+08:00",
+  "command": "pnpm exec vitest run apps/web/test/s3-backup.test.ts",
+  "mode": "本地 S3 兼容服务（真实 HTTP + AWS SDK，无外部对象存储）",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "未配置 S3 时退出码为 2",
+      "ok": true,
+      "detail": "避免把缺少配置误判为备份成功"
+    },
+    {
+      "name": "备份后清空 bucket，再恢复可还原全部对象",
+      "ok": true,
+      "detail": "2 个对象（含中文键）完成 ListObjectsV2/GetObject/PutObject；manifest sha256 校验一致"
+    },
+    {
+      "name": "拒绝 manifest 中越界的对象键",
+      "ok": true,
+      "detail": "../../escape.txt 被 safePath 拦截，退出码 1"
+    }
+  ],
+  "notes": [
+    "s3-backup.mjs 补齐文档声明的退出码 2 行为",
+    "safePath 增加目录越界校验，阻断备份/恢复路径穿越"
+  ]
+}

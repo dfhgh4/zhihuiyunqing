@@ -25,22 +25,4 @@ CREATE INDEX notifications_unread_idx
 
 ALTER TABLE notifications ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY rls_notifications_select ON notifications
-  FOR SELECT TO app_runtime
-  USING (org_id = app_current_org_id() AND user_id = app_current_user_id());
-
-CREATE POLICY rls_notifications_insert ON notifications
-  FOR INSERT TO app_runtime
-  WITH CHECK (
-    org_id = app_current_org_id()
-    AND (user_id = app_current_user_id() OR app_is_staff())
-  );
-
-CREATE POLICY rls_notifications_update ON notifications
-  FOR UPDATE TO app_runtime
-  USING (org_id = app_current_org_id() AND user_id = app_current_user_id())
-  WITH CHECK (org_id = app_current_org_id() AND user_id = app_current_user_id());
-
-GRANT SELECT, INSERT, UPDATE ON notifications TO app_runtime;
-
 COMMIT;

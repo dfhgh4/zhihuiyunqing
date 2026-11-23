@@ -4,7 +4,7 @@
 |---|---|
 | 文档定位 | 在 M0–M4 与 DeepTutor P1–P5 已具备代码与验收报告的基础上，收口多学科、教材库、教师工作台、通知/异步、外部服务生产化与运营能力 |
 | 依据 | [WORK-PLAN.md](./WORK-PLAN.md)、[FEATURE-PLAN.md](./FEATURE-PLAN.md)、[DEEPTUTOR-INTEGRATION.md](./DEEPTUTOR-INTEGRATION.md)、[TODO-M3-3-M5.md](./TODO-M3-3-M5.md)、当前代码与 `docs/reports/` 报告 |
-| 当前基线 | 2026-11-22；65 张表（含未提交教材表）；10 学科题库 5000 题；数学个人诊断闭环已验证 |
+| 当前基线 | 2026-11-24；70 张表；170 个测试；诊断会话、复习、家长摘要、三级提示、版本切换、许可门禁与安全加固（含安全负向测试矩阵、本地 SMTP/S3 联调）已落地 |
 | 优先级 | P0 必须 / P1 应该 / P2 可选 / N/A 不适用 |
 | 执行原则 | 先收口再扩展；先数据正确再体验；先规则再 AI；每个任务必须有验收命令或证据文件 |
 | 状态 | 生效中；每完成一个任务更新第 16 节 |
@@ -64,8 +64,8 @@ r6-data-export.json
 
 ### 1.1 已可演示
 
-- 注册、校准、判分、掌握度、诊断、补测、学习路径、周报。
-- 内容版本、审核、发布、微课播放器、学习会话与可信时长。
+- 注册、校准、判分、掌握度、单元诊断会话、补测、学习路径、三级提示、复习队列、家长摘要与周报。
+- 内容版本、审核、发布、版本切换审计、许可双门禁、微课播放器、学习会话与可信时长。
 - 家长邀请、授权、撤回、家长周报。
 - 学号激活、班级、成员、作业发布、提交、批改。
 - 教师台（班级/成员/作业/批改）、机构后台（权益/用量/成员）、审计页。
@@ -79,15 +79,25 @@ r6-data-export.json
 | 缺口 | 当前状态 | 对应任务 |
 |---|---|---|
 | 当前题库/教材改动未提交 | 已提交，工作区干净（2026-11-22） | R0-1 |
-| 文档计数与状态过期 | WORK-PLAN 仍写 61 表；实际 65 表 | R0-2 |
+| 文档计数与状态过期 | WORK-PLAN 仍写 61 表；实际 67 表 | R0-2 |
 | 5000 道新题直接发布，无逐题审核记录 | 已按策略 C 批量审核并记录审核人；练习门禁已收紧；逐题/抽检审核待 R1-5 | R0-3、R1-5 |
-| 10 学科只有题库，没有先修边、课标映射 | 已导入 2012 条先修边（1279 hard / 733 soft）；物理/化学孤立点已清零；数学课标已确认，其余 9 科均有待审候选 | R1-1、R1-2 |
+| 10 学科只有题库，没有先修边、课标映射 | 已导入 2097 条先修边（1279 hard / 818 soft）；物理/化学孤立点已清零，数学业务孤立点 0（保留 1 个 gate0 测试点）；数学课标已确认，其余 9 科均有待审候选 | R1-1、R1-2 |
 | 诊断补测硬编码数学 | 已按目标知识点学科取补测题，待多学科 E2E 验收 | R1-3 |
 | 学习路径硬编码数学 | 已按目标知识点学科写入路径，待多学科 E2E 验收 | R1-3 |
 | 多选题不进入练习 | 已加入 `AUTO_GRADABLE_TYPES` 与多选 UI，待判分/E2E 验证 | R1-4 |
 | 分学科诊断规则与评测缺失 | 只有数学 20 案例与 `m1-diagnosis-eval.json` | R1-6 |
 | 科学内容教研审核未完成 | M5-3 仍待内容与签字 | R2-6 |
 | 错因库未接入诊断 | `misconceptions` 表存在但无 ETL/查询/证据规则 | R1-8 |
+| 无复习闭环（PRD REV-001~005） | 已落地：`review_tasks`、间隔调度、队列 API、`/review` 页面 | R1-9 |
+| 家长端缺“一句话 / 卡在哪 / 还差多少 / 上周对比” | 已落地：`/api/parent/students/{id}/summary` 与家长周报页聚合块 | R1-10 |
+| 家长端缺诊断报告证据明细 | 已落地：最新诊断、目标/根因、作答证据与覆盖范围声明 | R1-11 |
+| 诊断是单题即时判断，无会话与恢复 | 已落地：6—12 题会话、1—2 个目标点、回溯≤2 层、进度恢复 | R1-12 |
+| 练习没有三级提示 | 已落地：概念/步骤/解析三级，`hintsUsed` 写入证据 | R1-13 |
+| 无内容版本切换规则 | 已落地：`version_pinned`、切换审计、发布自动应用 | R1-14 |
+| 审核与授权未分离 | 已落地：`license_status` 与发布/取题双门禁 | R1-15 |
+| 数据保留期与 AI 标识未落地 | 已落地策略文档与 AI 生成标识 | R1-16 |
+| 安全评审 S-01~S-05 未修复 | 已修复题目跨机构读取、提交班级绑定、批注可见性、OpenMAIC 密钥/轮询与外发 | R1-17 |
+| 保留期清理与家长导出缺失 | 已落地 worker 清理任务与家长个人数据导出 | R1-18 |
 | 教材正文只有 1 本数学七上 dry-run | 206 个切片；无阅读器、无检索、无微课生成 | R2-1 ~ R2-4 |
 | 教材-知识点映射未人工确认 | `kp_textbook_mappings.verified` 默认 false | R2-5 |
 | AI 微课生成未开发 | 只有诊断解释 AI | R2-4 |
@@ -122,8 +132,9 @@ r6-data-export.json
 
 | 数据 | 数量 |
 |---|---|
-| 数学知识点 | 870（七上 61） |
-| 数学先修边 | 1,459（七上相关 102） |
+| 数学知识点 | 924（taxonomy 870 + 题库 54） |
+| 数学先修边 | 1,544（hard 1,219 / soft 325） |
+| 全图先修边 | 2,097（hard 1,279 / soft 818），0 环 |
 | 数学题 | 3,621（七上 266 可自动判分） |
 | 新题库 | 10 学科 / 5000 题 / 485 知识点；多选 629、判断 1,207、单选 2,357、填空 807 |
 | 教材目录 | 2,011 份 PDF / 131.89 GB |
@@ -285,7 +296,7 @@ pnpm db:etl:prerequisites
 
 **证据**：`docs/reports/r1-multi-subject-prerequisites.json`。
 
-**提示**：2026-11-23 已补图：物理 93、化学 37 个孤立知识点按教材 TOC 锚点补 soft 边（`source=kg-fill-v1`）；语文/英语/生物/科学/历史/地理/道德与法治 47 条跨年级 soft 边提升为 hard（`source=owner-approved-rule-v1`，审核人 `lltjyc@gitee.com`）。当前 2012 条边、0 环，物理/化学孤立点均为 0；见 [r1-kg-fill-application.json](./reports/r1-kg-fill-application.json)。
+**提示**：2026-11-23 已补图：物理 93、化学 37 个孤立知识点按教材 TOC 锚点补 soft 边（`source=kg-fill-v1`）；语文/英语/生物/科学/历史/地理/道德与法治 47 条跨年级 soft 边提升为 hard（`source=owner-approved-rule-v1`，审核人 `lltjyc@gitee.com`）；数学 54 个孤立点按 alias/near 规则补 85 条 soft 边（`source=math-fill-v1`，33 alias / 20 near / 1 个 gate0 测试点排除）。当前 2,097 条边、0 环，物理/化学孤立点均为 0，数学业务孤立点 0、保留 `cnm_gate0_001`，先修覆盖 99.89%；见 [r1-kg-fill-application.json](./reports/r1-kg-fill-application.json)、[r1-math-fill-application.json](./reports/r1-math-fill-application.json)。
 
 **依赖**：R0、教研提供先修关系。
 
@@ -490,6 +501,142 @@ pnpm --filter @k12/db db:eval:diagnosis -- --subject=chemistry
 
 ---
 
+### R1-9 复习闭环（PRD REV-001 ~ REV-005）
+
+**目标**：练习后自动生成复习任务，按 1/3/7/14/30/60 天调度，并支持“仍不理解”降级。
+
+**实现要点**：
+
+- 新表 `review_tasks`：每个学生每个知识点只保留一条 `pending` 任务；完成后保留下一条与历史记录。
+- 领域规则 `packages/domain/src/review.ts`：
+  - 基础 1 → 3 → 7 → 14 天；连续 3 次独立正确进入 30 → 60 天，上限 60；
+  - 提示后正确回退一档；答错回到 1 天；
+  - 连续 3 次未通过进入 `needs_help`，提示更换学习形式或请教师帮助。
+- 练习提交后按题目主知识点自动入队；`context=review` 的作答完成当前任务并生成下一条。
+- API：`GET /api/review/queue`、`POST /api/review/tasks/{id}/still-unclear`。
+- 页面 `/review`：今日到期、未到期、最近复习与掌握状态文字说明。
+
+**验收**：
+
+- `pnpm exec vitest run packages/domain/test/review.test.ts` 通过；
+- `pnpm typecheck`、`pnpm lint`、`pnpm build`、`pnpm gate0:smoke` 通过；
+- 练习后 `review_tasks` 自动生成；`still-unclear` 返回下一到期时间且失败次数递增。
+
+**证据**：`packages/domain/test/review.test.ts`、`infra/db/migrations/0013_review_tasks.sql`、`docs/REMAINING-WORK-PLAN.md` 本次变更。
+
+**依赖**：R1-3、R1-7。
+
+---
+
+### R1-10 家长端一句话摘要（PRD PAR-001 ~ PAR-004）
+
+**目标**：家长在 2 分钟内看到“掌握了什么、卡在哪、还差多少、这周有没有进展”。
+
+**实现要点**：
+
+- 新 API `GET /api/parent/students/{id}/summary`，只对已绑定且已授权的家长开放。
+- 聚合掌握度、作答证据、路径完成记录与复习队列；不返回学生对话正文。
+- 一句话结论最多三句；补学时长输出区间，证据不足时明确“不可靠”。
+- 上周无基线时不显示变化数字；连续失败 3 次产生异常提醒。
+
+**验收**：
+
+- 已授权家长返回 200；未绑定/未授权返回 404；
+- 无证据学生返回“先完成一次诊断或练习”，不编造时长；
+- `packages/domain/test/parent-summary.test.ts` 通过。
+
+**证据**：`apps/web/lib/parent-summary-service.ts`、`apps/web/app/api/parent/students/[id]/summary/route.ts`、`packages/domain/test/parent-summary.test.ts`。
+
+**依赖**：R1-9、家长授权链路。
+
+---
+
+### R1-11 家长端诊断报告（PRD PAR-002）
+
+**目标**：让家长看到“卡在哪、为什么这么判断、覆盖到哪一层”，而不是一个结论。
+
+**实现要点**：
+
+- 新 API `GET /api/parent/students/{id}/diagnoses/latest`。
+- 返回：诊断状态、目标知识点、根因知识点、待补测知识点、作答证据摘要、覆盖层数声明。
+- 覆盖层数超过 2 层时如实标注“超过产品展示上限”，不伪装成 2 层。
+- 不返回完整对话正文；题目只给截断题干与作答结果。
+
+**验收**：
+
+- 已授权家长返回 200；未授权返回 404；
+- 有诊断时返回目标/根因/证据；无诊断时给出明确空态；
+- 家长周报页可展开看到最近 3 条证据。
+
+**证据**：`apps/web/lib/parent-diagnosis-service.ts`、`apps/web/app/api/parent/students/[id]/diagnoses/latest/route.ts`。
+
+**依赖**：R1-10、诊断证据链路。
+
+---
+
+### R1-12 诊断会话化（PRD DIA-001 ~ DIA-009）
+
+- 新表 `diagnostic_sessions`、`diagnostic_session_items`，RLS 按学生访问关系隔离。
+- 一次锁定 1—2 个目标知识点，题量上限 12，回溯深度上限 2，回溯题预算 40%。
+- 答错时沿 hard 先修边补测；达到最大题数、证据充分或无题可出时结束并记录原因。
+- 同一学生同一学科只保留一个进行中会话，重复创建返回原会话，支持中途退出恢复。
+- API：`POST/GET /api/diagnostic-sessions`、`responses`、`finish`、`report`；页面 `/diagnosis` 与 `/diagnosis/session/{id}`。
+
+**证据**：`packages/domain/test/diagnostic-session.test.ts`（10/10）、`infra/db/migrations/0014_diagnostic_sessions.sql`。
+
+### R1-13 三级提示（PRD PRAC-002）
+
+- `questions.hints` 支持教师配置两级提示；未配置时使用不泄露答案的兜底提示。
+- 第三级完整解析沿用 `solution`，作答后才展示。
+- 练习提交携带 `hintsUsed`；提示后正确不计为独立正确。
+
+**证据**：`packages/domain/test/hints.test.ts`（4/4）、`infra/db/migrations/0015_question_hints.sql`。
+
+### R1-14 内容版本切换（PRD PATH-005 / TEACH-006）
+
+- `learning_path_items.version_pinned` 标记继续旧版本的任务。
+- `content_version_transitions` 记录每次切换的任务、学生、操作者、模式与原因。
+- 发布新版本自动应用“已开始继续旧版、未开始指向新版”；教师可通过 API 强制切换。
+
+**证据**：`packages/domain/test/content-version.test.ts`（4/4）、`infra/db/migrations/0016_content_version_transitions.sql`。
+
+### R1-15 许可双门禁（PRD §14）
+
+- `questions.license_status` 与 `content_items.license_status` 独立于审核状态。
+- 个人/非商业试点允许 `valid` 与 `noncommercial`；商业形态只允许 `valid`。
+- 发布内容、练习取题、诊断取题都必须通过授权状态检查。
+- 内容管理页可更新授权状态；题目审核通过时按来源写入授权状态。
+
+**证据**：`packages/domain/test/license.test.ts`（5/5）、`infra/db/migrations/0017_license_status.sql`。
+
+### R1-16 数据保留与 AI 标识（PRD §13.5、§11.2）
+
+- 新增 [DATA-RETENTION.md](./DATA-RETENTION.md)：保留期、删除 SLA、备份轮转与未成年人规则。
+- 学生微课页对 `source=ai` 的内容显示“AI 生成”标识。
+- `users.age_band` 已区分 14 周岁分界；自动到期清理与家长个人导出见 R1-18。
+
+### R1-17 安全评审 P0 加固
+
+- 题目读取统一校验“平台题或本机构题 + 可见性 + 授权状态”，禁止跨机构 UUID 读取答案/解析。
+- 作业批改必须绑定作业所属班级，不能仅凭“教过该学生”跨班批改。
+- 批注按 private/guardian/teacher 矩阵裁剪；只有作者可修改或删除。
+- OpenMAIC `secretRef` 只允许 `OPENMAIC_*` 白名单变量；`pollUrl` 强制与上游同源，阻断凭据外发。
+- 侧栏改为可滚动，修复底部导航文字溢出到浅色背景导致的对比度问题。
+- 安全负向测试矩阵（4 个文件、12 个用例）：跨机构题目 UUID、跨机构作业取题、跨班级批改、批注可见性、教材检索隔离。
+- 负向测试发现并修复真实缺陷：`rls_attempt_annotations_select` 原先用批注作者判断学生访问，导致学生本人看不到批注、监护人被误拒；改为按 attempt 所属学生判断，并移除管理员全域读取。监护人可见性依赖 `consents` 授权记录，测试 fixture 已覆盖该链路。
+
+**证据**：`question-visibility-security.test.ts`（3/3）、`assignment-grading-security.test.ts`（2/2）、`annotation-visibility.test.ts`（5/5）、`textbook-search-isolation.test.ts`（2/2）、`content-transition.test.ts`、`packages/domain/test/openmaic.test.ts`（18/18）、`guardian-e2e`（26/26）、`content-e2e`（24/24）。
+
+### R1-18 保留期清理与家长导出
+
+- worker 新增 `retention_cleanup`：审计日志 180 天、已读通知 90 天、完成任务记录 30 天；学习证据 24 个月去标识化（作答原文清空、事件属性清空、批注软删除）；支持 dry-run。
+- 新增 `GET /api/parent/students/{id}/export`，导出掌握度、作答摘要、复习任务与诊断结论（不含原始答案）。
+- 家长周报页增加“导出学习数据”入口。
+
+**证据**：`packages/db/src/worker.ts`、`apps/web/lib/parent-export-service.ts`、`docs/DATA-RETENTION.md`。
+
+---
+
 ## 5. R2 教材库与内容生产（P1）
 
 **目标**：教材从“PDF 目录”变成“可读、可查、可生成微课”的内容资产。
@@ -550,17 +697,22 @@ pnpm db:etl:textbook-content -- --stage=初中 --subject=数学 --grade=七年�
 
 **目标**：按问题检索教材片段，为微课生成和 AI 解释提供引用。
 
-**实现要点**：
+**当前实现（2026-11-24）**：
 
-- 新迁移 `0011_content_chunk_embeddings.sql`：`content_chunk_embeddings(chunk_id, embedding vector, model, dim, created_at)`，带 RLS。
-- 新增 embedding 任务：复用 AI 网关，批量写入；失败重试；成本写 `usage_ledger`。
-- API：`GET /api/textbook/search?q=&subject=&limit=`，返回 chunk、章节、页码、相似度。
-- 评测：准备 30 条“问题 → 正确章节”标注，计算 Recall@5；目标 ≥80%。
-- 未配置 AI 时返回 503 或降级为关键词检索（Postgres full-text）。
+- 迁移 `0018_textbook_search.sql`：`content_chunks.content` 增加 `pg_trgm` GIN 索引。
+- `GET /api/textbook/search?q=&subject=&limit=`：返回章节、教材、页码、摘要与相似度；只检索平台教材与本机构教材。
+- `/textbook?q=` 增加搜索框与结果列表；实测“光”命中物理八年级上册“光现象”。
+- 未接入 embedding；该 API 作为稳定降级路径，后续可替换为向量检索。
 
-**验收**：`docs/reports/r2-textbook-rag.json`；检索结果不跨机构；成本可追溯。
+**后续增强**：
 
-**依赖**：R2-1、AI 网关可用。
+- `content_chunk_embeddings(chunk_id, embedding vector, model, dim)` 与 embedding 任务。
+- 30 条“问题 → 正确章节”标注集，Recall@5 ≥80%。
+- 未配置 AI 时保持关键词检索，不返回 503。
+
+**验收**：`/api/textbook/search` 返回 200；空查询 400；跨机构教材不可见；页面可打开结果。
+
+**依赖**：R2-1；embedding 为后续增强，不阻塞关键词检索。
 
 ---
 
@@ -763,7 +915,9 @@ pnpm db:etl:textbook-content -- --stage=初中 --subject=数学 --grade=七年�
 - 短信作为可选适配器；未配置时只走邮件。
 - 所有邮件不含答案、手机号、姓名等敏感信息（按现有日志规范）。
 
-**验收**：`scripts/mail-e2e.mjs`：MailHog 收到 OTP 与邀请邮件；生产模式不返回 devCode；无效邮箱不泄露账号是否存在。
+**联调结果（2026-11-24）**：本地 fake SMTP 完整跑通 EHLO/MAIL FROM/RCPT TO/DATA；OTP 与家长邀请邮件均到达，正文包含验证码/邀请链接；未配置 SMTP 或未开启投递时按降级返回。短信适配器仍为可选、未接入运营商。
+
+**验收**：`apps/web/test/mailer-smtp.test.ts`（4/4）。
 
 **证据**：`docs/reports/r4-mail-otp.json`。
 
@@ -824,16 +978,20 @@ pnpm db:etl:textbook-content -- --stage=初中 --subject=数学 --grade=七年�
 
 ### R4-6 对象存储备份与恢复
 
-**实现要点**：
+**实现要点**（以实际代码为准）：
 
-- 新建 `infra/scripts/s3-backup.sh`：导出 bucket 清单与对象到备份目录/另一 bucket；生成 manifest 与 sha256。
-- 恢复脚本 `s3-restore.sh`；`s3-roundtrip-check.sh` 做备份→删除→恢复→校验。
-- 保留策略与 `s3:cleanup` 一致；默认 90 天，可 dry-run。
-- 演练记录写入 `docs/reports/r4-object-backup.json`。
+- `apps/web/scripts/s3-backup.mjs`：ListObjectsV2 全量导出到本地目录，manifest 记录 key/size/etag/sha256。
+- `--restore=<dir>` 按 manifest 校验 sha256 后回传；`--dry-run` 只统计对象数；未配置 S3 以退出码 2 结束。
+- `safePath` 拒绝 `..` 越界键，阻断备份/恢复路径穿越。
+- 保留策略仍由 `s3:cleanup` 负责，备份脚本不删除对象。
 
-**验收**：`pnpm s3:backup`、`pnpm s3:roundtrip` 通过；对象数与校验和一致；失败可重试。
+**联调结果（2026-11-24）**：本地 S3 兼容服务完成 2 个对象（含中文键）备份 → 清空 bucket → 恢复 → sha256 校验；越界 manifest 被拒绝。
 
-**依赖**：R5-2（正式 S3）或本机 s3rver 先行验证。
+**验收**：`apps/web/test/s3-backup.test.ts`（3/3）。
+
+**证据**：`docs/reports/r4-s3-backup.json`。
+
+**依赖**：R5-2（正式 S3）；本地 S3 兼容服务已完成先行验证。
 
 ---
 
@@ -1196,9 +1354,19 @@ R0 → R1-1 → R1-2 → R1-3 → R1-4 → R1-5 → R1-6 → R1-7
 | R1 | R1-6 分学科诊断评测 | P0 | 进行中（13 条临时 hard 边；物理达标；化学跨年级/签字未过） | `r1-hard-edge-application.json`、`r1-subject-eval-{physics,chemistry}.json` |
 | R1 | R1-7 学科练习/诊断上线门禁 | P0 | 完成 | `docs/SUBJECT-ONBOARDING.md`、`r1-subject-readiness.json` |
 | R1 | R1-8 错因库接入 | P2 | 完成 | `docs/reports/r1-misconceptions.json`（6/6）、`r1-misconceptions-etl.json` |
+| R1 | R1-9 复习闭环 | P0 | 完成 | `packages/domain/test/review.test.ts`（10/10）、`infra/db/migrations/0013_review_tasks.sql`、`/review` |
+| R1 | R1-10 家长端一句话摘要 | P0 | 完成 | `packages/domain/test/parent-summary.test.ts`（7/7）、`/api/parent/students/{id}/summary` |
+| R1 | R1-11 家长端诊断报告 | P0 | 完成 | `apps/web/lib/parent-diagnosis-service.ts`、`/api/parent/students/{id}/diagnoses/latest` |
+| R1 | R1-12 诊断会话化 | P0 | 完成 | `diagnostic-session.test.ts`（10/10）、`0014_diagnostic_sessions.sql` |
+| R1 | R1-13 三级提示 | P0 | 完成 | `hints.test.ts`（4/4）、`0015_question_hints.sql` |
+| R1 | R1-14 内容版本切换 | P0 | 完成 | `content-version.test.ts`（4/4）、`0016_content_version_transitions.sql` |
+| R1 | R1-15 许可双门禁 | P0 | 完成 | `license.test.ts`（5/5）、`0017_license_status.sql` |
+| R1 | R1-16 数据保留与 AI 标识 | P1 | 完成 | `docs/DATA-RETENTION.md`、`/learn` AI 标识 |
+| R1 | R1-17 安全评审 P0 加固 | P0 | 完成 | 4 个安全负向测试文件（3/3、2/2、5/5、2/2）、`openmaic.test.ts`（18/18）、guardian 26/26、content 24/24 |
+| R1 | R1-18 保留期清理与家长导出 | P1 | 完成 | `packages/db/src/worker.ts`、`parent-export-service.ts` |
 | R2 | R2-1 教材正文全量解析 | P1 | 完成（数学/物理/化学 3 本） | `docs/reports/r2-textbook-content-*.json` |
 | R2 | R2-2 教材阅读器 | P1 | 完成 | `docs/reports/r2-textbook-reader.json`（7/7） |
-| R2 | R2-3 教材检索/RAG | P2 | 待开始（待嵌入与标注集） | `r2-textbook-rag.json` |
+| R2 | R2-3 教材检索/RAG | P2 | 完成（关键词基线） | `docs/reports/r2-textbook-rag.json`、`/api/textbook/search` |
 | R2 | R2-4 AI 微课草稿 | P1 | 完成（模板降级） | `docs/reports/r2-ai-micro-lesson.json`（3/3） |
 | R2 | R2-5 教材映射人工确认 | P1 | 完成 | `docs/reports/r2-textbook-mappings.json`（5/5） |
 | R2 | R2-6 科学内容教研审核 | P1 | 待开始（待内容与签字） | `r2-science-content-review.json` |
@@ -1208,11 +1376,11 @@ R0 → R1-1 → R1-2 → R1-3 → R1-4 → R1-5 → R1-6 → R1-7
 | R3 | R3-4 备课建议 | P1 | 完成（规则推荐） | 同上 |
 | R3 | R3-5 班级报告导出 | P2 | 完成（CSV） | 同上 |
 | R4 | R4-1 Worker/队列 | P1 | 完成 | `packages/db/src/worker.ts` |
-| R4 | R4-2 邮件/短信 | P1 | 进行中（代码完成，SMTP 未联调） | `apps/web/lib/mailer.ts` |
+| R4 | R4-2 邮件/短信 | P1 | 完成（本地 SMTP 联调 4/4；短信可选未接入） | `apps/web/test/mailer-smtp.test.ts`、`docs/reports/r4-mail-otp.json` |
 | R4 | R4-3 周报定时 | P1 | 完成 | `docs/reports/r4-weekly-scheduler.json`（72/72，重复执行不重复推送） |
 | R4 | R4-4 站内通知 | P2 | 完成 | `docs/reports/r4-notifications.json`（9/9） |
 | R4 | R4-5 Sentry | P1 | 完成（轻量 Envelope，无 DSN 自动禁用） | `docs/reports/r4-observability.json`（13/13） |
-| R4 | R4-6 对象存储备份 | P1 | 进行中（代码完成，S3 未联调） | `apps/web/scripts/s3-backup.mjs` |
+| R4 | R4-6 对象存储备份 | P1 | 完成（本地 S3 roundtrip 3/3） | `apps/web/test/s3-backup.test.ts`、`docs/reports/r4-s3-backup.json` |
 | R5 | R5-1 DeepTutor 生产化 | P1 | 待开始（外部部署） | `r5-deeptutor-production.json` |
 | R5 | R5-2 S3 正式环境 | P1 | 待开始（外部环境） | `r5-s3-production.json` |
 | R5 | R5-3 OpenMAIC 生产接入 | P2 | 进行中（生成 UI 完成，真实实例未跑） | `apps/web/app/internal/openmaic/page.tsx` |
@@ -1223,7 +1391,11 @@ R0 → R1-1 → R1-2 → R1-3 → R1-4 → R1-5 → R1-6 → R1-7
 | R6 | R6-4 支付/订单 | N/A | 不适用 | 保留 entitlements |
 | R6 | R6-5 套餐/订阅 UI | N/A | 不适用 | 随 R6-4 |
 
-> 2026-11-23 执行快照：R0、R1-1/R1-3/R1-4/R1-5/R1-7/R1-8、R2-1/R2-2/R2-4/R2-5、R3、R4-1/R4-3/R4-4/R4-5、R6-1/R6-2/R6-3 已完成；部分完成 R1-2（9 个非数学学科候选课标已导入，待教研确认）、R1-6（13 条临时 hard 边已导入）、R4-2、R4-6、R5-3；R2-3、R2-6、R5-1/R5-2/R5-4 因外部数据/环境阻塞，见 [execution-status-2026-11-22.json](./reports/execution-status-2026-11-22.json) 与 [r1-external-data-intake-2026-11-23.json](./reports/r1-external-data-intake-2026-11-23.json)。
+> 2026-11-24 执行快照：R0、R1-1/R1-3/R1-4/R1-5/R1-7/R1-8/R1-9/R1-10/R1-11/R1-12/R1-13/R1-14/R1-15/R1-16/R1-17/R1-18、R2-1/R2-2/R2-3/R2-4/R2-5、R3、R4-1/R4-2/R4-3/R4-4/R4-5/R4-6、R6-1/R6-2/R6-3 已完成；部分完成 R1-2（9 个非数学学科候选课标已导入，待教研确认）、R1-6（13 条临时 hard 边已导入）、R5-3；R2-6、R5-1/R5-2/R5-4 因外部数据/环境阻塞。
+>
+> 外部服务冒烟：OpenMAIC `15/15`、Livebook `10/10`、DeepTutor 同步 `6/6`；均使用本地 fake/共享密钥，不代表真实上游已部署。R4-2 使用本地 fake SMTP、R4-6 使用本地 S3 兼容服务完成真实协议联调，正式基础设施仍待 R5-1/R5-2。
+>
+> 安全验收：全量 `pnpm test` 28 个文件、170 个用例通过；`pnpm typecheck`、`pnpm lint` 通过；`pnpm gate0:smoke` 70 表 / 70 RLS / 121 策略 / 跨租户隔离全部 PASS。R1-17 新增 4 个安全负向测试文件，并据测试结果修复批注 RLS 策略。
 
 ---
 

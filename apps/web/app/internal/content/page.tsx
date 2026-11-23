@@ -17,6 +17,7 @@ type ContentItemSummary = {
   visibility: string;
   source: string;
   license: string | null;
+  licenseStatus: string;
   version: number;
   publishedVersionId: string | null;
   publishedAt: string | null;
@@ -88,6 +89,13 @@ const REVIEW_LABEL: Record<string, string> = {
   changes_requested: "需要修改",
 };
 
+const LICENSE_LABEL: Record<string, string> = {
+  valid: "授权有效",
+  noncommercial: "仅非商业",
+  invalid: "授权无效",
+  unknown: "授权未确认",
+};
+
 function snapshotText(snapshot: unknown): string {
   const blocks = (snapshot as { blocks?: Array<Record<string, unknown>> })?.blocks;
   if (!Array.isArray(blocks)) return "";
@@ -128,6 +136,7 @@ export default function InternalContentPage() {
   const [description, setDescription] = useState("");
   const [source, setSource] = useState("teacher");
   const [license, setLicense] = useState("");
+  const [licenseStatusDraft, setLicenseStatusDraft] = useState("unknown");
   const [statusFilter, setStatusFilter] = useState("");
   const [text, setText] = useState("");
   const [nextText, setNextText] = useState("");
@@ -142,6 +151,7 @@ export default function InternalContentPage() {
   const loadDetail = useCallback(async (contentId: string) => {
     const data = await api<{ content: ContentDetail }>(`/api/content/${contentId}`);
     setDetail(data.content);
+    setLicenseStatusDraft(data.content.licenseStatus);
     return data.content;
   }, []);
 
@@ -236,6 +246,30 @@ export default function InternalContentPage() {
       );
     } catch (err) {
       setError(err instanceof Error ? err.message : "操作失败");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function updateLicense() {
+    if (!detail || busy) return;
+    setBusy(true);
+    setError(null);
+    setStatus(null);
+    try {
+      const data = await api<{ content: ContentDetail }>(
+        `/api/content/${detail.id}/license`,
+        {
+          method: "PATCH",
+          body: JSON.stringify({ licenseStatus: licenseStatusDraft }),
+        },
+      );
+      setDetail(data.content);
+      setLicenseStatusDraft(data.content.licenseStatus);
+      await loadList();
+      setStatus("授权状态已更新");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "更新授权状态失败");
     } finally {
       setBusy(false);
     }
@@ -462,9 +496,33 @@ export default function InternalContentPage() {
             {formatDate(detail.updatedAt)}
           </p>
           <p className="hint">
-            来源 {SOURCE_LABEL[detail.source] ?? detail.source} · 许可/版本{" "}
-            {detail.license ?? "—"}
+            来源 {SOURCE_LABEL[detail.source] ?? detail.source} · 许可说明{" "}
+            {detail.license ?? "—"} · 授权状态{" "}
+            {LICENSE_LABEL[detail.licenseStatus] ?? detail.licenseStatus}
           </p>
+
+          <div className="content-actions">
+            <select
+              className="input"
+              value={licenseStatusDraft}
+              onChange={(event) => setLicenseStatusDraft(event.target.value)}
+              aria-label="授权状态"
+            >
+              {Object.entries(LICENSE_LABEL).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+            <button
+              className="btn btn-ghost btn-sm"
+              type="button"
+              onClick={updateLicense}
+              disabled={busy || licenseStatusDraft === detail.licenseStatus}
+            >
+              更新授权状态
+            </button>
+          </div>
 
           <div className="content-actions">
             {detail.lessonId && detail.status === "published" && (

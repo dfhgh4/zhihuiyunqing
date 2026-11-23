@@ -65,8 +65,15 @@ CREATE POLICY rls_attempt_annotations_select ON attempt_annotations
     org_id = app_current_org_id()
     AND (
       user_id = app_current_user_id()
-      OR (visibility <> 'private' AND app_can_access_student(user_id))
-      OR app_is_org_admin()
+      OR (
+        visibility <> 'private'
+        AND EXISTS (
+          SELECT 1
+          FROM attempts a
+          WHERE a.id = attempt_annotations.attempt_id
+            AND app_can_access_student(a.user_id)
+        )
+      )
     )
   );
 

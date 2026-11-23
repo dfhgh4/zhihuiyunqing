@@ -49,6 +49,101 @@ async function enqueueWeekly(): Promise<void> {
   console.log(`[worker] enqueue weekly ${weekStart}: ${job?.id ?? "already queued"}`);
 }
 
+async function enqueueRetention(dryRun = false): Promise<void> {
+  const day = new Date().toISOString().slice(0, 10);
+  const [job] = await queryClient<Array<{ id: string }>>`
+    insert into jobs (org_id, type, status, payload, idempotency_key, max_attempts)
+    values (
+      ${INTERNAL_ORG_ID}::uuid,
+      'retention_cleanup',
+      'queued',
+      ${JSON.stringify({ dryRun })}::jsonb,
+      ${`retention:${day}:${dryRun ? "dry" : "apply"}`},
+      3
+    )
+    on conflict (org_id, type, idempotency_key) where idempotency_key is not null do nothing
+    returning id::text as id
+  `;
+  console.log(`[worker] enqueue retention ${day}: ${job?.id ?? "already queued"}`);
+}
+
+/**
+ * 数据保留清理（PRD §13.5）：
+ * - 审计日志 180 天；
+ * - 已读通知 90 天；
+ * - 已完成任务记录 30 天；
+ * - 学习证据 24 个月：作答原文去标识化、事件属性清空、批注软删除。
+ * dryRun 只统计不删除，便于上线前核对影响范围。
+ */
+async function runRetentionCleanup(
+  dryRun: boolean,
+): Promise<Record<string, number>> {
+  const count = async (
+    table: "audit_log" | "notifications" | "jobs",
+    condition: string,
+  ): Promise<number> => {
+    if (dryRun) {
+      const [row] = await queryClient.unsafe<Array<{ count: number }>>(
+        `select count(*)::int as count from ${table} where ${condition}`,
+      );
+      return Number(row?.count ?? 0);
+    }
+    const [row] = await queryClient.unsafe<Array<{ count: number }>>(
+      `with deleted as (delete from ${table} where ${condition} returning 1)
+       select count(*)::int as count from deleted`,
+    );
+    return Number(row?.count ?? 0);
+  };
+
+  const redact = async (
+    table: "attempts" | "event_log" | "attempt_annotations",
+    setClause: string,
+    condition: string,
+  ): Promise<number> => {
+    if (dryRun) {
+      const [row] = await queryClient.unsafe<Array<{ count: number }>>(
+        `select count(*)::int as count from ${table} where ${condition}`,
+      );
+      return Number(row?.count ?? 0);
+    }
+    const [row] = await queryClient.unsafe<Array<{ count: number }>>(
+      `with updated as (update ${table} set ${setClause} where ${condition} returning 1)
+       select count(*)::int as count from updated`,
+    );
+    return Number(row?.count ?? 0);
+  };
+
+  return {
+    auditLogs: await count(
+      "audit_log",
+      "created_at < now() - interval '180 days'",
+    ),
+    readNotifications: await count(
+      "notifications",
+      "read_at is not null and read_at < now() - interval '90 days'",
+    ),
+    finishedJobs: await count(
+      "jobs",
+      "status in ('succeeded','failed') and finished_at < now() - interval '30 days'",
+    ),
+    redactedAttempts: await redact(
+      "attempts",
+      `answer = '{"redacted":true}'::jsonb`,
+      "answer is not null and answer::text <> '{\"redacted\":true}' and created_at < now() - interval '24 months'",
+    ),
+    redactedEvents: await redact(
+      "event_log",
+      `properties = '{}'::jsonb`,
+      "properties <> '{}'::jsonb and occurred_at < now() - interval '24 months'",
+    ),
+    expiredAnnotations: await redact(
+      "attempt_annotations",
+      "body = '[已到期删除]', deleted_at = now()",
+      "deleted_at is null and created_at < now() - interval '24 months'",
+    ),
+  };
+}
+
 async function claim(): Promise<Job | null> {
   const rows = await queryClient<Job[]>`
     with next as (
@@ -92,10 +187,14 @@ function runWeeklyReport(weekStart: string): Promise<void> {
 
 async function handle(job: Job): Promise<void> {
   try {
+    let result: Record<string, unknown> = { worker: WORKER_ID };
     if (job.type === "weekly_report") {
       const weekStart =
         typeof job.payload.weekStart === "string" ? job.payload.weekStart : weekStartKey();
       await runWeeklyReport(weekStart);
+    } else if (job.type === "retention_cleanup") {
+      const dryRun = job.payload.dryRun === true;
+      result = { ...result, dryRun, ...(await runRetentionCleanup(dryRun)) };
     } else if (job.type === "noop") {
       // 用于队列健康检查。
     } else {
@@ -103,10 +202,10 @@ async function handle(job: Job): Promise<void> {
     }
     await queryClient`
       update jobs
-      set status = 'succeeded', finished_at = now(), result = ${JSON.stringify({ worker: WORKER_ID })}::jsonb, error = null
+      set status = 'succeeded', finished_at = now(), result = ${JSON.stringify(result)}::jsonb, error = null
       where id = ${job.id}::uuid
     `;
-    console.log(`[worker] ${job.type} ${job.id} succeeded`);
+    console.log(`[worker] ${job.type} ${job.id} succeeded`, result);
   } catch (error) {
     const message = error instanceof Error ? error.message.slice(0, 500) : "unknown";
     const retry = job.attempts < job.max_attempts;
@@ -125,6 +224,15 @@ async function handle(job: Job): Promise<void> {
 async function main(): Promise<void> {
   if (process.argv.includes("--enqueue-weekly")) {
     await enqueueWeekly();
+    return;
+  }
+  if (process.argv.includes("--enqueue-retention")) {
+    await enqueueRetention(process.argv.includes("--dry-run"));
+    return;
+  }
+  if (process.argv.includes("--run-retention")) {
+    const result = await runRetentionCleanup(process.argv.includes("--dry-run"));
+    console.log("[worker] retention result", result);
     return;
   }
   const once = process.argv.includes("--once");

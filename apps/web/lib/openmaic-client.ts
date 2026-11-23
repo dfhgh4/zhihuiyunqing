@@ -3,6 +3,8 @@ import { randomUUID } from "node:crypto";
 import {
   OPENMAIC_CONTRACT_VERSION,
   OPENMAIC_ENDPOINTS,
+  isAllowedOpenmaicSecretRef,
+  resolveSameOriginPollUrl,
   type OpenmaicOwnerBinding,
   type OpenmaicRunSnapshot,
 } from "@k12/domain";
@@ -18,8 +20,18 @@ export type OpenmaicGenerateResponse = {
 };
 
 function resolveSecret(secretRef: string | null): string {
-  if (secretRef && process.env[secretRef]) {
-    return process.env[secretRef] as string;
+  if (secretRef) {
+    if (
+      !isAllowedOpenmaicSecretRef(
+        secretRef,
+        process.env.OPENMAIC_ALLOWED_SECRET_REFS,
+      )
+    ) {
+      throw new Error(`OpenMAIC secretRef 不在白名单：${secretRef}`);
+    }
+    if (process.env[secretRef]) {
+      return process.env[secretRef] as string;
+    }
   }
   if (process.env.NODE_ENV === "production") {
     throw new Error(`缺少 OpenMAIC 密钥环境变量：${secretRef ?? "(未配置 secretRef)"}`);
@@ -136,7 +148,7 @@ export async function generateOpenmaicClassroom(
 }
 
 function resolvePollUrl(baseUrl: string, pollUrl: string): string {
-  return new URL(pollUrl, `${baseUrl.replace(/\/$/, "")}/`).toString();
+  return resolveSameOriginPollUrl(baseUrl, pollUrl);
 }
 
 export async function fetchOpenmaicRun(

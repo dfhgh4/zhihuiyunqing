@@ -52,6 +52,8 @@ export type LessonView = {
   durationSec: number | null;
   contentVersionId: string;
   version: number;
+  source: string;
+  licenseStatus: string;
   blocks: LessonBlockView[];
   progress: LessonProgressView | null;
 };
@@ -228,6 +230,8 @@ export async function getLessonView(
     durationSec: lesson.durationSec,
     contentVersionId: version.id,
     version: version.version,
+    source: item.source,
+    licenseStatus: item.licenseStatus,
     blocks,
     progress: progress ? toProgressView(progress) : null,
   };

@@ -34,14 +34,14 @@
       "subjectEvalChemistry": "status 1.0, Top-1 1.0, Top-3 1.0, abstention 1.0, no_issue 1.0, review 1.0; passed metrics, dataset gate blocked",
       "publicStandards": "confirmed KP coverage: physics 32/149 (21.5%), chemistry 15/84 (17.9%); candidate coverage: biology 36.0%, chinese 22.7%, english 29.2% (incl. 72 theme sub-topics), geography 14.9%, history 36.0%, morals 40.0%, science 30.0%; math confirmed 93.9%; all non-math subjects remain below the 80% gate",
       "hardEdgeProposals": "59 proposals generated; 13 applied provisionally as source=textbook-order-v1 (physics 5, chemistry 8)",
-      "graphFill": "2012 edges total (1279 hard / 733 soft), 0 cycles; 130 physics/chemistry isolated KPs connected (kg-fill-v1); 47 cross-grade soft edges promoted to hard (owner-approved-rule-v1); physics/chemistry isolated KPs now 0",
+      "graphFill": "2097 edges total (1279 hard / 818 soft), 0 cycles; 130 physics/chemistry isolated KPs connected (kg-fill-v1); 47 cross-grade soft edges promoted to hard (owner-approved-rule-v1); physics/chemistry isolated KPs now 0; 85 math isolated KPs connected (math-fill-v1), math business isolated 0 (1 gate0 test KP remains)",
       "proposalEvalPhysics": "20 cases incl. 5 ready; Top-1 1.0 / Top-3 1.0; dataset gate pass",
       "proposalEvalChemistry": "20 cases incl. 2 ready; Top-1 1.0 / Top-3 1.0; dataset cross-grade 0"
     }
   },
   "completed": [
     { "task": "R0-2", "evidence": "docs/ASSET-SOURCE-REGISTER.md; WORK-PLAN/FEATURE-PLAN updated" },
-    { "task": "R1-1", "evidence": "docs/reports/r1-multi-subject-prerequisites.json; 1882 edges, 0 cycles" },
+    { "task": "R1-1", "evidence": "docs/reports/r1-multi-subject-prerequisites.json; 2097 edges, 0 cycles; math business isolated 0" },
     { "task": "R1-3", "evidence": "docs/reports/r1-multi-subject-e2e.json; math/physics/chinese 21/21" },
     { "task": "R1-4", "evidence": "packages/domain/src/question-types.ts; 106 tests pass" },
     { "task": "R1-5", "evidence": "docs/reports/r1-question-review.json; /internal/questions + review gate" },
@@ -102,7 +102,8 @@
   "notes": [
     "R1-8 样例错因来自 packages/db/seeds/misconceptions.sample.json，已记录审核人；正式内容仍需教研按学科补充。",
     "R1-1 的 130 条补边为规则锚点边（source=kg-fill-v1, soft），47 条跨年级 hard 为项目负责人授权的 soft→hard 提升（source=owner-approved-rule-v1, reviewer=lltjyc@gitee.com）；均可按 source 回滚。",
-    "R1-1 补图后全图 2012 条边（1279 hard / 733 soft）、0 环；物理 148 边、化学 83 边，两个学科孤立知识点均为 0；数学仍有 54 个孤立点。",
+    "R1-1 补图后全图 2097 条边（1279 hard / 818 soft）、0 环；物理 148 边、化学 83 边，两个学科孤立知识点均为 0；数学 1544 边，业务孤立点为 0，仅保留 gate0 测试点 cnm_gate0_001（覆盖 99.89%）。",
+    "R1-1 数学 54 个孤立点按 alias/near 规则补 85 条 soft 边（source=math-fill-v1, reviewer=lltjyc@gitee.com）；其中 33 个 alias、20 个 near、1 个 gate0 测试点排除；校验记录见 docs/reports/r1-math-fill-application.json。",
     "R1-2 已从教育部公开 PDF 抽取全部 9 个非数学学科课标候选并导入；P0 物理/化学 54 条已完成预审并按指定审核人 lltjyc@gitee.com 落库：写入 48 条唯一映射（物理 32 行、化学 16 行），删除 9 条误映射。",
     "R1-2 P0 落库后 confirmedCoverage：物理 32/149（21.5%）、化学 15/84（17.9%）；P0 候选映射已清零，剩余 210 条 P1/P2 候选映射与 416 个未映射 KP。",
     "R1-2 的公开 PDF 为扫描件，使用 RapidOCR 识别；来源 URL 与页码记录在 r1-public-standards-extraction-*.json。",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-20T08:37:08.890Z",
+  "generatedAt": "2026-11-23T16:46:58.875Z",
   "fixture": true,
   "note": "基于 fake-livebook 夹具与本地 CSP/sandbox 配置；正式内容包到位后需对真实 livebook origin 复跑。",
   "livebookBase": "http://127.0.0.1:4020",
@@ -8,7 +8,7 @@
     {
       "name": "创建并发布互动课",
       "ok": true,
-      "detail": "lesson=ba1f4300-a8b4-45fe-abf0-d982b320ac3c"
+      "detail": "lesson=63b3c878-fe0e-42a7-bac4-ce10d5e4adb3"
     },
     {
       "name": "iframe sandbox 仅允许脚本",
@@ -28,7 +28,7 @@
     {
       "name": "伪造/越权事件不能完成课时",
       "ok": true,
-      "detail": "text=跳到正文\nK12 诊断引擎\n七年级数学 · 个人版\n首页\n学习路径\n我的作业\n教师台\n机构后台\n每周报告\n家长授权\n家长周报\n\n数据按工作区隔离\n当前为个人自用"
+      "detail": "text=跳到正文\nK12 诊断引擎\n七年级数学 · 个人版\n首页\n单元诊断\n学习路径\n题库练习\n复习中心\n教材库\nAI 学习空间\n剩余 100\n我的作业\n教师台\n机构后"
     },
     {
       "name": "组件拒绝缺失必要交互",
@@ -48,7 +48,7 @@
     {
       "name": "断网时降级为已打开并停止加载 iframe",
       "ok": true,
-      "detail": "text=跳到正文\nK12 诊断引擎\n七年级数学 · 个人版\n首页\n学习路径\n我的作业\n教师台\n机构后台\n每周报告\n家长授权\n家长周报\n\n数据按工作区隔离\n当前为个人自用"
+      "detail": "text=跳到正文\nK12 诊断引擎\n七年级数学 · 个人版\n首页\n单元诊断\n学习路径\n题库练习\n复习中心\n教材库\nAI 学习空间\n剩余 100\n我的作业\n教师台\n机构后"
     },
     {
       "name": "恢复网络后重新加载互动内容",

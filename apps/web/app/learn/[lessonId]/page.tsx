@@ -27,6 +27,8 @@ type Lesson = {
   durationSec: number | null;
   contentVersionId: string;
   version: number;
+  source: string;
+  licenseStatus: string;
   blocks: LessonBlock[];
   progress: {
     progress: number;
@@ -406,11 +408,14 @@ export default function LearnPage() {
         title={lesson.title}
         lede={`微课 · 第 ${index + 1} / ${lesson.blocks.length} 块 · 已学习 ${formatSeconds(activeSeconds)}`}
         actions={
-          completedAt ? (
-            <span className="tag tag-green">已完成</span>
-          ) : (
-            <span className="tag">进度 {Math.floor(progress)}%</span>
-          )
+          <>
+            {lesson.source === "ai" && <span className="tag">AI 生成</span>}
+            {completedAt ? (
+              <span className="tag tag-green">已完成</span>
+            ) : (
+              <span className="tag">进度 {Math.floor(progress)}%</span>
+            )}
+          </>
         }
       />
 
