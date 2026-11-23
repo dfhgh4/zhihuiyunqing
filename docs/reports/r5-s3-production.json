@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-11-23T18:06:47.356Z",
+  "endpoint": "http://127.0.0.1:4568",
+  "bucket": "k12-e2e",
+  "server": "s3rver（本地 S3 兼容服务）",
+  "checks": [
+    {
+      "name": "创建 bucket",
+      "ok": true,
+      "detail": "k12-e2e"
+    },
+    {
+      "name": "上传两个租户前缀对象",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "下载对象内容一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "前缀隔离：只列出本机构对象",
+      "ok": true,
+      "detail": "orgs/org-a/notes.txt"
+    },
+    {
+      "name": "签名 URL 可读取",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "签名 URL 到期后拒绝",
+      "ok": true,
+      "detail": "status=403"
+    },
+    {
+      "name": "备份脚本导出对象",
+      "ok": true,
+      "detail": "[s3-backup] 完成：2 个对象 -> C:\\Users\\lllll\\AppData\\Local\\Temp\\k12-s3-e2e-gXGY9M"
+    },
+    {
+      "name": "manifest 记录两个对象",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "清空 bucket 后无对象",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "恢复脚本回传对象",
+      "ok": true,
+      "detail": "[s3-backup] 恢复完成：2 个对象 -> k12-e2e"
+    },
+    {
+      "name": "恢复内容一致：orgs/org-a/notes.txt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "恢复内容一致：orgs/org-b/notes.txt",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "summary": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0
+  },
+  "note": "本地协议级验证；正式云 S3 仍需凭据、IAM、生命周期与域名配置。"
+}

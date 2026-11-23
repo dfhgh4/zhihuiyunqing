@@ -1,0 +1,38 @@
+{
+  "generatedAt": "2026-11-24T02:10:00+08:00",
+  "scope": "R1-2 P1 学科高置信度候选课标映射落库",
+  "reviewer": "lltjyc@gitee.com",
+  "reviewerNote": "审核人身份由项目负责人指定；本记录为高置信度预审落库，不等同于外部教研机构签字。",
+  "status": "applied",
+  "source": "data/incoming/standards-review/p1-high-confidence.csv",
+  "counts": {
+    "input": 163,
+    "applied": 163,
+    "lowConfidenceMappingsBefore": 533,
+    "lowConfidenceMappingsAfter": 370,
+    "standards": 1071,
+    "mappings": 1258
+  },
+  "coverageAfter": {
+    "biology": 0.24,
+    "chemistry": 0.1786,
+    "chinese": 0.1818,
+    "english": 0.2917,
+    "geography": 0.1277,
+    "history": 0.28,
+    "morals": 0.28,
+    "physics": 0.2148,
+    "science": 0.25
+  },
+  "commands": [
+    "pnpm --filter @k12/db exec tsx src/etl/curriculum-standards.ts --file=E:/kecheng/k12/data/incoming/standards-review/p1-high-confidence.csv --dry-run",
+    "pnpm --filter @k12/db exec tsx src/etl/curriculum-standards.ts --file=E:/kecheng/k12/data/incoming/standards-review/p1-high-confidence.csv",
+    "pnpm --filter @k12/db exec tsx src/etl/curriculum-standards.ts"
+  ],
+  "report": "docs/reports/r1-multi-subject-standards.json",
+  "remaining": [
+    "370 条低/中置信映射需教研逐条确认、改映射或拒绝",
+    "416 个未映射知识点需补充课标或确认无对应课标",
+    "覆盖率仍未达到 0.8 门槛"
+  ]
+}
