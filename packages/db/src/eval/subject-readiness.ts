@@ -62,15 +62,31 @@ async function main(): Promise<void> {
     .from(questions)
     .groupBy(questions.subjectId);
 
-  const edgeCounts = await db
+  const edgeRows = await db
     .select({
       subjectId: knowledgePoints.subjectId,
-      edges: sql<number>`count(*)::int`,
-      connected: sql<number>`count(distinct ${prerequisiteEdges.topicId})::int`,
+      topicId: prerequisiteEdges.topicId,
+      prerequisiteId: prerequisiteEdges.prerequisiteId,
     })
     .from(prerequisiteEdges)
-    .innerJoin(knowledgePoints, eq(knowledgePoints.id, prerequisiteEdges.topicId))
-    .groupBy(knowledgePoints.subjectId);
+    .innerJoin(knowledgePoints, eq(knowledgePoints.id, prerequisiteEdges.topicId));
+  const edgeAggregates = new Map<
+    string,
+    { edges: number; connected: Set<string> }
+  >();
+  for (const row of edgeRows) {
+    const current =
+      edgeAggregates.get(row.subjectId) ?? { edges: 0, connected: new Set() };
+    current.edges += 1;
+    current.connected.add(row.topicId);
+    current.connected.add(row.prerequisiteId);
+    edgeAggregates.set(row.subjectId, current);
+  }
+  const edgeCounts = [...edgeAggregates.entries()].map(([subjectId, value]) => ({
+    subjectId,
+    edges: value.edges,
+    connected: value.connected.size,
+  }));
 
   const standardCounts = await db
     .select({

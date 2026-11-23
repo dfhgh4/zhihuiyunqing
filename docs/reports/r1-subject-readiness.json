@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-22T08:34:57.913Z",
+  "generatedAt": "2026-11-23T09:47:09.706Z",
   "thresholds": {
     "questionReviewCoverage": 0.95,
     "prerequisiteCoverage": 0.8,
@@ -24,13 +24,13 @@
       },
       "prerequisites": {
         "edges": 49,
-        "connectedKnowledgePoints": 49,
-        "coverage": 0.98
+        "connectedKnowledgePoints": 50,
+        "coverage": 1
       },
       "standards": {
-        "standards": 0,
-        "mappedKnowledgePoints": 0,
-        "coverage": 0
+        "standards": 22,
+        "mappedKnowledgePoints": 18,
+        "coverage": 0.36
       },
       "diagnosisEval": {
         "cases": 0
@@ -58,27 +58,26 @@
         "reviewCoverage": 1
       },
       "prerequisites": {
-        "edges": 46,
-        "connectedKnowledgePoints": 46,
-        "coverage": 0.5476
+        "edges": 83,
+        "connectedKnowledgePoints": 84,
+        "coverage": 1
       },
       "standards": {
-        "standards": 0,
-        "mappedKnowledgePoints": 0,
-        "coverage": 0
+        "standards": 10,
+        "mappedKnowledgePoints": 15,
+        "coverage": 0.1786
       },
       "diagnosisEval": {
         "cases": 0
       },
       "checks": {
         "questionReview": true,
-        "prerequisites": false,
+        "prerequisites": true,
         "standards": false,
         "diagnosisEval": false
       },
       "ready": false,
       "blockedBy": [
-        "prerequisites",
         "standards",
         "diagnosisEval"
       ]
@@ -95,13 +94,13 @@
       },
       "prerequisites": {
         "edges": 43,
-        "connectedKnowledgePoints": 43,
-        "coverage": 0.9773
+        "connectedKnowledgePoints": 44,
+        "coverage": 1
       },
       "standards": {
-        "standards": 0,
-        "mappedKnowledgePoints": 0,
-        "coverage": 0
+        "standards": 14,
+        "mappedKnowledgePoints": 10,
+        "coverage": 0.2273
       },
       "diagnosisEval": {
         "cases": 0
@@ -130,13 +129,13 @@
       },
       "prerequisites": {
         "edges": 47,
-        "connectedKnowledgePoints": 47,
-        "coverage": 0.9792
+        "connectedKnowledgePoints": 48,
+        "coverage": 1
       },
       "standards": {
-        "standards": 0,
-        "mappedKnowledgePoints": 0,
-        "coverage": 0
+        "standards": 49,
+        "mappedKnowledgePoints": 14,
+        "coverage": 0.2917
       },
       "diagnosisEval": {
         "cases": 0
@@ -165,13 +164,13 @@
       },
       "prerequisites": {
         "edges": 46,
-        "connectedKnowledgePoints": 46,
-        "coverage": 0.9787
+        "connectedKnowledgePoints": 47,
+        "coverage": 1
       },
       "standards": {
-        "standards": 0,
-        "mappedKnowledgePoints": 0,
-        "coverage": 0
+        "standards": 6,
+        "mappedKnowledgePoints": 7,
+        "coverage": 0.1489
       },
       "diagnosisEval": {
         "cases": 0
@@ -200,13 +199,13 @@
       },
       "prerequisites": {
         "edges": 49,
-        "connectedKnowledgePoints": 49,
-        "coverage": 0.98
+        "connectedKnowledgePoints": 50,
+        "coverage": 1
       },
       "standards": {
-        "standards": 0,
-        "mappedKnowledgePoints": 0,
-        "coverage": 0
+        "standards": 16,
+        "mappedKnowledgePoints": 18,
+        "coverage": 0.36
       },
       "diagnosisEval": {
         "cases": 0
@@ -235,8 +234,8 @@
       },
       "prerequisites": {
         "edges": 1459,
-        "connectedKnowledgePoints": 869,
-        "coverage": 0.9405
+        "connectedKnowledgePoints": 870,
+        "coverage": 0.9416
       },
       "standards": {
         "standards": 855,
@@ -244,7 +243,7 @@
         "coverage": 0.9394
       },
       "diagnosisEval": {
-        "cases": 20
+        "cases": 100
       },
       "checks": {
         "questionReview": false,
@@ -269,13 +268,13 @@
       },
       "prerequisites": {
         "edges": 49,
-        "connectedKnowledgePoints": 49,
-        "coverage": 0.98
+        "connectedKnowledgePoints": 50,
+        "coverage": 1
       },
       "standards": {
-        "standards": 0,
-        "mappedKnowledgePoints": 0,
-        "coverage": 0
+        "standards": 41,
+        "mappedKnowledgePoints": 20,
+        "coverage": 0.4
       },
       "diagnosisEval": {
         "cases": 0
@@ -303,27 +302,26 @@
         "reviewCoverage": 1
       },
       "prerequisites": {
-        "edges": 55,
-        "connectedKnowledgePoints": 55,
-        "coverage": 0.3691
+        "edges": 148,
+        "connectedKnowledgePoints": 149,
+        "coverage": 1
       },
       "standards": {
-        "standards": 0,
-        "mappedKnowledgePoints": 0,
-        "coverage": 0
+        "standards": 23,
+        "mappedKnowledgePoints": 32,
+        "coverage": 0.2148
       },
       "diagnosisEval": {
         "cases": 0
       },
       "checks": {
         "questionReview": true,
-        "prerequisites": false,
+        "prerequisites": true,
         "standards": false,
         "diagnosisEval": false
       },
       "ready": false,
       "blockedBy": [
-        "prerequisites",
         "standards",
         "diagnosisEval"
       ]
@@ -340,13 +338,13 @@
       },
       "prerequisites": {
         "edges": 39,
-        "connectedKnowledgePoints": 39,
-        "coverage": 0.975
+        "connectedKnowledgePoints": 40,
+        "coverage": 1
       },
       "standards": {
-        "standards": 0,
-        "mappedKnowledgePoints": 0,
-        "coverage": 0
+        "standards": 35,
+        "mappedKnowledgePoints": 12,
+        "coverage": 0.3
       },
       "diagnosisEval": {
         "cases": 0

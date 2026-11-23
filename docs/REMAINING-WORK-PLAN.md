@@ -81,7 +81,7 @@ r6-data-export.json
 | 当前题库/教材改动未提交 | 已提交，工作区干净（2026-11-22） | R0-1 |
 | 文档计数与状态过期 | WORK-PLAN 仍写 61 表；实际 65 表 | R0-2 |
 | 5000 道新题直接发布，无逐题审核记录 | 已按策略 C 批量审核并记录审核人；练习门禁已收紧；逐题/抽检审核待 R1-5 | R0-3、R1-5 |
-| 10 学科只有题库，没有先修边、课标映射 | 已导入 423 条规则先修边（soft）；数学课标已确认，其余 9 科均有待审候选 | R1-1、R1-2 |
+| 10 学科只有题库，没有先修边、课标映射 | 已导入 2012 条先修边（1279 hard / 733 soft）；物理/化学孤立点已清零；数学课标已确认，其余 9 科均有待审候选 | R1-1、R1-2 |
 | 诊断补测硬编码数学 | 已按目标知识点学科取补测题，待多学科 E2E 验收 | R1-3 |
 | 学习路径硬编码数学 | 已按目标知识点学科写入路径，待多学科 E2E 验收 | R1-3 |
 | 多选题不进入练习 | 已加入 `AUTO_GRADABLE_TYPES` 与多选 UI，待判分/E2E 验证 | R1-4 |
@@ -284,6 +284,8 @@ pnpm db:etl:prerequisites
 ```
 
 **证据**：`docs/reports/r1-multi-subject-prerequisites.json`。
+
+**提示**：2026-11-23 已补图：物理 93、化学 37 个孤立知识点按教材 TOC 锚点补 soft 边（`source=kg-fill-v1`）；语文/英语/生物/科学/历史/地理/道德与法治 47 条跨年级 soft 边提升为 hard（`source=owner-approved-rule-v1`，审核人 `lltjyc@gitee.com`）。当前 2012 条边、0 环，物理/化学孤立点均为 0；见 [r1-kg-fill-application.json](./reports/r1-kg-fill-application.json)。
 
 **依赖**：R0、教研提供先修关系。
 
@@ -1186,7 +1188,7 @@ R0 → R1-1 → R1-2 → R1-3 → R1-4 → R1-5 → R1-6 → R1-7
 | R0 | R0-2 文档与计数同步 | P0 | 完成 | `docs/ASSET-SOURCE-REGISTER.md`、WORK-PLAN/FEATURE-PLAN diff |
 | R0 | R0-3 题库发布状态治理 | P0 | 完成 | `docs/reports/r0-question-publish-policy.json` |
 | R0 | R0-4 基线验收与冻结 | P0 | 完成 | `docs/reports/r0-baseline.json` |
-| R1 | R1-1 学科先修边 | P0 | 完成（规则边） | `docs/reports/r1-multi-subject-prerequisites.json` |
+| R1 | R1-1 学科先修边 | P0 | 完成（规则边 + 跨年级 hard 提升） | `docs/reports/r1-multi-subject-prerequisites.json`、`r1-kg-fill-application.json` |
 | R1 | R1-2 学科课标映射 | P0 | 进行中（9 个非数学学科候选课标已导入，待教研确认） | `docs/reports/r1-public-standards-extraction-*.json`、`r1-multi-subject-standards.json` |
 | R1 | R1-3 去数学硬编码 | P0 | 完成 | `docs/reports/r1-multi-subject-e2e.json`（21/21） |
 | R1 | R1-4 多选与题型统一 | P0 | 完成 | 106 个单测通过 |

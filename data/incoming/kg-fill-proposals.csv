@@ -1,0 +1,178 @@
+type,subject_id,topic_id,topic_name,prerequisite_id,prerequisite_name,strength,source,reason
+promote,history,qbank-history-ls-17,鸦片战争与《南京条约》,qbank-history-ls-16,明清时期的科技与文化,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,science,qbank-science-kx-33,观察与实验方法,qbank-science-kx-32,信息传递,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,science,qbank-science-kx-34,四季与昼夜,qbank-science-kx-33,观察与实验方法,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,science,qbank-science-kx-35,健康生活,qbank-science-kx-34,四季与昼夜,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,science,qbank-science-kx-37,声音与乐器,qbank-science-kx-36,生物与环境,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,science,qbank-science-kx-39,地球与月球,qbank-science-kx-38,电与生活,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+fill,physics,lb_wuli-8s_reboil,重新沸腾的水,qbank-physics-ph-09,汽化和液化,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=物态变化; toc=重新沸腾的水; anchor=qbank-physics-ph-09
+fill,physics,lb_wuli-8s_ruler,刻度尺的读数,qbank-physics-ph-01,长度与时间的测量,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=机械运动; toc=长度和时间的测量; anchor=qbank-physics-ph-01
+fill,physics,lb_wuli-8s_frame,参照物的选择,qbank-physics-ph-03,运动与静止的相对性,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=机械运动; toc=参照物的选择; anchor=qbank-physics-ph-03
+fill,physics,lb_wuli-8s_speed,汽车行驶示意图,qbank-physics-ph-02,速度的计算,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=机械运动; toc=汽车行驶示意图; anchor=qbank-physics-ph-02
+fill,physics,lb_wuli-8s_avgspeed,测量小车速度的实验装置,qbank-physics-ph-02,速度的计算,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=机械运动; toc=速度的测量; anchor=qbank-physics-ph-02
+fill,physics,lb_wuli-8s_vacuumbell,真空罩中的闹钟,qbank-physics-ph-04,声音的产生与传播,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=声现象; toc=声音的产生与传播; anchor=qbank-physics-ph-04
+fill,physics,lb_wuli-8s_rulerpitch,钢尺振动,qbank-physics-ph-05,声音的特性,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=声现象; toc=声音的特性; anchor=qbank-physics-ph-05
+fill,physics,lb_wuli-8s_sonar,利用超声波定位,qbank-physics-ph-06,噪声的危害与控制,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=声现象; toc=声的利用; anchor=qbank-physics-ph-06
+fill,physics,lb_wuli-8s_noise,噪声的波形,qbank-physics-ph-06,噪声的危害与控制,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=声现象; toc=噪声的危害和控制; anchor=qbank-physics-ph-06
+fill,physics,lb_wuli-8s_soundproof,隔音房间模型,qbank-physics-ph-06,噪声的危害与控制,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=声现象; toc=隔音房间模型; anchor=qbank-physics-ph-06
+fill,physics,lb_wuli-8s_thermometer,温度计的使用和读数方法,qbank-physics-ph-07,温度与温度计,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=物态变化; toc=温度; anchor=qbank-physics-ph-07
+fill,physics,lb_wuli-8s_melting,观察熔化现象,qbank-physics-ph-08,熔化和凝固,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=物态变化; toc=熔化和凝固; anchor=qbank-physics-ph-08
+fill,physics,lb_wuli-8s_boiling,观察水沸腾的实验装置,qbank-physics-ph-09,汽化和液化,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=物态变化; toc=汽化和液化; anchor=qbank-physics-ph-09
+fill,physics,lb_wuli-8s_iodine,观察碘的物态变化,qbank-physics-ph-10,升华和凝华,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=物态变化; toc=升华和凝华; anchor=qbank-physics-ph-10
+fill,physics,lb_wuli-8s_kitchen,煮饺子,qbank-physics-ph-09,汽化和液化,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=物态变化; toc=煮饺子; anchor=qbank-physics-ph-09
+fill,physics,lb_wuli-8s_pinhole,小孔成像,qbank-physics-ph-11,光的直线传播,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=光现象; toc=光的直线传播; anchor=qbank-physics-ph-11
+fill,physics,lb_wuli-8s_reflection,探究光反射时的规律,qbank-physics-ph-12,光的反射定律,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=光现象; toc=光的反射; anchor=qbank-physics-ph-12
+fill,physics,lb_wuli-8s_planemirror,探究平面镜成像的装置,qbank-physics-ph-13,平面镜成像特点,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=光现象; toc=平面镜成像; anchor=qbank-physics-ph-13
+fill,physics,lb_wuli-8s_refraction,光的折射,qbank-physics-ph-14,光的折射,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=光现象; toc=光的折射; anchor=qbank-physics-ph-14
+fill,physics,lb_wuli-8s_prism,光的色散实验,qbank-physics-ph-14,光的折射,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=光现象; toc=光的色散; anchor=qbank-physics-ph-14
+fill,physics,lb_wuli-8s_lens,凸透镜使光会聚,qbank-physics-ph-16,凸透镜成像规律,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=透镜及其应用; toc=透镜; anchor=qbank-physics-ph-16
+fill,physics,lb_wuli-8s_camera,凸透镜成实像的情景,qbank-physics-ph-16,凸透镜成像规律,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=透镜及其应用; toc=生活中的透镜; anchor=qbank-physics-ph-16
+fill,physics,lb_wuli-8s_convex,探究凸透镜成像规律的装置,qbank-physics-ph-16,凸透镜成像规律,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=透镜及其应用; toc=凸透镜成像的规律; anchor=qbank-physics-ph-16
+fill,physics,lb_wuli-8s_eye,近视眼及其矫正,qbank-physics-ph-17,眼睛与眼镜,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=透镜及其应用; toc=眼睛和眼镜; anchor=qbank-physics-ph-17
+fill,physics,lb_wuli-8s_telescope,自制望远镜的结构,qbank-physics-ph-16,凸透镜成像规律,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=透镜及其应用; toc=制作望远镜; anchor=qbank-physics-ph-16
+fill,physics,lb_wuli-8s_balance,托盘天平,qbank-physics-ph-18,质量与天平,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=质量与密度; toc=质量; anchor=qbank-physics-ph-18
+fill,physics,lb_wuli-8s_density,质量与体积的关系图像,qbank-physics-ph-19,密度的计算,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=质量与密度; toc=质量与体积的关系图像; anchor=qbank-physics-ph-19
+fill,physics,lb_wuli-8s_cylinder,用量筒测量形状不规则物体,qbank-physics-ph-19,密度的计算,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=质量与密度; toc=用量筒测量; anchor=qbank-physics-ph-19
+fill,physics,lb_wuli-8s_identify,银饰品,qbank-physics-ph-20,密度的应用,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=质量与密度; toc=密度的应用; anchor=qbank-physics-ph-20
+fill,physics,lb_wuli-8x_forceeffect,小铁球受到磁体的作用,qbank-physics-ph-21,力的作用效果与三要素,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=力; toc=力; anchor=qbank-physics-ph-21
+fill,physics,lb_wuli-8x_springscale,弹簧测力计,qbank-physics-ph-21,力的作用效果与三要素,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=力; toc=弹力; anchor=qbank-physics-ph-21
+fill,physics,lb_wuli-8x_gravity,测量钩码的重力,qbank-physics-ph-22,重力与质量的关系,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=力; toc=重力; anchor=qbank-physics-ph-22
+fill,physics,lb_wuli-8x_newton,阻力对物体运动的影响,qbank-physics-ph-24,牛顿第一定律与惯性,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=运动和力; toc=牛顿第一定律; anchor=qbank-physics-ph-24
+fill,physics,lb_wuli-8x_twoforce,探究二力平衡的条件,qbank-physics-ph-25,二力平衡,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=运动和力; toc=二力平衡; anchor=qbank-physics-ph-25
+fill,physics,lb_wuli-8x_friction,探究滑动摩擦力,qbank-physics-ph-23,摩擦力,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=运动和力; toc=摩擦力; anchor=qbank-physics-ph-23
+fill,physics,lb_wuli-8x_resultant,二力的合成,qbank-physics-ph-25,二力平衡,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=运动和力; toc=同一直线上二力的合成; anchor=qbank-physics-ph-25
+fill,physics,lb_wuli-8x_pressure,海绵的形变,qbank-physics-ph-26,固体压强,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=压强; toc=压强; anchor=qbank-physics-ph-26
+fill,physics,lb_wuli-8x_liquidpressure,测量液体压强,qbank-physics-ph-27,液体压强,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=压强; toc=液体的压强; anchor=qbank-physics-ph-27
+fill,physics,lb_wuli-8x_torricelli,托里拆利实验,qbank-physics-ph-28,大气压强,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=压强; toc=大气压强; anchor=qbank-physics-ph-28
+fill,physics,lb_wuli-8x_pump,抽水机工作原理示意图,qbank-physics-ph-28,大气压强,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=压强; toc=活塞式抽水机; anchor=qbank-physics-ph-28
+fill,physics,lb_wuli-8x_lift,飞机升力产生的示意图,qbank-physics-ph-29,流体压强与流速,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=压强; toc=流体压强与流速的关系; anchor=qbank-physics-ph-29
+fill,physics,lb_wuli-8x_buoyancy,探究浮力大小与哪些因素有关,qbank-physics-ph-30,阿基米德原理,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=浮力; toc=浮力; anchor=qbank-physics-ph-30
+fill,physics,lb_wuli-8x_archimedes,浮力与排开液体的重力,qbank-physics-ph-30,阿基米德原理,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=浮力; toc=阿基米德原理; anchor=qbank-physics-ph-30
+fill,physics,lb_wuli-8x_submarine,潜水艇示意图,qbank-physics-ph-31,物体的浮沉条件,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=浮力; toc=物体的浮沉条件及应用; anchor=qbank-physics-ph-31
+fill,physics,lb_wuli-8x_hydrometer,微型密度计的构造,qbank-physics-ph-30,阿基米德原理,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=浮力; toc=微型密度计的构造; anchor=qbank-physics-ph-30
+fill,physics,lb_wuli-8x_work,推车前行,qbank-physics-ph-32,功的计算,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=功和机械能; toc=功; anchor=qbank-physics-ph-32
+fill,physics,lb_wuli-8x_power,工人与起重机,qbank-physics-ph-33,功率,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=功和机械能; toc=功率; anchor=qbank-physics-ph-33
+fill,physics,lb_wuli-8x_kinetic,研究物体的动能,qbank-physics-ph-34,动能与势能,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=功和机械能; toc=动能和势能; anchor=qbank-physics-ph-34
+fill,physics,lb_wuli-8x_pendulum,动能和势能的转化,qbank-physics-ph-34,动能与势能,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=功和机械能; toc=动能和势能的转化; anchor=qbank-physics-ph-34
+fill,physics,lb_wuli-8x_lever,探究杠杆的平衡条件,qbank-physics-ph-35,杠杆平衡条件,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=简单机械; toc=杠杆; anchor=qbank-physics-ph-35
+fill,physics,lb_wuli-8x_steelyard,自制杆秤,qbank-physics-ph-35,杠杆平衡条件,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=简单机械; toc=制作简易杆秤; anchor=qbank-physics-ph-35
+fill,physics,lb_wuli-8x_pulley,定滑轮和动滑轮,qbank-physics-ph-36,滑轮与滑轮组,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=简单机械; toc=滑轮; anchor=qbank-physics-ph-36
+fill,physics,lb_wuli-8x_efficiency,测量滑轮组的机械效率,qbank-physics-ph-37,机械效率,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=简单机械; toc=机械效率; anchor=qbank-physics-ph-37
+fill,physics,lb_wuli-9_specificheat,加热水和食用油,qbank-physics-ph-40,比热容,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=内能; toc=热量比热容; anchor=qbank-physics-ph-40
+fill,physics,lb_wuli-9_diffusion,气体扩散实验装置,qbank-physics-ph-38,分子热运动与扩散,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=内能; toc=分子动理论的初步知识; anchor=qbank-physics-ph-38
+fill,physics,lb_wuli-9_compress,做功改变内能,qbank-physics-ph-38,分子热运动与扩散,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=内能; toc=内能; anchor=qbank-physics-ph-38
+fill,physics,lb_wuli-9_bounce,小球弹跳的频闪,qbank-physics-ph-38,分子热运动与扩散,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=内能的利用; toc=能量的转化与守恒; anchor=qbank-physics-ph-38
+fill,physics,lb_wuli-9_engine,四冲程汽油机工作示意图,qbank-physics-ph-42,热机与热机效率,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=内能的利用; toc=热机; anchor=qbank-physics-ph-42
+fill,physics,lb_wuli-9_heateff,燃料化学能的转化,qbank-physics-ph-42,热机与热机效率,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=内能的利用; toc=热机的效率; anchor=qbank-physics-ph-42
+fill,physics,lb_wuli-9_turbine,简易汽轮机模型,qbank-physics-ph-42,热机与热机效率,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=内能的利用; toc=制作简易热机模型; anchor=qbank-physics-ph-42
+fill,physics,lb_wuli-9_electroscope,验电器,qbank-physics-ph-43,电荷与电流,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=电流和电路; toc=两种电荷; anchor=qbank-physics-ph-43
+fill,physics,lb_wuli-9_circuit,通路、断路和短路,qbank-physics-ph-43,电荷与电流,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=电流和电路; toc=电流和电路; anchor=qbank-physics-ph-43
+fill,physics,lb_wuli-9_seriesparallel,15.3 串联和并联,qbank-physics-ph-44,串联与并联电路,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=; toc=; anchor=qbank-physics-ph-44
+fill,physics,lb_wuli-9_ammeter,电流表的连接,qbank-physics-ph-43,电荷与电流,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=电流和电路; toc=电流的测量; anchor=qbank-physics-ph-43
+fill,physics,lb_wuli-9_currentlaw,15.5 串、并联电路中电流的规律,qbank-physics-ph-44,串联与并联电路,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=电流和电路; toc=串并联电路中电流的规律; anchor=qbank-physics-ph-44
+fill,physics,lb_wuli-9_voltmeter,测量电压,qbank-physics-ph-45,电压表与电流表的使用,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=电压 电阻; toc=电压; anchor=qbank-physics-ph-45
+fill,physics,lb_wuli-9_voltagelaw,16.2 串、并联电路中电压的规律,qbank-physics-ph-45,电压表与电流表的使用,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=电压 电阻; toc=串并联电路中电压的规律; anchor=qbank-physics-ph-45
+fill,physics,lb_wuli-9_resistance,电阻与导线长度的关系,qbank-physics-ph-45,电压表与电流表的使用,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=电压 电阻; toc=电阻; anchor=qbank-physics-ph-45
+fill,physics,lb_wuli-9_rheostat,连接滑动变阻器,qbank-physics-ph-53,电阻与变阻器,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=电压 电阻; toc=变阻器; anchor=qbank-physics-ph-53
+fill,physics,lb_wuli-9_dimmer,16.5 跨学科：简易调光台灯,qbank-physics-ph-53,电阻与变阻器,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=电压 电阻; toc=简易调光台灯; anchor=qbank-physics-ph-53
+fill,physics,lb_wuli-9_ohm,17.1 电流与电压、电阻的关系,qbank-physics-ph-47,串并联电阻规律,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=欧姆定律; toc=电流与电压电阻的关系; anchor=qbank-physics-ph-47
+fill,physics,lb_wuli-9_breath,呼气式酒精测试仪,qbank-physics-ph-46,欧姆定律的计算,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=欧姆定律; toc=欧姆定律; anchor=qbank-physics-ph-46
+fill,physics,lb_wuli-9_measurer,测量电阻的电路,qbank-physics-ph-47,串并联电阻规律,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=欧姆定律; toc=电阻的测量; anchor=qbank-physics-ph-47
+fill,physics,lb_wuli-9_equivr,17.4 欧姆定律在串并联中的应用,qbank-physics-ph-46,欧姆定律的计算,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=欧姆定律; toc=欧姆定律; anchor=qbank-physics-ph-46
+fill,physics,lb_wuli-9_energymeter,电能表,qbank-physics-ph-48,电功与电功率,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=电功率; toc=电能电功; anchor=qbank-physics-ph-48
+fill,physics,lb_wuli-9_bulbpower,改变小灯泡两端的电压,qbank-physics-ph-48,电功与电功率,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=电功率; toc=电功率; anchor=qbank-physics-ph-48
+fill,physics,lb_wuli-9_savepower,测量消耗的电能,qbank-physics-ph-48,电功与电功率,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=电功率; toc=为家庭节约用电提建议; anchor=qbank-physics-ph-48
+fill,physics,lb_wuli-9_joule,电热与电阻的关系,qbank-physics-ph-49,焦耳定律,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=电功率; toc=焦耳定律; anchor=qbank-physics-ph-49
+fill,physics,lb_wuli-9_shock,低压触电,qbank-physics-ph-50,家庭电路与安全用电,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=生活用电; toc=安全用电; anchor=qbank-physics-ph-50
+fill,physics,lb_wuli-9_homecircuit,观察金属丝的变化,qbank-physics-ph-50,家庭电路与安全用电,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=生活用电; toc=家庭电路的基本组成; anchor=qbank-physics-ph-50
+fill,physics,lb_wuli-9_wiring,插座分支回路设计,qbank-physics-ph-50,家庭电路与安全用电,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=生活用电; toc=为家庭电路做设计; anchor=qbank-physics-ph-50
+fill,physics,lb_wuli-9_magfield,条形磁体磁场的分布,qbank-physics-ph-51,磁现象与电流的磁效应,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=电与磁; toc=磁现象磁场; anchor=qbank-physics-ph-51
+fill,physics,lb_wuli-9_solenoid,通电螺线管周围,qbank-physics-ph-51,磁现象与电流的磁效应,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=电与磁; toc=电生磁; anchor=qbank-physics-ph-51
+fill,physics,lb_wuli-9_relay,电磁继电器的构造,qbank-physics-ph-52,电磁感应与电动机,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=电与磁; toc=电磁铁电磁继电器; anchor=qbank-physics-ph-52
+fill,physics,lb_wuli-9_motor,通电线圈 / 换向器,qbank-physics-ph-52,电磁感应与电动机,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=电与磁; toc=电动机; anchor=qbank-physics-ph-52
+fill,physics,lb_wuli-9_simplemotor,简易电动机,qbank-physics-ph-52,电磁感应与电动机,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=电与磁; toc=制作简易直流电动机; anchor=qbank-physics-ph-52
+fill,physics,lb_wuli-9_induction,导线在磁场中,qbank-physics-ph-52,电磁感应与电动机,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=电与磁; toc=导线在磁场中; anchor=qbank-physics-ph-52
+fill,physics,lb_wuli-9_emwave,波长,qbank-physics-ph-54,电磁波与信息传递,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=信息的传递; toc=电磁波的海洋; anchor=qbank-physics-ph-54
+fill,physics,lb_wuli-9_radio,无线电广播的工作过程,qbank-physics-ph-54,电磁波与信息传递,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=信息的传递; toc=广播电视和移动通信; anchor=qbank-physics-ph-54
+fill,physics,lb_wuli-9_fiber,光导纤维,qbank-physics-ph-54,电磁波与信息传递,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=信息的传递; toc=卫星通信和光纤通信; anchor=qbank-physics-ph-54
+fill,physics,lb_wuli-9_energyuse,人类能源消耗量急剧增长,qbank-physics-ph-55,能源与可持续发展,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=能源与可持续发展; toc=能源利用的现状和面临的挑战; anchor=qbank-physics-ph-55
+fill,physics,lb_wuli-9_chain,链式反应,qbank-physics-ph-55,能源与可持续发展,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=能源与可持续发展; toc=新能源的发展; anchor=qbank-physics-ph-55
+fill,physics,lb_wuli-9_saveenergy,22.3 跨学科：为节约能源设计方案,qbank-physics-ph-55,能源与可持续发展,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=能源与可持续发展; toc=为节约能源设计方案; anchor=qbank-physics-ph-55
+fill,chemistry,lb_huaxue-9x_indicator,向溶液中加入酸碱指示剂,qbank-chemistry-che-40,溶液的酸碱性与 pH,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第十单元 酸和碱; toc=溶液的酸碱性; anchor=qbank-chemistry-che-40
+fill,chemistry,lb_huaxue-9x_phpaper,一种pH试纸和标准比色卡,qbank-chemistry-che-40,溶液的酸碱性与 pH,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第十单元 酸和碱; toc=溶液的酸碱性; anchor=qbank-chemistry-che-40
+fill,chemistry,lb_huaxue-9x_na2co3,碳酸钠与稀盐酸反应,qbank-chemistry-che-41,常见的盐,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第十一单元 盐 化肥; toc=常见的盐; anchor=qbank-chemistry-che-41
+fill,chemistry,lb_huaxue-9x_baseprop,碱的化学性质,qbank-chemistry-che-38,常见的碱,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第十单元 酸和碱; toc=碱的化学性质; anchor=qbank-chemistry-che-38
+fill,chemistry,lb_huaxue-9x_basereact,常见碱的化学性质,qbank-chemistry-che-38,常见的碱,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第十单元 酸和碱; toc=常见碱的化学性质; anchor=qbank-chemistry-che-38
+fill,chemistry,lb_huaxue-9s_lavoisier,拉瓦锡研究空气成分,qbank-chemistry-che-03,空气的组成与测定,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第二单元 我们周围的空气; toc=我们周围的空气; anchor=qbank-chemistry-che-03
+fill,chemistry,lb_huaxue-9s_airoxygen,探究空气中氧气含量的装置,qbank-chemistry-che-03,空气的组成与测定,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第二单元 我们周围的空气; toc=我们周围的空气; anchor=qbank-chemistry-che-03
+fill,chemistry,lb_huaxue-9s_oxygenprep,高锰酸钾分解制取氧气的装置,qbank-chemistry-che-06,氧气的制取,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第二单元 我们周围的空气; toc=高锰酸钾分解; anchor=qbank-chemistry-che-06
+fill,chemistry,lb_huaxue-9s_oxygen,木炭分别在空气和氧气中燃烧,qbank-chemistry-che-05,氧气的性质与用途,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第二单元 我们周围的空气; toc=木炭分别在空气和氧气中燃烧; anchor=qbank-chemistry-che-05
+fill,chemistry,lb_huaxue-9s_electrolysis,电解水实验探究,qbank-chemistry-che-17,水的组成,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第四单元 自然界的水; toc=水的组成; anchor=qbank-chemistry-che-17
+fill,chemistry,lb_huaxue-9s_masscons,铜与氧气反应前后质量的测定,qbank-chemistry-che-14,质量守恒定律,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第五单元 化学方程式; toc=质量守恒定律; anchor=qbank-chemistry-che-14
+fill,chemistry,lb_huaxue-9s_co2prep,制取二氧化碳的装置,qbank-chemistry-che-23,二氧化碳的实验室制取与检验,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第六单元 碳和碳的氧化物; toc=二氧化碳的实验室制取与性质; anchor=qbank-chemistry-che-23
+fill,chemistry,lb_huaxue-9s_co2pour,倾倒二氧化碳,qbank-chemistry-che-21,二氧化碳的性质与用途,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第六单元 碳和碳的氧化物; toc=倾倒二氧化碳; anchor=qbank-chemistry-che-21
+fill,chemistry,lb_huaxue-9s_co2bottle,二氧化碳的溶解性实验,qbank-chemistry-che-21,二氧化碳的性质与用途,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第六单元 碳和碳的氧化物; toc=二氧化碳的溶解性; anchor=qbank-chemistry-che-21
+fill,chemistry,lb_huaxue-9s_co2litmus,二氧化碳与水反应的实验示意图,qbank-chemistry-che-21,二氧化碳的性质与用途,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第六单元 碳和碳的氧化物; toc=二氧化碳与水反应; anchor=qbank-chemistry-che-21
+fill,chemistry,lb_huaxue-9s_ammonia,分子运动现象的实验,qbank-chemistry-che-08,分子和原子,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第三单元 物质构成的奥秘; toc=分子和原子; anchor=qbank-chemistry-che-08
+fill,chemistry,lb_huaxue-9s_mno2,过氧化氢分解实验示意图,qbank-chemistry-che-06,氧气的制取,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第二单元 我们周围的空气; toc=制取氧气; anchor=qbank-chemistry-che-06
+fill,chemistry,lb_huaxue-9s_cuored,用木炭还原氧化铜,qbank-chemistry-che-20,碳的单质,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第六单元 碳和碳的氧化物; toc=碳单质的多样性; anchor=qbank-chemistry-che-20
+fill,chemistry,lb_huaxue-9s_combustion,探究燃烧的条件实验示意图,qbank-chemistry-che-24,燃烧的条件与灭火,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第七单元 燃料及其利用; toc=燃料的燃烧; anchor=qbank-chemistry-che-24
+fill,chemistry,lb_huaxue-9s_pinkdiff,品红在水中扩散,qbank-chemistry-che-08,分子和原子,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第三单元 物质构成的奥秘; toc=分子和原子; anchor=qbank-chemistry-che-08
+fill,chemistry,lb_huaxue-9s_h2burn,检验氢气的纯度,qbank-chemistry-che-17,水的组成,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第四单元 自然界的水; toc=水的组成; anchor=qbank-chemistry-che-17
+fill,chemistry,lb_huaxue-9s_distill,制取蒸馏水的简易装置,qbank-chemistry-che-17,水的组成,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第四单元 自然界的水; toc=制取蒸馏水的简易装置; anchor=qbank-chemistry-che-17
+fill,chemistry,lb_huaxue-9s_candle,验证蜡烛燃烧的产物,qbank-chemistry-che-01,物质的变化和性质,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第一单元 走进化学世界; toc=蜡烛燃烧; anchor=qbank-chemistry-che-01
+fill,chemistry,lb_huaxue-9s_cao,生石灰与水反应,qbank-chemistry-che-24,燃烧的条件与灭火,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=; toc=; anchor=qbank-chemistry-che-24
+fill,chemistry,lb_huaxue-9s_methane,甲烷燃烧,qbank-chemistry-che-24,燃烧的条件与灭火,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=; toc=; anchor=qbank-chemistry-che-24
+fill,chemistry,lb_huaxue-9x_metalacid,镁、锌、铁、铜分别在稀盐酸中,qbank-chemistry-che-28,金属的化学性质,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=; toc=; anchor=qbank-chemistry-che-28
+fill,chemistry,lb_huaxue-9x_metalsalt,铝与硫酸铜,qbank-chemistry-che-28,金属的化学性质,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=; toc=; anchor=qbank-chemistry-che-28
+fill,chemistry,lb_huaxue-9x_rust,铁钉生锈条件的探究实验,qbank-chemistry-che-30,铁的冶炼与金属资源保护,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第八单元 金属和金属材料; toc=金属资源的利用和保护; anchor=qbank-chemistry-che-30
+fill,chemistry,lb_huaxue-9x_dissolveheat,溶解时的吸热或放热现象,qbank-chemistry-che-32,溶液的形成与乳化,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第九单元 溶液; toc=溶液及其应用; anchor=qbank-chemistry-che-32
+fill,chemistry,lb_huaxue-9x_solcurve,几种固体的溶解度曲线,qbank-chemistry-che-34,溶解度曲线与结晶,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第九单元 溶液; toc=溶解度; anchor=qbank-chemistry-che-34
+fill,chemistry,lb_huaxue-9x_saltsol,配制一定溶质质量分数的氯化钠溶液示意图,qbank-chemistry-che-35,溶质质量分数的计算,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第九单元 溶液; toc=一定溶质质量分数的氯化钠溶液的配制; anchor=qbank-chemistry-che-35
+fill,chemistry,lb_huaxue-9x_crudesalt,过滤,qbank-chemistry-che-32,溶液的形成与乳化,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第九单元 溶液; toc=粗盐中难溶性杂质的去除; anchor=qbank-chemistry-che-32
+fill,chemistry,lb_huaxue-9x_h2so4,稀释浓硫酸的正确操作,qbank-chemistry-che-37,常见的酸,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第十单元 酸和碱; toc=常见的酸和碱; anchor=qbank-chemistry-che-37
+fill,chemistry,lb_huaxue-9x_acidprop,酸与指示剂作用,qbank-chemistry-che-37,常见的酸,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第十单元 酸和碱; toc=常见的酸和碱; anchor=qbank-chemistry-che-37
+fill,chemistry,lb_huaxue-9x_neutral,向稀氢氧化钠溶液中滴加稀盐酸示意图,qbank-chemistry-che-37,常见的酸,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第十单元 酸和碱; toc=常见的酸和碱; anchor=qbank-chemistry-che-37
+fill,chemistry,lb_huaxue-9x_solvent,碘和高锰酸钾的溶解性比较,qbank-chemistry-che-32,溶液的形成与乳化,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第九单元 溶液; toc=溶液及其应用; anchor=qbank-chemistry-che-32
+fill,chemistry,lb_huaxue-9x_saturate,硝酸钾晶体从饱和溶液中析出,qbank-chemistry-che-33,饱和溶液与溶解度,soft,kg-fill-v1,chapter-anchor; reviewer=lltjyc@gitee.com; unit=第九单元 溶液; toc=溶解度; anchor=qbank-chemistry-che-33
+promote,biology,qbank-biology-bio-30,动物的主要类群,qbank-biology-bio-48,人体消化、呼吸、循环与泌尿的综合联系,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,chinese,qbank-chinese-yw-11,现代作家作品,qbank-chinese-yw-10,语言得体,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,chinese,qbank-chinese-yw-20,文言句式与成语出处,qbank-chinese-yw-19,词类活用,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,chinese,qbank-chinese-yw-24,记叙文要素,qbank-chinese-yw-23,名句赏析,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,chinese,qbank-chinese-yw-29,人物形象与主题,qbank-chinese-yw-28,词句赏析,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,chinese,qbank-chinese-yw-32,语法基础,qbank-chinese-yw-31,结构手法,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,chinese,qbank-chinese-yw-33,《朝花夕拾》,qbank-chinese-yw-32,语法基础,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,chinese,qbank-chinese-yw-35,《骆驼祥子》与《钢铁是怎样炼成的》,qbank-chinese-yw-34,《西游记》,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,chinese,qbank-chinese-yw-38,年龄与称谓,qbank-chinese-yw-37,外国文学名著,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,english,qbank-english-eng-05,动词过去式（不规则变化）,qbank-english-eng-04,动词过去式（规则变化）,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,english,qbank-english-eng-08,基数词与序数词,qbank-english-eng-07,形容词最高级,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,english,qbank-english-eng-13,词汇：交通与出行,qbank-english-eng-12,词汇：天气与季节,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,english,qbank-english-eng-15,词汇：家庭与人物,qbank-english-eng-14,词汇：身体健康,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,english,qbank-english-eng-16,词汇：职业与工作,qbank-english-eng-15,词汇：家庭与人物,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,english,qbank-english-eng-20,同义词辨析,qbank-english-eng-19,形容词变副词,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,english,qbank-english-eng-22,冠词 a/an/the 与零冠词,qbank-english-eng-21,反义词辨析,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,english,qbank-english-eng-24,反身代词,qbank-english-eng-23,人称代词与物主代词,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,english,qbank-english-eng-26,时间介词 in/on/at,qbank-english-eng-25,不定代词 some/any/many/much,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,english,qbank-english-eng-27,地点与方位介词,qbank-english-eng-26,时间介词 in/on/at,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,english,qbank-english-eng-31,时间与日期表达,qbank-english-eng-30,形容词与副词的用法,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,english,qbank-english-eng-34,一般将来时,qbank-english-eng-33,一般过去时,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,english,qbank-english-eng-35,现在进行时,qbank-english-eng-34,一般将来时,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,english,qbank-english-eng-36,现在完成时,qbank-english-eng-35,现在进行时,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,english,qbank-english-eng-37,被动语态,qbank-english-eng-36,现在完成时,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,english,qbank-english-eng-38,there be 句型与主谓一致,qbank-english-eng-37,被动语态,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,english,qbank-english-eng-40,定语从句,qbank-english-eng-38,there be 句型与主谓一致,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,english,qbank-english-eng-43,特殊疑问句,qbank-english-eng-41,状语从句,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,english,qbank-english-eng-39,宾语从句,qbank-english-eng-43,特殊疑问句,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,english,qbank-english-eng-42,感叹句,qbank-english-eng-39,宾语从句,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,english,qbank-english-eng-44,祈使句,qbank-english-eng-42,感叹句,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,english,qbank-english-eng-46,中英句子互译,qbank-english-eng-45,情景交际应答,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,english,qbank-english-eng-47,连词成句（语序）,qbank-english-eng-46,中英句子互译,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,geography,qbank-geography-geo-19,欧洲西部,qbank-geography-geo-18,俄罗斯与中东,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,geography,qbank-geography-geo-13,世界主要气候类型,qbank-geography-geo-22,巴西与极地地区,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,geography,qbank-geography-geo-23,中国的陆上邻国,qbank-geography-geo-14,世界地理之最,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,history,qbank-history-ls-33,古代亚非文明,qbank-history-ls-32,新中国的科技、教育与文化,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,morals,qbank-morals-dd-14,我与社会,qbank-morals-dd-13,学会依法办事,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,morals,qbank-morals-dd-37,改革开放,qbank-morals-dd-36,公民权利的保障,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,science,qbank-science-kx-11,声音的产生与传播,qbank-science-kx-10,磁铁的性质,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,science,qbank-science-kx-19,光的传播,qbank-science-kx-18,食物与营养,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com
+promote,science,qbank-science-kx-25,简单机械,qbank-science-kx-24,生物多样性,hard,owner-approved-rule-v1,promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com

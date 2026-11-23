@@ -20,22 +20,22 @@
 - [ ] 教研签字与日期（M5-3，R2-6）
 - [ ] 打开开关后回归通过；关闭时练习/诊断/路径返回 403
 
-## 2. 当前就绪度（2026-11-22）
+## 2. 当前就绪度（2026-11-23）
 
 | 学科 | 题审覆盖 | 先修覆盖 | 课标覆盖 | 诊断案例 | 阻塞项 |
 |---|---|---|---|---|---|
-| 数学 math | 12.20% | 94.05% | 93.94% | 20 | questionReview（taxonomy 3,621 题仍为草稿） |
-| 语文 chinese | 100% | 97.73% | 0% | 0 | standards、diagnosisEval |
-| 英语 english | 100% | 97.92% | 0% | 0 | standards、diagnosisEval |
-| 物理 physics | 100% | 36.91% | 0% | 0 | prerequisites、standards、diagnosisEval |
-| 化学 chemistry | 100% | 54.76% | 0% | 0 | prerequisites、standards、diagnosisEval |
-| 生物 biology | 100% | 98.00% | 0% | 0 | standards、diagnosisEval |
-| 历史 history | 100% | 98.00% | 0% | 0 | standards、diagnosisEval |
-| 地理 geography | 100% | 97.87% | 0% | 0 | standards、diagnosisEval |
-| 道德与法治 morals | 100% | 98.00% | 0% | 0 | standards、diagnosisEval |
-| 科学 science | 100% | 97.50% | 0% | 0 | standards、diagnosisEval |
+| 数学 math | 12.20% | 94.16% | 93.94% | 100 | questionReview（taxonomy 3,621 题仍为草稿） |
+| 语文 chinese | 100% | 100% | 22.73% | 0 | standards、diagnosisEval |
+| 英语 english | 100% | 100% | 29.17% | 0 | standards、diagnosisEval |
+| 物理 physics | 100% | 100% | 21.48% | 0 | standards、diagnosisEval |
+| 化学 chemistry | 100% | 100% | 17.86% | 0 | standards、diagnosisEval |
+| 生物 biology | 100% | 100% | 36.00% | 0 | standards、diagnosisEval |
+| 历史 history | 100% | 100% | 36.00% | 0 | standards、diagnosisEval |
+| 地理 geography | 100% | 100% | 14.89% | 0 | standards、diagnosisEval |
+| 道德与法治 morals | 100% | 100% | 40.00% | 0 | standards、diagnosisEval |
+| 科学 science | 100% | 100% | 30.00% | 0 | standards、diagnosisEval |
 
-> 说明：数学题审覆盖按 `published + verified + verified_by` 统计；taxonomy 3,621 题保留既有 draft 白名单，需 R1-5 统一审核后重新统计。物理/化学的先修覆盖率低，是因为 livebook 教材结构知识点（物理 93、化学 37）尚未接入先修图。
+> 说明：先修覆盖按 `topic_id` 与 `prerequisite_id` 两端去重统计；物理/化学 livebook 孤立知识点已通过 `kg-fill-v1` 接入先修图，当前两科孤立点均为 0。课标覆盖仍为候选/确认混合值，非数学学科尚未达到 80% 确认门禁。
 
 ## 3. 打开开关前的操作
 
@@ -69,4 +69,4 @@ FEATURE_SUBJECT_<SUBJECT>=true
 
 - 10 个学科均未达到上线门禁；主要缺口是非数学课标、分学科诊断案例与教研签字。
 - 数学是唯一具备完整图谱与评测的学科，但 taxonomy 题目尚未完成 `published + verified + verified_by` 全量审核。
-- 物理/化学需要先把 livebook 知识点接入先修图，再做分学科评测。
+- 物理/化学的先修图已补全（孤立点均为 0），当前仍需完成课标确认与分学科诊断评测。

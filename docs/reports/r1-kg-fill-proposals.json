@@ -1,0 +1,343 @@
+{
+  "generatedAt": "2026-11-23T09:44:36.904Z",
+  "mode": "applied",
+  "reviewer": "lltjyc@gitee.com",
+  "policy": {
+    "fill": "物理/化学孤立知识点连接到同科非孤立锚点，soft，source=kg-fill-v1",
+    "promote": "7 科跨年级 soft 边提升为 hard，source=owner-approved-rule-v1"
+  },
+  "totals": {
+    "fillApplied": 130,
+    "promoteApplied": 47,
+    "totalApplied": 177,
+    "isolatedBefore": 130
+  },
+  "bySubject": {
+    "physics": {
+      "fill": 93,
+      "promote": 0
+    },
+    "chemistry": {
+      "fill": 37,
+      "promote": 0
+    },
+    "chinese": {
+      "fill": 0,
+      "promote": 8
+    },
+    "english": {
+      "fill": 0,
+      "promote": 23
+    },
+    "biology": {
+      "fill": 0,
+      "promote": 1
+    },
+    "science": {
+      "fill": 0,
+      "promote": 8
+    },
+    "history": {
+      "fill": 0,
+      "promote": 2
+    },
+    "geography": {
+      "fill": 0,
+      "promote": 3
+    },
+    "morals": {
+      "fill": 0,
+      "promote": 2
+    }
+  },
+  "samples": {
+    "fill": [
+      {
+        "type": "fill",
+        "subjectId": "physics",
+        "topicId": "lb_wuli-8s_reboil",
+        "topicName": "重新沸腾的水",
+        "prerequisiteId": "qbank-physics-ph-09",
+        "prerequisiteName": "汽化和液化",
+        "strength": "soft",
+        "source": "kg-fill-v1",
+        "reason": "chapter-anchor; reviewer=lltjyc@gitee.com; unit=物态变化; toc=重新沸腾的水; anchor=qbank-physics-ph-09"
+      },
+      {
+        "type": "fill",
+        "subjectId": "physics",
+        "topicId": "lb_wuli-8s_ruler",
+        "topicName": "刻度尺的读数",
+        "prerequisiteId": "qbank-physics-ph-01",
+        "prerequisiteName": "长度与时间的测量",
+        "strength": "soft",
+        "source": "kg-fill-v1",
+        "reason": "chapter-anchor; reviewer=lltjyc@gitee.com; unit=机械运动; toc=长度和时间的测量; anchor=qbank-physics-ph-01"
+      },
+      {
+        "type": "fill",
+        "subjectId": "physics",
+        "topicId": "lb_wuli-8s_frame",
+        "topicName": "参照物的选择",
+        "prerequisiteId": "qbank-physics-ph-03",
+        "prerequisiteName": "运动与静止的相对性",
+        "strength": "soft",
+        "source": "kg-fill-v1",
+        "reason": "chapter-anchor; reviewer=lltjyc@gitee.com; unit=机械运动; toc=参照物的选择; anchor=qbank-physics-ph-03"
+      },
+      {
+        "type": "fill",
+        "subjectId": "physics",
+        "topicId": "lb_wuli-8s_speed",
+        "topicName": "汽车行驶示意图",
+        "prerequisiteId": "qbank-physics-ph-02",
+        "prerequisiteName": "速度的计算",
+        "strength": "soft",
+        "source": "kg-fill-v1",
+        "reason": "chapter-anchor; reviewer=lltjyc@gitee.com; unit=机械运动; toc=汽车行驶示意图; anchor=qbank-physics-ph-02"
+      },
+      {
+        "type": "fill",
+        "subjectId": "physics",
+        "topicId": "lb_wuli-8s_avgspeed",
+        "topicName": "测量小车速度的实验装置",
+        "prerequisiteId": "qbank-physics-ph-02",
+        "prerequisiteName": "速度的计算",
+        "strength": "soft",
+        "source": "kg-fill-v1",
+        "reason": "chapter-anchor; reviewer=lltjyc@gitee.com; unit=机械运动; toc=速度的测量; anchor=qbank-physics-ph-02"
+      },
+      {
+        "type": "fill",
+        "subjectId": "physics",
+        "topicId": "lb_wuli-8s_vacuumbell",
+        "topicName": "真空罩中的闹钟",
+        "prerequisiteId": "qbank-physics-ph-04",
+        "prerequisiteName": "声音的产生与传播",
+        "strength": "soft",
+        "source": "kg-fill-v1",
+        "reason": "chapter-anchor; reviewer=lltjyc@gitee.com; unit=声现象; toc=声音的产生与传播; anchor=qbank-physics-ph-04"
+      },
+      {
+        "type": "fill",
+        "subjectId": "physics",
+        "topicId": "lb_wuli-8s_rulerpitch",
+        "topicName": "钢尺振动",
+        "prerequisiteId": "qbank-physics-ph-05",
+        "prerequisiteName": "声音的特性",
+        "strength": "soft",
+        "source": "kg-fill-v1",
+        "reason": "chapter-anchor; reviewer=lltjyc@gitee.com; unit=声现象; toc=声音的特性; anchor=qbank-physics-ph-05"
+      },
+      {
+        "type": "fill",
+        "subjectId": "physics",
+        "topicId": "lb_wuli-8s_sonar",
+        "topicName": "利用超声波定位",
+        "prerequisiteId": "qbank-physics-ph-06",
+        "prerequisiteName": "噪声的危害与控制",
+        "strength": "soft",
+        "source": "kg-fill-v1",
+        "reason": "chapter-anchor; reviewer=lltjyc@gitee.com; unit=声现象; toc=声的利用; anchor=qbank-physics-ph-06"
+      },
+      {
+        "type": "fill",
+        "subjectId": "physics",
+        "topicId": "lb_wuli-8s_noise",
+        "topicName": "噪声的波形",
+        "prerequisiteId": "qbank-physics-ph-06",
+        "prerequisiteName": "噪声的危害与控制",
+        "strength": "soft",
+        "source": "kg-fill-v1",
+        "reason": "chapter-anchor; reviewer=lltjyc@gitee.com; unit=声现象; toc=噪声的危害和控制; anchor=qbank-physics-ph-06"
+      },
+      {
+        "type": "fill",
+        "subjectId": "physics",
+        "topicId": "lb_wuli-8s_soundproof",
+        "topicName": "隔音房间模型",
+        "prerequisiteId": "qbank-physics-ph-06",
+        "prerequisiteName": "噪声的危害与控制",
+        "strength": "soft",
+        "source": "kg-fill-v1",
+        "reason": "chapter-anchor; reviewer=lltjyc@gitee.com; unit=声现象; toc=隔音房间模型; anchor=qbank-physics-ph-06"
+      },
+      {
+        "type": "fill",
+        "subjectId": "physics",
+        "topicId": "lb_wuli-8s_thermometer",
+        "topicName": "温度计的使用和读数方法",
+        "prerequisiteId": "qbank-physics-ph-07",
+        "prerequisiteName": "温度与温度计",
+        "strength": "soft",
+        "source": "kg-fill-v1",
+        "reason": "chapter-anchor; reviewer=lltjyc@gitee.com; unit=物态变化; toc=温度; anchor=qbank-physics-ph-07"
+      },
+      {
+        "type": "fill",
+        "subjectId": "physics",
+        "topicId": "lb_wuli-8s_melting",
+        "topicName": "观察熔化现象",
+        "prerequisiteId": "qbank-physics-ph-08",
+        "prerequisiteName": "熔化和凝固",
+        "strength": "soft",
+        "source": "kg-fill-v1",
+        "reason": "chapter-anchor; reviewer=lltjyc@gitee.com; unit=物态变化; toc=熔化和凝固; anchor=qbank-physics-ph-08"
+      }
+    ],
+    "promote": [
+      {
+        "type": "promote",
+        "subjectId": "history",
+        "topicId": "qbank-history-ls-17",
+        "topicName": "鸦片战争与《南京条约》",
+        "prerequisiteId": "qbank-history-ls-16",
+        "prerequisiteName": "明清时期的科技与文化",
+        "strength": "hard",
+        "source": "owner-approved-rule-v1",
+        "reason": "promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com"
+      },
+      {
+        "type": "promote",
+        "subjectId": "science",
+        "topicId": "qbank-science-kx-33",
+        "topicName": "观察与实验方法",
+        "prerequisiteId": "qbank-science-kx-32",
+        "prerequisiteName": "信息传递",
+        "strength": "hard",
+        "source": "owner-approved-rule-v1",
+        "reason": "promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com"
+      },
+      {
+        "type": "promote",
+        "subjectId": "science",
+        "topicId": "qbank-science-kx-34",
+        "topicName": "四季与昼夜",
+        "prerequisiteId": "qbank-science-kx-33",
+        "prerequisiteName": "观察与实验方法",
+        "strength": "hard",
+        "source": "owner-approved-rule-v1",
+        "reason": "promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com"
+      },
+      {
+        "type": "promote",
+        "subjectId": "science",
+        "topicId": "qbank-science-kx-35",
+        "topicName": "健康生活",
+        "prerequisiteId": "qbank-science-kx-34",
+        "prerequisiteName": "四季与昼夜",
+        "strength": "hard",
+        "source": "owner-approved-rule-v1",
+        "reason": "promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com"
+      },
+      {
+        "type": "promote",
+        "subjectId": "science",
+        "topicId": "qbank-science-kx-37",
+        "topicName": "声音与乐器",
+        "prerequisiteId": "qbank-science-kx-36",
+        "prerequisiteName": "生物与环境",
+        "strength": "hard",
+        "source": "owner-approved-rule-v1",
+        "reason": "promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com"
+      },
+      {
+        "type": "promote",
+        "subjectId": "science",
+        "topicId": "qbank-science-kx-39",
+        "topicName": "地球与月球",
+        "prerequisiteId": "qbank-science-kx-38",
+        "prerequisiteName": "电与生活",
+        "strength": "hard",
+        "source": "owner-approved-rule-v1",
+        "reason": "promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com"
+      },
+      {
+        "type": "promote",
+        "subjectId": "biology",
+        "topicId": "qbank-biology-bio-30",
+        "topicName": "动物的主要类群",
+        "prerequisiteId": "qbank-biology-bio-48",
+        "prerequisiteName": "人体消化、呼吸、循环与泌尿的综合联系",
+        "strength": "hard",
+        "source": "owner-approved-rule-v1",
+        "reason": "promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com"
+      },
+      {
+        "type": "promote",
+        "subjectId": "chinese",
+        "topicId": "qbank-chinese-yw-11",
+        "topicName": "现代作家作品",
+        "prerequisiteId": "qbank-chinese-yw-10",
+        "prerequisiteName": "语言得体",
+        "strength": "hard",
+        "source": "owner-approved-rule-v1",
+        "reason": "promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com"
+      },
+      {
+        "type": "promote",
+        "subjectId": "chinese",
+        "topicId": "qbank-chinese-yw-20",
+        "topicName": "文言句式与成语出处",
+        "prerequisiteId": "qbank-chinese-yw-19",
+        "prerequisiteName": "词类活用",
+        "strength": "hard",
+        "source": "owner-approved-rule-v1",
+        "reason": "promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com"
+      },
+      {
+        "type": "promote",
+        "subjectId": "chinese",
+        "topicId": "qbank-chinese-yw-24",
+        "topicName": "记叙文要素",
+        "prerequisiteId": "qbank-chinese-yw-23",
+        "prerequisiteName": "名句赏析",
+        "strength": "hard",
+        "source": "owner-approved-rule-v1",
+        "reason": "promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com"
+      },
+      {
+        "type": "promote",
+        "subjectId": "chinese",
+        "topicId": "qbank-chinese-yw-29",
+        "topicName": "人物形象与主题",
+        "prerequisiteId": "qbank-chinese-yw-28",
+        "prerequisiteName": "词句赏析",
+        "strength": "hard",
+        "source": "owner-approved-rule-v1",
+        "reason": "promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com"
+      },
+      {
+        "type": "promote",
+        "subjectId": "chinese",
+        "topicId": "qbank-chinese-yw-32",
+        "topicName": "语法基础",
+        "prerequisiteId": "qbank-chinese-yw-31",
+        "prerequisiteName": "结构手法",
+        "strength": "hard",
+        "source": "owner-approved-rule-v1",
+        "reason": "promoted from question-bank-rule@v1.0; reviewer=lltjyc@gitee.com"
+      }
+    ]
+  },
+  "result": {
+    "isolatedAfter": 0,
+    "isolatedSample": [],
+    "cycles": false,
+    "hardBySubject": {
+      "physics": 5,
+      "chemistry": 8,
+      "chinese": 8,
+      "english": 23,
+      "biology": 1,
+      "science": 8,
+      "history": 2,
+      "geography": 3,
+      "morals": 2
+    }
+  },
+  "rollback": [
+    "delete from prerequisite_edges where source = 'kg-fill-v1';",
+    "update prerequisite_edges set strength = 'soft', source = 'question-bank-rule@v1.0' where source = 'owner-approved-rule-v1';"
+  ]
+}
