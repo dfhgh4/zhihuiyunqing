@@ -16,6 +16,16 @@
       "subjectId": "chemistry",
       "url": "http://www.moe.gov.cn/srcsite/A26/s8001/202204/W020230605524875861384.pdf",
       "note": "PDF 为扫描件，使用 RapidOCR 识别；页码为 PDF 页。"
+    },
+    {
+      "subjectId": "chinese",
+      "url": "http://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582344386456.pdf",
+      "note": "PDF 为扫描件，使用 RapidOCR 识别；仅解析“四、课程内容”至“五、学业质量”，排除【教学提示】。"
+    },
+    {
+      "subjectId": "english",
+      "url": "http://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582349487953.pdf",
+      "note": "PDF 为扫描件，使用 RapidOCR 识别；主题内容要求表格列错位严重，已丢弃第 21-24 页表格，仅保留可读条目。"
     }
   ],
   "standardsExtraction": {
@@ -43,8 +53,37 @@
       "report": "docs/reports/r1-public-standards-extraction-chemistry.json",
       "data": "data/standards/chemistry-2022.candidates.json"
     },
+    "chinese": {
+      "pagesScanned": 35,
+      "standards": 82,
+      "withCandidateMappings": 14,
+      "mappingCandidates": 16,
+      "mappedKnowledgePoints": 10,
+      "knowledgePoints": 44,
+      "candidateCoverage": 0.2273,
+      "confirmedCoverage": 0,
+      "report": "docs/reports/r1-public-standards-extraction-chinese.json",
+      "data": "data/standards/chinese-2022.candidates.json"
+    },
+    "english": {
+      "pagesScanned": 30,
+      "standards": 74,
+      "withCandidateMappings": 2,
+      "mappingCandidates": 4,
+      "mappedKnowledgePoints": 4,
+      "knowledgePoints": 48,
+      "candidateCoverage": 0.0833,
+      "confirmedCoverage": 0,
+      "report": "docs/reports/r1-public-standards-extraction-english.json",
+      "data": "data/standards/english-2022.candidates.json"
+    },
     "method": "OCR 文本 + 字符 bigram/关键词包含；候选 confidence 统一低于 0.8",
-    "reviewPolicy": "候选映射不计入 confirmedCoverage；需教研逐条确认后再提升 confidence。"
+    "reviewPolicy": "候选映射不计入 confirmedCoverage；需教研逐条确认后再提升 confidence。",
+    "limitations": [
+      "英语课标主题内容要求为多列表格，OCR 列交错无法可靠还原，第 21-24 页主题表格已整体丢弃。",
+      "语文课标【教学提示】属于教学建议而非内容要求，已在解析阶段排除。",
+      "生物/科学/历史/地理/道德与法治尚未下载与 OCR，候选覆盖为 0。"
+    ]
   },
   "hardEdgeProposals": {
     "applied": true,
@@ -59,17 +98,20 @@
     },
     "totals": {
       "softEdges": 423,
-      "proposed": 7
+      "proposed": 59,
+      "alreadyApplied": 13
     },
     "bySubject": {
       "physics": {
         "softEdges": 55,
         "proposed": 5,
+        "alreadyApplied": 5,
         "csv": "data/standards/hard-edge-proposals-physics.csv"
       },
       "chemistry": {
         "softEdges": 46,
-        "proposed": 2,
+        "proposed": 8,
+        "alreadyApplied": 8,
         "csv": "data/standards/hard-edge-proposals-chemistry.csv"
       }
     },
@@ -104,8 +146,8 @@
       "datasetVersion": "1.0-chemistry",
       "cases": 20,
       "scenarios": {
-        "ready": 2,
-        "insufficient_evidence": 9,
+        "ready": 6,
+        "insufficient_evidence": 5,
         "review": 5,
         "no_issue": 4
       },
@@ -182,9 +224,11 @@
     "note": "预览只把提案边注入案例图，不修改生产 prerequisite_edges。"
   },
   "nextActions": [
-    "教研逐条审核 physics/chemistry 候选课标与映射，将 confirmed 映射的 confidence 提升到 >= 0.8。",
-    "教研复核 7 条 textbook-order-v1 临时 hard 边；不通过时执行回滚 SQL（见 r1-hard-edge-application.json）。",
+    "教研逐条审核 physics/chemistry/chinese/english 候选课标与映射，将 confirmed 映射的 confidence 提升到 >= 0.8。",
+    "教研复核 13 条 textbook-order-v1 临时 hard 边；不通过时执行回滚 SQL（见 r1-hard-edge-application.json）。",
     "化学需补充跨年级案例或先修链；当前全部知识点为九年级，跨年级案例为 0。",
+    "英语主题内容要求表格需人工转录或更高质量 OCR，当前第 21-24 页未纳入。",
+    "生物/科学/历史/地理/道德与法治课标尚未 OCR，如需覆盖需继续下载公开 PDF 并解析。",
     "为每科补充真实审核案例与 reviewerEmails，替代合成案例。"
   ]
 }

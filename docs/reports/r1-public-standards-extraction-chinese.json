@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-11-23T05:38:41.919Z",
+  "subjectId": "chinese",
+  "sourceVersion": "义务教育语文课程标准（2022年版）",
+  "sourceUrl": "http://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582344386456.pdf",
+  "sourcePdf": "pdf/chinese.pdf",
+  "pagesScanned": 35,
+  "standards": 82,
+  "withCandidateMappings": 14,
+  "mappingCandidates": 16,
+  "mappedKnowledgePoints": 10,
+  "knowledgePoints": 44,
+  "candidateCoverage": 0.2273,
+  "confidenceBuckets": {
+    "high": 11,
+    "medium": 5,
+    "low": 0
+  },
+  "skippedExamples": 25,
+  "skippedLines": 157,
+  "output": "E:/kecheng/k12/data/standards/chinese-2022.candidates.json",
+  "reviewStatus": "pending",
+  "notes": [
+    "数据来自教育部公开课标 PDF 的 OCR 文本，页码为 PDF 页。",
+    "映射为字符 bigram + 关键词包含规则，confidence 统一低于 0.8。",
+    "confirmedCoverage 只有在人工确认并提升 confidence 后才会计入。"
+  ]
+}

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-23T04:12:36.056Z",
+  "generatedAt": "2026-11-23T05:40:44.542Z",
   "sourceVersion": "textbook-order-v1",
   "applied": true,
   "appliedInDb": {
-    "chemistry": 2,
+    "chemistry": 8,
     "physics": 5
   },
   "rule": {
@@ -17,29 +17,90 @@
     "subjects": 9,
     "softEdges": 423,
     "withMappings": 25,
-    "proposed": 7,
-    "alreadyApplied": 7
+    "proposed": 59,
+    "alreadyApplied": 13
   },
   "bySubject": [
     {
       "subjectId": "biology",
       "softEdges": 49,
       "withMappings": 0,
-      "proposed": 0,
+      "proposed": 5,
       "alreadyApplied": 0,
       "skippedNoMapping": 49,
-      "skippedNoOrder": 49,
-      "csv": null,
-      "examples": []
+      "skippedNoOrder": 44,
+      "csv": "E:\\kecheng\\k12\\data\\standards\\hard-edge-proposals-biology.csv",
+      "examples": [
+        {
+          "subjectId": "biology",
+          "fromKpId": "qbank-biology-bio-01",
+          "toKpId": "qbank-biology-bio-02",
+          "editionTitle": "",
+          "sectionA": "第一单元 生物和生物圈",
+          "sectionB": "第二单元 生物体的结构层次",
+          "orderDistance": 1,
+          "scope": "chapter",
+          "evidence": "textbook-chapter-order:第一单元 生物和生物圈->第二单元 生物体的结构层次",
+          "alreadyApplied": false
+        },
+        {
+          "subjectId": "biology",
+          "fromKpId": "qbank-biology-bio-06",
+          "toKpId": "qbank-biology-bio-07",
+          "editionTitle": "",
+          "sectionA": "第二单元 生物体的结构层次",
+          "sectionB": "第三单元 生物圈中的绿色植物",
+          "orderDistance": 1,
+          "scope": "chapter",
+          "evidence": "textbook-chapter-order:第二单元 生物体的结构层次->第三单元 生物圈中的绿色植物",
+          "alreadyApplied": false
+        },
+        {
+          "subjectId": "biology",
+          "fromKpId": "qbank-biology-bio-48",
+          "toKpId": "qbank-biology-bio-30",
+          "editionTitle": "",
+          "sectionA": "第四单元 生物圈中的人",
+          "sectionB": "第五单元 生物圈中的其他生物",
+          "orderDistance": 1,
+          "scope": "chapter",
+          "evidence": "textbook-chapter-order:第四单元 生物圈中的人->第五单元 生物圈中的其他生物",
+          "alreadyApplied": false
+        },
+        {
+          "subjectId": "biology",
+          "fromKpId": "qbank-biology-bio-35",
+          "toKpId": "qbank-biology-bio-36",
+          "editionTitle": "",
+          "sectionA": "第五单元 生物圈中的其他生物",
+          "sectionB": "第六单元 生物的多样性及其保护",
+          "orderDistance": 1,
+          "scope": "chapter",
+          "evidence": "textbook-chapter-order:第五单元 生物圈中的其他生物->第六单元 生物的多样性及其保护",
+          "alreadyApplied": false
+        },
+        {
+          "subjectId": "biology",
+          "fromKpId": "qbank-biology-bio-42",
+          "toKpId": "qbank-biology-bio-43",
+          "editionTitle": "",
+          "sectionA": "第七单元 生物圈中生命的延续和发展",
+          "sectionB": "第八单元 健康地生活",
+          "orderDistance": 1,
+          "scope": "chapter",
+          "evidence": "textbook-chapter-order:第七单元 生物圈中生命的延续和发展->第八单元 健康地生活",
+          "alreadyApplied": false
+        }
+      ]
     },
     {
       "subjectId": "chemistry",
       "softEdges": 46,
       "withMappings": 6,
-      "proposed": 2,
-      "alreadyApplied": 2,
+      "proposed": 8,
+      "alreadyApplied": 8,
       "skippedNoMapping": 40,
-      "skippedNoOrder": 44,
+      "skippedNoOrder": 38,
       "csv": "E:\\kecheng\\k12\\data\\standards\\hard-edge-proposals-chemistry.csv",
       "examples": [
         {
@@ -64,6 +125,42 @@
           "orderDistance": 1,
           "scope": "chapter",
           "evidence": "textbook-chapter-order:第二单元  空气和氧气->第三单元  物质构成的奥秘",
+          "alreadyApplied": true
+        },
+        {
+          "subjectId": "chemistry",
+          "fromKpId": "qbank-chemistry-che-23",
+          "toKpId": "qbank-chemistry-che-24",
+          "editionTitle": "",
+          "sectionA": "第六单元 碳和碳的氧化物",
+          "sectionB": "第七单元 燃料及其利用",
+          "orderDistance": 1,
+          "scope": "chapter",
+          "evidence": "textbook-chapter-order:第六单元 碳和碳的氧化物->第七单元 燃料及其利用",
+          "alreadyApplied": true
+        },
+        {
+          "subjectId": "chemistry",
+          "fromKpId": "qbank-chemistry-che-26",
+          "toKpId": "qbank-chemistry-che-27",
+          "editionTitle": "",
+          "sectionA": "第七单元 燃料及其利用",
+          "sectionB": "第八单元 金属和金属材料",
+          "orderDistance": 1,
+          "scope": "chapter",
+          "evidence": "textbook-chapter-order:第七单元 燃料及其利用->第八单元 金属和金属材料",
+          "alreadyApplied": true
+        },
+        {
+          "subjectId": "chemistry",
+          "fromKpId": "qbank-chemistry-che-31",
+          "toKpId": "qbank-chemistry-che-32",
+          "editionTitle": "",
+          "sectionA": "第八单元 金属和金属材料",
+          "sectionB": "第九单元 溶液",
+          "orderDistance": 1,
+          "scope": "chapter",
+          "evidence": "textbook-chapter-order:第八单元 金属和金属材料->第九单元 溶液",
           "alreadyApplied": true
         }
       ]
@@ -116,12 +213,73 @@
       "subjectId": "morals",
       "softEdges": 49,
       "withMappings": 0,
-      "proposed": 0,
+      "proposed": 17,
       "alreadyApplied": 0,
       "skippedNoMapping": 49,
-      "skippedNoOrder": 49,
-      "csv": null,
-      "examples": []
+      "skippedNoOrder": 32,
+      "csv": "E:\\kecheng\\k12\\data\\standards\\hard-edge-proposals-morals.csv",
+      "examples": [
+        {
+          "subjectId": "morals",
+          "fromKpId": "qbank-morals-dd-03",
+          "toKpId": "qbank-morals-dd-04",
+          "editionTitle": "",
+          "sectionA": "第一单元 成长的节拍：中学时代",
+          "sectionB": "第二单元 友谊的天空",
+          "orderDistance": 1,
+          "scope": "chapter",
+          "evidence": "textbook-chapter-order:第一单元 成长的节拍：中学时代->第二单元 友谊的天空",
+          "alreadyApplied": false
+        },
+        {
+          "subjectId": "morals",
+          "fromKpId": "qbank-morals-dd-04",
+          "toKpId": "qbank-morals-dd-05",
+          "editionTitle": "",
+          "sectionA": "第二单元 友谊的天空",
+          "sectionB": "第三单元 师长情谊",
+          "orderDistance": 1,
+          "scope": "chapter",
+          "evidence": "textbook-chapter-order:第二单元 友谊的天空->第三单元 师长情谊",
+          "alreadyApplied": false
+        },
+        {
+          "subjectId": "morals",
+          "fromKpId": "qbank-morals-dd-05",
+          "toKpId": "qbank-morals-dd-06",
+          "editionTitle": "",
+          "sectionA": "第三单元 师长情谊",
+          "sectionB": "第四单元 生命的思考",
+          "orderDistance": 1,
+          "scope": "chapter",
+          "evidence": "textbook-chapter-order:第三单元 师长情谊->第四单元 生命的思考",
+          "alreadyApplied": false
+        },
+        {
+          "subjectId": "morals",
+          "fromKpId": "qbank-morals-dd-07",
+          "toKpId": "qbank-morals-dd-08",
+          "editionTitle": "",
+          "sectionA": "第一单元 成长的节拍：中学时代",
+          "sectionB": "第二单元 友谊的天空",
+          "orderDistance": 1,
+          "scope": "chapter",
+          "evidence": "textbook-chapter-order:第一单元 成长的节拍：中学时代->第二单元 友谊的天空",
+          "alreadyApplied": false
+        },
+        {
+          "subjectId": "morals",
+          "fromKpId": "qbank-morals-dd-09",
+          "toKpId": "qbank-morals-dd-10",
+          "editionTitle": "",
+          "sectionA": "第二单元 友谊的天空",
+          "sectionB": "第三单元 师长情谊",
+          "orderDistance": 1,
+          "scope": "chapter",
+          "evidence": "textbook-chapter-order:第二单元 友谊的天空->第三单元 师长情谊",
+          "alreadyApplied": false
+        }
+      ]
     },
     {
       "subjectId": "physics",
@@ -199,12 +357,73 @@
       "subjectId": "science",
       "softEdges": 39,
       "withMappings": 0,
-      "proposed": 0,
+      "proposed": 24,
       "alreadyApplied": 0,
       "skippedNoMapping": 39,
-      "skippedNoOrder": 39,
-      "csv": null,
-      "examples": []
+      "skippedNoOrder": 15,
+      "csv": "E:\\kecheng\\k12\\data\\standards\\hard-edge-proposals-science.csv",
+      "examples": [
+        {
+          "subjectId": "science",
+          "fromKpId": "qbank-science-kx-02",
+          "toKpId": "qbank-science-kx-03",
+          "editionTitle": "",
+          "sectionA": "第一单元 植物",
+          "sectionB": "第二单元 动物与植物",
+          "orderDistance": 1,
+          "scope": "chapter",
+          "evidence": "textbook-chapter-order:第一单元 植物->第二单元 动物与植物",
+          "alreadyApplied": false
+        },
+        {
+          "subjectId": "science",
+          "fromKpId": "qbank-science-kx-04",
+          "toKpId": "qbank-science-kx-05",
+          "editionTitle": "",
+          "sectionA": "第二单元 动物与植物",
+          "sectionB": "第三单元 天气",
+          "orderDistance": 1,
+          "scope": "chapter",
+          "evidence": "textbook-chapter-order:第二单元 动物与植物->第三单元 天气",
+          "alreadyApplied": false
+        },
+        {
+          "subjectId": "science",
+          "fromKpId": "qbank-science-kx-05",
+          "toKpId": "qbank-science-kx-06",
+          "editionTitle": "",
+          "sectionA": "第三单元 天气",
+          "sectionB": "第四单元 材料",
+          "orderDistance": 1,
+          "scope": "chapter",
+          "evidence": "textbook-chapter-order:第三单元 天气->第四单元 材料",
+          "alreadyApplied": false
+        },
+        {
+          "subjectId": "science",
+          "fromKpId": "qbank-science-kx-07",
+          "toKpId": "qbank-science-kx-08",
+          "editionTitle": "",
+          "sectionA": "第一单元 植物",
+          "sectionB": "第二单元 动物与植物",
+          "orderDistance": 1,
+          "scope": "chapter",
+          "evidence": "textbook-chapter-order:第一单元 植物->第二单元 动物与植物",
+          "alreadyApplied": false
+        },
+        {
+          "subjectId": "science",
+          "fromKpId": "qbank-science-kx-08",
+          "toKpId": "qbank-science-kx-09",
+          "editionTitle": "",
+          "sectionA": "第二单元 动物与植物",
+          "sectionB": "第三单元 天气",
+          "orderDistance": 1,
+          "scope": "chapter",
+          "evidence": "textbook-chapter-order:第二单元 动物与植物->第三单元 天气",
+          "alreadyApplied": false
+        }
+      ]
     }
   ],
   "notes": [

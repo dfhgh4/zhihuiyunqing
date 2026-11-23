@@ -1,0 +1,698 @@
+{
+  "subjectId": "english",
+  "sourceVersion": "义务教育英语课程标准（2022年版）",
+  "sourceUrl": "http://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582349487953.pdf",
+  "sourcePdf": "pdf/english.pdf",
+  "generatedAt": "2026-11-23T05:38:42.377Z",
+  "note": "OCR + 规则匹配生成的待审候选；confidence < 0.8，需教研逐条确认。",
+  "standards": [
+    {
+      "code": "en-7-5",
+      "text": "书信、活动通知、操作指令、生日及新年贺卡、邀请卡等",
+      "stage": "一级",
+      "theme": "一级",
+      "section": null,
+      "sourcePage": "25",
+      "mappings": []
+    },
+    {
+      "code": "en-7-6",
+      "text": "其他语篇类型，如提示牌、告示牌、菜单、购物单、简单图表、图片、视频等",
+      "stage": "一级",
+      "theme": "一级",
+      "section": null,
+      "sourcePage": "25",
+      "mappings": []
+    },
+    {
+      "code": "en-7-2",
+      "text": "记叙文，如配图故事、叙事性日记、人物故事、寓言、幽默故事、童话等",
+      "stage": "一级",
+      "theme": "一级",
+      "section": null,
+      "sourcePage": "25",
+      "mappings": []
+    },
+    {
+      "code": "en-7-3",
+      "text": "说明文，如介绍类短文、科普类短文、简短书面指令、操作程序等",
+      "stage": "一级",
+      "theme": "一级",
+      "section": null,
+      "sourcePage": "25",
+      "mappings": []
+    },
+    {
+      "code": "en-8-4",
+      "text": "应用文，如贺卡、邀请卡、书信、活动通知、启事、活动安排与计划、宣传海报、规则、问卷等",
+      "stage": "二级",
+      "theme": "二级",
+      "section": null,
+      "sourcePage": "25",
+      "mappings": []
+    },
+    {
+      "code": "en-8-6",
+      "text": "其他语篇类型，如歌曲、韵文、剧本、图表、图示、图片、视频等",
+      "stage": "二级",
+      "theme": "二级",
+      "section": null,
+      "sourcePage": "25",
+      "mappings": []
+    },
+    {
+      "code": "en-8-3",
+      "text": "说明文，如介绍类短文、程序或现象说明、事理阐释、书面指令、操作指南、使用手册等",
+      "stage": "二级",
+      "theme": "二级",
+      "section": null,
+      "sourcePage": "25",
+      "mappings": []
+    },
+    {
+      "code": "en-9-7",
+      "text": "新媒体语篇，如常见网络媒体语篇、电子邮件、社交媒体信息等",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "25",
+      "mappings": []
+    },
+    {
+      "code": "en-9-8",
+      "text": "其他语篇类型，如歌曲、诗歌、剧本、广告、图片、表格（图表）与图示、天气预报，以及广播、电视、网络节目等",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "25",
+      "mappings": []
+    },
+    {
+      "code": "en-10-3",
+      "text": "语言知识语言知识包括语音、词汇、语法、语篇和语用知识，是发展语言技能的重要基础。以下针对语言知识所包含的各要素，列出学生应学习的内容和要求",
+      "stage": "三级+",
+      "theme": "三级+",
+      "section": null,
+      "sourcePage": "26",
+      "mappings": []
+    },
+    {
+      "code": "en-11-4",
+      "text": "感知并模仿说英语，体会单词的重音和句子的升调与降调",
+      "stage": "一级",
+      "theme": "一级",
+      "section": null,
+      "sourcePage": "26",
+      "mappings": []
+    },
+    {
+      "code": "en-12-3",
+      "text": "根据重音、意群、语调与节奏等语音方面的变化，感知和理解说话人表达的意义、意图和态度",
+      "stage": "二级",
+      "theme": "二级",
+      "section": null,
+      "sourcePage": "26",
+      "mappings": []
+    },
+    {
+      "code": "en-13-4",
+      "text": "借助重音、意群、语调、节奏等方面的变化，表达不同的意义、意图和态度",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "26",
+      "mappings": []
+    },
+    {
+      "code": "en-14-3",
+      "text": "根据视觉或听觉提示，如图片、动作、动画、声音等，说出单词和短语",
+      "stage": "一级",
+      "theme": "一级",
+      "section": null,
+      "sourcePage": "27",
+      "mappings": []
+    },
+    {
+      "code": "en-14-4",
+      "text": "根据单词的音、形、义学习词汇，体会词汇在语境中表达的意思",
+      "stage": "一级",
+      "theme": "一级",
+      "section": null,
+      "sourcePage": "27",
+      "mappings": []
+    },
+    {
+      "code": "en-14-2",
+      "text": "在特定语境中，运用词汇描述事物、行为、过程和特征，表达与主题相关的主要信息和观点",
+      "stage": "一级",
+      "theme": "一级",
+      "section": null,
+      "sourcePage": "27",
+      "mappings": []
+    },
+    {
+      "code": "en-15-3",
+      "text": "能初步运用500个左右单词（见附录3），就规定的主题进行交流与表达，另外可以根据实际情况接触并学习三级词汇和相关主题范围内100～300个单词，以及一定数量的习惯用语或固定搭配",
+      "stage": "二级",
+      "theme": "二级",
+      "section": null,
+      "sourcePage": "27",
+      "mappings": []
+    },
+    {
+      "code": "en-15-1",
+      "text": "了解英语词汇包括单词、短语、习惯用语和固定搭配等形式",
+      "stage": "二级",
+      "theme": "二级",
+      "section": null,
+      "sourcePage": "27",
+      "mappings": []
+    },
+    {
+      "code": "en-15-2",
+      "text": "理解和领悟词汇的基本含义，以及在特定语境和语篇中的意义、词性和功能",
+      "stage": "二级",
+      "theme": "二级",
+      "section": null,
+      "sourcePage": "27",
+      "mappings": []
+    },
+    {
+      "code": "en-16-4",
+      "text": "在特定语境中，根据不同主题，运用词汇给事物命名，描述事物、行为、过程和特征，说明概念，表达与主题相关的主要信息和观点",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "27",
+      "mappings": []
+    },
+    {
+      "code": "en-16-5",
+      "text": "围绕相关主题学习并使用约1600个单词进行交流与表达（见附录3），另外可以根据实际情况接触并学习相关主题范围内100～300个单词，以及一定数量的习惯用语或固定搭配。20四、课程内容围绕相关主题接触并使用约1800个单词进行交流与表达，另外可以根",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "27",
+      "mappings": []
+    },
+    {
+      "code": "en-17-2",
+      "text": "在语境中理解一般现在时和现在进行时的形式、意义、用法",
+      "stage": "三级+",
+      "theme": "三级+",
+      "section": null,
+      "sourcePage": "28",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-32",
+          "confidence": 0.79,
+          "sourcePage": "28"
+        },
+        {
+          "kpId": "qbank-english-eng-35",
+          "confidence": 0.79,
+          "sourcePage": "28"
+        }
+      ]
+    },
+    {
+      "code": "en-18-3",
+      "text": "围绕相关主题，在语境中运用所学语法知识描述人和物，进行简单交流",
+      "stage": "一级",
+      "theme": "一级",
+      "section": null,
+      "sourcePage": "28",
+      "mappings": []
+    },
+    {
+      "code": "en-18-2",
+      "text": "在语境中理解一般过去时和一般将来时的形式、意义、用法",
+      "stage": "一级",
+      "theme": "一级",
+      "section": null,
+      "sourcePage": "28",
+      "mappings": [
+        {
+          "kpId": "qbank-english-eng-33",
+          "confidence": 0.79,
+          "sourcePage": "28"
+        },
+        {
+          "kpId": "qbank-english-eng-34",
+          "confidence": 0.79,
+          "sourcePage": "28"
+        }
+      ]
+    },
+    {
+      "code": "en-19-3",
+      "text": "在语境中运用所学语法知识描述、比较人和物，描述具体事件的发生、发展和结局，描述时间、地点和方位等",
+      "stage": "二级",
+      "theme": "二级",
+      "section": null,
+      "sourcePage": "28",
+      "mappings": []
+    },
+    {
+      "code": "en-19-1",
+      "text": "初步意识到语言使用中的语法知识是“形式一意义一使用”的统一体，明确学习语法的目的是在语境中运用语法知识理解和表达意义",
+      "stage": "二级",
+      "theme": "二级",
+      "section": null,
+      "sourcePage": "28",
+      "mappings": []
+    },
+    {
+      "code": "en-20-2",
+      "text": "了解句子的结构特征，如句子的种类、成分、语序及主谓一致",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "28",
+      "mappings": []
+    },
+    {
+      "code": "en-20-3",
+      "text": "在口语和书面语篇中理解、体会所学语法的形式和表意功能",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "28",
+      "mappings": []
+    },
+    {
+      "code": "en-21-1",
+      "text": "判断故事类语篇的开头、中间和结尾，辨识时间、地点、人物，以及事件的发生、发展和结局等",
+      "stage": "一级",
+      "theme": "一级",
+      "section": null,
+      "sourcePage": "29",
+      "mappings": []
+    },
+    {
+      "code": "en-22-1",
+      "text": "理解记叙文语篇的主要写作目的、结构特征、基本语言特点和信息组织方式，并用以描述自己和他人的经历",
+      "stage": "二级",
+      "theme": "二级",
+      "section": null,
+      "sourcePage": "29",
+      "mappings": []
+    },
+    {
+      "code": "en-22-2",
+      "text": "理解说明文语篇的主要写作目的、结构特征、基本语言特点和信息组织方式，并用以说明事物和阐释事理",
+      "stage": "二级",
+      "theme": "二级",
+      "section": null,
+      "sourcePage": "29",
+      "mappings": []
+    },
+    {
+      "code": "en-23-3",
+      "text": "理解常见应用文语篇和其他常见语篇类型的主要写作目的、结构特征、基本语言特点和信息组织方式，并用以传递信息",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "29",
+      "mappings": []
+    },
+    {
+      "code": "en-23-4",
+      "text": "在语篇中辨识并尝试运用衔接和连贯手段，以提升理解的准确性和表达的逻辑性。理解说理类语篇的主要写作目的、结构特征、论证方法、基本语言特点",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "29",
+      "mappings": []
+    },
+    {
+      "code": "en-24-1",
+      "text": "使用简单的称谓语、问候语和告别语与他人进行得体的交流",
+      "stage": "三级+",
+      "theme": "三级+",
+      "section": null,
+      "sourcePage": "30",
+      "mappings": []
+    },
+    {
+      "code": "en-25-1",
+      "text": "根据具体语境的需求，初步运用所学语言，得体表达自已的情感、态度和观点",
+      "stage": "一级",
+      "theme": "一级",
+      "section": null,
+      "sourcePage": "30",
+      "mappings": []
+    },
+    {
+      "code": "en-26-2",
+      "text": "在具体语境中，如购物、就医、打电话、问路等，与他人进行得体的交流",
+      "stage": "二级",
+      "theme": "二级",
+      "section": null,
+      "sourcePage": "30",
+      "mappings": []
+    },
+    {
+      "code": "en-26-1",
+      "text": "在社会情境中，使用得体的语言和非语言形式进行日常生活交流，如请求和提供帮助等",
+      "stage": "二级",
+      "theme": "二级",
+      "section": null,
+      "sourcePage": "30",
+      "mappings": []
+    },
+    {
+      "code": "en-27-3",
+      "text": "在交际情境中，正确理解他人的情感、态度和观点，运用恰当的语言形式表达自已的情感、态度和观点",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "30",
+      "mappings": []
+    },
+    {
+      "code": "en-27-1",
+      "text": "人际交往中英语与汉语在表达方式上的异同，如姓名、称谓、问候等",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "31",
+      "mappings": []
+    },
+    {
+      "code": "en-28-2",
+      "text": "不同国家或文化背景下的学校生活、家庭生活、饮食习惯等的异同",
+      "stage": "一级",
+      "theme": "一级",
+      "section": null,
+      "sourcePage": "31",
+      "mappings": []
+    },
+    {
+      "code": "en-28-1",
+      "text": "不同文化背景下，人们的行为举止、生活习俗、饮食习惯、待人接物的礼仪，应当规避的谈话内容",
+      "stage": "一级",
+      "theme": "一级",
+      "section": null,
+      "sourcePage": "31",
+      "mappings": []
+    },
+    {
+      "code": "en-28-3",
+      "text": "简单的英语优秀文学作品（童话、寓言、人物故事等）及其蕴含的人生哲理或价值观",
+      "stage": "一级",
+      "theme": "一级",
+      "section": null,
+      "sourcePage": "31",
+      "mappings": []
+    },
+    {
+      "code": "en-29-4",
+      "text": "为人类社会进步作出重大贡献的中外代表人物及其成长经历",
+      "stage": "二级",
+      "theme": "二级",
+      "section": null,
+      "sourcePage": "31",
+      "mappings": []
+    },
+    {
+      "code": "en-29-5",
+      "text": "中外主要体育运动项目、赛事，优秀运动员及其成就和体育精神",
+      "stage": "二级",
+      "theme": "二级",
+      "section": null,
+      "sourcePage": "31",
+      "mappings": []
+    },
+    {
+      "code": "en-29-7",
+      "text": "世界主要国家的基本信息（如首都、国旗和语言等）、旅游文化（重要文化标志物等）和风土人情等，对文化多样性的感知与体验",
+      "stage": "二级",
+      "theme": "二级",
+      "section": null,
+      "sourcePage": "31",
+      "mappings": []
+    },
+    {
+      "code": "en-29-1",
+      "text": "世界主要国家待人接物的基本礼仪和方式，体现文化的传承和人与人之间的相互尊重",
+      "stage": "二级",
+      "theme": "二级",
+      "section": null,
+      "sourcePage": "31",
+      "mappings": []
+    },
+    {
+      "code": "en-30-9",
+      "text": "不同文化背景下，人们关于生命安全与健康的态度和观念",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "31",
+      "mappings": []
+    },
+    {
+      "code": "en-30-10",
+      "text": "不同文化背景下，人们的理财观念和方式及其带来的影响",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "31",
+      "mappings": []
+    },
+    {
+      "code": "en-30-11",
+      "text": "中外大型体育赛事的项目名称、事实信息、历史发展、优秀人物及其传递的体育精神",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "31",
+      "mappings": []
+    },
+    {
+      "code": "en-30-4",
+      "text": "推断多模态语篇（如动画、图书及其他印刷品的封面和封底、邀请性卡及贺卡）中的画面、图像、声音、色彩等传达的意义",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "32",
+      "mappings": []
+    },
+    {
+      "code": "en-30-5",
+      "text": "借助语气、语调、手势和表情等推断说话者的情绪、情感、态度和能意图",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "32",
+      "mappings": []
+    },
+    {
+      "code": "en-30-3",
+      "text": "大声跟读音视频材料，正确朗读学过的对话、故事和文段",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "32",
+      "mappings": []
+    },
+    {
+      "code": "en-30-6",
+      "text": "简单介绍自己的日常起居和生活，如作息时间、一日三餐、体育活能动、兴趣爱好等",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "32",
+      "mappings": []
+    },
+    {
+      "code": "en-30-7",
+      "text": "简单介绍自己的学校和学校生活，如学校设施、课程、活动，以及同学、老师等",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "32",
+      "mappings": []
+    },
+    {
+      "code": "en-30-2",
+      "text": "借助图片、图像等，理解常见主题的语篇，提取、梳理、归纳主要信息",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "33",
+      "mappings": []
+    },
+    {
+      "code": "en-30-8",
+      "text": "理解多模态语篇（如动画、海报、图书及其他印刷品的封面和封底等）传达的意义，提取关键信息",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "33",
+      "mappings": []
+    },
+    {
+      "code": "en-30-1",
+      "text": "运用所学的日常用语与他人进行简单的交流，如询问个人基本信息",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "34",
+      "mappings": []
+    },
+    {
+      "code": "en-30-13",
+      "text": "课外阅读量累计达到15万词以上。+1.理解语篇中显性或隐性的逻辑关系；+2.根据话语中的重复、解释、停顿等现象，理解话语的意义；+3.理解多模态语篇中非文字资源传达的意义",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "37",
+      "mappings": []
+    },
+    {
+      "code": "en-31-5",
+      "text": "能意识到自己英语学习中的进步与不足，并作出适当调整。",
+      "stage": "一级",
+      "theme": "一级",
+      "section": null,
+      "sourcePage": "38",
+      "mappings": []
+    },
+    {
+      "code": "en-32-2",
+      "text": "在表达遇到困难时，用简单的手势、指示代词等手段辅助表达",
+      "stage": "一级",
+      "theme": "一级",
+      "section": null,
+      "sourcePage": "39",
+      "mappings": []
+    },
+    {
+      "code": "en-32-3",
+      "text": "有与同伴合作学习的愿望，乐于与他人共同完成学习任务",
+      "stage": "一级",
+      "theme": "一级",
+      "section": null,
+      "sourcePage": "39",
+      "mappings": []
+    },
+    {
+      "code": "en-32-6",
+      "text": "对学习过程和效果进行自我评价和反思，根据需要调整计划，遇到问题主动请教",
+      "stage": "一级",
+      "theme": "一级",
+      "section": null,
+      "sourcePage": "39",
+      "mappings": []
+    },
+    {
+      "code": "en-33-2",
+      "text": "能在口头表达中借助目光、表情、手势、动作等非语言手策略段表达意思",
+      "stage": "二级",
+      "theme": "二级",
+      "section": null,
+      "sourcePage": "39",
+      "mappings": []
+    },
+    {
+      "code": "en-33-1",
+      "text": "保持对英语学习的积极态度和自信心，主动参与各种学习和运用语言的实践活动",
+      "stage": "二级",
+      "theme": "二级",
+      "section": null,
+      "sourcePage": "39",
+      "mappings": []
+    },
+    {
+      "code": "en-33-6",
+      "text": "合理规划、分配、利用和管理时间，提升学习效率和自策略控力",
+      "stage": "二级",
+      "theme": "二级",
+      "section": null,
+      "sourcePage": "40",
+      "mappings": []
+    },
+    {
+      "code": "en-33-10",
+      "text": "善于抓住课内外用英语沟通与交流的机会开展学习和交流",
+      "stage": "二级",
+      "theme": "二级",
+      "section": null,
+      "sourcePage": "40",
+      "mappings": []
+    },
+    {
+      "code": "en-34-6",
+      "text": "运用多种方法、借助多种资源学习和记忆词语，如拼读、联想、搭配、分类，以及构词法等",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "40",
+      "mappings": []
+    },
+    {
+      "code": "en-34-7",
+      "text": "从形式、意义和使用三个角度关注和学习语法，善于发现策略语言规律，并能运用规律举一反三",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "40",
+      "mappings": []
+    },
+    {
+      "code": "en-34-8",
+      "text": "了解和运用各种阅读技巧和策略，如预测、略读、猜测词义、推断、理解篇章（或语篇）结构和指示代词的指代意义等，提升阅读的兴趣与能力",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "40",
+      "mappings": []
+    },
+    {
+      "code": "en-34-9",
+      "text": "了解和运用基本的写作技巧和策略，如审题、选材、列提纲、修改习作和积累词句等，提升写作能力",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "40",
+      "mappings": []
+    },
+    {
+      "code": "en-34-2",
+      "text": "沟通与交流遇到困难时，主动提问，请求澄清或寻求帮助",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "41",
+      "mappings": []
+    },
+    {
+      "code": "en-35-1",
+      "text": "对英语学习保持主动性和积极性，激发动机，端正态度，降低焦虑，保持自信",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "41",
+      "mappings": []
+    },
+    {
+      "code": "en-35-2",
+      "text": "乐于参与课内外英语实践活动，积极沟通表达，不怕犯错",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "41",
+      "mappings": []
+    },
+    {
+      "code": "en-35-3",
+      "text": "在学习和运用英语的过程中调控自己的情绪，取得成绩不盲目骄傲，遇到问题不轻言放弃，有一定的抗挫折能力。",
+      "stage": "三级",
+      "theme": "三级",
+      "section": null,
+      "sourcePage": "41",
+      "mappings": []
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+subject_id,from_kp_id,to_kp_id,strength,grade_span,evidence,source_version
+biology,qbank-biology-bio-01,qbank-biology-bio-02,hard,,textbook-chapter-order:第一单元 生物和生物圈->第二单元 生物体的结构层次,textbook-order-v1
+biology,qbank-biology-bio-06,qbank-biology-bio-07,hard,,textbook-chapter-order:第二单元 生物体的结构层次->第三单元 生物圈中的绿色植物,textbook-order-v1
+biology,qbank-biology-bio-48,qbank-biology-bio-30,hard,,textbook-chapter-order:第四单元 生物圈中的人->第五单元 生物圈中的其他生物,textbook-order-v1
+biology,qbank-biology-bio-35,qbank-biology-bio-36,hard,,textbook-chapter-order:第五单元 生物圈中的其他生物->第六单元 生物的多样性及其保护,textbook-order-v1
+biology,qbank-biology-bio-42,qbank-biology-bio-43,hard,,textbook-chapter-order:第七单元 生物圈中生命的延续和发展->第八单元 健康地生活,textbook-order-v1

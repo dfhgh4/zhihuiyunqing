@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T04:13:01.292Z",
+  "generatedAt": "2026-11-23T05:23:30.984Z",
   "subjectId": "chemistry",
   "mode": "synthetic-baseline",
   "dryRun": false,
@@ -16,8 +16,8 @@
   "reviewers": [],
   "total": 20,
   "scenarioCounts": {
-    "ready": 2,
-    "insufficient_evidence": 9,
+    "ready": 6,
+    "insufficient_evidence": 5,
     "review": 5,
     "no_issue": 4
   },

@@ -87,6 +87,30 @@ function chapterKey(title: string): string {
   return match ? match[1]!.replace(/\s+/g, "") : "";
 }
 
+function chapterOrdinal(title: string): number | null {
+  const match = /^第([一二三四五六七八九十]+)单元$/.exec(chapterKey(title));
+  if (!match) return null;
+  const digits: Record<string, number> = {
+    一: 1,
+    二: 2,
+    三: 3,
+    四: 4,
+    五: 5,
+    六: 6,
+    七: 7,
+    八: 8,
+    九: 9,
+  };
+  const text = match[1]!;
+  if (text === "十") return 10;
+  if (text.startsWith("十")) return 10 + (digits[text[1]!] ?? 0);
+  if (text.endsWith("十")) return (digits[text[0]!] ?? 0) * 10;
+  if (text.includes("十")) {
+    return (digits[text[0]!] ?? 0) * 10 + (digits[text[2]!] ?? 0);
+  }
+  return digits[text] ?? null;
+}
+
 function argValue(name: string): string | null {
   const prefix = `--${name}=`;
   const hit = process.argv.find((arg) => arg.startsWith(prefix));
@@ -194,6 +218,36 @@ async function proposeForSubject(subjectId: string): Promise<{
     kpRows.map((row) => [row.id, row.chapter ?? ""]),
   );
 
+  const ordinalEntries = new Map<
+    string,
+    { title: string; edition: string; ordinal: number }
+  >();
+  for (const row of chapterRows) {
+    const key = chapterKey(row.title);
+    const ordinal = chapterOrdinal(row.title);
+    if (!key || ordinal === null || ordinalEntries.has(key)) continue;
+    ordinalEntries.set(key, {
+      title: row.title,
+      edition: row.editionTitle,
+      ordinal,
+    });
+  }
+  for (const raw of kpChapter.values()) {
+    const key = chapterKey(raw);
+    const ordinal = chapterOrdinal(raw);
+    if (!key || ordinal === null || ordinalEntries.has(key)) continue;
+    ordinalEntries.set(key, { title: raw, edition: "", ordinal });
+  }
+  const orderedUnits = [...ordinalEntries.entries()].sort(
+    (a, b) => a[1].ordinal - b[1].ordinal,
+  );
+  const chapterNumberRank = new Map<string, number>();
+  const chapterNumberTitle = new Map<string, string>();
+  for (const [key, value] of orderedUnits) {
+    chapterNumberRank.set(key, chapterNumberRank.size);
+    chapterNumberTitle.set(key, value.title);
+  }
+
   const proposals: Proposal[] = [];
   let withMappings = 0;
   let skippedNoMapping = 0;
@@ -244,13 +298,13 @@ async function proposeForSubject(subjectId: string): Promise<{
       const keyed =
         Boolean(fromKey) &&
         Boolean(toKey) &&
-        chapterRankByKey.has(fromKey) &&
-        chapterRankByKey.has(toKey);
+        (chapterRankByKey.has(fromKey) || chapterNumberRank.has(fromKey)) &&
+        (chapterRankByKey.has(toKey) || chapterNumberRank.has(toKey));
       const fromRank = keyed
-        ? chapterRankByKey.get(fromKey)
+        ? (chapterRankByKey.get(fromKey) ?? chapterNumberRank.get(fromKey))
         : chapterRank.get(fromCore);
       const toRank = keyed
-        ? chapterRankByKey.get(toKey)
+        ? (chapterRankByKey.get(toKey) ?? chapterNumberRank.get(toKey))
         : chapterRank.get(toCore);
       if (
         fromRank !== undefined &&
@@ -259,10 +313,14 @@ async function proposeForSubject(subjectId: string): Promise<{
         toRank - fromRank <= MAX_CHAPTER_DISTANCE
       ) {
         const titleA = keyed
-          ? (chapterTitleByKey.get(fromKey) ?? fromRaw)
+          ? (chapterTitleByKey.get(fromKey) ??
+            chapterNumberTitle.get(fromKey) ??
+            fromRaw)
           : (chapterTitle.get(fromCore) ?? fromRaw);
         const titleB = keyed
-          ? (chapterTitleByKey.get(toKey) ?? toRaw)
+          ? (chapterTitleByKey.get(toKey) ??
+            chapterNumberTitle.get(toKey) ??
+            toRaw)
           : (chapterTitle.get(toCore) ?? toRaw);
         const edition = keyed
           ? (chapterEditionByKey.get(toKey) ?? "")

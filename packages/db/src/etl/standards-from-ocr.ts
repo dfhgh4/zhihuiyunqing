@@ -219,6 +219,148 @@ function scoreKp(standardText: string, kpName: string): number {
   return Math.max(score, hit / kpBigrams.size);
 }
 
+function parseOutlineStandards(
+  pages: OcrPage[],
+  subjectId: string,
+): {
+  standards: ParsedStandard[];
+  skippedExamples: number;
+  skippedLines: number;
+} {
+  const prefix = subjectId === "chinese" ? "cn" : "en";
+  const minLength = prefix === "en" ? 25 : 4;
+  const standards: ParsedStandard[] = [];
+  const seenCodes = new Set<string>();
+  let started = false;
+  let stopped = false;
+  let theme: string | null = null;
+  let section: string | null = null;
+  let sectionCounter = 0;
+  let current: ParsedStandard | null = null;
+  let inTeachingTips = false;
+  let skippedExamples = 0;
+  let skippedLines = 0;
+
+  const flush = () => {
+    if (!current) return;
+    let text = current.text
+      .replace(/\s+/g, "")
+      .replace(/^[，。；：、]+|[，。；：、]+$/g, "");
+    const lastPeriod = text.lastIndexOf("。");
+    if (
+      lastPeriod >= 0 &&
+      text.length - lastPeriod - 1 > 0 &&
+      text.length - lastPeriod - 1 <= 20
+    ) {
+      text = text.slice(0, lastPeriod + 1);
+    }
+    if (prefix === "en") {
+      // 主题内容要求表格（PDF 21-24 页）OCR 后列被交错拼接，无法可靠还原，直接丢弃。
+      if (current.page <= 24) {
+        current = null;
+        return;
+      }
+      // 表格多列被合并时，行尾会带上“策略/认知/情感管理”等短列标签。
+      const lastSemi = text.lastIndexOf("；");
+      if (lastSemi > 0 && text.length - lastSemi - 1 <= 8) {
+        const tail = text.slice(lastSemi + 1);
+        if (!/[。等]$/.test(tail)) text = text.slice(0, lastSemi);
+      }
+    }
+    const tableNoise =
+      prefix === "en" && /(表\s*\d|范畴|子主题内容|主题群|级别)/.test(text);
+    if (
+      !tableNoise &&
+      text.length >= minLength &&
+      text.length <= 500 &&
+      !seenCodes.has(current.code)
+    ) {
+      seenCodes.add(current.code);
+      standards.push({ ...current, text });
+    }
+    current = null;
+  };
+
+  const tableHeader = /^(级别|内容要求|学习策略|续表|级别内容要求|课程内容)$/;
+
+  for (const page of pages) {
+    if (stopped) break;
+    const sorted = [...page.lines].sort((a, b) => {
+      const ay = a.box?.[0]?.[1] ?? 0;
+      const by = b.box?.[0]?.[1] ?? 0;
+      if (Math.abs(ay - by) > 4) return ay - by;
+      const ax = a.box?.[0]?.[0] ?? 0;
+      const bx = b.box?.[0]?.[0] ?? 0;
+      return ax - bx;
+    });
+    for (const line of sorted) {
+      const text = normalizeLine(line.text);
+      if (!text) continue;
+      if (!started) {
+        if (/^四、\s*课程内容/.test(text)) started = true;
+        continue;
+      }
+      if (/^五、\s*学业质量/.test(text) || text.startsWith("五、学业质量")) {
+        flush();
+        stopped = true;
+        break;
+      }
+      if (/^义务教育.*课程标准/.test(text) || tableHeader.test(text)) {
+        skippedLines += 1;
+        continue;
+      }
+      const bracket = /^【(.+)】$/.exec(text);
+      if (bracket) {
+        flush();
+        sectionCounter += 1;
+        section = bracket[1]!.trim();
+        inTeachingTips = /教学提示|学业要求/.test(section);
+        continue;
+      }
+      if (/^第[一二三四五]学段/.test(text)) {
+        flush();
+        sectionCounter += 1;
+        theme = text;
+        section = null;
+        continue;
+      }
+      if (/^[一二三四五]级/.test(text) && text.length <= 8) {
+        flush();
+        sectionCounter += 1;
+        theme = text;
+        continue;
+      }
+      const item =
+        /^(\d+)[．.、]\s*(.+)$/.exec(text) ??
+        /^[（(](\d+)[）)]\s*(.+)$/.exec(text);
+      if (item) {
+        flush();
+        if (inTeachingTips) {
+          skippedExamples += 1;
+          continue;
+        }
+        const index = sectionCounter || 1;
+        current = {
+          code: `${prefix}-${index}-${item[1]}`,
+          text: item[2] ?? "",
+          stage: theme ?? "义务教育",
+          page: page.page,
+          theme,
+          section,
+        };
+        continue;
+      }
+      if (current) {
+        current.text += text;
+      } else {
+        skippedLines += 1;
+      }
+    }
+  }
+  flush();
+  return { standards, skippedExamples, skippedLines };
+}
+
 function parseStandards(pages: OcrPage[]): {
   standards: ParsedStandard[];
   skippedExamples: number;
@@ -388,7 +530,10 @@ async function main(): Promise<void> {
     pageCount: number;
     pages: OcrPage[];
   };
-  const parsed = parseStandards(raw.pages);
+  const parsed =
+    subjectId === "chinese" || subjectId === "english"
+      ? parseOutlineStandards(raw.pages, subjectId)
+      : parseStandards(raw.pages);
 
   const kpRows = await db
     .select({

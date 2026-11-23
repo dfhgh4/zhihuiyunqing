@@ -1,0 +1,25 @@
+subject_id,from_kp_id,to_kp_id,strength,grade_span,evidence,source_version
+science,qbank-science-kx-02,qbank-science-kx-03,hard,,textbook-chapter-order:第一单元 植物->第二单元 动物与植物,textbook-order-v1
+science,qbank-science-kx-04,qbank-science-kx-05,hard,,textbook-chapter-order:第二单元 动物与植物->第三单元 天气,textbook-order-v1
+science,qbank-science-kx-05,qbank-science-kx-06,hard,,textbook-chapter-order:第三单元 天气->第四单元 材料,textbook-order-v1
+science,qbank-science-kx-07,qbank-science-kx-08,hard,,textbook-chapter-order:第一单元 植物->第二单元 动物与植物,textbook-order-v1
+science,qbank-science-kx-08,qbank-science-kx-09,hard,,textbook-chapter-order:第二单元 动物与植物->第三单元 天气,textbook-order-v1
+science,qbank-science-kx-09,qbank-science-kx-10,hard,,textbook-chapter-order:第三单元 天气->第四单元 材料,textbook-order-v1
+science,qbank-science-kx-11,qbank-science-kx-12,hard,,textbook-chapter-order:第一单元 植物->第二单元 动物与植物,textbook-order-v1
+science,qbank-science-kx-12,qbank-science-kx-13,hard,,textbook-chapter-order:第二单元 动物与植物->第三单元 天气,textbook-order-v1
+science,qbank-science-kx-13,qbank-science-kx-14,hard,,textbook-chapter-order:第三单元 天气->第四单元 材料,textbook-order-v1
+science,qbank-science-kx-15,qbank-science-kx-16,hard,,textbook-chapter-order:第一单元 植物->第二单元 动物与植物,textbook-order-v1
+science,qbank-science-kx-16,qbank-science-kx-17,hard,,textbook-chapter-order:第二单元 动物与植物->第三单元 天气,textbook-order-v1
+science,qbank-science-kx-17,qbank-science-kx-18,hard,,textbook-chapter-order:第三单元 天气->第四单元 材料,textbook-order-v1
+science,qbank-science-kx-19,qbank-science-kx-20,hard,,textbook-chapter-order:第一单元 植物->第二单元 动物与植物,textbook-order-v1
+science,qbank-science-kx-21,qbank-science-kx-22,hard,,textbook-chapter-order:第一单元 植物->第二单元 动物与植物,textbook-order-v1
+science,qbank-science-kx-22,qbank-science-kx-23,hard,,textbook-chapter-order:第二单元 动物与植物->第三单元 天气,textbook-order-v1
+science,qbank-science-kx-23,qbank-science-kx-24,hard,,textbook-chapter-order:第三单元 天气->第四单元 材料,textbook-order-v1
+science,qbank-science-kx-25,qbank-science-kx-26,hard,,textbook-chapter-order:第一单元 植物->第二单元 动物与植物,textbook-order-v1
+science,qbank-science-kx-26,qbank-science-kx-27,hard,,textbook-chapter-order:第二单元 动物与植物->第三单元 天气,textbook-order-v1
+science,qbank-science-kx-27,qbank-science-kx-28,hard,,textbook-chapter-order:第三单元 天气->第四单元 材料,textbook-order-v1
+science,qbank-science-kx-29,qbank-science-kx-30,hard,,textbook-chapter-order:第一单元 植物->第二单元 动物与植物,textbook-order-v1
+science,qbank-science-kx-30,qbank-science-kx-31,hard,,textbook-chapter-order:第二单元 动物与植物->第三单元 天气,textbook-order-v1
+science,qbank-science-kx-31,qbank-science-kx-32,hard,,textbook-chapter-order:第三单元 天气->第四单元 材料,textbook-order-v1
+science,qbank-science-kx-32,qbank-science-kx-33,hard,,textbook-chapter-order:第四单元 材料->第五单元 科学探究,textbook-order-v1
+science,qbank-science-kx-35,qbank-science-kx-36,hard,,textbook-chapter-order:第三单元 天气->第四单元 材料,textbook-order-v1

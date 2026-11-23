@@ -81,7 +81,7 @@ r6-data-export.json
 | 当前题库/教材改动未提交 | 已提交，工作区干净（2026-11-22） | R0-1 |
 | 文档计数与状态过期 | WORK-PLAN 仍写 61 表；实际 65 表 | R0-2 |
 | 5000 道新题直接发布，无逐题审核记录 | 已按策略 C 批量审核并记录审核人；练习门禁已收紧；逐题/抽检审核待 R1-5 | R0-3、R1-5 |
-| 10 学科只有题库，没有先修边、课标映射 | 已导入 423 条规则先修边（soft）；课标映射仍只有数学 | R1-1、R1-2 |
+| 10 学科只有题库，没有先修边、课标映射 | 已导入 423 条规则先修边（soft）；数学课标已确认，物理/化学/语文/英语仅有待审候选 | R1-1、R1-2 |
 | 诊断补测硬编码数学 | 已按目标知识点学科取补测题，待多学科 E2E 验收 | R1-3 |
 | 学习路径硬编码数学 | 已按目标知识点学科写入路径，待多学科 E2E 验收 | R1-3 |
 | 多选题不进入练习 | 已加入 `AUTO_GRADABLE_TYPES` 与多选 UI，待判分/E2E 验证 | R1-4 |
@@ -314,6 +314,8 @@ pnpm db:etl:standards
 
 **证据**：`docs/reports/r1-multi-subject-standards.json`。
 
+**提示**：2026-11-23 已从教育部公开 PDF 抽取并导入物理（56 条/31 KP）、化学（30/17）、语文（82/10）、英语（74/4）候选；候选映射 confidence < 0.8，confirmedCoverage 仍为 0，需教研确认。英语主题表格 OCR 列交错，第 21-24 页未纳入；其余 5 科尚未 OCR。
+
 **依赖**：R0、外部课标数据。
 
 ---
@@ -429,6 +431,8 @@ pnpm --filter @k12/db db:eval:diagnosis -- --subject=chemistry
 **门槛**：Top-1 ≥70%、Top-3 ≥85%、abstention/no_issue 全部有明确状态；不达标必须在报告中列阻断项。
 
 **证据**：`docs/reports/r1-subject-eval-<subject>.json`。
+
+**提示**：2026-11-23 已应用 13 条 `textbook-order-v1` 临时 hard 边（物理 5、化学 8）。物理 20 案例含 5 ready、5 跨年级，gate 通过；化学 20 案例含 6 ready，指标 1.0，但跨年级 0、未签字。其余学科尚无 hard 边。
 
 **依赖**：R1-1、R1-3、R1-5。
 
@@ -1058,8 +1062,8 @@ pnpm db:etl:textbook-content -- --stage=初中 --subject=数学 --grade=七年�
 | 资产 | 用于 | 状态 |
 |---|---|---|
 | 各学科先修关系 CSV/XLSX | R1-1 | 待提供 |
-| 各学科课标条目 | R1-2 | 待提供 |
-| 各学科 20 个诊断案例 | R1-6 | 待教研 |
+| 各学科课标条目 | R1-2 | 物理/化学/语文/英语已从教育部公开 PDF 生成待审候选；其余 5 科待抓取 |
+| 各学科 20 个诊断案例 | R1-6 | 物理/化学已有合成基线；真实案例待教研 |
 | 题目审核人/签字 | R1-5 | 待安排 |
 | 教材 PDF 根目录 | R2-1 | 已有 `G:\K12电子教材\教材` |
 | livebook 正式内容包与授权 | R5-4 | 待提供 |
@@ -1183,11 +1187,11 @@ R0 → R1-1 → R1-2 → R1-3 → R1-4 → R1-5 → R1-6 → R1-7
 | R0 | R0-3 题库发布状态治理 | P0 | 完成 | `docs/reports/r0-question-publish-policy.json` |
 | R0 | R0-4 基线验收与冻结 | P0 | 完成 | `docs/reports/r0-baseline.json` |
 | R1 | R1-1 学科先修边 | P0 | 完成（规则边） | `docs/reports/r1-multi-subject-prerequisites.json` |
-| R1 | R1-2 学科课标映射 | P0 | 进行中（物理/化学候选课标已导入，待教研确认） | `docs/reports/r1-public-standards-extraction-{physics,chemistry}.json`、`r1-multi-subject-standards.json` |
+| R1 | R1-2 学科课标映射 | P0 | 进行中（物理/化学/语文/英语候选课标已导入，待教研确认） | `docs/reports/r1-public-standards-extraction-{physics,chemistry,chinese,english}.json`、`r1-multi-subject-standards.json` |
 | R1 | R1-3 去数学硬编码 | P0 | 完成 | `docs/reports/r1-multi-subject-e2e.json`（21/21） |
 | R1 | R1-4 多选与题型统一 | P0 | 完成 | 106 个单测通过 |
 | R1 | R1-5 题库审核与发布门禁 | P0 | 完成 | `docs/reports/r1-question-review.json`（6/6） |
-| R1 | R1-6 分学科诊断评测 | P0 | 进行中（物理临时 hard 边已导入并达标；化学跨年级/签字未过） | `r1-hard-edge-application.json`、`r1-subject-eval-{physics,chemistry}.json` |
+| R1 | R1-6 分学科诊断评测 | P0 | 进行中（13 条临时 hard 边；物理达标；化学跨年级/签字未过） | `r1-hard-edge-application.json`、`r1-subject-eval-{physics,chemistry}.json` |
 | R1 | R1-7 学科练习/诊断上线门禁 | P0 | 完成 | `docs/SUBJECT-ONBOARDING.md`、`r1-subject-readiness.json` |
 | R1 | R1-8 错因库接入 | P2 | 完成 | `docs/reports/r1-misconceptions.json`（6/6）、`r1-misconceptions-etl.json` |
 | R2 | R2-1 教材正文全量解析 | P1 | 完成（数学/物理/化学 3 本） | `docs/reports/r2-textbook-content-*.json` |
@@ -1217,7 +1221,7 @@ R0 → R1-1 → R1-2 → R1-3 → R1-4 → R1-5 → R1-6 → R1-7
 | R6 | R6-4 支付/订单 | N/A | 不适用 | 保留 entitlements |
 | R6 | R6-5 套餐/订阅 UI | N/A | 不适用 | 随 R6-4 |
 
-> 2026-11-23 执行快照：R0、R1-1/R1-3/R1-4/R1-5/R1-7/R1-8、R2-1/R2-2/R2-4/R2-5、R3、R4-1/R4-3/R4-4/R4-5、R6-1/R6-2/R6-3 已完成；部分完成 R1-2、R1-6（7 条临时 hard 边已导入）、R4-2、R4-6、R5-3；R2-3、R2-6、R5-1/R5-2/R5-4 因外部数据/环境阻塞，见 [execution-status-2026-11-22.json](./reports/execution-status-2026-11-22.json) 与 [r1-external-data-intake-2026-11-23.json](./reports/r1-external-data-intake-2026-11-23.json)。
+> 2026-11-23 执行快照：R0、R1-1/R1-3/R1-4/R1-5/R1-7/R1-8、R2-1/R2-2/R2-4/R2-5、R3、R4-1/R4-3/R4-4/R4-5、R6-1/R6-2/R6-3 已完成；部分完成 R1-2（物理/化学/语文/英语候选课标已导入）、R1-6（13 条临时 hard 边已导入）、R4-2、R4-6、R5-3；R2-3、R2-6、R5-1/R5-2/R5-4 因外部数据/环境阻塞，见 [execution-status-2026-11-22.json](./reports/execution-status-2026-11-22.json) 与 [r1-external-data-intake-2026-11-23.json](./reports/r1-external-data-intake-2026-11-23.json)。
 
 ---
 

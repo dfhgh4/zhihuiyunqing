@@ -1,0 +1,18 @@
+subject_id,from_kp_id,to_kp_id,strength,grade_span,evidence,source_version
+morals,qbank-morals-dd-03,qbank-morals-dd-04,hard,,textbook-chapter-order:第一单元 成长的节拍：中学时代->第二单元 友谊的天空,textbook-order-v1
+morals,qbank-morals-dd-04,qbank-morals-dd-05,hard,,textbook-chapter-order:第二单元 友谊的天空->第三单元 师长情谊,textbook-order-v1
+morals,qbank-morals-dd-05,qbank-morals-dd-06,hard,,textbook-chapter-order:第三单元 师长情谊->第四单元 生命的思考,textbook-order-v1
+morals,qbank-morals-dd-07,qbank-morals-dd-08,hard,,textbook-chapter-order:第一单元 成长的节拍：中学时代->第二单元 友谊的天空,textbook-order-v1
+morals,qbank-morals-dd-09,qbank-morals-dd-10,hard,,textbook-chapter-order:第二单元 友谊的天空->第三单元 师长情谊,textbook-order-v1
+morals,qbank-morals-dd-10,qbank-morals-dd-11,hard,,textbook-chapter-order:第三单元 师长情谊->第四单元 生命的思考,textbook-order-v1
+morals,qbank-morals-dd-16,qbank-morals-dd-17,hard,,textbook-chapter-order:第一单元 成长的节拍：中学时代->第二单元 友谊的天空,textbook-order-v1
+morals,qbank-morals-dd-20,qbank-morals-dd-21,hard,,textbook-chapter-order:第二单元 友谊的天空->第三单元 师长情谊,textbook-order-v1
+morals,qbank-morals-dd-22,qbank-morals-dd-23,hard,,textbook-chapter-order:第三单元 师长情谊->第四单元 生命的思考,textbook-order-v1
+morals,qbank-morals-dd-26,qbank-morals-dd-27,hard,,textbook-chapter-order:第一单元 成长的节拍：中学时代->第二单元 友谊的天空,textbook-order-v1
+morals,qbank-morals-dd-29,qbank-morals-dd-30,hard,,textbook-chapter-order:第二单元 友谊的天空->第三单元 师长情谊,textbook-order-v1
+morals,qbank-morals-dd-33,qbank-morals-dd-34,hard,,textbook-chapter-order:第三单元 师长情谊->第四单元 生命的思考,textbook-order-v1
+morals,qbank-morals-dd-38,qbank-morals-dd-39,hard,,textbook-chapter-order:第一单元 成长的节拍：中学时代->第二单元 友谊的天空,textbook-order-v1
+morals,qbank-morals-dd-40,qbank-morals-dd-41,hard,,textbook-chapter-order:第二单元 友谊的天空->第三单元 师长情谊,textbook-order-v1
+morals,qbank-morals-dd-43,qbank-morals-dd-44,hard,,textbook-chapter-order:第三单元 师长情谊->第四单元 生命的思考,textbook-order-v1
+morals,qbank-morals-dd-48,qbank-morals-dd-49,hard,,textbook-chapter-order:第一单元 成长的节拍：中学时代->第二单元 友谊的天空,textbook-order-v1
+morals,qbank-morals-dd-49,qbank-morals-dd-50,hard,,textbook-chapter-order:第二单元 友谊的天空->第三单元 师长情谊,textbook-order-v1

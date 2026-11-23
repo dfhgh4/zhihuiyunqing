@@ -5,7 +5,7 @@
   "scope": "R1-6 教材顺序 hard 先修边提案导入",
   "applied": {
     "physics": 5,
-    "chemistry": 2
+    "chemistry": 8
   },
   "commands": [
     "pnpm db:etl:prerequisites -- --csv=data/standards/hard-edge-proposals-physics.csv --subjects=physics",
@@ -13,7 +13,7 @@
   ],
   "verification": {
     "physics": { "hard": 5, "soft": 50, "cycles": 0 },
-    "chemistry": { "hard": 2, "soft": 44, "cycles": 0 }
+    "chemistry": { "hard": 8, "soft": 38, "cycles": 0 }
   },
   "rollback": "delete from prerequisite_edges where source = 'textbook-order-v1';",
   "notes": [

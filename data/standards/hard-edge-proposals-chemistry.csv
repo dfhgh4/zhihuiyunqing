@@ -1,3 +1,9 @@
 subject_id,from_kp_id,to_kp_id,strength,grade_span,evidence,source_version
 chemistry,qbank-chemistry-che-02,qbank-chemistry-che-03,hard,,textbook-chapter-order:第一单元  走进化学世界->第二单元  空气和氧气,textbook-order-v1
 chemistry,qbank-chemistry-che-07,qbank-chemistry-che-08,hard,,textbook-chapter-order:第二单元  空气和氧气->第三单元  物质构成的奥秘,textbook-order-v1
+chemistry,qbank-chemistry-che-23,qbank-chemistry-che-24,hard,,textbook-chapter-order:第六单元 碳和碳的氧化物->第七单元 燃料及其利用,textbook-order-v1
+chemistry,qbank-chemistry-che-26,qbank-chemistry-che-27,hard,,textbook-chapter-order:第七单元 燃料及其利用->第八单元 金属和金属材料,textbook-order-v1
+chemistry,qbank-chemistry-che-31,qbank-chemistry-che-32,hard,,textbook-chapter-order:第八单元 金属和金属材料->第九单元 溶液,textbook-order-v1
+chemistry,qbank-chemistry-che-36,qbank-chemistry-che-37,hard,,textbook-chapter-order:第九单元 溶液->第十单元 酸和碱,textbook-order-v1
+chemistry,qbank-chemistry-che-40,qbank-chemistry-che-41,hard,,textbook-chapter-order:第十单元 酸和碱->第十一单元 盐 化肥,textbook-order-v1
+chemistry,qbank-chemistry-che-44,qbank-chemistry-che-45,hard,,textbook-chapter-order:第十一单元 盐 化肥->第十二单元 化学与生活,textbook-order-v1

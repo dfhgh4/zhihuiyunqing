@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-11-23T05:38:42.380Z",
+  "subjectId": "english",
+  "sourceVersion": "义务教育英语课程标准（2022年版）",
+  "sourceUrl": "http://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582349487953.pdf",
+  "sourcePdf": "pdf/english.pdf",
+  "pagesScanned": 30,
+  "standards": 74,
+  "withCandidateMappings": 2,
+  "mappingCandidates": 4,
+  "mappedKnowledgePoints": 4,
+  "knowledgePoints": 48,
+  "candidateCoverage": 0.0833,
+  "confidenceBuckets": {
+    "high": 4,
+    "medium": 0,
+    "low": 0
+  },
+  "skippedExamples": 0,
+  "skippedLines": 98,
+  "output": "E:/kecheng/k12/data/standards/english-2022.candidates.json",
+  "reviewStatus": "pending",
+  "notes": [
+    "数据来自教育部公开课标 PDF 的 OCR 文本，页码为 PDF 页。",
+    "映射为字符 bigram + 关键词包含规则，confidence 统一低于 0.8。",
+    "confirmedCoverage 只有在人工确认并提升 confidence 后才会计入。"
+  ]
+}
