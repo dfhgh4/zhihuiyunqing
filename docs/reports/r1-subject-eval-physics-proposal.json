@@ -1,0 +1,572 @@
+{
+  "reportVersion": 1,
+  "generatedAt": "2026-11-23T01:47:39.836Z",
+  "subjectId": "physics",
+  "dataset": {
+    "id": "0082f9d3-e245-442a-9ddf-30d102327a8b",
+    "name": "m1-student-cases",
+    "version": "1.0-physics-proposal",
+    "rulesVersion": "diagnosis-rules-v1-physics",
+    "graphVersion": "subject-graph-physics@v1-proposal",
+    "manifest": {
+      "gate": {
+        "minCases": 20,
+        "signedOff": false,
+        "casesPassed": true,
+        "minCrossGrade": 5,
+        "readySupported": true,
+        "scenariosPassed": true,
+        "crossGradePassed": true,
+        "requiredScenarios": [
+          "ready",
+          "insufficient_evidence",
+          "review",
+          "no_issue"
+        ]
+      },
+      "note": "合成案例用于规则一致性回归，不替代真实学生样本。",
+      "source": "synthetic-subject-graph",
+      "blockers": [
+        "缺少教研签字（reviewerEmails）"
+      ],
+      "generator": "packages/db/src/etl/student-cases.ts",
+      "selection": "deterministic-sort-cross-grade-first",
+      "subjectId": "physics",
+      "gatePassed": true,
+      "generatedAt": "2026-11-23T01:42:49.513Z",
+      "reviewerIds": [],
+      "graphVersion": "subject-graph-physics@v1-proposal",
+      "rulesVersion": "diagnosis-rules-v1-physics",
+      "scenarioPlan": [
+        "ready",
+        "ready",
+        "insufficient_evidence",
+        "review",
+        "no_issue",
+        "ready",
+        "insufficient_evidence",
+        "review",
+        "ready",
+        "no_issue",
+        "insufficient_evidence",
+        "review",
+        "ready",
+        "no_issue",
+        "insufficient_evidence",
+        "review",
+        "ready",
+        "insufficient_evidence",
+        "review",
+        "no_issue"
+      ],
+      "proposalEdges": {
+        "file": "E:/kecheng/k12/data/standards/hard-edge-proposals-physics.csv",
+        "rows": 5,
+        "applied": 5,
+        "skipped": 0
+      },
+      "sourceVersion": "subject-graph-physics@v1-proposal",
+      "scenarioCounts": {
+        "ready": 5,
+        "review": 5,
+        "no_issue": 4,
+        "insufficient_evidence": 6
+      },
+      "crossGradeCount": 5
+    }
+  },
+  "metrics": {
+    "total": 20,
+    "statusAccuracy": 1,
+    "conditionalTop1": 1,
+    "conditionalTop3": 1,
+    "abstentionRate": 1,
+    "noIssueAccuracy": 1,
+    "reviewRecall": 1,
+    "avgEvidenceCount": 2
+  },
+  "thresholds": {
+    "conditionalTop1": 0.7,
+    "conditionalTop3": 0.85,
+    "abstentionRate": 1,
+    "noIssueAccuracy": 1
+  },
+  "passed": true,
+  "blockers": [],
+  "statusConfusion": {
+    "ready": {
+      "ready": 5
+    },
+    "insufficient_evidence": {
+      "insufficient_evidence": 6
+    },
+    "review": {
+      "review": 5
+    },
+    "no_issue": {
+      "no_issue": 4
+    }
+  },
+  "items": [
+    {
+      "evalItemId": "6a126ec9-cffc-4f03-868e-3dd569b4a9ba",
+      "caseId": "m1-physics-case-01",
+      "index": 0,
+      "scenario": "ready",
+      "crossGrade": false,
+      "targetKpId": "qbank-physics-ph-03",
+      "targetKpName": "运动与静止的相对性",
+      "expectedStatus": "ready",
+      "expectedRootKpId": "qbank-physics-ph-04",
+      "predictedStatus": "ready",
+      "predictedRootKpId": "qbank-physics-ph-04",
+      "topCandidates": [
+        "qbank-physics-ph-04",
+        "qbank-physics-ph-02",
+        "qbank-physics-ph-01"
+      ],
+      "evidenceCount": 3,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "目标题错，先修点 qbank-physics-ph-04 为 hard 路径且掌握度 0.2，有 2 条独立错题证据，应给出 ready。"
+    },
+    {
+      "evalItemId": "732fb609-0e29-4bd1-a6af-72099b385fcb",
+      "caseId": "m1-physics-case-02",
+      "index": 1,
+      "scenario": "ready",
+      "crossGrade": false,
+      "targetKpId": "qbank-physics-ph-06",
+      "targetKpName": "噪声的危害与控制",
+      "expectedStatus": "ready",
+      "expectedRootKpId": "qbank-physics-ph-07",
+      "predictedStatus": "ready",
+      "predictedRootKpId": "qbank-physics-ph-07",
+      "topCandidates": [
+        "qbank-physics-ph-07",
+        "qbank-physics-ph-05",
+        "qbank-physics-ph-04"
+      ],
+      "evidenceCount": 3,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "目标题错，先修点 qbank-physics-ph-07 为 hard 路径且掌握度 0.2，有 2 条独立错题证据，应给出 ready。"
+    },
+    {
+      "evalItemId": "04481fb5-1228-4beb-8bda-da8bf68bd3a2",
+      "caseId": "m1-physics-case-03",
+      "index": 2,
+      "scenario": "insufficient_evidence",
+      "crossGrade": true,
+      "targetKpId": "qbank-physics-ph-38",
+      "targetKpName": "分子热运动与扩散",
+      "expectedStatus": "insufficient_evidence",
+      "expectedRootKpId": null,
+      "predictedStatus": "insufficient_evidence",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "qbank-physics-ph-37",
+        "qbank-physics-ph-36",
+        "qbank-physics-ph-35"
+      ],
+      "evidenceCount": 1,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "只有当前题 1 条证据，先修点掌握度未知，应弃诊并建议补测。"
+    },
+    {
+      "evalItemId": "389208e1-d052-47a6-ad4c-015d250b60d4",
+      "caseId": "m1-physics-case-04",
+      "index": 3,
+      "scenario": "review",
+      "crossGrade": true,
+      "targetKpId": "qbank-physics-ph-39",
+      "targetKpName": "内能与改变内能的方式",
+      "expectedStatus": "review",
+      "expectedRootKpId": null,
+      "predictedStatus": "review",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "qbank-physics-ph-38",
+        "qbank-physics-ph-37",
+        "qbank-physics-ph-36"
+      ],
+      "evidenceCount": 3,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "Top1 先修点 qbank-physics-ph-38 有 2 条稳定正确证据，与低掌握度矛盾，应转人工复核。"
+    },
+    {
+      "evalItemId": "ffa93d3c-424d-425b-8042-9fce5e9873db",
+      "caseId": "m1-physics-case-05",
+      "index": 4,
+      "scenario": "no_issue",
+      "crossGrade": true,
+      "targetKpId": "qbank-physics-ph-40",
+      "targetKpName": "比热容",
+      "expectedStatus": "no_issue",
+      "expectedRootKpId": null,
+      "predictedStatus": "no_issue",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "qbank-physics-ph-39",
+        "qbank-physics-ph-38",
+        "qbank-physics-ph-37"
+      ],
+      "evidenceCount": 1,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "目标题答对，应返回 no_issue，不生成根因。"
+    },
+    {
+      "evalItemId": "18a05fea-a57e-41c5-a62d-d6131d020320",
+      "caseId": "m1-physics-case-06",
+      "index": 5,
+      "scenario": "ready",
+      "crossGrade": false,
+      "targetKpId": "qbank-physics-ph-10",
+      "targetKpName": "升华和凝华",
+      "expectedStatus": "ready",
+      "expectedRootKpId": "qbank-physics-ph-11",
+      "predictedStatus": "ready",
+      "predictedRootKpId": "qbank-physics-ph-11",
+      "topCandidates": [
+        "qbank-physics-ph-11",
+        "qbank-physics-ph-09",
+        "qbank-physics-ph-08"
+      ],
+      "evidenceCount": 3,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "目标题错，先修点 qbank-physics-ph-11 为 hard 路径且掌握度 0.2，有 2 条独立错题证据，应给出 ready。"
+    },
+    {
+      "evalItemId": "67bba86c-5528-4a02-a97e-3a2da52b4a5d",
+      "caseId": "m1-physics-case-07",
+      "index": 6,
+      "scenario": "insufficient_evidence",
+      "crossGrade": true,
+      "targetKpId": "qbank-physics-ph-41",
+      "targetKpName": "燃料的热值",
+      "expectedStatus": "insufficient_evidence",
+      "expectedRootKpId": null,
+      "predictedStatus": "insufficient_evidence",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "qbank-physics-ph-40",
+        "qbank-physics-ph-39",
+        "qbank-physics-ph-38"
+      ],
+      "evidenceCount": 1,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "只有当前题 1 条证据，先修点掌握度未知，应弃诊并建议补测。"
+    },
+    {
+      "evalItemId": "07a27948-d932-4607-8dae-26debf7627b8",
+      "caseId": "m1-physics-case-08",
+      "index": 7,
+      "scenario": "review",
+      "crossGrade": true,
+      "targetKpId": "qbank-physics-ph-42",
+      "targetKpName": "热机与热机效率",
+      "expectedStatus": "review",
+      "expectedRootKpId": null,
+      "predictedStatus": "review",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "qbank-physics-ph-41",
+        "qbank-physics-ph-40",
+        "qbank-physics-ph-39"
+      ],
+      "evidenceCount": 3,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "Top1 先修点 qbank-physics-ph-41 有 2 条稳定正确证据，与低掌握度矛盾，应转人工复核。"
+    },
+    {
+      "evalItemId": "46a6eadd-c4d8-4bd6-ad55-d39687fbc6e7",
+      "caseId": "m1-physics-case-09",
+      "index": 8,
+      "scenario": "ready",
+      "crossGrade": false,
+      "targetKpId": "qbank-physics-ph-15",
+      "targetKpName": "光的色散与物体的颜色",
+      "expectedStatus": "ready",
+      "expectedRootKpId": "qbank-physics-ph-16",
+      "predictedStatus": "ready",
+      "predictedRootKpId": "qbank-physics-ph-16",
+      "topCandidates": [
+        "qbank-physics-ph-16",
+        "qbank-physics-ph-14",
+        "qbank-physics-ph-13"
+      ],
+      "evidenceCount": 3,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "目标题错，先修点 qbank-physics-ph-16 为 hard 路径且掌握度 0.2，有 2 条独立错题证据，应给出 ready。"
+    },
+    {
+      "evalItemId": "d9d619ef-9cb0-4ae7-9b96-19e27dcc497d",
+      "caseId": "m1-physics-case-10",
+      "index": 9,
+      "scenario": "no_issue",
+      "crossGrade": false,
+      "targetKpId": "qbank-physics-ph-43",
+      "targetKpName": "电荷与电流",
+      "expectedStatus": "no_issue",
+      "expectedRootKpId": null,
+      "predictedStatus": "no_issue",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "qbank-physics-ph-42",
+        "qbank-physics-ph-41",
+        "qbank-physics-ph-40"
+      ],
+      "evidenceCount": 1,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "目标题答对，应返回 no_issue，不生成根因。"
+    },
+    {
+      "evalItemId": "b42b4c4d-ab0b-4ab9-9a55-5807b2fa54b7",
+      "caseId": "m1-physics-case-11",
+      "index": 10,
+      "scenario": "insufficient_evidence",
+      "crossGrade": false,
+      "targetKpId": "qbank-physics-ph-44",
+      "targetKpName": "串联与并联电路",
+      "expectedStatus": "insufficient_evidence",
+      "expectedRootKpId": null,
+      "predictedStatus": "insufficient_evidence",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "qbank-physics-ph-43",
+        "qbank-physics-ph-42",
+        "qbank-physics-ph-41"
+      ],
+      "evidenceCount": 1,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "只有当前题 1 条证据，先修点掌握度未知，应弃诊并建议补测。"
+    },
+    {
+      "evalItemId": "806752a9-c272-4eda-8e31-e24e4d4ee47c",
+      "caseId": "m1-physics-case-12",
+      "index": 11,
+      "scenario": "review",
+      "crossGrade": false,
+      "targetKpId": "qbank-physics-ph-45",
+      "targetKpName": "电压表与电流表的使用",
+      "expectedStatus": "review",
+      "expectedRootKpId": null,
+      "predictedStatus": "review",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "qbank-physics-ph-44",
+        "qbank-physics-ph-43",
+        "qbank-physics-ph-42"
+      ],
+      "evidenceCount": 3,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "Top1 先修点 qbank-physics-ph-44 有 2 条稳定正确证据，与低掌握度矛盾，应转人工复核。"
+    },
+    {
+      "evalItemId": "399761c2-4c53-4809-a2f6-7c04e4d9409c",
+      "caseId": "m1-physics-case-13",
+      "index": 12,
+      "scenario": "ready",
+      "crossGrade": false,
+      "targetKpId": "qbank-physics-ph-17",
+      "targetKpName": "眼睛与眼镜",
+      "expectedStatus": "ready",
+      "expectedRootKpId": "qbank-physics-ph-18",
+      "predictedStatus": "ready",
+      "predictedRootKpId": "qbank-physics-ph-18",
+      "topCandidates": [
+        "qbank-physics-ph-18",
+        "qbank-physics-ph-16",
+        "qbank-physics-ph-15"
+      ],
+      "evidenceCount": 3,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "目标题错，先修点 qbank-physics-ph-18 为 hard 路径且掌握度 0.2，有 2 条独立错题证据，应给出 ready。"
+    },
+    {
+      "evalItemId": "d595ab31-99a1-4c38-b34f-6db1700dfca6",
+      "caseId": "m1-physics-case-14",
+      "index": 13,
+      "scenario": "no_issue",
+      "crossGrade": false,
+      "targetKpId": "qbank-physics-ph-46",
+      "targetKpName": "欧姆定律的计算",
+      "expectedStatus": "no_issue",
+      "expectedRootKpId": null,
+      "predictedStatus": "no_issue",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "qbank-physics-ph-45",
+        "qbank-physics-ph-44",
+        "qbank-physics-ph-43"
+      ],
+      "evidenceCount": 1,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "目标题答对，应返回 no_issue，不生成根因。"
+    },
+    {
+      "evalItemId": "94784942-e783-4554-9234-3395780b23dc",
+      "caseId": "m1-physics-case-15",
+      "index": 14,
+      "scenario": "insufficient_evidence",
+      "crossGrade": false,
+      "targetKpId": "qbank-physics-ph-47",
+      "targetKpName": "串并联电阻规律",
+      "expectedStatus": "insufficient_evidence",
+      "expectedRootKpId": null,
+      "predictedStatus": "insufficient_evidence",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "qbank-physics-ph-46",
+        "qbank-physics-ph-45",
+        "qbank-physics-ph-44"
+      ],
+      "evidenceCount": 1,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "只有当前题 1 条证据，先修点掌握度未知，应弃诊并建议补测。"
+    },
+    {
+      "evalItemId": "c91fb2df-a5bb-4a58-95a1-08df3b6908dc",
+      "caseId": "m1-physics-case-16",
+      "index": 15,
+      "scenario": "review",
+      "crossGrade": false,
+      "targetKpId": "qbank-physics-ph-48",
+      "targetKpName": "电功与电功率",
+      "expectedStatus": "review",
+      "expectedRootKpId": null,
+      "predictedStatus": "review",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "qbank-physics-ph-47",
+        "qbank-physics-ph-46",
+        "qbank-physics-ph-45"
+      ],
+      "evidenceCount": 3,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "Top1 先修点 qbank-physics-ph-47 有 2 条稳定正确证据，与低掌握度矛盾，应转人工复核。"
+    },
+    {
+      "evalItemId": "9a1d9dcd-5353-4756-a1b1-0b6e63f18783",
+      "caseId": "m1-physics-case-17",
+      "index": 16,
+      "scenario": "insufficient_evidence",
+      "crossGrade": false,
+      "targetKpId": "qbank-physics-ph-49",
+      "targetKpName": "焦耳定律",
+      "expectedStatus": "insufficient_evidence",
+      "expectedRootKpId": null,
+      "predictedStatus": "insufficient_evidence",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "qbank-physics-ph-48",
+        "qbank-physics-ph-47",
+        "qbank-physics-ph-46"
+      ],
+      "evidenceCount": 1,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "只有当前题 1 条证据，先修点掌握度未知，应弃诊并建议补测。"
+    },
+    {
+      "evalItemId": "61f314fc-1baf-4b28-a678-0b45151fe31d",
+      "caseId": "m1-physics-case-18",
+      "index": 17,
+      "scenario": "insufficient_evidence",
+      "crossGrade": false,
+      "targetKpId": "qbank-physics-ph-50",
+      "targetKpName": "家庭电路与安全用电",
+      "expectedStatus": "insufficient_evidence",
+      "expectedRootKpId": null,
+      "predictedStatus": "insufficient_evidence",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "qbank-physics-ph-49",
+        "qbank-physics-ph-48",
+        "qbank-physics-ph-47"
+      ],
+      "evidenceCount": 1,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "只有当前题 1 条证据，先修点掌握度未知，应弃诊并建议补测。"
+    },
+    {
+      "evalItemId": "89de86d7-512d-4760-94a8-62dd6ee7f70d",
+      "caseId": "m1-physics-case-19",
+      "index": 18,
+      "scenario": "review",
+      "crossGrade": false,
+      "targetKpId": "qbank-physics-ph-51",
+      "targetKpName": "磁现象与电流的磁效应",
+      "expectedStatus": "review",
+      "expectedRootKpId": null,
+      "predictedStatus": "review",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "qbank-physics-ph-50",
+        "qbank-physics-ph-49",
+        "qbank-physics-ph-48"
+      ],
+      "evidenceCount": 3,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "Top1 先修点 qbank-physics-ph-50 有 2 条稳定正确证据，与低掌握度矛盾，应转人工复核。"
+    },
+    {
+      "evalItemId": "2fff1d3b-e5b7-4127-8ec1-aa47f3db0a6f",
+      "caseId": "m1-physics-case-20",
+      "index": 19,
+      "scenario": "no_issue",
+      "crossGrade": false,
+      "targetKpId": "qbank-physics-ph-52",
+      "targetKpName": "电磁感应与电动机",
+      "expectedStatus": "no_issue",
+      "expectedRootKpId": null,
+      "predictedStatus": "no_issue",
+      "predictedRootKpId": null,
+      "topCandidates": [
+        "qbank-physics-ph-51",
+        "qbank-physics-ph-50",
+        "qbank-physics-ph-49"
+      ],
+      "evidenceCount": 1,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "目标题答对，应返回 no_issue，不生成根因。"
+    }
+  ]
+}

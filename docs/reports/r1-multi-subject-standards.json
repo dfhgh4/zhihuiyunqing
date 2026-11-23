@@ -1,7 +1,57 @@
 {
-  "generatedAt": "2026-11-22T16:20:24.553Z",
-  "mode": "coverage-only",
-  "inputs": [],
+  "generatedAt": "2026-11-23T01:53:33.989Z",
+  "mode": "file-apply",
+  "inputs": [
+    {
+      "path": "E:/kecheng/k12/data/standards/chemistry-2022.candidates.json",
+      "format": "json",
+      "rows": 21,
+      "errors": [],
+      "warnings": [
+        "课标 1.2.1 没有知识点映射",
+        "课标 1.2.2 没有知识点映射",
+        "课标 1.2.3 没有知识点映射",
+        "课标 1.2.4 / qbank-chemistry-che-35 置信度 0.79 < 0.8",
+        "课标 1.2.4 / qbank-chemistry-che-13 置信度 0.7 < 0.8",
+        "课标 1.2.5 / qbank-chemistry-che-37 置信度 0.79 < 0.8",
+        "课标 1.2.5 / qbank-chemistry-che-40 置信度 0.74 < 0.8",
+        "课标 1.2.6 没有知识点映射",
+        "课标 1.2.7 / lb_huaxue-9x_crudesalt 置信度 0.79 < 0.8",
+        "课标 1.2.8 没有知识点映射",
+        "课标 1.2.9 没有知识点映射",
+        "课标 2.2.1 / qbank-chemistry-che-05 置信度 0.79 < 0.8",
+        "课标 2.2.1 / qbank-chemistry-che-21 置信度 0.79 < 0.8",
+        "课标 2.2.1 / qbank-chemistry-che-22 置信度 0.77 < 0.8",
+        "课标 2.2.2 / qbank-chemistry-che-17 置信度 0.79 < 0.8",
+        "课标 2.2.2 / qbank-chemistry-che-35 置信度 0.79 < 0.8",
+        "课标 2.2.2 / lb_huaxue-9x_crudesalt 置信度 0.79 < 0.8",
+        "课标 2.2.3 / qbank-chemistry-che-29 置信度 0.79 < 0.8",
+        "课标 2.2.3 / qbank-chemistry-che-28 置信度 0.77 < 0.8",
+        "课标 2.2.3 / qbank-chemistry-che-27 置信度 0.75 < 0.8",
+        "课标 2.2.4 / qbank-chemistry-che-37 置信度 0.79 < 0.8",
+        "课标 3.2.1 没有知识点映射",
+        "课标 3.2.2 没有知识点映射",
+        "课标 3.2.3 / qbank-chemistry-che-12 置信度 0.79 < 0.8",
+        "课标 3.2.3 / qbank-chemistry-che-11 置信度 0.7 < 0.8",
+        "课标 3.2.3 / qbank-chemistry-che-17 置信度 0.7 < 0.8",
+        "课标 4.2.1 / qbank-chemistry-che-42 置信度 0.74 < 0.8",
+        "课标 4.2.1 / qbank-chemistry-che-24 置信度 0.72 < 0.8",
+        "课标 4.2.2 / qbank-chemistry-che-14 置信度 0.79 < 0.8",
+        "课标 5.4.1 没有知识点映射",
+        "课标 5.4.2 没有知识点映射",
+        "课标 5.5.1 没有知识点映射",
+        "课标 5.5.2 没有知识点映射",
+        "课标 5.5.3 没有知识点映射",
+        "课标 5.5.4 没有知识点映射",
+        "课标 5.5.5 没有知识点映射",
+        "课标 5.5.6 没有知识点映射",
+        "课标 5.5.7 没有知识点映射",
+        "课标 5.5.8 没有知识点映射",
+        "课标 5.5.9 没有知识点映射",
+        "课标 5.5.10 没有知识点映射"
+      ]
+    }
+  ],
   "subjects": [
     "biology",
     "chemistry",
@@ -15,157 +65,242 @@
     "science"
   ],
   "errors": [],
-  "warnings": [],
+  "warnings": [
+    "chemistry-2022.candidates.json: 课标 1.2.1 没有知识点映射",
+    "chemistry-2022.candidates.json: 课标 1.2.2 没有知识点映射",
+    "chemistry-2022.candidates.json: 课标 1.2.3 没有知识点映射",
+    "chemistry-2022.candidates.json: 课标 1.2.4 / qbank-chemistry-che-35 置信度 0.79 < 0.8",
+    "chemistry-2022.candidates.json: 课标 1.2.4 / qbank-chemistry-che-13 置信度 0.7 < 0.8",
+    "chemistry-2022.candidates.json: 课标 1.2.5 / qbank-chemistry-che-37 置信度 0.79 < 0.8",
+    "chemistry-2022.candidates.json: 课标 1.2.5 / qbank-chemistry-che-40 置信度 0.74 < 0.8",
+    "chemistry-2022.candidates.json: 课标 1.2.6 没有知识点映射",
+    "chemistry-2022.candidates.json: 课标 1.2.7 / lb_huaxue-9x_crudesalt 置信度 0.79 < 0.8",
+    "chemistry-2022.candidates.json: 课标 1.2.8 没有知识点映射",
+    "chemistry-2022.candidates.json: 课标 1.2.9 没有知识点映射",
+    "chemistry-2022.candidates.json: 课标 2.2.1 / qbank-chemistry-che-05 置信度 0.79 < 0.8",
+    "chemistry-2022.candidates.json: 课标 2.2.1 / qbank-chemistry-che-21 置信度 0.79 < 0.8",
+    "chemistry-2022.candidates.json: 课标 2.2.1 / qbank-chemistry-che-22 置信度 0.77 < 0.8",
+    "chemistry-2022.candidates.json: 课标 2.2.2 / qbank-chemistry-che-17 置信度 0.79 < 0.8",
+    "chemistry-2022.candidates.json: 课标 2.2.2 / qbank-chemistry-che-35 置信度 0.79 < 0.8",
+    "chemistry-2022.candidates.json: 课标 2.2.2 / lb_huaxue-9x_crudesalt 置信度 0.79 < 0.8",
+    "chemistry-2022.candidates.json: 课标 2.2.3 / qbank-chemistry-che-29 置信度 0.79 < 0.8",
+    "chemistry-2022.candidates.json: 课标 2.2.3 / qbank-chemistry-che-28 置信度 0.77 < 0.8",
+    "chemistry-2022.candidates.json: 课标 2.2.3 / qbank-chemistry-che-27 置信度 0.75 < 0.8",
+    "chemistry-2022.candidates.json: 课标 2.2.4 / qbank-chemistry-che-37 置信度 0.79 < 0.8",
+    "chemistry-2022.candidates.json: 课标 3.2.1 没有知识点映射",
+    "chemistry-2022.candidates.json: 课标 3.2.2 没有知识点映射",
+    "chemistry-2022.candidates.json: 课标 3.2.3 / qbank-chemistry-che-12 置信度 0.79 < 0.8",
+    "chemistry-2022.candidates.json: 课标 3.2.3 / qbank-chemistry-che-11 置信度 0.7 < 0.8",
+    "chemistry-2022.candidates.json: 课标 3.2.3 / qbank-chemistry-che-17 置信度 0.7 < 0.8",
+    "chemistry-2022.candidates.json: 课标 4.2.1 / qbank-chemistry-che-42 置信度 0.74 < 0.8",
+    "chemistry-2022.candidates.json: 课标 4.2.1 / qbank-chemistry-che-24 置信度 0.72 < 0.8",
+    "chemistry-2022.candidates.json: 课标 4.2.2 / qbank-chemistry-che-14 置信度 0.79 < 0.8",
+    "chemistry-2022.candidates.json: 课标 5.4.1 没有知识点映射",
+    "chemistry-2022.candidates.json: 课标 5.4.2 没有知识点映射",
+    "chemistry-2022.candidates.json: 课标 5.5.1 没有知识点映射",
+    "chemistry-2022.candidates.json: 课标 5.5.2 没有知识点映射",
+    "chemistry-2022.candidates.json: 课标 5.5.3 没有知识点映射",
+    "chemistry-2022.candidates.json: 课标 5.5.4 没有知识点映射",
+    "chemistry-2022.candidates.json: 课标 5.5.5 没有知识点映射",
+    "chemistry-2022.candidates.json: 课标 5.5.6 没有知识点映射",
+    "chemistry-2022.candidates.json: 课标 5.5.7 没有知识点映射",
+    "chemistry-2022.candidates.json: 课标 5.5.8 没有知识点映射",
+    "chemistry-2022.candidates.json: 课标 5.5.9 没有知识点映射",
+    "chemistry-2022.candidates.json: 课标 5.5.10 没有知识点映射"
+  ],
   "intake": {
-    "files": 0,
-    "rows": 0,
-    "appliedStandards": 0,
-    "appliedMappings": 0,
+    "files": 1,
+    "rows": 21,
+    "appliedStandards": 21,
+    "appliedMappings": 21,
     "missingKnowledgePoints": [],
     "subjectMismatch": []
   },
   "totals": {
-    "standards": 855,
-    "mappedStandards": 289,
-    "mappings": 1000,
-    "lowConfidenceMappings": 323
+    "standards": 888,
+    "mappedStandards": 322,
+    "mappings": 1054,
+    "confirmedMappings": 1000,
+    "lowConfidenceMappings": 377
   },
   "bySubject": {
     "biology": {
       "knowledgePoints": 50,
       "mappedKnowledgePoints": 0,
+      "confirmedMappedKnowledgePoints": 0,
       "standards": 0,
       "mappedStandards": 0,
+      "candidateCoverage": 0,
+      "confirmedCoverage": 0,
       "coverage": 0,
       "gatePassed": false
     },
     "chemistry": {
       "knowledgePoints": 84,
-      "mappedKnowledgePoints": 0,
-      "standards": 0,
-      "mappedStandards": 0,
+      "mappedKnowledgePoints": 17,
+      "confirmedMappedKnowledgePoints": 0,
+      "standards": 10,
+      "mappedStandards": 10,
+      "candidateCoverage": 0.2024,
+      "confirmedCoverage": 0,
       "coverage": 0,
       "gatePassed": false
     },
     "chinese": {
       "knowledgePoints": 44,
       "mappedKnowledgePoints": 0,
+      "confirmedMappedKnowledgePoints": 0,
       "standards": 0,
       "mappedStandards": 0,
+      "candidateCoverage": 0,
+      "confirmedCoverage": 0,
       "coverage": 0,
       "gatePassed": false
     },
     "english": {
       "knowledgePoints": 48,
       "mappedKnowledgePoints": 0,
+      "confirmedMappedKnowledgePoints": 0,
       "standards": 0,
       "mappedStandards": 0,
+      "candidateCoverage": 0,
+      "confirmedCoverage": 0,
       "coverage": 0,
       "gatePassed": false
     },
     "geography": {
       "knowledgePoints": 47,
       "mappedKnowledgePoints": 0,
+      "confirmedMappedKnowledgePoints": 0,
       "standards": 0,
       "mappedStandards": 0,
+      "candidateCoverage": 0,
+      "confirmedCoverage": 0,
       "coverage": 0,
       "gatePassed": false
     },
     "history": {
       "knowledgePoints": 50,
       "mappedKnowledgePoints": 0,
+      "confirmedMappedKnowledgePoints": 0,
       "standards": 0,
       "mappedStandards": 0,
+      "candidateCoverage": 0,
+      "confirmedCoverage": 0,
       "coverage": 0,
       "gatePassed": false
     },
     "math": {
       "knowledgePoints": 924,
       "mappedKnowledgePoints": 868,
+      "confirmedMappedKnowledgePoints": 868,
       "standards": 855,
       "mappedStandards": 289,
+      "candidateCoverage": 0.9394,
+      "confirmedCoverage": 0.9394,
       "coverage": 0.9394,
       "gatePassed": true
     },
     "morals": {
       "knowledgePoints": 50,
       "mappedKnowledgePoints": 0,
+      "confirmedMappedKnowledgePoints": 0,
       "standards": 0,
       "mappedStandards": 0,
+      "candidateCoverage": 0,
+      "confirmedCoverage": 0,
       "coverage": 0,
       "gatePassed": false
     },
     "physics": {
       "knowledgePoints": 149,
-      "mappedKnowledgePoints": 0,
-      "standards": 0,
-      "mappedStandards": 0,
+      "mappedKnowledgePoints": 31,
+      "confirmedMappedKnowledgePoints": 0,
+      "standards": 23,
+      "mappedStandards": 23,
+      "candidateCoverage": 0.2081,
+      "confirmedCoverage": 0,
       "coverage": 0,
       "gatePassed": false
     },
     "science": {
       "knowledgePoints": 40,
       "mappedKnowledgePoints": 0,
+      "confirmedMappedKnowledgePoints": 0,
       "standards": 0,
       "mappedStandards": 0,
+      "candidateCoverage": 0,
+      "confirmedCoverage": 0,
       "coverage": 0,
       "gatePassed": false
     }
   },
   "gate": {
     "threshold": 0.8,
+    "metric": "confirmedCoverage",
     "passed": false,
     "failingSubjects": [
       {
         "subjectId": "biology",
         "coverage": 0,
+        "candidateCoverage": 0,
         "reason": "没有课标数据"
       },
       {
         "subjectId": "chemistry",
         "coverage": 0,
-        "reason": "没有课标数据"
+        "candidateCoverage": 0.2024,
+        "reason": "只有待审候选映射，尚无人工确认映射"
       },
       {
         "subjectId": "chinese",
         "coverage": 0,
+        "candidateCoverage": 0,
         "reason": "没有课标数据"
       },
       {
         "subjectId": "english",
         "coverage": 0,
+        "candidateCoverage": 0,
         "reason": "没有课标数据"
       },
       {
         "subjectId": "geography",
         "coverage": 0,
+        "candidateCoverage": 0,
         "reason": "没有课标数据"
       },
       {
         "subjectId": "history",
         "coverage": 0,
+        "candidateCoverage": 0,
         "reason": "没有课标数据"
       },
       {
         "subjectId": "morals",
         "coverage": 0,
+        "candidateCoverage": 0,
         "reason": "没有课标数据"
       },
       {
         "subjectId": "physics",
         "coverage": 0,
-        "reason": "没有课标数据"
+        "candidateCoverage": 0.2081,
+        "reason": "只有待审候选映射，尚无人工确认映射"
       },
       {
         "subjectId": "science",
         "coverage": 0,
+        "candidateCoverage": 0,
         "reason": "没有课标数据"
       }
     ]
   },
   "notes": [
     "非数学课标条目需外部数据；本报告不会推断缺失课标。",
-    "confidence < 0.8 的映射计入待人工确认。",
+    "confidence < 0.8 的映射计入待人工确认，不计入 confirmedCoverage 门槛。",
+    "source 以 taxonomy 开头的课标视为已整理来源，计入 confirmedCoverage。",
+    "规则生成的候选映射应保持 confidence < 0.8，待教研确认后再提升。",
     "支持 CSV 与 JSON；--dir 可批量扫描 data/incoming。",
     "数学课标现有 855 条 / 1,000 条映射，来自 taxonomy ETL。"
   ]

@@ -1,0 +1,395 @@
+{
+  "subjectId": "chemistry",
+  "sourceVersion": "义务教育化学课程标准（2022年版）",
+  "sourceUrl": "http://www.moe.gov.cn/srcsite/A26/s8001/202204/W020230605524875861384.pdf",
+  "sourcePdf": "pdf/chemistry.pdf",
+  "generatedAt": "2026-11-23T01:53:26.502Z",
+  "note": "OCR + 规则匹配生成的待审候选；confidence < 0.8，需教研逐条确认。",
+  "standards": [
+    {
+      "code": "1.2.1",
+      "text": "科学探究的能力知道科学探究是收集证据和作出解释，进行发现、创造与应用的科学实践活动，也是获取科学知识、理解科学本质、认识客观世界的重要途径。了解科学探究过程包括提出问题、形成假设、设计并实施实验或调查方案、获取证据、分析解释数据、形成结论及建构模型、反思评价及表达交流等要素。经历科学探究的一般过程，认识从问题和假设出发确定探究目标、依据探究目标设计并实施实验方案、通过观察和实验等方法获取证据、基于证据进行分析推理及形成结论等对于科学探究的意义，体会合作与交流在科学探究中的重要作用",
+      "stage": "初中",
+      "theme": null,
+      "section": "实验探究",
+      "sourcePage": "20",
+      "mappings": []
+    },
+    {
+      "code": "1.2.2",
+      "text": "基本的化学实验技能知道化学实验是进行科学探究的重要方式，具备基本的化学实验技能是学习化学和进行探究活动的基础和保证。",
+      "stage": "初中",
+      "theme": null,
+      "section": "实验探究",
+      "sourcePage": "20",
+      "mappings": []
+    },
+    {
+      "code": "1.2.3",
+      "text": "初步学会在教师指导下根据实验需要选择实验试剂和仪器，并能安全操作",
+      "stage": "初中",
+      "theme": null,
+      "section": "实验探究",
+      "sourcePage": "20",
+      "mappings": []
+    },
+    {
+      "code": "1.2.4",
+      "text": "初步学会配制一定溶质质量分数的溶液。",
+      "stage": "初中",
+      "theme": null,
+      "section": "实验探究",
+      "sourcePage": "20",
+      "mappings": [
+        {
+          "kpId": "qbank-chemistry-che-35",
+          "confidence": 0.79,
+          "sourcePage": "20"
+        },
+        {
+          "kpId": "qbank-chemistry-che-13",
+          "confidence": 0.7,
+          "sourcePage": "20"
+        }
+      ]
+    },
+    {
+      "code": "1.2.5",
+      "text": "学会用酸碱指示剂、pH试纸检验溶液的酸碱性",
+      "stage": "初中",
+      "theme": null,
+      "section": "实验探究",
+      "sourcePage": "21",
+      "mappings": [
+        {
+          "kpId": "qbank-chemistry-che-37",
+          "confidence": 0.79,
+          "sourcePage": "21"
+        },
+        {
+          "kpId": "qbank-chemistry-che-40",
+          "confidence": 0.74,
+          "sourcePage": "21"
+        }
+      ]
+    },
+    {
+      "code": "1.2.6",
+      "text": "初步学会根据某些性质检验和区分一些常见的物质",
+      "stage": "初中",
+      "theme": null,
+      "section": "实验探究",
+      "sourcePage": "21",
+      "mappings": []
+    },
+    {
+      "code": "1.2.7",
+      "text": "初步学习使用过滤、蒸发的方法对混合物进行分离",
+      "stage": "初中",
+      "theme": null,
+      "section": "实验探究",
+      "sourcePage": "21",
+      "mappings": [
+        {
+          "kpId": "lb_huaxue-9x_crudesalt",
+          "confidence": 0.79,
+          "sourcePage": "21"
+        }
+      ]
+    },
+    {
+      "code": "1.2.8",
+      "text": "初步学习运用简单的装置和方法制取某些气体",
+      "stage": "初中",
+      "theme": null,
+      "section": "实验探究",
+      "sourcePage": "21",
+      "mappings": []
+    },
+    {
+      "code": "1.2.9",
+      "text": "初步学会观察实验现象，并如实记录、处理实验数据，撰写实验报告等技能",
+      "stage": "初中",
+      "theme": null,
+      "section": "实验探究",
+      "sourcePage": "21",
+      "mappings": []
+    },
+    {
+      "code": "2.2.1",
+      "text": "空气、氧气、二氧化碳了解空气的主要成分；通过实验探究认识氧气、二氧化碳的主要性质，认识物质的性质与用途的关系；初步学习氧气和二氧化碳的实验室制法，归纳实验室制取气体的一般思路与方法；以自然界中的氧循环和碳循环为例，认识物质在自然界中可以相互转化及其对维持人类生活与生态平衡的意义",
+      "stage": "初中",
+      "theme": null,
+      "section": "常见的物质",
+      "sourcePage": "25",
+      "mappings": [
+        {
+          "kpId": "qbank-chemistry-che-05",
+          "confidence": 0.79,
+          "sourcePage": "25"
+        },
+        {
+          "kpId": "qbank-chemistry-che-21",
+          "confidence": 0.79,
+          "sourcePage": "25"
+        },
+        {
+          "kpId": "qbank-chemistry-che-22",
+          "confidence": 0.77,
+          "sourcePage": "25"
+        }
+      ]
+    },
+    {
+      "code": "2.2.2",
+      "text": "水和溶液认识水的组成，知道水是一种重要的溶剂，了解吸附、沉降、过滤和蒸馏是净化水的常用方法。认识溶解和结晶现象；知道溶液是由溶质和溶剂组成的，具有均一性和稳定性；知道绝大多数物质在溶剂中的溶解是有限度的，了解饱和溶液和溶解度的含义。知道溶质质量分数可以表示浓度，认识溶质质量分数的含义，学习计算溶质质量分数和配制一定溶质质量分数的溶液的基本方法，初18步感受定量研究的意义；体会溶液在生产生活中的应用价值",
+      "stage": "初中",
+      "theme": null,
+      "section": "常见的物质",
+      "sourcePage": "25",
+      "mappings": [
+        {
+          "kpId": "qbank-chemistry-che-17",
+          "confidence": 0.79,
+          "sourcePage": "25"
+        },
+        {
+          "kpId": "qbank-chemistry-che-35",
+          "confidence": 0.79,
+          "sourcePage": "25"
+        },
+        {
+          "kpId": "lb_huaxue-9x_crudesalt",
+          "confidence": 0.79,
+          "sourcePage": "25"
+        }
+      ]
+    },
+    {
+      "code": "2.2.3",
+      "text": "金属与金属矿物知道大多数金属在自然界中是以金属矿物形式存在的，体会化学方法在金属治炼中的重要性；知道金属具有一些共同的物理性质，通过实验探究等活动认识常见金属的主要化学性质及金属活动性顺序。知道在金属中加入其他元素形成合金可以改变金属材料的性能；了解金属、金属材料在生产生活和社会发展中的重要作用；以铁生锈为例，了解防止金属腐蚀的常用方法；了解废弃金属对环境的影响及金属回收再利用的价值",
+      "stage": "初中",
+      "theme": null,
+      "section": "常见的物质",
+      "sourcePage": "26",
+      "mappings": [
+        {
+          "kpId": "qbank-chemistry-che-29",
+          "confidence": 0.79,
+          "sourcePage": "26"
+        },
+        {
+          "kpId": "qbank-chemistry-che-28",
+          "confidence": 0.77,
+          "sourcePage": "26"
+        },
+        {
+          "kpId": "qbank-chemistry-che-27",
+          "confidence": 0.75,
+          "sourcePage": "26"
+        }
+      ]
+    },
+    {
+      "code": "2.2.4",
+      "text": "常见的酸、碱、盐以盐酸、硫酸、氢氧化钠和氢氧化钙为例，通过实验探究认识酸、碱的主要性质和用途；了解检验溶液酸碱性的基本方法，知道酸碱性对人体健康和农作物生长的影响；了解食盐、纯碱、小苏打和碳酸钙等盐在日常生活中的应用；知道一些常用化肥及其在农业生产中的作用",
+      "stage": "初中",
+      "theme": null,
+      "section": "常见的物质",
+      "sourcePage": "26",
+      "mappings": [
+        {
+          "kpId": "qbank-chemistry-che-37",
+          "confidence": 0.79,
+          "sourcePage": "26"
+        }
+      ]
+    },
+    {
+      "code": "3.2.1",
+      "text": "元素认识物质是由元素组成的，知道质子数相同的一类原子属于同种元素，了解在化学反应中元素的种类是不变的，初步认识元素周期表",
+      "stage": "初中",
+      "theme": null,
+      "section": "元素、分子、原子与物质",
+      "sourcePage": "30",
+      "mappings": []
+    },
+    {
+      "code": "3.2.2",
+      "text": "分子、原子知道物质是由分子、原子等微观粒子构成的；认识原子是由原子核和核外电子构成的；知道原子可以结合成分子，也可以转变为离子。",
+      "stage": "初中",
+      "theme": null,
+      "section": "元素、分子、原子与物质",
+      "sourcePage": "30",
+      "mappings": []
+    },
+    {
+      "code": "3.2.3",
+      "text": "物质组成的表示知道可以用符号表示物质的组成，认识表示分子、原子、离子的符号，知道常见元素的化合价，学习用化学式表示常见物质组成的方法，认识相对原子质量、相对分子质量的含义及应用",
+      "stage": "初中",
+      "theme": null,
+      "section": "元素、分子、原子与物质",
+      "sourcePage": "31",
+      "mappings": [
+        {
+          "kpId": "qbank-chemistry-che-12",
+          "confidence": 0.79,
+          "sourcePage": "31"
+        },
+        {
+          "kpId": "qbank-chemistry-che-11",
+          "confidence": 0.7,
+          "sourcePage": "31"
+        },
+        {
+          "kpId": "qbank-chemistry-che-17",
+          "confidence": 0.7,
+          "sourcePage": "31"
+        }
+      ]
+    },
+    {
+      "code": "4.2.1",
+      "text": "化学变化的特征及化学反应的基本类型认识化学变化是产生新物质的过程，知道化学变化常伴随生成沉淀、产生气体、发生颜色变化、发光，以及吸热或放热等现象。理解化学反应的本质是原子的重新组合，化学反应前后，原子的种类和数量不变，分子的种类发生改变；认识常见的化合反应、分解反应、置换反应和复分解反应及简单应用。了解化学反应需要一定的条件，知道催化剂对化学反应的重要作用；通过实验探究认识燃烧的条件，理解燃烧和灭火的原理及其在生活中的应用，初步体会调控化学反应的重要意义",
+      "stage": "初中",
+      "theme": null,
+      "section": "化学反应及质量守恒定律",
+      "sourcePage": "34",
+      "mappings": [
+        {
+          "kpId": "qbank-chemistry-che-42",
+          "confidence": 0.74,
+          "sourcePage": "34"
+        },
+        {
+          "kpId": "qbank-chemistry-che-24",
+          "confidence": 0.72,
+          "sourcePage": "34"
+        }
+      ]
+    },
+    {
+      "code": "4.2.2",
+      "text": "化学反应的定量关系与质量守恒定律认识化学反应中的各物质间存在定量关系，化学反应遵守质量守恒定律；理解质量守恒定律的微观本质",
+      "stage": "初中",
+      "theme": null,
+      "section": "化学反应及质量守恒定律",
+      "sourcePage": "34",
+      "mappings": [
+        {
+          "kpId": "qbank-chemistry-che-14",
+          "confidence": 0.79,
+          "sourcePage": "34"
+        }
+      ]
+    },
+    {
+      "code": "5.4.1",
+      "text": "科学伦理及法律规范通过实例分析或参加与化学相关的职业体验活动，认识到应用科学知识解决问题时，应恪守科学伦理；知道国家在生态环境保护，化学品、食品、药品安全等方面颁布了法律法规，增强遵纪守法、自我保护及维护社会安全的意识",
+      "stage": "初中",
+      "theme": null,
+      "section": "应对未来不确定性挑战",
+      "sourcePage": "39",
+      "mappings": []
+    },
+    {
+      "code": "5.4.2",
+      "text": "社会性科学议题的合理应对知道现代科学技术的开发和应用可能会引起与生态环境、伦理道德、经济发展等相关的问题；知道人类生存与发展会面临来自环境、能源、资源、健康和公共卫生等方面的危机与不确定性挑战；通过参与社会性科学议题的探讨活动，体会以理性、积极的态度和系统、创新的思维应对挑战的重要性",
+      "stage": "初中",
+      "theme": null,
+      "section": "应对未来不确定性挑战",
+      "sourcePage": "39",
+      "mappings": []
+    },
+    {
+      "code": "5.5.1",
+      "text": "微型空气质量“检测站”的组装与使用",
+      "stage": "初中",
+      "theme": null,
+      "section": "跨学科实践活动",
+      "sourcePage": "39",
+      "mappings": []
+    },
+    {
+      "code": "5.5.2",
+      "text": "基于特定需求设计和制作简易供氧器",
+      "stage": "初中",
+      "theme": null,
+      "section": "跨学科实践活动",
+      "sourcePage": "39",
+      "mappings": []
+    },
+    {
+      "code": "5.5.3",
+      "text": "水质检测及自制净水器",
+      "stage": "初中",
+      "theme": null,
+      "section": "跨学科实践活动",
+      "sourcePage": "39",
+      "mappings": []
+    },
+    {
+      "code": "5.5.4",
+      "text": "基于碳中和理念设计低碳行动方案",
+      "stage": "初中",
+      "theme": null,
+      "section": "跨学科实践活动",
+      "sourcePage": "39",
+      "mappings": []
+    },
+    {
+      "code": "5.5.5",
+      "text": "垃圾的分类与回收利用",
+      "stage": "初中",
+      "theme": null,
+      "section": "跨学科实践活动",
+      "sourcePage": "39",
+      "mappings": []
+    },
+    {
+      "code": "5.5.6",
+      "text": "探究土壤酸碱性对植物生长的影响",
+      "stage": "初中",
+      "theme": null,
+      "section": "跨学科实践活动",
+      "sourcePage": "39",
+      "mappings": []
+    },
+    {
+      "code": "5.5.7",
+      "text": "海洋资源的综合利用与制盐",
+      "stage": "初中",
+      "theme": null,
+      "section": "跨学科实践活动",
+      "sourcePage": "39",
+      "mappings": []
+    },
+    {
+      "code": "5.5.8",
+      "text": "制作模型并展示科学家探索物质组成与结构的历程",
+      "stage": "初中",
+      "theme": null,
+      "section": "跨学科实践活动",
+      "sourcePage": "39",
+      "mappings": []
+    },
+    {
+      "code": "5.5.9",
+      "text": "调查家用燃料的变迁与合理使用",
+      "stage": "初中",
+      "theme": null,
+      "section": "跨学科实践活动",
+      "sourcePage": "39",
+      "mappings": []
+    },
+    {
+      "code": "5.5.10",
+      "text": "调查我国航天科技领域中新型材料、新型能源的应用。注：跨学科实践活动原则上从以上10项中选择，所用课时不少于本学科总课时的10%。",
+      "stage": "初中",
+      "theme": null,
+      "section": "跨学科实践活动",
+      "sourcePage": "39",
+      "mappings": []
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-11-23T01:52:18.315Z",
+  "subjectId": "physics",
+  "sourceVersion": "义务教育物理课程标准（2022年版）",
+  "sourceUrl": "http://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582357585169.pdf",
+  "sourcePdf": "pdf/physics.pdf",
+  "pagesScanned": 32,
+  "standards": 56,
+  "withCandidateMappings": 23,
+  "mappingCandidates": 33,
+  "mappedKnowledgePoints": 31,
+  "knowledgePoints": 149,
+  "candidateCoverage": 0.2081,
+  "confidenceBuckets": {
+    "high": 31,
+    "medium": 2,
+    "low": 0
+  },
+  "skippedExamples": 87,
+  "skippedLines": 370,
+  "output": "E:/kecheng/k12/data/standards/physics-2022.candidates.json",
+  "reviewStatus": "pending",
+  "notes": [
+    "数据来自教育部公开课标 PDF 的 OCR 文本，页码为 PDF 页。",
+    "映射为字符 bigram + 关键词包含规则，confidence 统一低于 0.8。",
+    "confirmedCoverage 只有在人工确认并提升 confidence 后才会计入。"
+  ]
+}

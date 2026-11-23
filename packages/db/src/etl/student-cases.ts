@@ -144,6 +144,77 @@ function argValue(name: string): string | null {
   return hit ? hit.slice(prefix.length) : null;
 }
 
+function parseCsv(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = "";
+  let inQuotes = false;
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index]!;
+    if (inQuotes) {
+      if (char === '"') {
+        if (text[index + 1] === '"') {
+          field += '"';
+          index += 1;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        field += char;
+      }
+      continue;
+    }
+    if (char === '"') {
+      inQuotes = true;
+    } else if (char === ",") {
+      row.push(field);
+      field = "";
+    } else if (char === "\n") {
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = "";
+    } else if (char !== "\r") {
+      field += char;
+    }
+  }
+  if (field.length > 0 || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+  return rows.filter((item) => item.some((cell) => cell.trim().length > 0));
+}
+
+function readProposalEdges(
+  path: string,
+  subjectId: string,
+  kpIds: ReadonlySet<string>,
+): { edges: EdgeRow[]; rows: number; skipped: number } {
+  const raw = parseCsv(readFileSync(resolve(path), "utf8").replace(/^\uFEFF/, ""));
+  if (raw.length === 0) return { edges: [], rows: 0, skipped: 0 };
+  const headers = raw[0]!.map((item) => item.trim().toLowerCase());
+  const position = new Map(headers.map((header, index) => [header, index]));
+  const get = (cells: string[], key: string): string => {
+    const at = position.get(key);
+    return at === undefined ? "" : (cells[at] ?? "").trim();
+  };
+  const edges: EdgeRow[] = [];
+  let skipped = 0;
+  for (let index = 1; index < raw.length; index += 1) {
+    const cells = raw[index]!;
+    if (get(cells, "subject_id") !== subjectId) continue;
+    const topicId = get(cells, "from_kp_id");
+    const prerequisiteId = get(cells, "to_kp_id");
+    const strength = get(cells, "strength") === "hard" ? "hard" : "soft";
+    if (!kpIds.has(topicId) || !kpIds.has(prerequisiteId)) {
+      skipped += 1;
+      continue;
+    }
+    edges.push({ topicId, prerequisiteId, strength });
+  }
+  return { edges, rows: raw.length - 1, skipped };
+}
+
 function isScenario(value: unknown): value is Scenario {
   return (
     value === "ready" ||
@@ -585,19 +656,25 @@ async function main(): Promise<void> {
   const subjectId = argValue("subject") ?? "math";
   const dryRun = process.argv.includes("--dry-run");
   const externalFile = argValue("file");
+  const edgesFile = argValue("edges-file");
   let version =
-    argValue("version") ?? (subjectId === "math" ? "1.0" : `1.0-${subjectId}`);
+    argValue("version") ??
+    (subjectId === "math"
+      ? "1.0"
+      : `1.0-${subjectId}${edgesFile ? "-proposal" : ""}`);
   const rulesVersion =
     subjectId === "math" ? "diagnosis-rules-v1" : `diagnosis-rules-v1-${subjectId}`;
   const graphVersion =
     process.env.GRAPH_VERSION ??
-    (subjectId === "math" ? "taxonomy@402572c" : `subject-graph-${subjectId}@v1`);
+    (subjectId === "math"
+      ? `taxonomy@402572c${edgesFile ? "-proposal" : ""}`
+      : `subject-graph-${subjectId}@v1${edgesFile ? "-proposal" : ""}`);
   const reportPath = argValue("report")
     ? resolve(argValue("report")!)
     : resolve(
         HERE,
         "../../../../docs/reports",
-        `r1-subject-cases-${subjectId}.json`,
+        `r1-subject-cases-${subjectId}${edgesFile ? "-proposal" : ""}.json`,
       );
 
   const allKpRows = await db
@@ -629,6 +706,29 @@ async function main(): Promise<void> {
     prerequisiteId: row.prerequisiteId,
     strength: row.strength === "hard" ? "hard" : "soft",
   }));
+  let previewEdges: EdgeRow[] = edges;
+  let proposalInfo: {
+    file: string;
+    rows: number;
+    applied: number;
+    skipped: number;
+  } | null = null;
+  if (edgesFile) {
+    const proposal = readProposalEdges(edgesFile, subjectId, kpIds);
+    const byPair = new Map(
+      edges.map((edge) => [`${edge.topicId}->${edge.prerequisiteId}`, edge]),
+    );
+    for (const edge of proposal.edges) {
+      byPair.set(`${edge.topicId}->${edge.prerequisiteId}`, edge);
+    }
+    previewEdges = [...byPair.values()];
+    proposalInfo = {
+      file: resolve(edgesFile).replace(/\\/g, "/"),
+      rows: proposal.rows,
+      applied: proposal.edges.length,
+      skipped: proposal.skipped,
+    };
+  }
 
   let items: CaseItem[] = [];
   let scenarioCounts: Record<string, number> = {};
@@ -674,16 +774,26 @@ async function main(): Promise<void> {
             (row) => row.source === "taxonomy" && row.grade === 7 && row.semester === "上",
           )
         : allKpRows;
-    const targets = buildTargets(targetPool, allKps, edges);
+    const targets = buildTargets(targetPool, allKps, previewEdges);
     if (targets.length === 0) {
       throw new Error(`学科 ${subjectId} 没有带先修链的目标知识点，无法生成合成案例`);
     }
     readySupported = targets.some((target) => target.hardRoot !== null);
-    const plan = readySupported
-      ? SCENARIO_PLAN
-      : SCENARIO_PLAN.map((scenario) =>
-          scenario === "ready" ? ("insufficient_evidence" as Scenario) : scenario,
-        );
+    const hardTargetCount = targets.filter(
+      (target) => target.hardRoot !== null,
+    ).length;
+    let readyBudget = Math.min(
+      SCENARIO_PLAN.filter((scenario) => scenario === "ready").length,
+      hardTargetCount,
+    );
+    const plan = SCENARIO_PLAN.map((scenario) => {
+      if (scenario !== "ready") return scenario;
+      if (readyBudget > 0) {
+        readyBudget -= 1;
+        return "ready" as Scenario;
+      }
+      return "insufficient_evidence" as Scenario;
+    });
 
     const used = new Set<string>();
     for (const scenario of plan) {
@@ -707,7 +817,7 @@ async function main(): Promise<void> {
         scenario,
         target,
         allKps,
-        edges,
+        previewEdges,
         rulesVersion,
         graphVersion,
       );
@@ -761,6 +871,7 @@ async function main(): Promise<void> {
     source,
     sourceVersion,
     file: externalFile ? resolve(externalFile).replace(/\\/g, "/") : null,
+    proposalEdges: proposalInfo,
     reviewers: reviewerIds,
     total: items.length,
     scenarioCounts,
@@ -773,6 +884,11 @@ async function main(): Promise<void> {
       "合成案例只用于规则一致性回归，不替代真实学生样本与教研签字。",
       "非数学学科当前只有 soft 先修边，ready 依赖 hard 路径，因此需外部数据补齐。",
       "外部案例文件通过 --file 导入，必须包含 reviewerEmails 才能写库。",
+      ...(proposalInfo
+        ? [
+            "本次使用待审 hard 先修边提案做预览；提案只参与案例图，不写入 prerequisite_edges。",
+          ]
+        : []),
     ],
   };
 
@@ -799,6 +915,7 @@ async function main(): Promise<void> {
     generatedAt: new Date().toISOString(),
     graphVersion,
     rulesVersion,
+    proposalEdges: proposalInfo,
     selection: externalFile ? "external-reviewed" : "deterministic-sort-cross-grade-first",
     scenarioPlan: externalFile ? null : SCENARIO_PLAN,
     scenarioCounts,

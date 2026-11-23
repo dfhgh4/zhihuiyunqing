@@ -1,0 +1,195 @@
+{
+  "generatedAt": "2026-11-23T01:51:21.270Z",
+  "sourceVersion": "textbook-order-v1",
+  "applied": false,
+  "rule": {
+    "maxOrderDistance": 3,
+    "maxChapterDistance": 1,
+    "sameChapter": true,
+    "requiresExistingSoftEdge": true,
+    "fallback": "kp.chapter -> textbook level-1 chapter order"
+  },
+  "totals": {
+    "subjects": 9,
+    "softEdges": 423,
+    "withMappings": 25,
+    "proposed": 7
+  },
+  "bySubject": [
+    {
+      "subjectId": "biology",
+      "softEdges": 49,
+      "withMappings": 0,
+      "proposed": 0,
+      "skippedNoMapping": 49,
+      "skippedNoOrder": 49,
+      "csv": null,
+      "examples": []
+    },
+    {
+      "subjectId": "chemistry",
+      "softEdges": 46,
+      "withMappings": 6,
+      "proposed": 2,
+      "skippedNoMapping": 40,
+      "skippedNoOrder": 44,
+      "csv": "E:\\kecheng\\k12\\data\\standards\\hard-edge-proposals-chemistry.csv",
+      "examples": [
+        {
+          "subjectId": "chemistry",
+          "fromKpId": "qbank-chemistry-che-02",
+          "toKpId": "qbank-chemistry-che-03",
+          "editionTitle": "（根据2022年版课程标准修订）义务教育教科书·化学九年级上册",
+          "sectionA": "第一单元  走进化学世界",
+          "sectionB": "第二单元  空气和氧气",
+          "orderDistance": 1,
+          "scope": "chapter",
+          "evidence": "textbook-chapter-order:第一单元  走进化学世界->第二单元  空气和氧气"
+        },
+        {
+          "subjectId": "chemistry",
+          "fromKpId": "qbank-chemistry-che-07",
+          "toKpId": "qbank-chemistry-che-08",
+          "editionTitle": "（根据2022年版课程标准修订）义务教育教科书·化学九年级上册",
+          "sectionA": "第二单元  空气和氧气",
+          "sectionB": "第三单元  物质构成的奥秘",
+          "orderDistance": 1,
+          "scope": "chapter",
+          "evidence": "textbook-chapter-order:第二单元  空气和氧气->第三单元  物质构成的奥秘"
+        }
+      ]
+    },
+    {
+      "subjectId": "chinese",
+      "softEdges": 43,
+      "withMappings": 0,
+      "proposed": 0,
+      "skippedNoMapping": 43,
+      "skippedNoOrder": 43,
+      "csv": null,
+      "examples": []
+    },
+    {
+      "subjectId": "english",
+      "softEdges": 47,
+      "withMappings": 0,
+      "proposed": 0,
+      "skippedNoMapping": 47,
+      "skippedNoOrder": 47,
+      "csv": null,
+      "examples": []
+    },
+    {
+      "subjectId": "geography",
+      "softEdges": 46,
+      "withMappings": 0,
+      "proposed": 0,
+      "skippedNoMapping": 46,
+      "skippedNoOrder": 46,
+      "csv": null,
+      "examples": []
+    },
+    {
+      "subjectId": "history",
+      "softEdges": 49,
+      "withMappings": 0,
+      "proposed": 0,
+      "skippedNoMapping": 49,
+      "skippedNoOrder": 49,
+      "csv": null,
+      "examples": []
+    },
+    {
+      "subjectId": "morals",
+      "softEdges": 49,
+      "withMappings": 0,
+      "proposed": 0,
+      "skippedNoMapping": 49,
+      "skippedNoOrder": 49,
+      "csv": null,
+      "examples": []
+    },
+    {
+      "subjectId": "physics",
+      "softEdges": 55,
+      "withMappings": 19,
+      "proposed": 5,
+      "skippedNoMapping": 36,
+      "skippedNoOrder": 50,
+      "csv": "E:\\kecheng\\k12\\data\\standards\\hard-edge-proposals-physics.csv",
+      "examples": [
+        {
+          "subjectId": "physics",
+          "fromKpId": "qbank-physics-ph-03",
+          "toKpId": "qbank-physics-ph-04",
+          "editionTitle": "（根据2022年版课程标准修订）义务教育教科书·物理八年级上册",
+          "sectionA": "第一章 机械运动",
+          "sectionB": "第二章 声现象",
+          "orderDistance": 2,
+          "scope": "section",
+          "evidence": "textbook-order:第一章 机械运动->第二章 声现象"
+        },
+        {
+          "subjectId": "physics",
+          "fromKpId": "qbank-physics-ph-06",
+          "toKpId": "qbank-physics-ph-07",
+          "editionTitle": "（根据2022年版课程标准修订）义务教育教科书·物理八年级上册",
+          "sectionA": "第二章 声现象",
+          "sectionB": "第三章 物态变化",
+          "orderDistance": 2,
+          "scope": "section",
+          "evidence": "textbook-order:第二章 声现象->第三章 物态变化"
+        },
+        {
+          "subjectId": "physics",
+          "fromKpId": "qbank-physics-ph-10",
+          "toKpId": "qbank-physics-ph-11",
+          "editionTitle": "（根据2022年版课程标准修订）义务教育教科书·物理八年级上册",
+          "sectionA": "第三章 物态变化",
+          "sectionB": "第四章 光现象",
+          "orderDistance": 2,
+          "scope": "section",
+          "evidence": "textbook-order:第三章 物态变化->第四章 光现象"
+        },
+        {
+          "subjectId": "physics",
+          "fromKpId": "qbank-physics-ph-15",
+          "toKpId": "qbank-physics-ph-16",
+          "editionTitle": "（根据2022年版课程标准修订）义务教育教科书·物理八年级上册",
+          "sectionA": "第四章 光现象",
+          "sectionB": "第五章 透镜及其应用",
+          "orderDistance": 2,
+          "scope": "section",
+          "evidence": "textbook-order:第四章 光现象->第五章 透镜及其应用"
+        },
+        {
+          "subjectId": "physics",
+          "fromKpId": "qbank-physics-ph-17",
+          "toKpId": "qbank-physics-ph-18",
+          "editionTitle": "（根据2022年版课程标准修订）义务教育教科书·物理八年级上册",
+          "sectionA": "第五章 透镜及其应用",
+          "sectionB": "第六章 质量与密度",
+          "orderDistance": 2,
+          "scope": "section",
+          "evidence": "textbook-order:第五章 透镜及其应用->第六章 质量与密度"
+        }
+      ]
+    },
+    {
+      "subjectId": "science",
+      "softEdges": 39,
+      "withMappings": 0,
+      "proposed": 0,
+      "skippedNoMapping": 39,
+      "skippedNoOrder": 39,
+      "csv": null,
+      "examples": []
+    }
+  ],
+  "notes": [
+    "这是待审提案，不修改 prerequisite_edges；需教研确认后再用 db:etl:prerequisites 导入。",
+    "仅提升已有 soft 边，不新造先修关系。",
+    "同一章、顺序距离 <= 3 才提案；无教材映射时退化为相邻章节顺序提案。",
+    "章节回退使用 knowledge_points.chapter 与教材一级目录匹配。"
+  ]
+}

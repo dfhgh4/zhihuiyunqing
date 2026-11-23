@@ -1,0 +1,702 @@
+{
+  "subjectId": "physics",
+  "sourceVersion": "义务教育物理课程标准（2022年版）",
+  "sourceUrl": "http://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582357585169.pdf",
+  "sourcePdf": "pdf/physics.pdf",
+  "generatedAt": "2026-11-23T01:52:18.313Z",
+  "note": "OCR + 规则匹配生成的待审候选；confidence < 0.8，需教研逐条确认。",
+  "standards": [
+    {
+      "code": "2.1.1",
+      "text": "知道机械运动，举例说明机械运动的相对性",
+      "stage": "初中",
+      "theme": null,
+      "section": "多种多样的运动形式",
+      "sourcePage": "21",
+      "mappings": []
+    },
+    {
+      "code": "2.1.2",
+      "text": "知道自然界和生活中简单的热现象。了解分子热运动的主要特点，知道分子动理论的基本观点。例观察扩散现象，能用分子动理论的观点加以说明",
+      "stage": "初中",
+      "theme": null,
+      "section": "多种多样的运动形式",
+      "sourcePage": "21",
+      "mappings": [
+        {
+          "kpId": "qbank-physics-ph-38",
+          "confidence": 0.72,
+          "sourcePage": "21"
+        }
+      ]
+    },
+    {
+      "code": "2.1.3",
+      "text": "举例说明自然界存在多种多样的运动形式。",
+      "stage": "初中",
+      "theme": null,
+      "section": "多种多样的运动形式",
+      "sourcePage": "21",
+      "mappings": []
+    },
+    {
+      "code": "2.2.1",
+      "text": "会选用适当的工具测量长度和时间，会根据生活经验估测长度和时间。",
+      "stage": "初中",
+      "theme": null,
+      "section": "机械运动和力",
+      "sourcePage": "22",
+      "mappings": []
+    },
+    {
+      "code": "2.2.2",
+      "text": "能用速度描述物体运动的快慢，并能进行简单计算。",
+      "stage": "初中",
+      "theme": null,
+      "section": "机械运动和力",
+      "sourcePage": "22",
+      "mappings": []
+    },
+    {
+      "code": "2.2.3",
+      "text": "通过常见事例或实验，了解重力、弹力和摩擦力，认识力的作用效果。探究并了解滑动摩擦力的大小与哪些因素有关。",
+      "stage": "初中",
+      "theme": null,
+      "section": "机械运动和力",
+      "sourcePage": "22",
+      "mappings": [
+        {
+          "kpId": "qbank-physics-ph-23",
+          "confidence": 0.79,
+          "sourcePage": "22"
+        },
+        {
+          "kpId": "lb_wuli-8x_friction",
+          "confidence": 0.79,
+          "sourcePage": "22"
+        },
+        {
+          "kpId": "lb_wuli-8x_buoyancy",
+          "confidence": 0.74,
+          "sourcePage": "22"
+        }
+      ]
+    },
+    {
+      "code": "2.2.4",
+      "text": "能用示意图描述力。会测量力的大小。了解同一直线上的二力合成。",
+      "stage": "初中",
+      "theme": null,
+      "section": "机械运动和力",
+      "sourcePage": "22",
+      "mappings": [
+        {
+          "kpId": "lb_wuli-8x_resultant",
+          "confidence": 0.74,
+          "sourcePage": "22"
+        }
+      ]
+    },
+    {
+      "code": "2.2.5",
+      "text": "通过实验和科学推理，认识牛顿第一定律。能运用物体的惯性解释自然界和生活中的有关现象。体会科学推理在科学研究中的作用。",
+      "stage": "初中",
+      "theme": null,
+      "section": "机械运动和力",
+      "sourcePage": "22",
+      "mappings": [
+        {
+          "kpId": "qbank-physics-ph-24",
+          "confidence": 0.74,
+          "sourcePage": "22"
+        }
+      ]
+    },
+    {
+      "code": "2.2.6",
+      "text": "知道简单机械。",
+      "stage": "初中",
+      "theme": null,
+      "section": "机械运动和力",
+      "sourcePage": "22",
+      "mappings": []
+    },
+    {
+      "code": "2.2.7",
+      "text": "通过实验，理解压强。知道增大和减小压强的方法，并15了解其在生产生活中的应用",
+      "stage": "初中",
+      "theme": null,
+      "section": "机械运动和力",
+      "sourcePage": "22",
+      "mappings": []
+    },
+    {
+      "code": "2.2.8",
+      "text": "探究并了解液体压强与哪些因素有关。知道大气压强及其与人类生活的关系。了解流体压强与流速的关系及其在生产生活中的应用",
+      "stage": "初中",
+      "theme": null,
+      "section": "机械运动和力",
+      "sourcePage": "23",
+      "mappings": [
+        {
+          "kpId": "qbank-physics-ph-27",
+          "confidence": 0.79,
+          "sourcePage": "23"
+        },
+        {
+          "kpId": "qbank-physics-ph-28",
+          "confidence": 0.79,
+          "sourcePage": "23"
+        },
+        {
+          "kpId": "qbank-physics-ph-29",
+          "confidence": 0.79,
+          "sourcePage": "23"
+        }
+      ]
+    },
+    {
+      "code": "2.2.9",
+      "text": "通过实验，认识浮力。探究并了解浮力大小与哪些因素有关。知道阿基米德原理，能运用物体的浮沉条件说明生产生活中的有关现象",
+      "stage": "初中",
+      "theme": null,
+      "section": "机械运动和力",
+      "sourcePage": "23",
+      "mappings": [
+        {
+          "kpId": "qbank-physics-ph-30",
+          "confidence": 0.79,
+          "sourcePage": "23"
+        },
+        {
+          "kpId": "qbank-physics-ph-31",
+          "confidence": 0.79,
+          "sourcePage": "23"
+        },
+        {
+          "kpId": "lb_wuli-8x_buoyancy",
+          "confidence": 0.79,
+          "sourcePage": "23"
+        }
+      ]
+    },
+    {
+      "code": "2.3.1",
+      "text": "通过实验，认识声的产生和传播条件。叉，观察与其接触的物体的运动。了解实验中将微小变化放大的方法。器发出的声音逐渐变小，分析导致该现象的原因。",
+      "stage": "初中",
+      "theme": null,
+      "section": "声和光",
+      "sourcePage": "23",
+      "mappings": []
+    },
+    {
+      "code": "2.3.2",
+      "text": "了解声音的特性。了解现代技术中声学知识的一些应用。知道噪声的危害及控制方法。雷达、金属探伤、医学检查等。",
+      "stage": "初中",
+      "theme": null,
+      "section": "声和光",
+      "sourcePage": "24",
+      "mappings": [
+        {
+          "kpId": "qbank-physics-ph-05",
+          "confidence": 0.79,
+          "sourcePage": "24"
+        },
+        {
+          "kpId": "qbank-physics-ph-06",
+          "confidence": 0.72,
+          "sourcePage": "24"
+        }
+      ]
+    },
+    {
+      "code": "2.3.3",
+      "text": "探究并了解光的反射定律。通过实验，了解光的折射现象及其特点。关系。",
+      "stage": "初中",
+      "theme": null,
+      "section": "声和光",
+      "sourcePage": "24",
+      "mappings": [
+        {
+          "kpId": "qbank-physics-ph-12",
+          "confidence": 0.79,
+          "sourcePage": "24"
+        },
+        {
+          "kpId": "qbank-physics-ph-14",
+          "confidence": 0.79,
+          "sourcePage": "24"
+        },
+        {
+          "kpId": "lb_wuli-8s_refraction",
+          "confidence": 0.79,
+          "sourcePage": "24"
+        }
+      ]
+    },
+    {
+      "code": "2.3.4",
+      "text": "探究并了解平面镜成像时像与物的关系。",
+      "stage": "初中",
+      "theme": null,
+      "section": "声和光",
+      "sourcePage": "24",
+      "mappings": [
+        {
+          "kpId": "qbank-physics-ph-13",
+          "confidence": 0.7,
+          "sourcePage": "24"
+        }
+      ]
+    },
+    {
+      "code": "2.3.5",
+      "text": "了解凸透镜对光的会聚作用和凹透镜对光的发散作用。探究并了解凸透镜成像的规律。了解凸透镜成像规律的应用。方法。",
+      "stage": "初中",
+      "theme": null,
+      "section": "声和光",
+      "sourcePage": "24",
+      "mappings": [
+        {
+          "kpId": "qbank-physics-ph-16",
+          "confidence": 0.79,
+          "sourcePage": "24"
+        },
+        {
+          "kpId": "lb_wuli-8s_convex",
+          "confidence": 0.75,
+          "sourcePage": "24"
+        }
+      ]
+    },
+    {
+      "code": "2.3.6",
+      "text": "通过实验，了解白光的组成和不同色光混合的现象",
+      "stage": "初中",
+      "theme": null,
+      "section": "声和光",
+      "sourcePage": "24",
+      "mappings": []
+    },
+    {
+      "code": "2.4.1",
+      "text": "观察摩擦起电现象，了解静电现象。",
+      "stage": "初中",
+      "theme": null,
+      "section": "电和磁",
+      "sourcePage": "25",
+      "mappings": []
+    },
+    {
+      "code": "2.4.2",
+      "text": "通过实验，认识磁场。知道地磁场。",
+      "stage": "初中",
+      "theme": null,
+      "section": "电和磁",
+      "sourcePage": "25",
+      "mappings": []
+    },
+    {
+      "code": "2.4.3",
+      "text": "通过实验，了解电流周围存在磁场。探究并了解通电螺线管外部磁场的方向。",
+      "stage": "初中",
+      "theme": null,
+      "section": "电和磁",
+      "sourcePage": "25",
+      "mappings": [
+        {
+          "kpId": "lb_wuli-9_solenoid",
+          "confidence": 0.77,
+          "sourcePage": "25"
+        }
+      ]
+    },
+    {
+      "code": "2.4.4",
+      "text": "通过实验，了解通电导线在磁场中会受到力的作用，并知道力的方向与哪些因素有关。",
+      "stage": "初中",
+      "theme": null,
+      "section": "电和磁",
+      "sourcePage": "25",
+      "mappings": [
+        {
+          "kpId": "lb_wuli-9_induction",
+          "confidence": 0.79,
+          "sourcePage": "25"
+        }
+      ]
+    },
+    {
+      "code": "2.4.6",
+      "text": "知道电磁波。知道电磁波在真空中的传播速度。知道波长、频率和波速。了解电磁波的应用及其对人类生活和社会发展的影响",
+      "stage": "初中",
+      "theme": null,
+      "section": "电和磁",
+      "sourcePage": "25",
+      "mappings": [
+        {
+          "kpId": "lb_wuli-9_emwave",
+          "confidence": 0.79,
+          "sourcePage": "25"
+        }
+      ]
+    },
+    {
+      "code": "3.1.1",
+      "text": "了解能量及其存在的不同形式。",
+      "stage": "初中",
+      "theme": null,
+      "section": "能量、能量的转化和转移",
+      "sourcePage": "29",
+      "mappings": []
+    },
+    {
+      "code": "3.1.2",
+      "text": "通过实验，认识能量可以从一个物体转移到其他物体，不同形式的能量可以相互转化",
+      "stage": "初中",
+      "theme": null,
+      "section": "能量、能量的转化和转移",
+      "sourcePage": "29",
+      "mappings": []
+    },
+    {
+      "code": "3.1.3",
+      "text": "结合实例，认识功的概念。",
+      "stage": "初中",
+      "theme": null,
+      "section": "能量、能量的转化和转移",
+      "sourcePage": "29",
+      "mappings": [
+        {
+          "kpId": "qbank-physics-ph-32",
+          "confidence": 0.79,
+          "sourcePage": "29"
+        }
+      ]
+    },
+    {
+      "code": "3.2.1",
+      "text": "知道动能、势能和机械能。通过实验，了解动能和势能的相互转化。举例说明机械能和其他形式能量的相互转化。",
+      "stage": "初中",
+      "theme": null,
+      "section": "机械能",
+      "sourcePage": "29",
+      "mappings": [
+        {
+          "kpId": "lb_wuli-8x_pendulum",
+          "confidence": 0.78,
+          "sourcePage": "29"
+        }
+      ]
+    },
+    {
+      "code": "3.2.2",
+      "text": "知道机械功和功率。",
+      "stage": "初中",
+      "theme": null,
+      "section": "机械能",
+      "sourcePage": "30",
+      "mappings": [
+        {
+          "kpId": "qbank-physics-ph-33",
+          "confidence": 0.79,
+          "sourcePage": "30"
+        }
+      ]
+    },
+    {
+      "code": "3.2.3",
+      "text": "知道机械效率。",
+      "stage": "初中",
+      "theme": null,
+      "section": "机械能",
+      "sourcePage": "30",
+      "mappings": [
+        {
+          "kpId": "qbank-physics-ph-37",
+          "confidence": 0.79,
+          "sourcePage": "30"
+        }
+      ]
+    },
+    {
+      "code": "3.2.4",
+      "text": "能说出人类使用的一些机械。",
+      "stage": "初中",
+      "theme": null,
+      "section": "机械能",
+      "sourcePage": "30",
+      "mappings": []
+    },
+    {
+      "code": "3.3.1",
+      "text": "了解内能和热量。",
+      "stage": "初中",
+      "theme": null,
+      "section": "内能",
+      "sourcePage": "30",
+      "mappings": []
+    },
+    {
+      "code": "3.3.2",
+      "text": "通过实验，了解比热容。",
+      "stage": "初中",
+      "theme": null,
+      "section": "内能",
+      "sourcePage": "30",
+      "mappings": [
+        {
+          "kpId": "qbank-physics-ph-40",
+          "confidence": 0.79,
+          "sourcePage": "30"
+        }
+      ]
+    },
+    {
+      "code": "3.3.3",
+      "text": "了解热机的工作原理。知道内能的利用在人类社会发展史中的重要意义",
+      "stage": "初中",
+      "theme": null,
+      "section": "内能",
+      "sourcePage": "30",
+      "mappings": []
+    },
+    {
+      "code": "3.4.1",
+      "text": "从能量转化的角度认识电源和用电器的作用",
+      "stage": "初中",
+      "theme": null,
+      "section": "电磁能",
+      "sourcePage": "31",
+      "mappings": []
+    },
+    {
+      "code": "3.4.2",
+      "text": "知道电压、电流和电阻。",
+      "stage": "初中",
+      "theme": null,
+      "section": "电磁能",
+      "sourcePage": "31",
+      "mappings": []
+    },
+    {
+      "code": "3.4.3",
+      "text": "会使用电流表和电压表",
+      "stage": "初中",
+      "theme": null,
+      "section": "电磁能",
+      "sourcePage": "31",
+      "mappings": []
+    },
+    {
+      "code": "3.4.4",
+      "text": "会看、会画简单的电路图。会连接简单的串联电路和并联电路。能说出生产生活中采用简单串联电路或并联电路的实例。探究并了解串联电路和并联电路中电流、电压的特点",
+      "stage": "初中",
+      "theme": null,
+      "section": "电磁能",
+      "sourcePage": "31",
+      "mappings": [
+        {
+          "kpId": "qbank-physics-ph-44",
+          "confidence": 0.7,
+          "sourcePage": "31"
+        }
+      ]
+    },
+    {
+      "code": "3.4.5",
+      "text": "结合实例，了解电功和电功率。",
+      "stage": "初中",
+      "theme": null,
+      "section": "电磁能",
+      "sourcePage": "31",
+      "mappings": [
+        {
+          "kpId": "qbank-physics-ph-33",
+          "confidence": 0.79,
+          "sourcePage": "31"
+        }
+      ]
+    },
+    {
+      "code": "3.4.6",
+      "text": "通过实验，了解焦耳定律。",
+      "stage": "初中",
+      "theme": null,
+      "section": "电磁能",
+      "sourcePage": "31",
+      "mappings": [
+        {
+          "kpId": "qbank-physics-ph-49",
+          "confidence": 0.79,
+          "sourcePage": "31"
+        }
+      ]
+    },
+    {
+      "code": "3.4.7",
+      "text": "了解家庭电路的组成。有安全用电和节约用电的意识。",
+      "stage": "初中",
+      "theme": null,
+      "section": "电磁能",
+      "sourcePage": "31",
+      "mappings": [
+        {
+          "kpId": "qbank-physics-ph-50",
+          "confidence": 0.74,
+          "sourcePage": "31"
+        }
+      ]
+    },
+    {
+      "code": "3.5.1",
+      "text": "知道能量守恒定律。列举日常生活中能量守恒的实例。24有用能量转化与守恒的观点分析问题的意识",
+      "stage": "初中",
+      "theme": null,
+      "section": "能量守恒",
+      "sourcePage": "31",
+      "mappings": []
+    },
+    {
+      "code": "3.5.2",
+      "text": "从能量转化和转移的角度认识效率",
+      "stage": "初中",
+      "theme": null,
+      "section": "能量守恒",
+      "sourcePage": "32",
+      "mappings": []
+    },
+    {
+      "code": "3.5.3",
+      "text": "列举能量转化和转移具有方向性的常见实例",
+      "stage": "初中",
+      "theme": null,
+      "section": "能量守恒",
+      "sourcePage": "32",
+      "mappings": []
+    },
+    {
+      "code": "3.6.1",
+      "text": "列举常见的不可再生能源和可再生能源",
+      "stage": "初中",
+      "theme": null,
+      "section": "能源与可持续发展",
+      "sourcePage": "32",
+      "mappings": []
+    },
+    {
+      "code": "3.6.2",
+      "text": "知道核能的特点和核能利用可能带来的问题",
+      "stage": "初中",
+      "theme": null,
+      "section": "能源与可持续发展",
+      "sourcePage": "32",
+      "mappings": []
+    },
+    {
+      "code": "3.6.3",
+      "text": "从能源开发与利用的角度体会可持续发展的重要性。",
+      "stage": "初中",
+      "theme": null,
+      "section": "能源与可持续发展",
+      "sourcePage": "32",
+      "mappings": [
+        {
+          "kpId": "qbank-physics-ph-55",
+          "confidence": 0.72,
+          "sourcePage": "32"
+        }
+      ]
+    },
+    {
+      "code": "3.6.4",
+      "text": "查阅资料，了解受控核聚变（人造太阳）的研究进展，了解我国在这方面的研究成就",
+      "stage": "初中",
+      "theme": null,
+      "section": "能源与可持续发展",
+      "sourcePage": "32",
+      "mappings": []
+    },
+    {
+      "code": "5.1.1",
+      "text": "能发现日常生活中与物理学有关的问题，提出解决方案。改进建议，能运用所学的知识论证自己所提建议的合理性",
+      "stage": "初中",
+      "theme": null,
+      "section": "物理学与日常生活",
+      "sourcePage": "41",
+      "mappings": []
+    },
+    {
+      "code": "5.1.2",
+      "text": "能运用所学知识分析日常生活中的安全问题，提出解决方案，践行安全与健康生活。",
+      "stage": "初中",
+      "theme": null,
+      "section": "物理学与日常生活",
+      "sourcePage": "41",
+      "mappings": []
+    },
+    {
+      "code": "5.1.3",
+      "text": "能运用所学知识指导和规范个人行为，践行低碳生活，具有节能环保意识。",
+      "stage": "初中",
+      "theme": null,
+      "section": "物理学与日常生活",
+      "sourcePage": "41",
+      "mappings": []
+    },
+    {
+      "code": "5.2.1",
+      "text": "了解我国古代的技术应用案例，体会我国古代科技对人类文明发展的促进作用。",
+      "stage": "初中",
+      "theme": null,
+      "section": "物理学与工程实践",
+      "sourcePage": "42",
+      "mappings": []
+    },
+    {
+      "code": "5.2.2",
+      "text": "调查物理学应用于工程技术的案例，体会物理学对工程技术发展的促进作用。",
+      "stage": "初中",
+      "theme": null,
+      "section": "物理学与工程实践",
+      "sourcePage": "42",
+      "mappings": []
+    },
+    {
+      "code": "5.2.3",
+      "text": "了解物理学在信息技术中的应用",
+      "stage": "初中",
+      "theme": null,
+      "section": "物理学与工程实践",
+      "sourcePage": "42",
+      "mappings": []
+    },
+    {
+      "code": "5.3.1",
+      "text": "结合实例，尝试分析能源的开发与利用对社会发展的影响。",
+      "stage": "初中",
+      "theme": null,
+      "section": "物理学与社会发展",
+      "sourcePage": "42",
+      "mappings": []
+    },
+    {
+      "code": "5.3.2",
+      "text": "结合实例，了解一些新材料的特点及其应用。了解新材35料的研发与应用对社会发展的影响。发展的影响。",
+      "stage": "初中",
+      "theme": null,
+      "section": "物理学与社会发展",
+      "sourcePage": "42",
+      "mappings": []
+    },
+    {
+      "code": "5.3.3",
+      "text": "了解我国科技发展的成就，增强科技强国的责任感和使命感。略支撑的重大意义，树立科技自立自强的信念；知道赵忠尧、钱学森、邓稼先等科学家的杰出贡献和爱国情怀，发扬勇攀科技高峰的精神",
+      "stage": "初中",
+      "theme": null,
+      "section": "物理学与社会发展",
+      "sourcePage": "43",
+      "mappings": []
+    }
+  ]
+}

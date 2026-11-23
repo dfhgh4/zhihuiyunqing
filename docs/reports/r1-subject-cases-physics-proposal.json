@@ -1,0 +1,56 @@
+{
+  "generatedAt": "2026-11-23T01:42:49.510Z",
+  "subjectId": "physics",
+  "mode": "synthetic-baseline",
+  "dryRun": false,
+  "dataset": {
+    "name": "m1-student-cases",
+    "version": "1.0-physics-proposal",
+    "rulesVersion": "diagnosis-rules-v1-physics",
+    "graphVersion": "subject-graph-physics@v1-proposal"
+  },
+  "source": "synthetic-subject-graph",
+  "sourceVersion": "subject-graph-physics@v1-proposal",
+  "file": null,
+  "proposalEdges": {
+    "file": "E:/kecheng/k12/data/standards/hard-edge-proposals-physics.csv",
+    "rows": 5,
+    "applied": 5,
+    "skipped": 0
+  },
+  "reviewers": [],
+  "total": 20,
+  "scenarioCounts": {
+    "ready": 5,
+    "insufficient_evidence": 6,
+    "review": 5,
+    "no_issue": 4
+  },
+  "crossGradeCount": 5,
+  "gate": {
+    "minCases": 20,
+    "minCrossGrade": 5,
+    "requiredScenarios": [
+      "ready",
+      "insufficient_evidence",
+      "review",
+      "no_issue"
+    ],
+    "signedOff": false,
+    "casesPassed": true,
+    "crossGradePassed": true,
+    "scenariosPassed": true,
+    "readySupported": true
+  },
+  "gatePassed": true,
+  "blockers": [
+    "缺少教研签字（reviewerEmails）"
+  ],
+  "validationErrors": [],
+  "notes": [
+    "合成案例只用于规则一致性回归，不替代真实学生样本与教研签字。",
+    "非数学学科当前只有 soft 先修边，ready 依赖 hard 路径，因此需外部数据补齐。",
+    "外部案例文件通过 --file 导入，必须包含 reviewerEmails 才能写库。",
+    "本次使用待审 hard 先修边提案做预览；提案只参与案例图，不写入 prerequisite_edges。"
+  ]
+}

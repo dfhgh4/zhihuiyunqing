@@ -1,0 +1,6 @@
+subject_id,from_kp_id,to_kp_id,strength,grade_span,evidence,source_version
+physics,qbank-physics-ph-03,qbank-physics-ph-04,hard,,textbook-order:第一章 机械运动->第二章 声现象,textbook-order-v1
+physics,qbank-physics-ph-06,qbank-physics-ph-07,hard,,textbook-order:第二章 声现象->第三章 物态变化,textbook-order-v1
+physics,qbank-physics-ph-10,qbank-physics-ph-11,hard,,textbook-order:第三章 物态变化->第四章 光现象,textbook-order-v1
+physics,qbank-physics-ph-15,qbank-physics-ph-16,hard,,textbook-order:第四章 光现象->第五章 透镜及其应用,textbook-order-v1
+physics,qbank-physics-ph-17,qbank-physics-ph-18,hard,,textbook-order:第五章 透镜及其应用->第六章 质量与密度,textbook-order-v1

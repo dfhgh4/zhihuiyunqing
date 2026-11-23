@@ -505,6 +505,7 @@ async function main(): Promise<void> {
       standardId: curriculumStandards.id,
       kpId: kpStandards.knowledgePointId,
       confidence: kpStandards.confidence,
+      source: curriculumStandards.source,
     })
     .from(kpStandards)
     .innerJoin(curriculumStandards, eq(curriculumStandards.id, kpStandards.standardId))
@@ -512,7 +513,9 @@ async function main(): Promise<void> {
 
   const standardsBySubject = new Map<string, Set<string>>();
   const kpsBySubject = new Map<string, Set<string>>();
+  const confirmedKpsBySubject = new Map<string, Set<string>>();
   let lowConfidence = 0;
+  let confirmedMappings = 0;
   for (const row of mappingRows) {
     const standards = standardsBySubject.get(row.subjectId) ?? new Set<string>();
     standards.add(row.standardId);
@@ -520,25 +523,43 @@ async function main(): Promise<void> {
     const kps = kpsBySubject.get(row.subjectId) ?? new Set<string>();
     kps.add(row.kpId);
     kpsBySubject.set(row.subjectId, kps);
-    if (Number(row.confidence) < COVERAGE_THRESHOLD) lowConfidence += 1;
+    const curated = Boolean(row.source?.startsWith("taxonomy"));
+    if (Number(row.confidence) < COVERAGE_THRESHOLD) {
+      lowConfidence += 1;
+    }
+    if (Number(row.confidence) >= COVERAGE_THRESHOLD || curated) {
+      confirmedMappings += 1;
+      const confirmed =
+        confirmedKpsBySubject.get(row.subjectId) ?? new Set<string>();
+      confirmed.add(row.kpId);
+      confirmedKpsBySubject.set(row.subjectId, confirmed);
+    }
   }
 
   const bySubject = Object.fromEntries(
     subjectIds.sort().map((subjectId) => {
       const totalKps = Number(kpCounts.find((row) => row.subjectId === subjectId)?.total ?? 0);
       const mappedKps = kpsBySubject.get(subjectId)?.size ?? 0;
-      const coverage = totalKps === 0 ? null : Number((mappedKps / totalKps).toFixed(4));
+      const confirmedKps = confirmedKpsBySubject.get(subjectId)?.size ?? 0;
+      const candidateCoverage =
+        totalKps === 0 ? null : Number((mappedKps / totalKps).toFixed(4));
+      const confirmedCoverage =
+        totalKps === 0 ? null : Number((confirmedKps / totalKps).toFixed(4));
       return [
         subjectId,
         {
           knowledgePoints: totalKps,
           mappedKnowledgePoints: mappedKps,
+          confirmedMappedKnowledgePoints: confirmedKps,
           standards: Number(
             standardCounts.find((row) => row.subjectId === subjectId)?.total ?? 0,
           ),
           mappedStandards: standardsBySubject.get(subjectId)?.size ?? 0,
-          coverage,
-          gatePassed: coverage !== null && coverage >= COVERAGE_THRESHOLD,
+          candidateCoverage,
+          confirmedCoverage,
+          coverage: confirmedCoverage,
+          gatePassed:
+            confirmedCoverage !== null && confirmedCoverage >= COVERAGE_THRESHOLD,
         },
       ];
     }),
@@ -548,13 +569,16 @@ async function main(): Promise<void> {
     .filter(([, value]) => !value.gatePassed)
     .map(([subjectId, value]) => ({
       subjectId,
-      coverage: value.coverage,
+      coverage: value.confirmedCoverage,
+      candidateCoverage: value.candidateCoverage,
       reason:
         value.knowledgePoints === 0
           ? "没有知识点"
           : value.standards === 0
             ? "没有课标数据"
-            : "覆盖率低于 80%",
+            : value.confirmedMappedKnowledgePoints === 0
+              ? "只有待审候选映射，尚无人工确认映射"
+              : "已确认覆盖率低于 80%",
     }));
 
   const mode = inputFiles.length === 0
@@ -565,7 +589,7 @@ async function main(): Promise<void> {
     generatedAt: new Date().toISOString(),
     mode,
     inputs: intake.map((file) => ({
-      path: file.path.replace(/\\\\/g, "/"),
+      path: file.path.replace(/\\/g, "/"),
       format: file.format,
       rows: file.rows.length,
       errors: file.errors,
@@ -586,17 +610,21 @@ async function main(): Promise<void> {
       standards: standardCounts.reduce((sum, row) => sum + Number(row.total), 0),
       mappedStandards: [...standardsBySubject.values()].reduce((sum, set) => sum + set.size, 0),
       mappings: mappingRows.length,
+      confirmedMappings,
       lowConfidenceMappings: lowConfidence,
     },
     bySubject,
     gate: {
       threshold: COVERAGE_THRESHOLD,
+      metric: "confirmedCoverage",
       passed: failingSubjects.length === 0,
       failingSubjects,
     },
     notes: [
       "非数学课标条目需外部数据；本报告不会推断缺失课标。",
-      "confidence < 0.8 的映射计入待人工确认。",
+      "confidence < 0.8 的映射计入待人工确认，不计入 confirmedCoverage 门槛。",
+      "source 以 taxonomy 开头的课标视为已整理来源，计入 confirmedCoverage。",
+      "规则生成的候选映射应保持 confidence < 0.8，待教研确认后再提升。",
       "支持 CSV 与 JSON；--dir 可批量扫描 data/incoming。",
       "数学课标现有 855 条 / 1,000 条映射，来自 taxonomy ETL。",
     ],

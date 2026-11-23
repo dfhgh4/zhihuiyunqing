@@ -1,0 +1,136 @@
+{
+  "generatedAt": "2026-11-23T02:05:00+08:00",
+  "scope": "R1-2 公开课标候选 + R1-6 教材顺序 hard 先修边提案",
+  "status": "pending_review",
+  "sources": [
+    {
+      "name": "教育部 义务教育课程方案和课程标准（2022年版）通知",
+      "url": "http://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html"
+    },
+    {
+      "subjectId": "physics",
+      "url": "http://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582357585169.pdf",
+      "note": "PDF 为扫描件，使用 RapidOCR 识别；页码为 PDF 页。"
+    },
+    {
+      "subjectId": "chemistry",
+      "url": "http://www.moe.gov.cn/srcsite/A26/s8001/202204/W020230605524875861384.pdf",
+      "note": "PDF 为扫描件，使用 RapidOCR 识别；页码为 PDF 页。"
+    }
+  ],
+  "standardsExtraction": {
+    "physics": {
+      "pagesScanned": 32,
+      "standards": 56,
+      "withCandidateMappings": 23,
+      "mappingCandidates": 33,
+      "mappedKnowledgePoints": 31,
+      "knowledgePoints": 149,
+      "candidateCoverage": 0.2081,
+      "confirmedCoverage": 0,
+      "report": "docs/reports/r1-public-standards-extraction-physics.json",
+      "data": "data/standards/physics-2022.candidates.json"
+    },
+    "chemistry": {
+      "pagesScanned": 41,
+      "standards": 30,
+      "withCandidateMappings": 10,
+      "mappingCandidates": 21,
+      "mappedKnowledgePoints": 17,
+      "knowledgePoints": 84,
+      "candidateCoverage": 0.2024,
+      "confirmedCoverage": 0,
+      "report": "docs/reports/r1-public-standards-extraction-chemistry.json",
+      "data": "data/standards/chemistry-2022.candidates.json"
+    },
+    "method": "OCR 文本 + 字符 bigram/关键词包含；候选 confidence 统一低于 0.8",
+    "reviewPolicy": "候选映射不计入 confirmedCoverage；需教研逐条确认后再提升 confidence。"
+  },
+  "hardEdgeProposals": {
+    "applied": false,
+    "sourceVersion": "textbook-order-v1",
+    "rule": {
+      "requiresExistingSoftEdge": true,
+      "sameChapter": true,
+      "maxSectionOrderDistance": 3,
+      "fallback": "相邻章节（knowledge_points.chapter -> 教材一级/单元目录顺序）"
+    },
+    "totals": {
+      "softEdges": 423,
+      "proposed": 7
+    },
+    "bySubject": {
+      "physics": {
+        "softEdges": 55,
+        "proposed": 5,
+        "csv": "data/standards/hard-edge-proposals-physics.csv"
+      },
+      "chemistry": {
+        "softEdges": 46,
+        "proposed": 2,
+        "csv": "data/standards/hard-edge-proposals-chemistry.csv"
+      }
+    },
+    "report": "docs/reports/r1-hard-edge-proposals.json",
+    "reviewPolicy": "提案不写入 prerequisite_edges；教研确认后再导入。"
+  },
+  "proposalPreview": {
+    "physics": {
+      "datasetVersion": "1.0-physics-proposal",
+      "cases": 20,
+      "scenarios": {
+        "ready": 5,
+        "insufficient_evidence": 6,
+        "review": 5,
+        "no_issue": 4
+      },
+      "crossGrade": 5,
+      "datasetGatePassed": true,
+      "eval": {
+        "statusAccuracy": 1,
+        "conditionalTop1": 1,
+        "conditionalTop3": 1,
+        "abstentionRate": 1,
+        "noIssueAccuracy": 1,
+        "reviewRecall": 1,
+        "passed": true
+      },
+      "casesReport": "docs/reports/r1-subject-cases-physics-proposal.json",
+      "evalReport": "docs/reports/r1-subject-eval-physics-proposal.json"
+    },
+    "chemistry": {
+      "datasetVersion": "1.0-chemistry-proposal",
+      "cases": 20,
+      "scenarios": {
+        "ready": 2,
+        "insufficient_evidence": 9,
+        "review": 5,
+        "no_issue": 4
+      },
+      "crossGrade": 0,
+      "datasetGatePassed": false,
+      "datasetBlockers": [
+        "跨年级案例不足 5 个（实际 0）",
+        "缺少教研签字（reviewerEmails）"
+      ],
+      "eval": {
+        "statusAccuracy": 1,
+        "conditionalTop1": 1,
+        "conditionalTop3": 1,
+        "abstentionRate": 1,
+        "noIssueAccuracy": 1,
+        "reviewRecall": 1,
+        "passed": true
+      },
+      "casesReport": "docs/reports/r1-subject-cases-chemistry-proposal.json",
+      "evalReport": "docs/reports/r1-subject-eval-chemistry-proposal.json"
+    },
+    "note": "预览只把提案边注入案例图，不修改生产 prerequisite_edges。"
+  },
+  "nextActions": [
+    "教研逐条审核 physics/chemistry 候选课标与映射，将 confirmed 映射的 confidence 提升到 >= 0.8。",
+    "教研审核 7 条 hard 先修边提案；通过后导入 prerequisite_edges 并重跑 R1-6 基线。",
+    "化学需补充跨年级案例或先修链；当前全部知识点为九年级，跨年级案例为 0。",
+    "为每科补充真实审核案例与 reviewerEmails，替代合成案例。"
+  ]
+}

@@ -39,6 +39,8 @@
     "db:etl:standards": "pnpm --filter @k12/db etl:curriculum-standards",
     "db:etl:standards:dry": "pnpm --filter @k12/db exec tsx src/etl/curriculum-standards.ts --dry-run",
     "db:etl:standards:intake": "pnpm --filter @k12/db exec tsx src/etl/curriculum-standards.ts --dir=../../data/incoming",
+    "db:etl:standards:ocr": "pnpm --filter @k12/db etl:standards-from-ocr",
+    "db:etl:hard-edges": "pnpm --filter @k12/db etl:hard-edge-proposals",
     "db:etl:misconceptions": "pnpm --filter @k12/db etl:misconceptions",
     "db:etl:misconceptions:dry": "pnpm --filter @k12/db exec tsx src/etl/misconceptions.ts --dry-run",
     "db:etl:student-cases": "pnpm --filter @k12/db db:etl:student-cases",
