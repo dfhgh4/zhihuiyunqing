@@ -1,0 +1,1286 @@
+{
+  "generatedAt": "2026-11-23T10:01:10.482Z",
+  "scope": "数学 54 个孤立知识点的补边方案（人工预审，仅提案，不写库）",
+  "reviewer": "lltjyc@gitee.com",
+  "totals": {
+    "isolated": 54,
+    "alias": 33,
+    "near": 20,
+    "testArtifact": 1,
+    "unmatched": 0,
+    "proposedEdges": 85
+  },
+  "byGrade": {
+    "7": 18,
+    "8": 24,
+    "9": 12
+  },
+  "byType": {
+    "test_artifact": 1,
+    "alias": 33,
+    "near": 20
+  },
+  "missingTargets": [],
+  "method": {
+    "alias": "同义知识点：复制 taxonomy 目标点的入边到孤立点（Q -> P）；目标点为根时退化为 Q -> T",
+    "near": "应用/子技能：挂到同章基础点（Q -> T），soft",
+    "testArtifact": "cnm_gate0_001 为 gate0 测试点，不计入业务覆盖率",
+    "strength": "全部 soft，source=math-fill-v1，可按 source 回滚"
+  },
+  "records": [
+    {
+      "isolatedId": "cnm_gate0_001",
+      "isolatedName": "有理数的加法",
+      "grade": 7,
+      "chapter": "第一章",
+      "type": "test_artifact",
+      "targetId": "",
+      "targetName": "",
+      "rule": "exclude",
+      "edges": 0,
+      "note": "gate0 测试知识点，不计入业务覆盖"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-07",
+      "isolatedName": "合并同类项",
+      "grade": 7,
+      "chapter": "整式",
+      "type": "alias",
+      "targetId": "cnm_034",
+      "targetName": "合并同类项",
+      "rule": "copy-incoming",
+      "edges": 2,
+      "note": "合并同类项"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-08",
+      "isolatedName": "去括号与化简",
+      "grade": 7,
+      "chapter": "整式",
+      "type": "alias",
+      "targetId": "cnm_035",
+      "targetName": "去括号法则",
+      "rule": "copy-incoming",
+      "edges": 1,
+      "note": "去括号与化简"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-09",
+      "isolatedName": "幂的运算性质",
+      "grade": 8,
+      "chapter": "整式的乘法",
+      "type": "near",
+      "targetId": "cnm_142",
+      "targetName": "同底数幂的乘法",
+      "rule": "q->target",
+      "edges": 1,
+      "note": "幂运算性质：挂到同底数幂乘法"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-10",
+      "isolatedName": "单项式乘多项式",
+      "grade": 8,
+      "chapter": "整式的乘法",
+      "type": "alias",
+      "targetId": "cnm_145",
+      "targetName": "单项式乘多项式",
+      "rule": "copy-incoming",
+      "edges": 2,
+      "note": "单项式乘多项式"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-11",
+      "isolatedName": "平方差公式",
+      "grade": 8,
+      "chapter": "整式的乘法",
+      "type": "alias",
+      "targetId": "cnm_147",
+      "targetName": "平方差公式",
+      "rule": "copy-incoming",
+      "edges": 1,
+      "note": "平方差公式"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-12",
+      "isolatedName": "公式法因式分解",
+      "grade": 8,
+      "chapter": "因式分解",
+      "type": "near",
+      "targetId": "cnm_152",
+      "targetName": "公式法：平方差",
+      "rule": "q->target",
+      "edges": 1,
+      "note": "公式法因式分解：挂到平方差公式法"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-13",
+      "isolatedName": "解一元一次方程",
+      "grade": 7,
+      "chapter": "一元一次方程",
+      "type": "near",
+      "targetId": "cnm_041",
+      "targetName": "一元一次方程的概念",
+      "rule": "q->target",
+      "edges": 1,
+      "note": "解一元一次方程：挂到方程概念"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-14",
+      "isolatedName": "一元一次方程应用",
+      "grade": 7,
+      "chapter": "一元一次方程",
+      "type": "near",
+      "targetId": "cnm_041",
+      "targetName": "一元一次方程的概念",
+      "rule": "q->target",
+      "edges": 1,
+      "note": "一元一次方程应用：挂到方程概念"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-15",
+      "isolatedName": "解二元一次方程组",
+      "grade": 7,
+      "chapter": "二元一次方程组",
+      "type": "near",
+      "targetId": "cnm_088",
+      "targetName": "二元一次方程组及其解",
+      "rule": "q->target",
+      "edges": 1,
+      "note": "解二元一次方程组：挂到方程组及其解"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-16",
+      "isolatedName": "解分式方程",
+      "grade": 8,
+      "chapter": "分式方程",
+      "type": "alias",
+      "targetId": "cnm_165",
+      "targetName": "分式方程的解法与增根",
+      "rule": "copy-incoming",
+      "edges": 3,
+      "note": "解分式方程"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-17",
+      "isolatedName": "一元二次方程的解法",
+      "grade": 9,
+      "chapter": "一元二次方程",
+      "type": "near",
+      "targetId": "cnm_219",
+      "targetName": "一元二次方程的概念",
+      "rule": "q->target",
+      "edges": 1,
+      "note": "一元二次方程解法：挂到方程概念"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-18",
+      "isolatedName": "根的判别式",
+      "grade": 9,
+      "chapter": "一元二次方程",
+      "type": "alias",
+      "targetId": "cnm_223",
+      "targetName": "根的判别式",
+      "rule": "copy-incoming",
+      "edges": 1,
+      "note": "根的判别式"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-19",
+      "isolatedName": "解一元一次不等式",
+      "grade": 7,
+      "chapter": "不等式与不等式组",
+      "type": "alias",
+      "targetId": "cnm_097",
+      "targetName": "一元一次不等式的解法",
+      "rule": "copy-incoming",
+      "edges": 3,
+      "note": "解一元一次不等式"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-20",
+      "isolatedName": "解不等式组",
+      "grade": 7,
+      "chapter": "不等式与不等式组",
+      "type": "alias",
+      "targetId": "cnm_099",
+      "targetName": "一元一次不等式组的解法",
+      "rule": "copy-incoming",
+      "edges": 1,
+      "note": "解不等式组"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-21",
+      "isolatedName": "一次函数解析式",
+      "grade": 8,
+      "chapter": "一次函数",
+      "type": "alias",
+      "targetId": "cnm_205",
+      "targetName": "待定系数法求一次函数解析式",
+      "rule": "copy-incoming",
+      "edges": 3,
+      "note": "一次函数解析式"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-22",
+      "isolatedName": "点的坐标与象限",
+      "grade": 8,
+      "chapter": "平面直角坐标系",
+      "type": "alias",
+      "targetId": "cnm_083",
+      "targetName": "象限与坐标轴上点的坐标特征",
+      "rule": "copy-incoming",
+      "edges": 1,
+      "note": "点的坐标与象限"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-01",
+      "isolatedName": "相反数与绝对值",
+      "grade": 7,
+      "chapter": "有理数",
+      "type": "near",
+      "targetId": "cnm_006",
+      "targetName": "相反数",
+      "rule": "q->target",
+      "edges": 1,
+      "note": "相反数与绝对值：挂到相反数基础点"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-23",
+      "isolatedName": "一次函数图像与性质",
+      "grade": 8,
+      "chapter": "一次函数",
+      "type": "alias",
+      "targetId": "cnm_203",
+      "targetName": "一次函数的性质",
+      "rule": "copy-incoming",
+      "edges": 1,
+      "note": "一次函数图象与性质"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-24",
+      "isolatedName": "反比例函数的图像与性质",
+      "grade": 9,
+      "chapter": "反比例函数",
+      "type": "alias",
+      "targetId": "cnm_238",
+      "targetName": "反比例函数的图象与性质",
+      "rule": "copy-incoming",
+      "edges": 2,
+      "note": "反比例函数图象与性质"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-25",
+      "isolatedName": "二次函数的顶点与对称轴",
+      "grade": 9,
+      "chapter": "二次函数",
+      "type": "near",
+      "targetId": "cnm_231",
+      "targetName": "y=a(x-h)²+k 的图象与平移",
+      "rule": "q->target",
+      "edges": 1,
+      "note": "二次函数顶点与对称轴：挂到顶点式图象"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-27",
+      "isolatedName": "三角形内角和",
+      "grade": 8,
+      "chapter": "三角形",
+      "type": "alias",
+      "targetId": "cnm_115",
+      "targetName": "三角形内角和定理",
+      "rule": "copy-incoming",
+      "edges": 2,
+      "note": "三角形内角和"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-28",
+      "isolatedName": "全等三角形的判定",
+      "grade": 8,
+      "chapter": "全等三角形",
+      "type": "near",
+      "targetId": "cnm_126",
+      "targetName": "综合运用全等判定与规范书写",
+      "rule": "q->target",
+      "edges": 1,
+      "note": "全等判定：挂到综合运用全等判定"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-29",
+      "isolatedName": "等腰三角形的性质",
+      "grade": 8,
+      "chapter": "等腰三角形",
+      "type": "alias",
+      "targetId": "cnm_137",
+      "targetName": "等腰三角形的性质",
+      "rule": "copy-incoming",
+      "edges": 4,
+      "note": "等腰三角形性质"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-30",
+      "isolatedName": "勾股定理求边长",
+      "grade": 8,
+      "chapter": "勾股定理",
+      "type": "near",
+      "targetId": "cnm_174",
+      "targetName": "勾股定理",
+      "rule": "q->target",
+      "edges": 1,
+      "note": "勾股定理求边长：挂到勾股定理"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-31",
+      "isolatedName": "平行四边形的性质",
+      "grade": 8,
+      "chapter": "平行四边形",
+      "type": "alias",
+      "targetId": "cnm_183",
+      "targetName": "平行四边形的性质",
+      "rule": "copy-incoming",
+      "edges": 2,
+      "note": "平行四边形性质"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-32",
+      "isolatedName": "圆周角定理",
+      "grade": 9,
+      "chapter": "圆",
+      "type": "alias",
+      "targetId": "cnm_253",
+      "targetName": "圆周角定理",
+      "rule": "copy-incoming",
+      "edges": 3,
+      "note": "圆周角定理"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-33",
+      "isolatedName": "弧长与扇形面积",
+      "grade": 9,
+      "chapter": "圆",
+      "type": "near",
+      "targetId": "cnm_256",
+      "targetName": "弧长",
+      "rule": "q->target",
+      "edges": 1,
+      "note": "弧长与扇形面积：挂到弧长"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-34",
+      "isolatedName": "相似三角形的性质",
+      "grade": 9,
+      "chapter": "相似",
+      "type": "alias",
+      "targetId": "cnm_272",
+      "targetName": "相似三角形的性质",
+      "rule": "copy-incoming",
+      "edges": 1,
+      "note": "相似三角形性质"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-35",
+      "isolatedName": "特殊角的三角函数值",
+      "grade": 9,
+      "chapter": "锐角三角函数",
+      "type": "alias",
+      "targetId": "cnm_277",
+      "targetName": "特殊角的三角函数值与计算",
+      "rule": "copy-incoming",
+      "edges": 3,
+      "note": "特殊角三角函数值"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-36",
+      "isolatedName": "解直角三角形的应用",
+      "grade": 9,
+      "chapter": "解直角三角形",
+      "type": "near",
+      "targetId": "cnm_278",
+      "targetName": "解直角三角形",
+      "rule": "q->target",
+      "edges": 1,
+      "note": "解直角三角形应用：挂到解直角三角形"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-37",
+      "isolatedName": "关于坐标轴对称的点的坐标",
+      "grade": 8,
+      "chapter": "轴对称",
+      "type": "alias",
+      "targetId": "cnm_136",
+      "targetName": "坐标系中的轴对称",
+      "rule": "copy-incoming",
+      "edges": 3,
+      "note": "坐标轴对称"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-38",
+      "isolatedName": "简单几何体的三视图",
+      "grade": 9,
+      "chapter": "投影与视图",
+      "type": "alias",
+      "targetId": "cnm_283",
+      "targetName": "三视图及由三视图想象立体图形",
+      "rule": "copy-incoming",
+      "edges": 1,
+      "note": "三视图"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-39",
+      "isolatedName": "平均数、中位数与众数",
+      "grade": 8,
+      "chapter": "数据的分析",
+      "type": "near",
+      "targetId": "cnm_211",
+      "targetName": "平均数",
+      "rule": "q->target",
+      "edges": 1,
+      "note": "平均数、中位数与众数：挂到平均数"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-40",
+      "isolatedName": "方差的计算",
+      "grade": 8,
+      "chapter": "数据的分析",
+      "type": "alias",
+      "targetId": "cnm_215",
+      "targetName": "极差、方差与标准差",
+      "rule": "copy-incoming",
+      "edges": 2,
+      "note": "方差计算"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-41",
+      "isolatedName": "频数与频率",
+      "grade": 8,
+      "chapter": "数据的收集",
+      "type": "near",
+      "targetId": "cnm_297",
+      "targetName": "频率（相对频数）的计算与意义",
+      "rule": "q->target",
+      "edges": 1,
+      "note": "频数与频率：挂到频率计算"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-42",
+      "isolatedName": "简单事件的概率",
+      "grade": 9,
+      "chapter": "概率初步",
+      "type": "alias",
+      "targetId": "cnm_285",
+      "targetName": "概率的意义与等可能事件的概率",
+      "rule": "copy-incoming",
+      "edges": 2,
+      "note": "简单事件概率"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-43",
+      "isolatedName": "扇形统计图",
+      "grade": 8,
+      "chapter": "数据的描述",
+      "type": "alias",
+      "targetId": "cnm_p199",
+      "targetName": "扇形统计图",
+      "rule": "copy-incoming",
+      "edges": 3,
+      "note": "扇形统计图"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-44",
+      "isolatedName": "抽样调查的基本概念",
+      "grade": 8,
+      "chapter": "数据的收集",
+      "type": "alias",
+      "targetId": "cnm_102",
+      "targetName": "全面调查与抽样调查",
+      "rule": "copy-incoming",
+      "edges": 1,
+      "note": "抽样调查基本概念"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-45",
+      "isolatedName": "平方根与立方根",
+      "grade": 7,
+      "chapter": "实数",
+      "type": "near",
+      "targetId": "cnm_074",
+      "targetName": "平方根与算术平方根",
+      "rule": "q->target",
+      "edges": 1,
+      "note": "平方根与立方根：挂到平方根"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-46",
+      "isolatedName": "二次根式的化简",
+      "grade": 8,
+      "chapter": "二次根式",
+      "type": "alias",
+      "targetId": "cnm_168",
+      "targetName": "二次根式的性质",
+      "rule": "copy-incoming",
+      "edges": 1,
+      "note": "二次根式化简"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-47",
+      "isolatedName": "二次根式的乘除运算",
+      "grade": 8,
+      "chapter": "二次根式",
+      "type": "near",
+      "targetId": "cnm_169",
+      "targetName": "二次根式的乘法",
+      "rule": "q->target",
+      "edges": 1,
+      "note": "二次根式乘除：挂到乘法"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-48",
+      "isolatedName": "无理数的估算",
+      "grade": 8,
+      "chapter": "实数",
+      "type": "alias",
+      "targetId": "cnm_079",
+      "targetName": "算术平方根的估值与大小比较",
+      "rule": "copy-incoming",
+      "edges": 3,
+      "note": "无理数估算"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-49",
+      "isolatedName": "分式有意义的条件",
+      "grade": 8,
+      "chapter": "分式",
+      "type": "alias",
+      "targetId": "cnm_156",
+      "targetName": "分式的概念",
+      "rule": "copy-incoming",
+      "edges": 1,
+      "note": "分式有意义条件"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-50",
+      "isolatedName": "分式的值为零的条件",
+      "grade": 8,
+      "chapter": "分式",
+      "type": "alias",
+      "targetId": "cnm_156",
+      "targetName": "分式的概念",
+      "rule": "copy-incoming",
+      "edges": 1,
+      "note": "分式值为零条件"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-52",
+      "isolatedName": "平行线的性质",
+      "grade": 7,
+      "chapter": "相交线与平行线",
+      "type": "alias",
+      "targetId": "cnm_069",
+      "targetName": "平行线的性质",
+      "rule": "copy-incoming",
+      "edges": 2,
+      "note": "平行线性质"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-53",
+      "isolatedName": "余角与补角",
+      "grade": 7,
+      "chapter": "几何图形初步",
+      "type": "alias",
+      "targetId": "cnm_059",
+      "targetName": "余角和补角",
+      "rule": "copy-incoming",
+      "edges": 1,
+      "note": "余角与补角"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-54",
+      "isolatedName": "中心对称与旋转",
+      "grade": 9,
+      "chapter": "旋转",
+      "type": "near",
+      "targetId": "cnm_244",
+      "targetName": "图形的旋转",
+      "rule": "q->target",
+      "edges": 1,
+      "note": "中心对称与旋转：挂到图形旋转"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-55",
+      "isolatedName": "平移与坐标变化",
+      "grade": 7,
+      "chapter": "平移",
+      "type": "alias",
+      "targetId": "cnm_086",
+      "targetName": "用坐标表示平移",
+      "rule": "copy-incoming",
+      "edges": 3,
+      "note": "平移与坐标变化"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-02",
+      "isolatedName": "有理数的加减运算",
+      "grade": 7,
+      "chapter": "有理数",
+      "type": "alias",
+      "targetId": "cnm_013",
+      "targetName": "有理数的加减混合运算",
+      "rule": "copy-incoming",
+      "edges": 2,
+      "note": "有理数加减运算"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-03",
+      "isolatedName": "有理数的乘除运算",
+      "grade": 7,
+      "chapter": "有理数",
+      "type": "near",
+      "targetId": "cnm_014",
+      "targetName": "有理数的乘法法则",
+      "rule": "q->target",
+      "edges": 1,
+      "note": "有理数乘除：挂到乘法法则"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-04",
+      "isolatedName": "乘方与科学计数法",
+      "grade": 7,
+      "chapter": "有理数",
+      "type": "near",
+      "targetId": "cnm_019",
+      "targetName": "乘方的概念",
+      "rule": "q->target",
+      "edges": 1,
+      "note": "乘方与科学计数法：挂到乘方概念"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-05",
+      "isolatedName": "数轴上两点间的距离",
+      "grade": 7,
+      "chapter": "有理数",
+      "type": "near",
+      "targetId": "cnm_005",
+      "targetName": "在数轴上表示有理数",
+      "rule": "q->target",
+      "edges": 1,
+      "note": "数轴距离：挂到数轴表示"
+    },
+    {
+      "isolatedId": "qbank-math-cz-sx-06",
+      "isolatedName": "有理数的混合运算",
+      "grade": 7,
+      "chapter": "有理数",
+      "type": "alias",
+      "targetId": "cnm_018",
+      "targetName": "有理数的加减乘除混合运算",
+      "rule": "copy-incoming",
+      "edges": 3,
+      "note": "有理数混合运算"
+    }
+  ],
+  "proposedEdges": [
+    {
+      "topicId": "qbank-math-cz-sx-07",
+      "prerequisiteId": "cnm_033",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_034; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-07",
+      "prerequisiteId": "cnm_015",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_034; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-08",
+      "prerequisiteId": "cnm_015",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_035; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-09",
+      "prerequisiteId": "cnm_142",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "chapter-anchor:cnm_142; reviewer=lltjyc@gitee.com"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-10",
+      "prerequisiteId": "cnm_144",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_145; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-10",
+      "prerequisiteId": "cnm_034",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_145; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-11",
+      "prerequisiteId": "cnm_146",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_147; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-12",
+      "prerequisiteId": "cnm_152",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "chapter-anchor:cnm_152; reviewer=lltjyc@gitee.com"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-13",
+      "prerequisiteId": "cnm_041",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "chapter-anchor:cnm_041; reviewer=lltjyc@gitee.com"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-14",
+      "prerequisiteId": "cnm_041",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "chapter-anchor:cnm_041; reviewer=lltjyc@gitee.com"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-15",
+      "prerequisiteId": "cnm_088",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "chapter-anchor:cnm_088; reviewer=lltjyc@gitee.com"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-16",
+      "prerequisiteId": "cnm_156",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_165; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-16",
+      "prerequisiteId": "cnm_044",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_165; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-16",
+      "prerequisiteId": "cnm_159",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_165; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-17",
+      "prerequisiteId": "cnm_219",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "chapter-anchor:cnm_219; reviewer=lltjyc@gitee.com"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-18",
+      "prerequisiteId": "cnm_222",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_223; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-19",
+      "prerequisiteId": "cnm_096",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_097; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-19",
+      "prerequisiteId": "cnm_095",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_097; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-19",
+      "prerequisiteId": "cnm_044",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_097; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-20",
+      "prerequisiteId": "cnm_097",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_099; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-21",
+      "prerequisiteId": "cnm_201",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_205; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-21",
+      "prerequisiteId": "cnm_089",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_205; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-21",
+      "prerequisiteId": "cnm_090",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_205; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-22",
+      "prerequisiteId": "cnm_082",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_083; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-01",
+      "prerequisiteId": "cnm_006",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "chapter-anchor:cnm_006; reviewer=lltjyc@gitee.com"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-23",
+      "prerequisiteId": "cnm_202",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_203; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-24",
+      "prerequisiteId": "cnm_237",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_238; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-24",
+      "prerequisiteId": "cnm_083",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_238; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-25",
+      "prerequisiteId": "cnm_231",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "chapter-anchor:cnm_231; reviewer=lltjyc@gitee.com"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-27",
+      "prerequisiteId": "cnm_110",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_115; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-27",
+      "prerequisiteId": "cnm_069",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_115; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-28",
+      "prerequisiteId": "cnm_126",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "chapter-anchor:cnm_126; reviewer=lltjyc@gitee.com"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-29",
+      "prerequisiteId": "cnm_126",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_137; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-29",
+      "prerequisiteId": "cnm_114",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_137; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-29",
+      "prerequisiteId": "cnm_113",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_137; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-29",
+      "prerequisiteId": "cnm_112",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_137; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-30",
+      "prerequisiteId": "cnm_174",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "chapter-anchor:cnm_174; reviewer=lltjyc@gitee.com"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-31",
+      "prerequisiteId": "cnm_180",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_183; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-31",
+      "prerequisiteId": "cnm_126",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_183; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-32",
+      "prerequisiteId": "cnm_252",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_253; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-32",
+      "prerequisiteId": "cnm_137",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_253; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-32",
+      "prerequisiteId": "cnm_117",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_253; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-33",
+      "prerequisiteId": "cnm_256",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "chapter-anchor:cnm_256; reviewer=lltjyc@gitee.com"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-34",
+      "prerequisiteId": "cnm_271",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_272; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-35",
+      "prerequisiteId": "cnm_276",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_277; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-35",
+      "prerequisiteId": "cnm_140",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_277; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-35",
+      "prerequisiteId": "cnm_080",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_277; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-36",
+      "prerequisiteId": "cnm_278",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "chapter-anchor:cnm_278; reviewer=lltjyc@gitee.com"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-37",
+      "prerequisiteId": "cnm_135",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_136; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-37",
+      "prerequisiteId": "cnm_082",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_136; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-37",
+      "prerequisiteId": "cnm_083",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_136; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-38",
+      "prerequisiteId": "cnm_282",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_283; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-39",
+      "prerequisiteId": "cnm_211",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "chapter-anchor:cnm_211; reviewer=lltjyc@gitee.com"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-40",
+      "prerequisiteId": "cnm_211",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_215; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-40",
+      "prerequisiteId": "cnm_075",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_215; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-41",
+      "prerequisiteId": "cnm_297",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "chapter-anchor:cnm_297; reviewer=lltjyc@gitee.com"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-42",
+      "prerequisiteId": "cnm_p165",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_285; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-42",
+      "prerequisiteId": "cnm_284",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_285; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-43",
+      "prerequisiteId": "cnm_p194",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_p199; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-43",
+      "prerequisiteId": "cnm_p108",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_p199; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-43",
+      "prerequisiteId": "cnm_p193",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_p199; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-44",
+      "prerequisiteId": "cnm_p085",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_102; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-45",
+      "prerequisiteId": "cnm_074",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "chapter-anchor:cnm_074; reviewer=lltjyc@gitee.com"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-46",
+      "prerequisiteId": "cnm_167",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_168; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-47",
+      "prerequisiteId": "cnm_169",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "chapter-anchor:cnm_169; reviewer=lltjyc@gitee.com"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-48",
+      "prerequisiteId": "cnm_075",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_079; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-48",
+      "prerequisiteId": "cnm_009",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_079; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-48",
+      "prerequisiteId": "cnm_023",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_079; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-49",
+      "prerequisiteId": "cnm_032",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_156; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-50",
+      "prerequisiteId": "cnm_032",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_156; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-52",
+      "prerequisiteId": "cnm_067",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_069; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-52",
+      "prerequisiteId": "cnm_066",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_069; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-53",
+      "prerequisiteId": "cnm_058",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_059; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-54",
+      "prerequisiteId": "cnm_244",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "chapter-anchor:cnm_244; reviewer=lltjyc@gitee.com"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-55",
+      "prerequisiteId": "cnm_082",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_086; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-55",
+      "prerequisiteId": "cnm_072",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_086; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-55",
+      "prerequisiteId": "cnm_080",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_086; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-02",
+      "prerequisiteId": "cnm_011",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_013; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-02",
+      "prerequisiteId": "cnm_012",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_013; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-03",
+      "prerequisiteId": "cnm_014",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "chapter-anchor:cnm_014; reviewer=lltjyc@gitee.com"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-04",
+      "prerequisiteId": "cnm_019",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "chapter-anchor:cnm_019; reviewer=lltjyc@gitee.com"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-05",
+      "prerequisiteId": "cnm_005",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "chapter-anchor:cnm_005; reviewer=lltjyc@gitee.com"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-06",
+      "prerequisiteId": "cnm_013",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_018; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-06",
+      "prerequisiteId": "cnm_017",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_018; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    },
+    {
+      "topicId": "qbank-math-cz-sx-06",
+      "prerequisiteId": "cnm_015",
+      "strength": "soft",
+      "source": "math-fill-v1",
+      "reason": "alias-of:cnm_018; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d"
+    }
+  ],
+  "acceptance": [
+    "数学孤立知识点（不含 gate0 测试点）降为 0",
+    "新增边全部无自环、无重复，图仍为 DAG",
+    "数学先修覆盖率（topic+prerequisite 端点）达到 100%",
+    "题目-知识点链接不丢失"
+  ],
+  "rollback": [
+    "delete from prerequisite_edges where source = 'math-fill-v1';"
+  ]
+}

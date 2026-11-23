@@ -1,0 +1,86 @@
+topic_id,topic_name,prerequisite_id,prerequisite_name,strength,source,reason
+qbank-math-cz-sx-07,合并同类项,cnm_033,同类项,soft,math-fill-v1,alias-of:cnm_034; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-07,合并同类项,cnm_015,乘法运算律与多个因数相乘,soft,math-fill-v1,alias-of:cnm_034; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-08,去括号与化简,cnm_015,乘法运算律与多个因数相乘,soft,math-fill-v1,alias-of:cnm_035; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-09,幂的运算性质,cnm_142,同底数幂的乘法,soft,math-fill-v1,chapter-anchor:cnm_142; reviewer=lltjyc@gitee.com
+qbank-math-cz-sx-10,单项式乘多项式,cnm_144,单项式乘单项式,soft,math-fill-v1,alias-of:cnm_145; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-10,单项式乘多项式,cnm_034,合并同类项,soft,math-fill-v1,alias-of:cnm_145; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-11,平方差公式,cnm_146,多项式乘多项式,soft,math-fill-v1,alias-of:cnm_147; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-12,公式法因式分解,cnm_152,公式法：平方差,soft,math-fill-v1,chapter-anchor:cnm_152; reviewer=lltjyc@gitee.com
+qbank-math-cz-sx-13,解一元一次方程,cnm_041,一元一次方程的概念,soft,math-fill-v1,chapter-anchor:cnm_041; reviewer=lltjyc@gitee.com
+qbank-math-cz-sx-14,一元一次方程应用,cnm_041,一元一次方程的概念,soft,math-fill-v1,chapter-anchor:cnm_041; reviewer=lltjyc@gitee.com
+qbank-math-cz-sx-15,解二元一次方程组,cnm_088,二元一次方程组及其解,soft,math-fill-v1,chapter-anchor:cnm_088; reviewer=lltjyc@gitee.com
+qbank-math-cz-sx-16,解分式方程,cnm_156,分式的概念,soft,math-fill-v1,alias-of:cnm_165; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-16,解分式方程,cnm_044,含分母的一元一次方程,soft,math-fill-v1,alias-of:cnm_165; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-16,解分式方程,cnm_159,分式的通分,soft,math-fill-v1,alias-of:cnm_165; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-17,一元二次方程的解法,cnm_219,一元二次方程的概念,soft,math-fill-v1,chapter-anchor:cnm_219; reviewer=lltjyc@gitee.com
+qbank-math-cz-sx-18,根的判别式,cnm_222,公式法与求根公式,soft,math-fill-v1,alias-of:cnm_223; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-19,解一元一次不等式,cnm_096,不等式的性质,soft,math-fill-v1,alias-of:cnm_097; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-19,解一元一次不等式,cnm_095,在数轴上表示不等式的解集,soft,math-fill-v1,alias-of:cnm_097; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-19,解一元一次不等式,cnm_044,含分母的一元一次方程,soft,math-fill-v1,alias-of:cnm_097; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-20,解不等式组,cnm_097,一元一次不等式的解法,soft,math-fill-v1,alias-of:cnm_099; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-21,一次函数解析式,cnm_201,一次函数的概念,soft,math-fill-v1,alias-of:cnm_205; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-21,一次函数解析式,cnm_089,代入消元法,soft,math-fill-v1,alias-of:cnm_205; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-21,一次函数解析式,cnm_090,加减消元法,soft,math-fill-v1,alias-of:cnm_205; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-22,点的坐标与象限,cnm_082,平面直角坐标系与点的坐标,soft,math-fill-v1,alias-of:cnm_083; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-01,相反数与绝对值,cnm_006,相反数,soft,math-fill-v1,chapter-anchor:cnm_006; reviewer=lltjyc@gitee.com
+qbank-math-cz-sx-23,一次函数图像与性质,cnm_202,一次函数的图象与画法,soft,math-fill-v1,alias-of:cnm_203; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-24,反比例函数的图像与性质,cnm_237,反比例函数的概念,soft,math-fill-v1,alias-of:cnm_238; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-24,反比例函数的图像与性质,cnm_083,象限与坐标轴上点的坐标特征,soft,math-fill-v1,alias-of:cnm_238; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-25,二次函数的顶点与对称轴,cnm_231,y=a(x-h)²+k 的图象与平移,soft,math-fill-v1,chapter-anchor:cnm_231; reviewer=lltjyc@gitee.com
+qbank-math-cz-sx-27,三角形内角和,cnm_110,三角形的概念与分类,soft,math-fill-v1,alias-of:cnm_115; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-27,三角形内角和,cnm_069,平行线的性质,soft,math-fill-v1,alias-of:cnm_115; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-28,全等三角形的判定,cnm_126,综合运用全等判定与规范书写,soft,math-fill-v1,chapter-anchor:cnm_126; reviewer=lltjyc@gitee.com
+qbank-math-cz-sx-29,等腰三角形的性质,cnm_126,综合运用全等判定与规范书写,soft,math-fill-v1,alias-of:cnm_137; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-29,等腰三角形的性质,cnm_114,三角形的角平分线,soft,math-fill-v1,alias-of:cnm_137; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-29,等腰三角形的性质,cnm_113,三角形的中线,soft,math-fill-v1,alias-of:cnm_137; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-29,等腰三角形的性质,cnm_112,三角形的高,soft,math-fill-v1,alias-of:cnm_137; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-30,勾股定理求边长,cnm_174,勾股定理,soft,math-fill-v1,chapter-anchor:cnm_174; reviewer=lltjyc@gitee.com
+qbank-math-cz-sx-31,平行四边形的性质,cnm_180,多边形及其对角线,soft,math-fill-v1,alias-of:cnm_183; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-31,平行四边形的性质,cnm_126,综合运用全等判定与规范书写,soft,math-fill-v1,alias-of:cnm_183; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-32,圆周角定理,cnm_252,弧、弦、圆心角的关系,soft,math-fill-v1,alias-of:cnm_253; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-32,圆周角定理,cnm_137,等腰三角形的性质,soft,math-fill-v1,alias-of:cnm_253; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-32,圆周角定理,cnm_117,三角形的外角及其性质,soft,math-fill-v1,alias-of:cnm_253; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-33,弧长与扇形面积,cnm_256,弧长,soft,math-fill-v1,chapter-anchor:cnm_256; reviewer=lltjyc@gitee.com
+qbank-math-cz-sx-34,相似三角形的性质,cnm_271,相似三角形的判定,soft,math-fill-v1,alias-of:cnm_272; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-35,特殊角的三角函数值,cnm_276,锐角三角函数的定义,soft,math-fill-v1,alias-of:cnm_277; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-35,特殊角的三角函数值,cnm_140,含 30° 角的直角三角形的性质,soft,math-fill-v1,alias-of:cnm_277; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-35,特殊角的三角函数值,cnm_080,实数的运算,soft,math-fill-v1,alias-of:cnm_277; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-36,解直角三角形的应用,cnm_278,解直角三角形,soft,math-fill-v1,chapter-anchor:cnm_278; reviewer=lltjyc@gitee.com
+qbank-math-cz-sx-37,关于坐标轴对称的点的坐标,cnm_135,画轴对称图形,soft,math-fill-v1,alias-of:cnm_136; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-37,关于坐标轴对称的点的坐标,cnm_082,平面直角坐标系与点的坐标,soft,math-fill-v1,alias-of:cnm_136; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-37,关于坐标轴对称的点的坐标,cnm_083,象限与坐标轴上点的坐标特征,soft,math-fill-v1,alias-of:cnm_136; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-38,简单几何体的三视图,cnm_282,正投影,soft,math-fill-v1,alias-of:cnm_283; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-39,平均数、中位数与众数,cnm_211,平均数,soft,math-fill-v1,chapter-anchor:cnm_211; reviewer=lltjyc@gitee.com
+qbank-math-cz-sx-40,方差的计算,cnm_211,平均数,soft,math-fill-v1,alias-of:cnm_215; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-40,方差的计算,cnm_075,开平方与平方根的求法,soft,math-fill-v1,alias-of:cnm_215; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-41,频数与频率,cnm_297,频率（相对频数）的计算与意义,soft,math-fill-v1,chapter-anchor:cnm_297; reviewer=lltjyc@gitee.com
+qbank-math-cz-sx-42,简单事件的概率,cnm_p165,分数的意义,soft,math-fill-v1,alias-of:cnm_285; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-42,简单事件的概率,cnm_284,随机事件、必然事件与不可能事件,soft,math-fill-v1,alias-of:cnm_285; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-43,扇形统计图,cnm_p194,百分数的意义,soft,math-fill-v1,alias-of:cnm_p199; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-43,扇形统计图,cnm_p108,条形统计图,soft,math-fill-v1,alias-of:cnm_p199; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-43,扇形统计图,cnm_p193,扇形的认识,soft,math-fill-v1,alias-of:cnm_p199; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-44,抽样调查的基本概念,cnm_p085,数据的收集与整理,soft,math-fill-v1,alias-of:cnm_102; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-45,平方根与立方根,cnm_074,平方根与算术平方根,soft,math-fill-v1,chapter-anchor:cnm_074; reviewer=lltjyc@gitee.com
+qbank-math-cz-sx-46,二次根式的化简,cnm_167,二次根式的概念与有意义的条件,soft,math-fill-v1,alias-of:cnm_168; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-47,二次根式的乘除运算,cnm_169,二次根式的乘法,soft,math-fill-v1,chapter-anchor:cnm_169; reviewer=lltjyc@gitee.com
+qbank-math-cz-sx-48,无理数的估算,cnm_075,开平方与平方根的求法,soft,math-fill-v1,alias-of:cnm_079; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-48,无理数的估算,cnm_009,有理数的大小比较,soft,math-fill-v1,alias-of:cnm_079; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-48,无理数的估算,cnm_023,近似数与有效数字,soft,math-fill-v1,alias-of:cnm_079; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-49,分式有意义的条件,cnm_032,多项式与整式,soft,math-fill-v1,alias-of:cnm_156; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-50,分式的值为零的条件,cnm_032,多项式与整式,soft,math-fill-v1,alias-of:cnm_156; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-52,平行线的性质,cnm_067,平行线与平行公理,soft,math-fill-v1,alias-of:cnm_069; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-52,平行线的性质,cnm_066,同位角、内错角、同旁内角,soft,math-fill-v1,alias-of:cnm_069; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-53,余角与补角,cnm_058,角的比较与运算（含角平分线）,soft,math-fill-v1,alias-of:cnm_059; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-54,中心对称与旋转,cnm_244,图形的旋转,soft,math-fill-v1,chapter-anchor:cnm_244; reviewer=lltjyc@gitee.com
+qbank-math-cz-sx-55,平移与坐标变化,cnm_082,平面直角坐标系与点的坐标,soft,math-fill-v1,alias-of:cnm_086; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-55,平移与坐标变化,cnm_072,平移的概念与性质,soft,math-fill-v1,alias-of:cnm_086; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-55,平移与坐标变化,cnm_080,实数的运算,soft,math-fill-v1,alias-of:cnm_086; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-02,有理数的加减运算,cnm_011,加法运算律与简便运算,soft,math-fill-v1,alias-of:cnm_013; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-02,有理数的加减运算,cnm_012,有理数的减法法则,soft,math-fill-v1,alias-of:cnm_013; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-03,有理数的乘除运算,cnm_014,有理数的乘法法则,soft,math-fill-v1,chapter-anchor:cnm_014; reviewer=lltjyc@gitee.com
+qbank-math-cz-sx-04,乘方与科学计数法,cnm_019,乘方的概念,soft,math-fill-v1,chapter-anchor:cnm_019; reviewer=lltjyc@gitee.com
+qbank-math-cz-sx-05,数轴上两点间的距离,cnm_005,在数轴上表示有理数,soft,math-fill-v1,chapter-anchor:cnm_005; reviewer=lltjyc@gitee.com
+qbank-math-cz-sx-06,有理数的混合运算,cnm_013,有理数的加减混合运算,soft,math-fill-v1,alias-of:cnm_018; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-06,有理数的混合运算,cnm_017,有理数的除法,soft,math-fill-v1,alias-of:cnm_018; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
+qbank-math-cz-sx-06,有理数的混合运算,cnm_015,乘法运算律与多个因数相乘,soft,math-fill-v1,alias-of:cnm_018; reviewer=lltjyc@gitee.com; original=taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d
