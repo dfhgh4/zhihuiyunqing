@@ -1,0 +1,1464 @@
+{
+  "subjectId": "morals",
+  "sourceVersion": "义务教育道德与法治课程标准（2022年版）",
+  "sourceUrl": "http://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582343475848.pdf",
+  "sourcePdf": "backups/standards/pdf/morals.pdf",
+  "generatedAt": "2026-11-23T07:20:44.094Z",
+  "note": "OCR + 规则匹配生成的待审候选；confidence < 0.8，需教研逐条确认。",
+  "standards": [
+    {
+      "code": "mor-1-1-1",
+      "text": "上学了，感受自己身份的变化，初步了解学校的环境",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": null,
+      "sourcePage": "25",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-1-2",
+      "text": "知道课堂常规，学会整理书包和准备学习用品。",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": null,
+      "sourcePage": "25",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-02",
+          "confidence": 0.7,
+          "sourcePage": "25"
+        }
+      ]
+    },
+    {
+      "code": "mor-1-1-3",
+      "text": "能制订出切实可行的目标，认真完成自己承担的任务",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": null,
+      "sourcePage": "25",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-2-1",
+      "text": "合理制订学习和作息计划，生活有规律",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "入学教育",
+      "sourcePage": "25",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-2-2",
+      "text": "尊敬师长，对师长有礼貌",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "入学教育",
+      "sourcePage": "25",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-2-3",
+      "text": "喜欢和同学、老师交往，高高兴兴地学，快快乐乐地玩",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "入学教育",
+      "sourcePage": "25",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-2-4",
+      "text": "融入集体生活，爱护班级荣誉",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "入学教育",
+      "sourcePage": "25",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-2-5",
+      "text": "乐于探究，在学习与生活中遇到问题时能够想办法解决，提高动脑动手能力",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "入学教育",
+      "sourcePage": "25",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-2-6",
+      "text": "做事认真，有始有终，不拖拉",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "入学教育",
+      "sourcePage": "25",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-3-1",
+      "text": "学习分辨是非，做了错事勇于承认和改正，不撒谎",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "25",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-3-2",
+      "text": "能看到自己的成长和进步，学会正确对待自己的学习成绩",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "25",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-02",
+          "confidence": 0.7,
+          "sourcePage": "25"
+        }
+      ]
+    },
+    {
+      "code": "mor-1-3-3",
+      "text": "欣赏他人的优点，并以此激励自己不断进步",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "26",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-3-4",
+      "text": "关心他人，乐于与同伴合作、分享",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "26",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-3-5",
+      "text": "在遇到困难和危险时懂得求助，懂得感恩，乐于助人",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "26",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-4-1",
+      "text": "亲近自然，感受自然的美，保护动物，爱护一草一木，保护自然环境",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "26",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-4-2",
+      "text": "了解家乡的风景名胜和主要物产，关注家乡的发展变化",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "26",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-4-3",
+      "text": "知道社会主义核心价值观的概念，能记住社会主义核心价值观",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "26",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-4-4",
+      "text": "认识道路交通标志，掌握报警的基本常识",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "26",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-5-1",
+      "text": "能够识别公共环境中的安全标识，安全有序使用和爱护公共设施",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "生命安全",
+      "sourcePage": "26",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-7-1",
+      "text": "学会发现和识别身边的安全隐患，保护自己",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "26",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-7-2",
+      "text": "学会用适当的方式化解自己的消极情绪",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "27",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-7-3",
+      "text": "养成良好的饮食和个人卫生习惯",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "27",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-10-1",
+      "text": "爱护家庭、学校和公共环境卫生",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "27",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-10-2",
+      "text": "知道学校生活有规则，树立规则意识",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "27",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-10-3",
+      "text": "讲信用，守约定，承诺的事情要做到",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "27",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-11-1",
+      "text": "懂得爱护国旗、国徽，知道法律不允许毁损、涂划国旗、国徽",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "27",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-11-2",
+      "text": "了解中华民族勤俭节约的传统美德，养成不浪费的习惯",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "27",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-11-3",
+      "text": "尊敬父母长辈，体贴家人，承担力所能及的家务劳动",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "27",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-14-1",
+      "text": "感受中华民族自强不息的传统美德",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "与革命传",
+      "sourcePage": "27",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-15-1",
+      "text": "认识国旗、国徽，学唱国歌，知道自己是中国人",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "统教育",
+      "sourcePage": "27",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-15-2",
+      "text": "知道我们国家的全称是中华人民共和国，认识中国版图，了解全民国家安全教育日",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "统教育",
+      "sourcePage": "28",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-24",
+          "confidence": 0.79,
+          "sourcePage": "28"
+        }
+      ]
+    },
+    {
+      "code": "mor-1-15-3",
+      "text": "知道我国是一个统一的多民族国家，有56个民族",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "统教育",
+      "sourcePage": "28",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-15-4",
+      "text": "认识党旗，热爱中国共产党，拥护中国共产党的领导，感受党的百年奋斗取得的重大成就。",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "统教育",
+      "sourcePage": "28",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-17-1",
+      "text": "了解中国少年先锋队是中国少年儿童的群团组织，是少年儿童学习中国特色社会主义和共产主义的学校，是建设社会主义和共产主义的预备队",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "传统文化",
+      "sourcePage": "28",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-19-1",
+      "text": "了解在民族独立、人民解放斗争中涌现出的革命领袖和英雄人物",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "统教育",
+      "sourcePage": "28",
+      "mappings": []
+    },
+    {
+      "code": "mor-1-19-2",
+      "text": "了解当代社会生活中的英雄模范人物，见贤思齐，学习他们高尚的道德情操。卫生；能够向英雄模范人物学习优秀品质和高尚的道德情操",
+      "stage": "（一）第一学段（1～2年级）",
+      "theme": null,
+      "section": "统教育",
+      "sourcePage": "28",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-1-1",
+      "text": "关心家庭生活，主动分担家务劳动",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": null,
+      "sourcePage": "29",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-1-2",
+      "text": "学习合理消费、勤俭节约的途径和方法，明白劳动创造财富的道理",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": null,
+      "sourcePage": "29",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-2-1",
+      "text": "学习和掌握日常生活中待人接物的基本礼仪",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "29",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-2-2",
+      "text": "尊重老师，感受老师的辛劳；学会和同学平等相处，知道同学之间要相互尊重、友好交往",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "30",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-2-3",
+      "text": "了解个体与集体的关系，关心集体，有互助意识，积极参加集体活动，维护集体荣誉",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "30",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-2-4",
+      "text": "懂得邻里之间要和睦相处",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "30",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-2-5",
+      "text": "尊重劳动者，懂得职业没有高低贵贱之分，感受并感激他们的劳动给人们生活带来的便利，珍惜他们的劳动成果",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "30",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-3-1",
+      "text": "体验公共设施给人们生活带来的便利，形成爱护公共设施人人有责的意识",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "30",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-3-2",
+      "text": "学习环境保护的基本常识，增强环境保护意识",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "30",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-3-3",
+      "text": "学习基本的网络道德规范，做到文明上网",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "30",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-3-4",
+      "text": "初步理解社会主义核心价值观的要求，并在日常生活和集体活动中践行社会主义核心价值观",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "30",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-3-5",
+      "text": "了解自己，学会悦纳自已；正确对待挫折和困难，增强抗挫折能力",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "31",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-3-6",
+      "text": "掌握良好的人际交往技能，学会倾听和表达，学会团结和包容，养成礼貌友好的交往品质，形成合群而独立的健康人格",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "31",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-3-7",
+      "text": "初步感受学习知识的乐趣，能够自主参与各种活动，养成自主学习的习惯；正确对待学习中的困难，学会化解消极情绪",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "31",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-02",
+          "confidence": 0.7,
+          "sourcePage": "31"
+        }
+      ]
+    },
+    {
+      "code": "mor-2-6-1",
+      "text": "知道生命只有一次，理解生命的珍贵，懂得珍惜生命，呵护生命",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "31",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-6-2",
+      "text": "树立安全自律意识，学会自我保护技能，远离危险；知道保护隐私的重要性，能够识别陌生环境，谨慎与陌生人交往",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "31",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-03",
+          "confidence": 0.79,
+          "sourcePage": "31"
+        }
+      ]
+    },
+    {
+      "code": "mor-2-6-3",
+      "text": "了解制定规则要遵循一定的程序，树立参与意识和规则意识",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "31",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-7-1",
+      "text": "知道法律能够保护我们的生活，了解道路交通、环境保护、消防安全等生活中常用的法律",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "32",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-7-2",
+      "text": "树立民主、平等观念，积极参与民主管理，在集体生活中平等待人",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "32",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-8-1",
+      "text": "初步了解国家统一和民族团结的重要性，树立维护国家统一和民族团结的意识",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "32",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-44",
+          "confidence": 0.79,
+          "sourcePage": "32"
+        }
+      ]
+    },
+    {
+      "code": "mor-2-8-2",
+      "text": "感受父母长辈的养育之恩，以恰当的方式表达对他们的感激、尊敬和关心",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "32",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-8-3",
+      "text": "了解自己家庭的历史，知道弘扬优秀家风的意义，初步体会中国人的家庭观念",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "32",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-11-1",
+      "text": "理解中华民族传统美德，如仁爱、诚信、谦逊等",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "与革命传",
+      "sourcePage": "32",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-19",
+          "confidence": 0.79,
+          "sourcePage": "32"
+        }
+      ]
+    },
+    {
+      "code": "mor-2-12-1",
+      "text": "知道我们辽阔的疆域是各民族共同开拓的，悠久的历史是各民族共同书写的，灿烂的文化是各民族共同创造的，伟大的精神是各民族共同培育的",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "统教育",
+      "sourcePage": "32",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-42",
+          "confidence": 0.7,
+          "sourcePage": "32"
+        }
+      ]
+    },
+    {
+      "code": "mor-2-12-2",
+      "text": "知道中华优秀传统文化的主要代表性成果，初步感受中华优秀传统文化的魅力",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "统教育",
+      "sourcePage": "33",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-41",
+          "confidence": 0.7,
+          "sourcePage": "33"
+        }
+      ]
+    },
+    {
+      "code": "mor-2-13-1",
+      "text": "了解革命英雄人物的故事，体会“没有共产党就没有新中国”",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "中华优秀",
+      "sourcePage": "33",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-16-1",
+      "text": "从衣、食、住、行等方面，感受中华人民共和国成立以来的伟大成就",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "统教育",
+      "sourcePage": "33",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-16-2",
+      "text": "知道我国的地理位置、领土面积、海陆疆域、行政区划，知道台湾是中国不可分割的一部分，祖国的领土神圣不可侵犯",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "统教育",
+      "sourcePage": "33",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-16-3",
+      "text": "了解祖国的名山大川和名胜古迹，为生活在中国而自豪",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "统教育",
+      "sourcePage": "33",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-17-1",
+      "text": "感受身边的变化，了解家乡的发展，对祖国未来充满信心",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "国情教育",
+      "sourcePage": "33",
+      "mappings": []
+    },
+    {
+      "code": "mor-2-17-2",
+      "text": "初步树立生态文明意识，领悟“绿水青山就是金山银山”的道理。劳动者，平等待人；能够了解家乡发展和国家建设取得的重大成就，同感",
+      "stage": "（二）第二学段（3~4年级）",
+      "theme": null,
+      "section": "国情教育",
+      "sourcePage": "33",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-43",
+          "confidence": 0.79,
+          "sourcePage": "33"
+        }
+      ]
+    },
+    {
+      "code": "mor-3-1-1",
+      "text": "懂得做人要诚信、自目·收集道德模范的故事，了解他们如何做尊、自爱、自强的道理",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": null,
+      "sourcePage": "34",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-19",
+          "confidence": 0.79,
+          "sourcePage": "34"
+        }
+      ]
+    },
+    {
+      "code": "mor-3-1-2",
+      "text": "愿意反思自己的生活和行为，学会理性思考，作出正确的判断与选择",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": null,
+      "sourcePage": "34",
+      "mappings": []
+    },
+    {
+      "code": "mor-3-2-1",
+      "text": "理解平等待人的意义，懂得谦让、友善和宽容，学会尊重、同情、关心和感恩，能够相互帮助，具有团结互助精神",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "35",
+      "mappings": []
+    },
+    {
+      "code": "mor-3-2-2",
+      "text": "体贴父母长辈，能够与他们进行良好的沟通，主动参与力所能及的家务劳动，感受劳动的意义，为父母分忧，懂得感恩",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "35",
+      "mappings": []
+    },
+    {
+      "code": "mor-3-2-3",
+      "text": "关心集体，在集体中承担相应的责任，具有集体意识和团队精神",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "35",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-21",
+          "confidence": 0.79,
+          "sourcePage": "35"
+        }
+      ]
+    },
+    {
+      "code": "mor-3-3-1",
+      "text": "了解和感受社会生活，主动参与力所能及的服务性劳动，做一个热爱生活、乐于奉献的人，积极服务社会，增强社会责任感",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "35",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-21",
+          "confidence": 0.79,
+          "sourcePage": "35"
+        }
+      ]
+    },
+    {
+      "code": "mor-3-3-2",
+      "text": "助人为乐，爱护公物，遵守社会交往、公共场所中的文明规范",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "35",
+      "mappings": []
+    },
+    {
+      "code": "mor-3-3-3",
+      "text": "珍爱生命，远离烟酒，拒绝毒品，形成良好的生活方式和健康的生活习惯",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "道德教育",
+      "sourcePage": "35",
+      "mappings": []
+    },
+    {
+      "code": "mor-3-6-1",
+      "text": "了解和识别性侵害、欺凌行为的危害，学会自我保护和寻求帮助，预防和远离性侵害、欺凌和拐骗",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "36",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-03",
+          "confidence": 0.79,
+          "sourcePage": "36"
+        }
+      ]
+    },
+    {
+      "code": "mor-3-6-2",
+      "text": "了解公共卫生事件、社会管控措施和个人行为要求，初步树立社会安全意识和遵守公共卫生规则的意识",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "36",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-17",
+          "confidence": 0.7,
+          "sourcePage": "36"
+        }
+      ]
+    },
+    {
+      "code": "mor-3-9-1",
+      "text": "了解突发公共卫生事件、地震、洪水等抗疫抗灾的伟大实践，认识“把人民群众的生命安全与身体健康放在第一位”的价值理念",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "36",
+      "mappings": []
+    },
+    {
+      "code": "mor-3-9-2",
+      "text": "初步认识法律的概念及特征，感受法律对个人生活和公共生活的重要性，养成自觉守法、遇事找法、解决问题靠法的思维习惯和行为方式",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "36",
+      "mappings": []
+    },
+    {
+      "code": "mor-3-10-1",
+      "text": "初步了解宪法的主要内容，知道宪法是国家根本法、社会主义制度是中华人民共和国的根本制度",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "36",
+      "mappings": []
+    },
+    {
+      "code": "mor-3-10-2",
+      "text": "认识公民的内涵，了解公民的权利和义务，树立法律面前人人平等的观念",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "37",
+      "mappings": []
+    },
+    {
+      "code": "mor-3-10-3",
+      "text": "认识民主、自由、平等、公正对社会生活的意义，初步具备民主参与、责任担当意识",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "37",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-21",
+          "confidence": 0.79,
+          "sourcePage": "37"
+        }
+      ]
+    },
+    {
+      "code": "mor-3-10-4",
+      "text": "了解消费者权益保护、食品安全等法律常识，初步学会运用法律维护自己的合法权益",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "37",
+      "mappings": []
+    },
+    {
+      "code": "mor-3-10-5",
+      "text": "了解未成年人的权利，增强自我保护的意识，学会自我保护",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "37",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-03",
+          "confidence": 0.79,
+          "sourcePage": "37"
+        }
+      ]
+    },
+    {
+      "code": "mor-3-11-1",
+      "text": "认识未成年人不良行为的危害，知道违法要承担法律责任，自觉抵制不良行为，主动预防未成年人犯罪",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "37",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-21",
+          "confidence": 0.79,
+          "sourcePage": "37"
+        }
+      ]
+    },
+    {
+      "code": "mor-3-11-2",
+      "text": "初步了解危害国家安全特别是社会安全的行为及防范措施",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "37",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-24",
+          "confidence": 0.79,
+          "sourcePage": "37"
+        }
+      ]
+    },
+    {
+      "code": "mor-3-12-1",
+      "text": "了解中华文化的悠久历史和博大精深，体会中华优秀传统文化的精髓",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "中华优秀",
+      "sourcePage": "37",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-41",
+          "confidence": 0.79,
+          "sourcePage": "37"
+        }
+      ]
+    },
+    {
+      "code": "mor-3-15-1",
+      "text": "了解中华民族对人类文明的贡献，为中华民族创造的文明成就感到自豪，坚定文化自信",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "统教育",
+      "sourcePage": "38",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-41",
+          "confidence": 0.7,
+          "sourcePage": "38"
+        }
+      ]
+    },
+    {
+      "code": "mor-3-15-2",
+      "text": "了解不同文明之间交流互鉴的重要性，尊重不同文化的差异性，以包容的态度看待不同文明之间的交流对话",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "统教育",
+      "sourcePage": "38",
+      "mappings": []
+    },
+    {
+      "code": "mor-3-15-3",
+      "text": "了解人民军队在不同时期称谓的演变，了解人民军队的革命历史、英雄人物，感受人民军队英勇顽强、不怕牺牲的革命精神",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "统教育",
+      "sourcePage": "38",
+      "mappings": []
+    },
+    {
+      "code": "mor-3-19-1",
+      "text": "了解中国共产党的成立以及中国共产党带领中国人民取得革命胜利的历史，初步了解马克思主义中国化的发展进程，知道全心全意为人民服务是中国共产党的根本宗旨，激发热爱中国共产党的情感",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "统教育",
+      "sourcePage": "38",
+      "mappings": []
+    },
+    {
+      "code": "mor-3-19-2",
+      "text": "初步了解中华人民共和国成立实现了从几千年封建专制政治向人民民主的伟大飞跃，知道中国人民从此站起来了。明确只有社会主义才能救中国，只有社会主义才能发展中国",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "统教育",
+      "sourcePage": "39",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-39",
+          "confidence": 0.75,
+          "sourcePage": "39"
+        }
+      ]
+    },
+    {
+      "code": "mor-3-23-1",
+      "text": "知道马克思主义在意识形态领域指导地位的根本制度，初步树立共产主义远大理想和中国特色社会主义的共同理想",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "统教育",
+      "sourcePage": "39",
+      "mappings": []
+    },
+    {
+      "code": "mor-3-23-2",
+      "text": "初步理解社会主义核心价值观的内涵，并在日常学习和生活中践行和弘扬社会主义核心价值观",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "统教育",
+      "sourcePage": "39",
+      "mappings": []
+    },
+    {
+      "code": "mor-3-24-1",
+      "text": "了解改革开放以来我国所取得的伟大成就，明确中国特色社会主义道路是指引中国发展繁荣的正确道路，理解只有走中国特色社会主义道路才能够实现中华民族伟大复兴",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "国情教育",
+      "sourcePage": "39",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-37",
+          "confidence": 0.79,
+          "sourcePage": "39"
+        }
+      ]
+    },
+    {
+      "code": "mor-3-24-2",
+      "text": "知道中国特色社会主义进入新时代，初步了解习近平新时代中国特色社会主义思想，明确习近平新时代中国特色社会主义思想的指导地位",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "国情教育",
+      "sourcePage": "40",
+      "mappings": []
+    },
+    {
+      "code": "mor-3-25-1",
+      "text": "初步感受百年未有之大变局和世界发展大势，能够举例说明构建人类命运共同体的意义。",
+      "stage": "（三）第三学段（5～6年级）",
+      "theme": null,
+      "section": "国情教育",
+      "sourcePage": "40",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-48",
+          "confidence": 0.79,
+          "sourcePage": "40"
+        }
+      ]
+    },
+    {
+      "code": "mor-4-1-1",
+      "text": "了解青春期的生理和心理变化，体会青春期的美好，学会克服青春期烦恼；掌握青春期性心理知识，正确对待两性关系；提高预防性骚扰和性侵害的能力",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": null,
+      "sourcePage": "41",
+      "mappings": []
+    },
+    {
+      "code": "mor-4-2-1",
+      "text": "客观认识和对待自己，形成正确的自我认同，提高自我管理能力；理解不同的社会角色，形成亲社会的行为；能正确认识和处理自己与同学、朋友的关系，个人和集体的关系，在团队活动中增强合作精神",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "生命安全",
+      "sourcePage": "41",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-03",
+          "confidence": 0.79,
+          "sourcePage": "41"
+        }
+      ]
+    },
+    {
+      "code": "mor-4-4-1",
+      "text": "正确认识顺境和逆境的关系，学会情绪调控，能够正确看待生活中的挫折，具备迎接挑战的能力",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "42",
+      "mappings": []
+    },
+    {
+      "code": "mor-4-4-2",
+      "text": "树立正确的人生观和价值观，尊重和敬畏生命，热爱生活，追求生命高度，成就幸福人生",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "42",
+      "mappings": []
+    },
+    {
+      "code": "mor-4-7-1",
+      "text": "遵守基本的社交礼仪，恪守诚信，理性维护社会公德，维护公共秩序，做文明的社会成员",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "42",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-19",
+          "confidence": 0.79,
+          "sourcePage": "42"
+        }
+      ]
+    },
+    {
+      "code": "mor-4-7-2",
+      "text": "了解习近平法治思想，理解坚持中国特色社会主义法治道路就要坚持党的领导、坚持以人民为中心",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "42",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-40",
+          "confidence": 0.7,
+          "sourcePage": "42"
+        }
+      ]
+    },
+    {
+      "code": "mor-4-7-3",
+      "text": "了解宪法基本知识，明确宪法的地位与作用，树立宪法法律至上观念",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "42",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-25",
+          "confidence": 0.7,
+          "sourcePage": "42"
+        }
+      ]
+    },
+    {
+      "code": "mor-4-8-1",
+      "text": "懂得公民的基本权利和义务，正确行使公民权利，自觉履行公民义务",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "42",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-27",
+          "confidence": 0.75,
+          "sourcePage": "42"
+        }
+      ]
+    },
+    {
+      "code": "mor-4-8-2",
+      "text": "初步认识法治的内涵，理解法治是治国理政的基本方式",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "43",
+      "mappings": []
+    },
+    {
+      "code": "mor-4-8-3",
+      "text": "认识国家统一是实现中华民族伟大复兴的历史前提和基本保证，理解“和平统一、一国两制”的重要意义，自觉维护国家统一",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "43",
+      "mappings": []
+    },
+    {
+      "code": "mor-4-8-4",
+      "text": "了解人民代表大会制度是我国的根本政治制度，理解全过程人民民主的制度优势",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "43",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-30",
+          "confidence": 0.79,
+          "sourcePage": "43"
+        }
+      ]
+    },
+    {
+      "code": "mor-4-8-5",
+      "text": "了解中国共产党领导的多党合作和政治协商制度",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "43",
+      "mappings": []
+    },
+    {
+      "code": "mor-4-8-6",
+      "text": "了解民族区域自治制度对维护和发展平等团结互助和谐的社会主义民族关系的意义",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "43",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-39",
+          "confidence": 0.75,
+          "sourcePage": "43"
+        },
+        {
+          "kpId": "qbank-morals-dd-44",
+          "confidence": 0.7,
+          "sourcePage": "43"
+        }
+      ]
+    },
+    {
+      "code": "mor-4-9-1",
+      "text": "认识基层民主制度对保障人民知情权、参与权、表达权、监督权的作用",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "43",
+      "mappings": []
+    },
+    {
+      "code": "mor-4-9-2",
+      "text": "认识主要国家机关，理解权力是由人民授予的，行使权力必须受法律的约束",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "43",
+      "mappings": []
+    },
+    {
+      "code": "mor-4-9-3",
+      "text": "认识民法典对保护人身权、财产权的意义",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "44",
+      "mappings": []
+    },
+    {
+      "code": "mor-4-9-4",
+      "text": "认识犯罪的基本概念，了解刑罚的主要类型；认识未成年人违法犯罪行为的危害，培育和提高自我保护的意识和能力，自觉抵制校园欺凌和违法犯罪行为",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "44",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-03",
+          "confidence": 0.79,
+          "sourcePage": "44"
+        }
+      ]
+    },
+    {
+      "code": "mor-4-9-5",
+      "text": "辨别媒体中的不良信息，了解网络环境中如何保护未成年人隐私等合法权益",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "44",
+      "mappings": []
+    },
+    {
+      "code": "mor-4-10-1",
+      "text": "了解环境保护的法律规定，树立生态文明观念",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "44",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-43",
+          "confidence": 0.79,
+          "sourcePage": "44"
+        }
+      ]
+    },
+    {
+      "code": "mor-4-10-2",
+      "text": "认识国家主权的内涵，树立国家利益至上的观念，理解总体国家安全观，知道维护国家安全是每个公民的义务，自觉维护国家安全",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "44",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-23",
+          "confidence": 0.79,
+          "sourcePage": "44"
+        },
+        {
+          "kpId": "qbank-morals-dd-24",
+          "confidence": 0.79,
+          "sourcePage": "44"
+        }
+      ]
+    },
+    {
+      "code": "mor-4-10-3",
+      "text": "了解主要国际组织，理解维护以联合国为核心的国际体系的意义",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "44",
+      "mappings": []
+    },
+    {
+      "code": "mor-4-10-4",
+      "text": "弘扬中华优秀传统文化讲仁爱、重民本、守诚信、崇正义、尚和合、求大同的核心理念",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "45",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-19",
+          "confidence": 0.79,
+          "sourcePage": "45"
+        },
+        {
+          "kpId": "qbank-morals-dd-41",
+          "confidence": 0.7,
+          "sourcePage": "45"
+        }
+      ]
+    },
+    {
+      "code": "mor-4-10-5",
+      "text": "理解中华民族孝梯忠信、礼义廉耻的荣辱观念，崇德向善、见贤思齐的社会风尚",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "法治教育",
+      "sourcePage": "45",
+      "mappings": []
+    },
+    {
+      "code": "mor-4-13-1",
+      "text": "践行中华民族自强不息、敬业乐群、脚踏实地、实事求是的思想",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "45",
+      "mappings": []
+    },
+    {
+      "code": "mor-4-13-2",
+      "text": "了解中华优秀传统文化修齐治平的理想追求，锤炼高尚人格",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "45",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-41",
+          "confidence": 0.7,
+          "sourcePage": "45"
+        }
+      ]
+    },
+    {
+      "code": "mor-4-13-3",
+      "text": "感悟天下兴亡、匹夫有责的担当意识，厚植爱国主义情怀",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "45",
+      "mappings": []
+    },
+    {
+      "code": "mor-4-13-4",
+      "text": "了解中国产生了共产党，这是开天辟地的大事变，理解伟大建党精神的内涵，领悟伟大建党精神是中国共产党的精神之源",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "46",
+      "mappings": []
+    },
+    {
+      "code": "mor-4-13-5",
+      "text": "了解中国共产党领导人民浴血奋战、百折不挠，创造了新民主主义革命的伟大成就，实现了从几千年封建专制政治向人民民主的伟大飞跃，理解中国人民从此站起来了，中国发展从此开启了新纪元",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "46",
+      "mappings": []
+    },
+    {
+      "code": "mor-4-15-1",
+      "text": "了解中国共产党领导人民自力更生、发愤图强，创造了社会主义革命和建设的伟大成就，实现了一穷二白、人口众多的东方大国大步迈进社会主义社会的伟大飞跃，理解只有社会主义才能救中国，只有社会主义才能发展中国",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "46",
+      "mappings": []
+    },
+    {
+      "code": "mor-4-15-2",
+      "text": "了解中国共产党领导人民解放思想、锐意进取，创造了改革开放和社会主义现代化建设的伟大成就，实现了人民生活从温饱不足到总体小康、奔向全面小康的历史性跨越，推进了中华民族从站起来到富起来的伟大飞跃，理解中国特色社会主义道路是指引中国发展繁荣的正确道路",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "47",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-37",
+          "confidence": 0.79,
+          "sourcePage": "47"
+        }
+      ]
+    },
+    {
+      "code": "mor-4-16-1",
+      "text": "了解中国共产党领导人民自信自强、守正创新，创造了新时代中国特色社会主义的伟大成就，中华民族迎来了从富起来到强起来的伟大飞跃，理解确立习近平新时代中国特色社会主义思想的指导地位，对新时代党和国家事业发展、对推进中华民族伟大复兴历史进程具有决定性意义",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "革命传统",
+      "sourcePage": "47",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-38",
+          "confidence": 0.79,
+          "sourcePage": "47"
+        }
+      ]
+    },
+    {
+      "code": "mor-4-17-1",
+      "text": "了解中国特色社会主义新时代是我国发展新的历史方位，中国社会的主要矛盾发生了新变化，理解中国发展的历史方位",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "48",
+      "mappings": []
+    },
+    {
+      "code": "mor-4-17-2",
+      "text": "了解世界正处于百年未有之大变局，了解全人类共同价值的内涵，领悟构建人类命运共同体的意义",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "48",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-48",
+          "confidence": 0.79,
+          "sourcePage": "48"
+        }
+      ]
+    },
+    {
+      "code": "mor-4-17-3",
+      "text": "了解我国以国内大循环为主体、国内国际双循环相互促进的新发展格局，推动高质量发展，知道统筹推进经济建设、政治建设、文化建设、社会建设、生态文明建设的“五位一体”总体布局",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "教育",
+      "sourcePage": "48",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-43",
+          "confidence": 0.79,
+          "sourcePage": "48"
+        }
+      ]
+    },
+    {
+      "code": "mor-4-18-1",
+      "text": "以实现中华民族伟大复兴为已任，树立“劳动光荣、创造伟大”的观念，进行合理的生涯规划，坚定为实现远大理想而奋斗的信念。成就，理解中国共产党在建设中国特色社会主义过程中的领导作用，民权利义务，具备参与社会生活的基本能力；珍爱生命，热爱生活，积极态度对待自己面对的各种挑战，主动承担自己力所能及的责任，具备服务社会、奉献社会的意识和能力。～“，目“，学生进行充分的实践、探究留出时间和空间",
+      "stage": "（四）第四学段（7～9年级）",
+      "theme": null,
+      "section": "国情教育",
+      "sourcePage": "48",
+      "mappings": [
+        {
+          "kpId": "qbank-morals-dd-21",
+          "confidence": 0.79,
+          "sourcePage": "48"
+        },
+        {
+          "kpId": "qbank-morals-dd-14",
+          "confidence": 0.7,
+          "sourcePage": "48"
+        }
+      ]
+    }
+  ]
+}

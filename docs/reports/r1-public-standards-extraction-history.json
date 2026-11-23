@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-11-23T07:07:57.544Z",
+  "subjectId": "history",
+  "sourceVersion": "义务教育历史课程标准（2022年版）",
+  "sourceUrl": "http://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582345700037.pdf",
+  "sourcePdf": "backups/standards/pdf/history.pdf",
+  "pagesScanned": 43,
+  "standards": 31,
+  "withCandidateMappings": 16,
+  "mappingCandidates": 21,
+  "mappedKnowledgePoints": 18,
+  "knowledgePoints": 50,
+  "candidateCoverage": 0.36,
+  "confidenceBuckets": {
+    "high": 14,
+    "medium": 7,
+    "low": 0
+  },
+  "skippedExamples": 0,
+  "skippedLines": 1199,
+  "output": "E:/kecheng/k12/data/standards/history-2022.candidates.json",
+  "reviewStatus": "pending",
+  "notes": [
+    "数据来自教育部公开课标 PDF 的 OCR 文本，页码为 PDF 页。",
+    "映射为字符 bigram + 关键词包含规则，confidence 统一低于 0.8。",
+    "confirmedCoverage 只有在人工确认并提升 confidence 后才会计入。"
+  ]
+}

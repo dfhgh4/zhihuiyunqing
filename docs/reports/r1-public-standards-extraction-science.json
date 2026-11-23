@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-11-23T07:31:39.872Z",
+  "subjectId": "science",
+  "sourceVersion": "义务教育科学课程标准（2022年版）",
+  "sourceUrl": "http://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582355009892.pdf",
+  "sourcePdf": "backups/standards/pdf/science.pdf",
+  "pagesScanned": 133,
+  "standards": 255,
+  "withCandidateMappings": 35,
+  "mappingCandidates": 38,
+  "mappedKnowledgePoints": 12,
+  "knowledgePoints": 40,
+  "candidateCoverage": 0.3,
+  "confidenceBuckets": {
+    "high": 23,
+    "medium": 15,
+    "low": 0
+  },
+  "skippedExamples": 0,
+  "skippedLines": 2338,
+  "output": "E:/kecheng/k12/data/standards/science-2022.candidates.json",
+  "reviewStatus": "pending",
+  "notes": [
+    "数据来自教育部公开课标 PDF 的 OCR 文本，页码为 PDF 页。",
+    "映射为字符 bigram + 关键词包含规则，confidence 统一低于 0.8。",
+    "confirmedCoverage 只有在人工确认并提升 confidence 后才会计入。"
+  ]
+}

@@ -127,7 +127,7 @@ type MappingCandidate = {
 };
 
 const THEME_RE =
-  /^(?:[一二三四五][、.]|[（(][一二三四五][）)])\s*(.+)$/;
+  /^(?:[一二三四五六七八九十][、.]|[（(][一二三四五六七八九十][）)])\s*(.+)$/;
 const SECTION_RE = /^(\d+\.\d+)\s*(.+)$/;
 const STANDARD_RE = /^(\d+\.\d+\.\d+)\s*(.*)$/;
 const SUBITEM_RE = /^[（(](\d+)[）)]\s*(.+)$/;
@@ -309,6 +309,10 @@ function parseOutlineStandards(
         skippedLines += 1;
         continue;
       }
+      if (/^四、\s*课程内容$/.test(text) || /^\d{1,3}$/.test(text)) {
+        skippedLines += 1;
+        continue;
+      }
       const bracket = /^【(.+)】$/.exec(text);
       if (bracket) {
         flush();
@@ -435,12 +439,8 @@ function parseStandards(pages: OcrPage[]): {
         skippedLines += 1;
         continue;
       }
-      if (!inRequirements) {
+      if (/^\d{1,3}$/.test(text)) {
         skippedLines += 1;
-        continue;
-      }
-      if (EXAMPLE_RE.test(text)) {
-        skippedExamples += 1;
         continue;
       }
       const themeMatch = THEME_RE.exec(text);
@@ -451,6 +451,14 @@ function parseStandards(pages: OcrPage[]): {
         sectionCode = "";
         skipSection = false;
         subItem = 0;
+        continue;
+      }
+      if (!inRequirements) {
+        skippedLines += 1;
+        continue;
+      }
+      if (EXAMPLE_RE.test(text)) {
+        skippedExamples += 1;
         continue;
       }
       const standardMatch = STANDARD_RE.exec(text);
@@ -518,6 +526,565 @@ function parseStandards(pages: OcrPage[]): {
   return { standards, skippedExamples, skippedLines };
 }
 
+function parseHistoryStandards(pages: OcrPage[]): {
+  standards: ParsedStandard[];
+  skippedExamples: number;
+  skippedLines: number;
+} {
+  const standards: ParsedStandard[] = [];
+  const seenCodes = new Set<string>();
+  let started = false;
+  let stopped = false;
+  let inRequirements = false;
+  let theme: string | null = null;
+  let current: ParsedStandard | null = null;
+  let themeIndex = 0;
+  let skippedLines = 0;
+
+  const flush = () => {
+    if (!current) return;
+    let text = current.text
+      .replace(/\s+/g, "")
+      .replace(/^[，。；：、]+|[，。；：、]+$/g, "");
+    const lastPeriod = text.lastIndexOf("。");
+    if (lastPeriod >= 0 && text.length - lastPeriod - 1 > 0 && text.length - lastPeriod - 1 <= 20) {
+      text = text.slice(0, lastPeriod + 1);
+    }
+    if (text.length >= 10 && text.length <= 900 && !seenCodes.has(current.code)) {
+      seenCodes.add(current.code);
+      standards.push({ ...current, text });
+    }
+    current = null;
+  };
+
+  for (const page of pages) {
+    if (stopped) break;
+    const sorted = [...page.lines].sort((a, b) => {
+      const ay = a.box?.[0]?.[1] ?? 0;
+      const by = b.box?.[0]?.[1] ?? 0;
+      if (Math.abs(ay - by) > 4) return ay - by;
+      const ax = a.box?.[0]?.[0] ?? 0;
+      const bx = b.box?.[0]?.[0] ?? 0;
+      return ax - bx;
+    });
+    for (const line of sorted) {
+      const text = normalizeLine(line.text);
+      if (!text) continue;
+      if (!started) {
+        if (/^四、\s*课程内容/.test(text)) started = true;
+        continue;
+      }
+      if (/^五、\s*学业质量/.test(text)) {
+        flush();
+        stopped = true;
+        break;
+      }
+      if (/^义务教育.*课程标准/.test(text)) {
+        skippedLines += 1;
+        continue;
+      }
+      if (/^四、\s*课程内容$/.test(text) || /^\d{1,3}$/.test(text)) {
+        skippedLines += 1;
+        continue;
+      }
+      const themeMatch = THEME_RE.exec(text);
+      if (themeMatch) {
+        flush();
+        theme = themeMatch[1]!.trim();
+        themeIndex += 1;
+        inRequirements = false;
+        continue;
+      }
+      if (/^\d+[.．]\s*内容要求$/.test(text) || text === "内容要求") {
+        flush();
+        inRequirements = true;
+        continue;
+      }
+      if (/学业要求|教学提示/.test(text) && text.length <= 16) {
+        flush();
+        inRequirements = false;
+        continue;
+      }
+      if (!inRequirements) {
+        skippedLines += 1;
+        continue;
+      }
+      const item = /^(\d+)[.．](\d+)\s*(.*)$/.exec(text);
+      if (item) {
+        flush();
+        current = {
+          code: `his-${themeIndex || 1}-${item[1]}.${item[2]}`,
+          text: "",
+          stage: "初中",
+          page: page.page,
+          theme,
+          section: item[3]?.trim() || null,
+        };
+        continue;
+      }
+      if (current) {
+        current.text += text;
+      } else {
+        skippedLines += 1;
+      }
+    }
+  }
+  flush();
+  return { standards, skippedExamples: 0, skippedLines };
+}
+
+function parseGeographyStandards(pages: OcrPage[]): {
+  standards: ParsedStandard[];
+  skippedExamples: number;
+  skippedLines: number;
+} {
+  const standards: ParsedStandard[] = [];
+  const seenCodes = new Set<string>();
+  let started = false;
+  let stopped = false;
+  let inRequirements = false;
+  let group: string | null = null;
+  let theme: string | null = null;
+  let section: string | null = null;
+  let current: ParsedStandard | null = null;
+  let groupIndex = 0;
+  let themeIndex = 0;
+  let sectionIndex = 0;
+  let bulletIndex = 0;
+  let skippedLines = 0;
+
+  const flush = () => {
+    if (!current) return;
+    let text = current.text
+      .replace(/\s+/g, "")
+      .replace(/^[，。；：、]+|[，。；：、]+$/g, "");
+    const lastPeriod = text.lastIndexOf("。");
+    if (lastPeriod >= 0 && text.length - lastPeriod - 1 > 0 && text.length - lastPeriod - 1 <= 20) {
+      text = text.slice(0, lastPeriod + 1);
+    }
+    if (text.length >= 8 && text.length <= 600 && !seenCodes.has(current.code)) {
+      seenCodes.add(current.code);
+      standards.push({ ...current, text });
+    }
+    current = null;
+  };
+
+  for (const page of pages) {
+    if (stopped) break;
+    const sorted = [...page.lines].sort((a, b) => {
+      const ay = a.box?.[0]?.[1] ?? 0;
+      const by = b.box?.[0]?.[1] ?? 0;
+      if (Math.abs(ay - by) > 4) return ay - by;
+      const ax = a.box?.[0]?.[0] ?? 0;
+      const bx = b.box?.[0]?.[0] ?? 0;
+      return ax - bx;
+    });
+    for (const line of sorted) {
+      const text = normalizeLine(line.text);
+      if (!text) continue;
+      if (!started) {
+        if (/^四、\s*课程内容/.test(text)) started = true;
+        continue;
+      }
+      if (/^五、\s*学业质量/.test(text)) {
+        flush();
+        stopped = true;
+        break;
+      }
+      if (/^义务教育.*课程标准/.test(text)) {
+        skippedLines += 1;
+        continue;
+      }
+      if (/^四、\s*课程内容$/.test(text) || /^\d{1,3}$/.test(text)) {
+        skippedLines += 1;
+        continue;
+      }
+      const groupMatch = /^[（(]([一二三四五])[）)]\s*(.+)$/.exec(text);
+      if (groupMatch) {
+        flush();
+        group = text;
+        groupIndex += 1;
+        theme = null;
+        section = null;
+        inRequirements = false;
+        continue;
+      }
+      if (/^主题[一二三四五六七八九十]+/.test(text)) {
+        flush();
+        theme = text;
+        themeIndex += 1;
+        section = null;
+        inRequirements = false;
+        continue;
+      }
+      if (/^【?内容要求】?$/.test(text)) {
+        flush();
+        inRequirements = true;
+        continue;
+      }
+      if (/^【?(学业要求|教学提示)】?$/.test(text)) {
+        flush();
+        inRequirements = false;
+        continue;
+      }
+      if (!inRequirements) {
+        skippedLines += 1;
+        continue;
+      }
+      if (/^说明[:：]/.test(text)) {
+        flush();
+        inRequirements = false;
+        continue;
+      }
+      const sectionMatch =
+        /^(\d+)[.．、]\s*(.+)$/.exec(text) ??
+        /^[（(](\d+)[）)]\s*(.+)$/.exec(text);
+      if (sectionMatch) {
+        flush();
+        section = sectionMatch[2]?.trim() ?? null;
+        sectionIndex += 1;
+        bulletIndex = 0;
+        continue;
+      }
+      const bullet = /^[·•●]\s*(.+)$/.exec(text);
+      if (bullet) {
+        flush();
+        bulletIndex += 1;
+        current = {
+          code: `geo-${themeIndex || groupIndex || 1}-${sectionIndex}-${bulletIndex}`,
+          text: bullet[1] ?? "",
+          stage: "初中",
+          page: page.page,
+          theme: theme ?? group,
+          section,
+        };
+        continue;
+      }
+      if (current) {
+        current.text += text;
+      } else {
+        skippedLines += 1;
+      }
+    }
+  }
+  flush();
+  return { standards, skippedExamples: 0, skippedLines };
+}
+
+function parseScienceStandards(pages: OcrPage[]): {
+  standards: ParsedStandard[];
+  skippedExamples: number;
+  skippedLines: number;
+} {
+  const standards: ParsedStandard[] = [];
+  const seenCodes = new Set<string>();
+  const markerRe = /^[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳]\s*(.*)$/;
+  const concepts = [
+    "物质的结构与性质",
+    "物质的变化与化学反应",
+    "物质的运动与相互作用",
+    "能的转化与能量守恒",
+    "生命系统的构成层次",
+    "生物体的稳态与调节",
+    "生物与环境的相互关系",
+    "生命的延续与进化",
+    "宇宙中的地球",
+    "地球系统",
+    "人类活动与环境",
+    "技术、工程与社会",
+    "工程设计与物化",
+  ];
+  let started = false;
+  let stopped = false;
+  let inContent = false;
+  let stage = "义务教育";
+  let theme: string | null = null;
+  let section: string | null = null;
+  let current: ParsedStandard | null = null;
+  let counter = 0;
+  let skippedLines = 0;
+  let justSetSection = false;
+
+  const conceptAt = (text: string): string | null => {
+    const bare = text.replace(/^\d+[.．]\s*/, "").trim();
+    for (let index = 0; index < concepts.length; index += 1) {
+      const name = concepts[index]!;
+      if (bare.includes(name)) return `概念${index + 1} ${name}`;
+      if (bare.length >= 3 && name.startsWith(bare)) return `概念${index + 1} ${name}`;
+    }
+    return null;
+  };
+
+  const flush = () => {
+    if (!current) return;
+    let text = current.text
+      .replace(/\s+/g, "")
+      .replace(/^[，。；：、]+|[，。；：、]+$/g, "");
+    const lastPeriod = text.lastIndexOf("。");
+    if (lastPeriod >= 0 && text.length - lastPeriod - 1 > 0 && text.length - lastPeriod - 1 <= 20) {
+      text = text.slice(0, lastPeriod + 1);
+    }
+    if (text.length >= 8 && text.length <= 600 && !seenCodes.has(current.code)) {
+      seenCodes.add(current.code);
+      standards.push({ ...current, text });
+    }
+    current = null;
+  };
+
+  for (const page of pages) {
+    if (stopped) break;
+    const sorted = [...page.lines].sort((a, b) => {
+      const ay = a.box?.[0]?.[1] ?? 0;
+      const by = b.box?.[0]?.[1] ?? 0;
+      if (Math.abs(ay - by) > 4) return ay - by;
+      const ax = a.box?.[0]?.[0] ?? 0;
+      const bx = b.box?.[0]?.[0] ?? 0;
+      return ax - bx;
+    });
+    for (const line of sorted) {
+      const text = normalizeLine(line.text);
+      if (!text) continue;
+      if (!started) {
+        if (/^四、\s*课程内容/.test(text)) started = true;
+        continue;
+      }
+      if (/^五、\s*学业质量/.test(text)) {
+        flush();
+        stopped = true;
+        break;
+      }
+      if (
+        /^义务教育.*课程标准/.test(text) ||
+        /^(四、课程内容|续表|学段|学习内容|核心概念)$/.test(text) ||
+        /^\d{1,3}$/.test(text)
+      ) {
+        skippedLines += 1;
+        continue;
+      }
+      if (/^【?内容要求】?$/.test(text) || text === "内容要求") {
+        flush();
+        inContent = true;
+        justSetSection = false;
+        continue;
+      }
+      if (/^【?(学业要求|教学提示)】?$/.test(text)) {
+        flush();
+        inContent = false;
+        justSetSection = false;
+        continue;
+      }
+      const concept = !inContent ? conceptAt(text) : null;
+      if (concept) {
+        flush();
+        theme = concept;
+        section = null;
+        justSetSection = false;
+        continue;
+      }
+      const stageMatch = /^([1-9])[~～](\d)$/.exec(text);
+      if (stageMatch) {
+        stage = `${stageMatch[1]}-${stageMatch[2]}年级`;
+        justSetSection = false;
+        continue;
+      }
+      if (text === "年级") {
+        justSetSection = false;
+        continue;
+      }
+      if (!inContent) {
+        skippedLines += 1;
+        continue;
+      }
+      const sectionMatch = /^(\d+)[.．](\d+)\s*(.*)$/.exec(text);
+      if (sectionMatch) {
+        flush();
+        section = `${sectionMatch[1]}.${sectionMatch[2]}${sectionMatch[3] ?? ""}`.trim();
+        justSetSection = true;
+        continue;
+      }
+      const x = line.box?.[0]?.[0] ?? 0;
+      if (x < 350) {
+        if (justSetSection && text.length <= 10) {
+          section += text;
+        } else {
+          skippedLines += 1;
+        }
+        continue;
+      }
+      const marker = markerRe.exec(text);
+      if (marker) {
+        flush();
+        counter += 1;
+        current = {
+          code: `sci-${counter}`,
+          text: marker[1] ?? "",
+          stage,
+          page: page.page,
+          theme,
+          section,
+        };
+        justSetSection = false;
+        continue;
+      }
+      const misreadMarker = /^(1\d|2\d)(?=[\u4e00-\u9fa5])/.exec(text);
+      if (misreadMarker) {
+        flush();
+        counter += 1;
+        current = {
+          code: `sci-${counter}`,
+          text: text.slice(misreadMarker[1]!.length),
+          stage,
+          page: page.page,
+          theme,
+          section,
+        };
+        justSetSection = false;
+        continue;
+      }
+      if (current) {
+        current.text += text;
+      } else {
+        skippedLines += 1;
+      }
+    }
+  }
+  flush();
+  return { standards, skippedExamples: 0, skippedLines };
+}
+
+function parseMoralsStandards(pages: OcrPage[]): {
+  standards: ParsedStandard[];
+  skippedExamples: number;
+  skippedLines: number;
+} {
+  const standards: ParsedStandard[] = [];
+  const seenCodes = new Set<string>();
+  const bulletRe = /^[·•●]\s*(.+)$/;
+  let started = false;
+  let stopped = false;
+  let group: string | null = null;
+  let section: string | null = null;
+  let current: ParsedStandard | null = null;
+  let groupIndex = 0;
+  let sectionIndex = 1;
+  let itemIndex = 0;
+  let contentXMin = 260;
+  let contentXMax = 500;
+  let skippedLines = 0;
+
+  const flush = () => {
+    if (!current) return;
+    let text = current.text
+      .replace(/\s+/g, "")
+      .replace(/^[，。；：、]+|[，。；：、]+$/g, "");
+    const lastPeriod = text.lastIndexOf("。");
+    if (lastPeriod >= 0 && text.length - lastPeriod - 1 > 0 && text.length - lastPeriod - 1 <= 20) {
+      text = text.slice(0, lastPeriod + 1);
+    }
+    if (text.length >= 6 && text.length <= 600 && !seenCodes.has(current.code)) {
+      seenCodes.add(current.code);
+      standards.push({ ...current, text });
+    }
+    current = null;
+  };
+
+  for (const page of pages) {
+    if (stopped) break;
+    const headerTheme = page.lines.find((line) => /学习主题/.test(line.text));
+    const headerContent = page.lines.find((line) => /内容要求/.test(line.text));
+    const headerTips = page.lines.find((line) => /教学提示/.test(line.text));
+    if (headerTheme && headerContent && headerTips) {
+      const xTheme = headerTheme.box?.[0]?.[0] ?? 0;
+      const xContent = headerContent.box?.[0]?.[0] ?? 0;
+      const xTips = headerTips.box?.[0]?.[0] ?? 0;
+      contentXMin = (xTheme + xContent) / 2;
+      contentXMax = (xContent + xTips) / 2;
+    }
+    const sorted = [...page.lines].sort((a, b) => {
+      const ay = a.box?.[0]?.[1] ?? 0;
+      const by = b.box?.[0]?.[1] ?? 0;
+      if (Math.abs(ay - by) > 4) return ay - by;
+      const ax = a.box?.[0]?.[0] ?? 0;
+      const bx = b.box?.[0]?.[0] ?? 0;
+      return ax - bx;
+    });
+    for (const line of sorted) {
+      const text = normalizeLine(line.text);
+      if (!text) continue;
+      if (!started) {
+        if (/^四、\s*课程内容/.test(text)) started = true;
+        continue;
+      }
+      if (/^五、\s*学业质量/.test(text)) {
+        flush();
+        stopped = true;
+        break;
+      }
+      if (
+        /^义务教育.*课程标准/.test(text) ||
+        /^(四、课程内容|续表|学习主题|内容要求|教学提示)$/.test(text) ||
+        /^\d{1,3}$/.test(text)
+      ) {
+        skippedLines += 1;
+        continue;
+      }
+      const groupMatch = /^[（(]([一二三四五])[）)]\s*(.+)$/.exec(text);
+      if (groupMatch) {
+        flush();
+        group = text;
+        groupIndex += 1;
+        section = null;
+        sectionIndex = 1;
+        itemIndex = 0;
+        continue;
+      }
+      const x = line.box?.[0]?.[0] ?? 0;
+      if (x < contentXMin) {
+        if (/[。；：，]$/.test(text)) {
+          if (current) current.text += text;
+          else skippedLines += 1;
+          continue;
+        }
+        if (text.length <= 25 && !bulletRe.test(text)) {
+          section = text;
+          sectionIndex += 1;
+          itemIndex = 0;
+        } else {
+          skippedLines += 1;
+        }
+        continue;
+      }
+      if (x > contentXMax) {
+        skippedLines += 1;
+        continue;
+      }
+      const bulletMatch = bulletRe.exec(text);
+      const numericMatch = bulletMatch ? null : /^(\d+)[.．、]\s*(.+)$/.exec(text);
+      const itemText = bulletMatch ? (bulletMatch[1] ?? "") : (numericMatch?.[2] ?? null);
+      if (itemText !== null) {
+        flush();
+        itemIndex += 1;
+        current = {
+          code: `mor-${groupIndex || 1}-${sectionIndex || 1}-${itemIndex}`,
+          text: itemText,
+          stage: group ?? "义务教育",
+          page: page.page,
+          theme: null,
+          section,
+        };
+        continue;
+      }
+      if (current) {
+        current.text += text;
+      } else {
+        skippedLines += 1;
+      }
+    }
+  }
+  flush();
+  return { standards, skippedExamples: 0, skippedLines };
+}
+
 async function main(): Promise<void> {
   const subjectId = argValue("subject") ?? "physics";
   const meta = SUBJECT_META[subjectId];
@@ -533,7 +1100,15 @@ async function main(): Promise<void> {
   const parsed =
     subjectId === "chinese" || subjectId === "english"
       ? parseOutlineStandards(raw.pages, subjectId)
-      : parseStandards(raw.pages);
+      : subjectId === "history"
+        ? parseHistoryStandards(raw.pages)
+        : subjectId === "geography"
+          ? parseGeographyStandards(raw.pages)
+          : subjectId === "science"
+            ? parseScienceStandards(raw.pages)
+            : subjectId === "morals"
+              ? parseMoralsStandards(raw.pages)
+              : parseStandards(raw.pages);
 
   const kpRows = await db
     .select({
