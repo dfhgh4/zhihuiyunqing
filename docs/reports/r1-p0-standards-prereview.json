@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-11-23",
+  "scope": "P0 学科（物理、化学）候选课标映射预审",
+  "status": "proposed_pending_human_signoff",
+  "note": "AI/规则预审建议，不是教研签字；未修改数据库，confirmedCoverage 仍为 0。",
+  "totals": {
+    "mappings": 54,
+    "confirm": 45,
+    "remap": 4,
+    "reject": 5
+  },
+  "bySubject": {
+    "physics": {
+      "total": 33,
+      "confirm": 30,
+      "remap": 2,
+      "reject": 1
+    },
+    "chemistry": {
+      "total": 21,
+      "confirm": 15,
+      "remap": 2,
+      "reject": 4
+    }
+  },
+  "csv": "data/incoming/standards-review/p0-prereview.csv",
+  "keyFindings": [
+    "物理 3.4.5 电功和电功率被误映射到机械功率 qbank-physics-ph-33，建议改到 qbank-physics-ph-48。",
+    "物理 2.4.4 通电导线在磁场中受力被映射到磁生电 KP，建议改到 qbank-physics-ph-52（电磁感应与电动机）。",
+    "物理 2.2.3 摩擦力课标被映射到浮力 KP，建议拒绝。",
+    "化学 1.2.4 配制溶液被映射到溶质质量分数计算，建议改到 qbank-chemistry-che-36。",
+    "化学 1.2.5 酸碱指示剂/pH 被映射到常见的酸，建议改到 qbank-chemistry-che-40。",
+    "化学 4 条误映射（一氧化碳、燃烧条件、元素质量分数、水的组成）建议拒绝。",
+    "其余 45 条建议确认，其中 3 条为弱关联，已写明保留理由。"
+  ]
+}

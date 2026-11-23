@@ -63,7 +63,7 @@
     {
       "task": "R1-2",
       "reason": "public MOE standards OCR extracted for all 9 non-math subjects; candidate mappings imported but pending teacher review (confidence < 0.8, confirmedCoverage 0)",
-      "evidence": "docs/STANDARDS-REVIEW-TODO.md; docs/reports/r1-standards-review-queue.json; docs/reports/r1-public-standards-extraction-{biology,chemistry,chinese,english,geography,history,morals,physics,science}.json; data/standards/*-2022.candidates.json; r1-multi-subject-standards.json"
+      "evidence": "docs/STANDARDS-REVIEW-TODO.md; docs/reports/r1-standards-review-queue.json; docs/reports/r1-p0-standards-prereview.md; docs/reports/r1-p0-standards-prereview.json; docs/reports/r1-public-standards-extraction-{biology,chemistry,chinese,english,geography,history,morals,physics,science}.json; data/standards/*-2022.candidates.json; r1-multi-subject-standards.json"
     },
     {
       "task": "R1-6",

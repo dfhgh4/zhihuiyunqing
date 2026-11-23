@@ -314,7 +314,7 @@ pnpm db:etl:standards
 
 **证据**：`docs/reports/r1-multi-subject-standards.json`。
 
-**提示**：2026-11-23 已从教育部公开 PDF 抽取并导入全部 9 个非数学学科候选：生物 97 条/18 KP（36.0%）、化学 30/17（20.2%）、语文 82/10（22.7%）、英语 74/4（8.3%）、地理 70/7（14.9%）、历史 31/18（36.0%）、道德与法治 132/20（40.0%）、物理 56/31（20.8%）、科学 255/12（30.0%）。候选映射 confidence < 0.8，confirmedCoverage 仍为 0，需教研确认；待办清单见 [STANDARDS-REVIEW-TODO.md](./STANDARDS-REVIEW-TODO.md)（211 条候选映射 + 425 个未映射 KP）。
+**提示**：2026-11-23 已从教育部公开 PDF 抽取并导入全部 9 个非数学学科候选：生物 97 条/18 KP（36.0%）、化学 30/17（20.2%）、语文 82/10（22.7%）、英语 74/4（8.3%）、地理 70/7（14.9%）、历史 31/18（36.0%）、道德与法治 132/20（40.0%）、物理 56/31（20.8%）、科学 255/12（30.0%）。候选映射 confidence < 0.8，confirmedCoverage 仍为 0，需教研确认；待办清单见 [STANDARDS-REVIEW-TODO.md](./STANDARDS-REVIEW-TODO.md)（211 条候选映射 + 425 个未映射 KP）。P0 预审已完成：物理/化学 54 条中建议确认 45、改映射 4、拒绝 5，见 [r1-p0-standards-prereview.md](./reports/r1-p0-standards-prereview.md)；落库仍需审核人签字。
 
 **依赖**：R0、外部课标数据。
 

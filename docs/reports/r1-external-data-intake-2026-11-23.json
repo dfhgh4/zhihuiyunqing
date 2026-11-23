@@ -311,7 +311,8 @@
     "note": "预览只把提案边注入案例图，不修改生产 prerequisite_edges。"
   },
   "nextActions": [
-    "按 docs/STANDARDS-REVIEW-TODO.md 逐条审核 9 个非数学学科的 211 条候选映射与 425 个未映射知识点，确认后把 confidence 提升到 >= 0.8。",
+    "P0 预审已完成（docs/reports/r1-p0-standards-prereview.md）：物理/化学 54 条中建议确认 45、改映射 4、拒绝 5；需审核人填写 reviewer_email 后才能落库。",
+    "按 docs/STANDARDS-REVIEW-TODO.md 逐条审核其余 P1/P2 学科的候选映射与未映射知识点，确认后把 confidence 提升到 >= 0.8。",
     "教研复核 13 条 textbook-order-v1 临时 hard 边；不通过时执行回滚 SQL（见 r1-hard-edge-application.json）。",
     "化学需补充跨年级案例或先修链；当前全部知识点为九年级，跨年级案例为 0。",
     "英语主题内容要求表格需人工转录或更高质量 OCR，当前第 21-24 页未纳入。",
