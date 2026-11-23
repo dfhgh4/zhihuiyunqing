@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-22T08:29:50.168Z",
+  "generatedAt": "2026-11-23T04:10:41.859Z",
   "mode": "validate-existing",
   "csvPath": null,
   "subjects": [
@@ -32,8 +32,8 @@
     },
     "chemistry": {
       "total": 46,
-      "hard": 0,
-      "soft": 46,
+      "hard": 2,
+      "soft": 44,
       "knowledgePoints": 84,
       "isolatedKnowledgePoints": 37,
       "coverage": 0.5595
@@ -88,8 +88,8 @@
     },
     "physics": {
       "total": 55,
-      "hard": 0,
-      "soft": 55,
+      "hard": 5,
+      "soft": 50,
       "knowledgePoints": 149,
       "isolatedKnowledgePoints": 93,
       "coverage": 0.3758
@@ -104,8 +104,9 @@
     }
   },
   "bySource": {
-    "question-bank-rule@v1.0": 423,
-    "taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d": 1459
+    "question-bank-rule@v1.0": 416,
+    "taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d": 1459,
+    "textbook-order-v1": 7
   },
   "notes": [
     "from_kp_id = 先修知识点，to_kp_id = 后续知识点。",

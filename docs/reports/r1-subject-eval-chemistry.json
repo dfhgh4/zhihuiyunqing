@@ -1,6 +1,6 @@
 {
   "reportVersion": 1,
-  "generatedAt": "2026-11-22T16:18:11.405Z",
+  "generatedAt": "2026-11-23T04:13:09.251Z",
   "subjectId": "chemistry",
   "dataset": {
     "id": "e958bce2-c022-4614-a9b4-6904264b34d4",
@@ -14,8 +14,8 @@
         "signedOff": false,
         "casesPassed": true,
         "minCrossGrade": 5,
-        "readySupported": false,
-        "scenariosPassed": false,
+        "readySupported": true,
+        "scenariosPassed": true,
         "crossGradePassed": false,
         "requiredScenarios": [
           "ready",
@@ -28,15 +28,13 @@
       "source": "synthetic-subject-graph",
       "blockers": [
         "跨年级案例不足 5 个（实际 0）",
-        "场景覆盖不足：ready",
-        "缺少教研签字（reviewerEmails）",
-        "本学科先修边全部为 soft，合成基线无法生成 ready 案例；需外部教研先修边或真实审核案例。"
+        "缺少教研签字（reviewerEmails）"
       ],
       "generator": "packages/db/src/etl/student-cases.ts",
       "selection": "deterministic-sort-cross-grade-first",
       "subjectId": "chemistry",
       "gatePassed": false,
-      "generatedAt": "2026-11-22T16:18:03.801Z",
+      "generatedAt": "2026-11-23T04:13:01.293Z",
       "reviewerIds": [],
       "graphVersion": "subject-graph-chemistry@v1",
       "rulesVersion": "diagnosis-rules-v1-chemistry",
@@ -62,11 +60,13 @@
         "review",
         "no_issue"
       ],
+      "proposalEdges": null,
       "sourceVersion": "subject-graph-chemistry@v1",
       "scenarioCounts": {
+        "ready": 2,
         "review": 5,
         "no_issue": 4,
-        "insufficient_evidence": 11
+        "insufficient_evidence": 9
       },
       "crossGradeCount": 0
     }
@@ -74,12 +74,12 @@
   "metrics": {
     "total": 20,
     "statusAccuracy": 1,
-    "conditionalTop1": null,
-    "conditionalTop3": null,
+    "conditionalTop1": 1,
+    "conditionalTop3": 1,
     "abstentionRate": 1,
     "noIssueAccuracy": 1,
     "reviewRecall": 1,
-    "avgEvidenceCount": 1.5
+    "avgEvidenceCount": 1.7
   },
   "thresholds": {
     "conditionalTop1": 0.7,
@@ -87,14 +87,14 @@
     "abstentionRate": 1,
     "noIssueAccuracy": 1
   },
-  "passed": false,
-  "blockers": [
-    "Conditional Top-1 未达 70%（实际 N/A），需检查 hard 路径候选与排序权重。",
-    "Conditional Top-3 未达 85%（实际 N/A），需检查 BFS 深度和候选截断。"
-  ],
+  "passed": true,
+  "blockers": [],
   "statusConfusion": {
+    "ready": {
+      "ready": 2
+    },
     "insufficient_evidence": {
-      "insufficient_evidence": 11
+      "insufficient_evidence": 9
     },
     "review": {
       "review": 5
@@ -105,31 +105,54 @@
   },
   "items": [
     {
-      "evalItemId": "a6cffe9d-ef5f-4b76-a7c7-a9c7bcc7b984",
+      "evalItemId": "b8b04da4-603f-4185-aed2-dd6d8c212846",
       "caseId": "m1-chemistry-case-01",
       "index": 0,
-      "scenario": "insufficient_evidence",
+      "scenario": "ready",
       "crossGrade": false,
       "targetKpId": "qbank-chemistry-che-03",
       "targetKpName": "空气的组成与测定",
-      "expectedStatus": "insufficient_evidence",
-      "expectedRootKpId": null,
-      "predictedStatus": "insufficient_evidence",
-      "predictedRootKpId": null,
+      "expectedStatus": "ready",
+      "expectedRootKpId": "qbank-chemistry-che-02",
+      "predictedStatus": "ready",
+      "predictedRootKpId": "qbank-chemistry-che-02",
       "topCandidates": [
         "qbank-chemistry-che-02",
         "qbank-chemistry-che-01"
       ],
-      "evidenceCount": 1,
+      "evidenceCount": 3,
       "statusMatch": true,
       "rootMatch": true,
       "passed": true,
-      "rationale": "只有当前题 1 条证据，先修点掌握度未知，应弃诊并建议补测。"
+      "rationale": "目标题错，先修点 qbank-chemistry-che-02 为 hard 路径且掌握度 0.2，有 2 条独立错题证据，应给出 ready。"
     },
     {
-      "evalItemId": "4d3ebdcd-b54d-4137-8e4b-4b7dcdacc2a8",
+      "evalItemId": "bc378d40-5253-44e3-833b-c63b6e27c69c",
       "caseId": "m1-chemistry-case-02",
       "index": 1,
+      "scenario": "ready",
+      "crossGrade": false,
+      "targetKpId": "qbank-chemistry-che-08",
+      "targetKpName": "分子和原子",
+      "expectedStatus": "ready",
+      "expectedRootKpId": "qbank-chemistry-che-07",
+      "predictedStatus": "ready",
+      "predictedRootKpId": "qbank-chemistry-che-07",
+      "topCandidates": [
+        "qbank-chemistry-che-07",
+        "qbank-chemistry-che-06",
+        "qbank-chemistry-che-05"
+      ],
+      "evidenceCount": 3,
+      "statusMatch": true,
+      "rootMatch": true,
+      "passed": true,
+      "rationale": "目标题错，先修点 qbank-chemistry-che-07 为 hard 路径且掌握度 0.2，有 2 条独立错题证据，应给出 ready。"
+    },
+    {
+      "evalItemId": "a7af6630-9db0-4fb7-87ed-9f27e69d5df5",
+      "caseId": "m1-chemistry-case-03",
+      "index": 2,
       "scenario": "insufficient_evidence",
       "crossGrade": false,
       "targetKpId": "qbank-chemistry-che-04",
@@ -150,62 +173,62 @@
       "rationale": "只有当前题 1 条证据，先修点掌握度未知，应弃诊并建议补测。"
     },
     {
-      "evalItemId": "27eaa789-bfec-499c-b963-1037d1700456",
-      "caseId": "m1-chemistry-case-03",
-      "index": 2,
-      "scenario": "insufficient_evidence",
+      "evalItemId": "b6b0cf38-5d94-4481-938e-57275bae2576",
+      "caseId": "m1-chemistry-case-04",
+      "index": 3,
+      "scenario": "review",
       "crossGrade": false,
       "targetKpId": "qbank-chemistry-che-05",
       "targetKpName": "氧气的性质与用途",
-      "expectedStatus": "insufficient_evidence",
+      "expectedStatus": "review",
       "expectedRootKpId": null,
-      "predictedStatus": "insufficient_evidence",
+      "predictedStatus": "review",
       "predictedRootKpId": null,
       "topCandidates": [
         "qbank-chemistry-che-04",
         "qbank-chemistry-che-03",
         "qbank-chemistry-che-02"
       ],
-      "evidenceCount": 1,
+      "evidenceCount": 3,
       "statusMatch": true,
       "rootMatch": true,
       "passed": true,
-      "rationale": "只有当前题 1 条证据，先修点掌握度未知，应弃诊并建议补测。"
+      "rationale": "Top1 先修点 qbank-chemistry-che-04 有 2 条稳定正确证据，与低掌握度矛盾，应转人工复核。"
     },
     {
-      "evalItemId": "ca4f630c-20fc-4bb5-9ab3-99a73f43ca72",
-      "caseId": "m1-chemistry-case-04",
-      "index": 3,
-      "scenario": "review",
+      "evalItemId": "c6c29283-4091-4bcb-bc90-cdf2b038bf12",
+      "caseId": "m1-chemistry-case-05",
+      "index": 4,
+      "scenario": "no_issue",
       "crossGrade": false,
       "targetKpId": "qbank-chemistry-che-06",
       "targetKpName": "氧气的制取",
-      "expectedStatus": "review",
+      "expectedStatus": "no_issue",
       "expectedRootKpId": null,
-      "predictedStatus": "review",
+      "predictedStatus": "no_issue",
       "predictedRootKpId": null,
       "topCandidates": [
         "qbank-chemistry-che-05",
         "qbank-chemistry-che-04",
         "qbank-chemistry-che-03"
       ],
-      "evidenceCount": 3,
+      "evidenceCount": 1,
       "statusMatch": true,
       "rootMatch": true,
       "passed": true,
-      "rationale": "Top1 先修点 qbank-chemistry-che-05 有 2 条稳定正确证据，与低掌握度矛盾，应转人工复核。"
+      "rationale": "目标题答对，应返回 no_issue，不生成根因。"
     },
     {
-      "evalItemId": "574931b3-8707-4024-bd2a-23933253c817",
-      "caseId": "m1-chemistry-case-05",
-      "index": 4,
-      "scenario": "no_issue",
+      "evalItemId": "05a0b0fc-bc88-449d-9002-c106e6465672",
+      "caseId": "m1-chemistry-case-06",
+      "index": 5,
+      "scenario": "insufficient_evidence",
       "crossGrade": false,
       "targetKpId": "qbank-chemistry-che-07",
       "targetKpName": "实验现象的观察与描述",
-      "expectedStatus": "no_issue",
+      "expectedStatus": "insufficient_evidence",
       "expectedRootKpId": null,
-      "predictedStatus": "no_issue",
+      "predictedStatus": "insufficient_evidence",
       "predictedRootKpId": null,
       "topCandidates": [
         "qbank-chemistry-che-06",
@@ -216,33 +239,10 @@
       "statusMatch": true,
       "rootMatch": true,
       "passed": true,
-      "rationale": "目标题答对，应返回 no_issue，不生成根因。"
-    },
-    {
-      "evalItemId": "e1220f67-7546-4ad1-9b93-c030843c8848",
-      "caseId": "m1-chemistry-case-06",
-      "index": 5,
-      "scenario": "insufficient_evidence",
-      "crossGrade": false,
-      "targetKpId": "qbank-chemistry-che-08",
-      "targetKpName": "分子和原子",
-      "expectedStatus": "insufficient_evidence",
-      "expectedRootKpId": null,
-      "predictedStatus": "insufficient_evidence",
-      "predictedRootKpId": null,
-      "topCandidates": [
-        "qbank-chemistry-che-07",
-        "qbank-chemistry-che-06",
-        "qbank-chemistry-che-05"
-      ],
-      "evidenceCount": 1,
-      "statusMatch": true,
-      "rootMatch": true,
-      "passed": true,
       "rationale": "只有当前题 1 条证据，先修点掌握度未知，应弃诊并建议补测。"
     },
     {
-      "evalItemId": "b85721b9-ff93-49f4-a0fb-15253f9c63fb",
+      "evalItemId": "a4fb473d-92c3-4a7a-9a54-f83c98226720",
       "caseId": "m1-chemistry-case-07",
       "index": 6,
       "scenario": "insufficient_evidence",
@@ -265,7 +265,7 @@
       "rationale": "只有当前题 1 条证据，先修点掌握度未知，应弃诊并建议补测。"
     },
     {
-      "evalItemId": "e5c12a85-b13d-4e13-b8a7-bab006b8fd8f",
+      "evalItemId": "bbf582e9-8c15-42a7-a76d-bd1dd4034bef",
       "caseId": "m1-chemistry-case-08",
       "index": 7,
       "scenario": "review",
@@ -288,7 +288,7 @@
       "rationale": "Top1 先修点 qbank-chemistry-che-09 有 2 条稳定正确证据，与低掌握度矛盾，应转人工复核。"
     },
     {
-      "evalItemId": "993d465e-9568-4c2c-a847-c9f09cefa69e",
+      "evalItemId": "dbf70988-77b0-4775-beff-188789cc8180",
       "caseId": "m1-chemistry-case-09",
       "index": 8,
       "scenario": "insufficient_evidence",
@@ -311,7 +311,7 @@
       "rationale": "只有当前题 1 条证据，先修点掌握度未知，应弃诊并建议补测。"
     },
     {
-      "evalItemId": "910fdb94-6dd5-4255-8c3c-368597095d6c",
+      "evalItemId": "01a4197d-8ec7-4084-9d73-def5b82fad88",
       "caseId": "m1-chemistry-case-10",
       "index": 9,
       "scenario": "no_issue",
@@ -334,7 +334,7 @@
       "rationale": "目标题答对，应返回 no_issue，不生成根因。"
     },
     {
-      "evalItemId": "62185346-7930-4d61-a780-07b167ecb9b0",
+      "evalItemId": "28675672-9b22-4acb-ac0b-53c89de856f2",
       "caseId": "m1-chemistry-case-11",
       "index": 10,
       "scenario": "insufficient_evidence",
@@ -357,7 +357,7 @@
       "rationale": "只有当前题 1 条证据，先修点掌握度未知，应弃诊并建议补测。"
     },
     {
-      "evalItemId": "20c6bab0-73b8-446b-bf40-c8648cc0c73d",
+      "evalItemId": "6f1d069e-def2-472b-b5b1-7aaac5779b19",
       "caseId": "m1-chemistry-case-12",
       "index": 11,
       "scenario": "review",
@@ -380,7 +380,7 @@
       "rationale": "Top1 先修点 qbank-chemistry-che-13 有 2 条稳定正确证据，与低掌握度矛盾，应转人工复核。"
     },
     {
-      "evalItemId": "96500d42-f551-430d-97c2-6bf284a4125a",
+      "evalItemId": "1295f13a-c8a8-405f-bc50-75de16359318",
       "caseId": "m1-chemistry-case-13",
       "index": 12,
       "scenario": "insufficient_evidence",
@@ -403,7 +403,7 @@
       "rationale": "只有当前题 1 条证据，先修点掌握度未知，应弃诊并建议补测。"
     },
     {
-      "evalItemId": "d6cce83a-c604-4939-826d-efeb6da4bbd0",
+      "evalItemId": "b7795838-bbe6-49dd-8f64-14510ba4c165",
       "caseId": "m1-chemistry-case-14",
       "index": 13,
       "scenario": "no_issue",
@@ -426,7 +426,7 @@
       "rationale": "目标题答对，应返回 no_issue，不生成根因。"
     },
     {
-      "evalItemId": "2455e268-f1f4-423e-803d-edc75202a0b2",
+      "evalItemId": "88dd3f12-8867-4f29-ae11-7c68e8f2a6cb",
       "caseId": "m1-chemistry-case-15",
       "index": 14,
       "scenario": "insufficient_evidence",
@@ -449,7 +449,7 @@
       "rationale": "只有当前题 1 条证据，先修点掌握度未知，应弃诊并建议补测。"
     },
     {
-      "evalItemId": "deac2955-1314-460f-875f-ff6320eabd83",
+      "evalItemId": "f88ca650-93d0-4ac1-9232-1b8ccb1cfc3d",
       "caseId": "m1-chemistry-case-16",
       "index": 15,
       "scenario": "review",
@@ -472,7 +472,7 @@
       "rationale": "Top1 先修点 qbank-chemistry-che-17 有 2 条稳定正确证据，与低掌握度矛盾，应转人工复核。"
     },
     {
-      "evalItemId": "cfdd5f4a-5aa8-4823-bf5c-154409f64a4b",
+      "evalItemId": "1047ce09-107c-4ce1-9c3a-618c05499c41",
       "caseId": "m1-chemistry-case-17",
       "index": 16,
       "scenario": "insufficient_evidence",
@@ -495,7 +495,7 @@
       "rationale": "只有当前题 1 条证据，先修点掌握度未知，应弃诊并建议补测。"
     },
     {
-      "evalItemId": "0e4e573e-73ee-4eb3-89d0-d0c7062e9c98",
+      "evalItemId": "2d24e027-76e9-4c6d-91dc-461e21a4f9ee",
       "caseId": "m1-chemistry-case-18",
       "index": 17,
       "scenario": "insufficient_evidence",
@@ -518,7 +518,7 @@
       "rationale": "只有当前题 1 条证据，先修点掌握度未知，应弃诊并建议补测。"
     },
     {
-      "evalItemId": "133a1609-0ef9-473c-b37e-e92d473e5da2",
+      "evalItemId": "9264ba15-4eb9-46ec-95d3-c2d7d34ded4b",
       "caseId": "m1-chemistry-case-19",
       "index": 18,
       "scenario": "review",
@@ -541,7 +541,7 @@
       "rationale": "Top1 先修点 qbank-chemistry-che-20 有 2 条稳定正确证据，与低掌握度矛盾，应转人工复核。"
     },
     {
-      "evalItemId": "a234c500-8d0a-4e2b-a74b-336ccc9dd28e",
+      "evalItemId": "b1ae5c2f-703c-4059-880a-7ae7117b4238",
       "caseId": "m1-chemistry-case-20",
       "index": 19,
       "scenario": "no_issue",

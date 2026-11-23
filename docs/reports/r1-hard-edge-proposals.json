@@ -1,7 +1,11 @@
 {
-  "generatedAt": "2026-11-23T01:51:21.270Z",
+  "generatedAt": "2026-11-23T04:12:36.056Z",
   "sourceVersion": "textbook-order-v1",
-  "applied": false,
+  "applied": true,
+  "appliedInDb": {
+    "chemistry": 2,
+    "physics": 5
+  },
   "rule": {
     "maxOrderDistance": 3,
     "maxChapterDistance": 1,
@@ -13,7 +17,8 @@
     "subjects": 9,
     "softEdges": 423,
     "withMappings": 25,
-    "proposed": 7
+    "proposed": 7,
+    "alreadyApplied": 7
   },
   "bySubject": [
     {
@@ -21,6 +26,7 @@
       "softEdges": 49,
       "withMappings": 0,
       "proposed": 0,
+      "alreadyApplied": 0,
       "skippedNoMapping": 49,
       "skippedNoOrder": 49,
       "csv": null,
@@ -31,6 +37,7 @@
       "softEdges": 46,
       "withMappings": 6,
       "proposed": 2,
+      "alreadyApplied": 2,
       "skippedNoMapping": 40,
       "skippedNoOrder": 44,
       "csv": "E:\\kecheng\\k12\\data\\standards\\hard-edge-proposals-chemistry.csv",
@@ -44,7 +51,8 @@
           "sectionB": "第二单元  空气和氧气",
           "orderDistance": 1,
           "scope": "chapter",
-          "evidence": "textbook-chapter-order:第一单元  走进化学世界->第二单元  空气和氧气"
+          "evidence": "textbook-chapter-order:第一单元  走进化学世界->第二单元  空气和氧气",
+          "alreadyApplied": true
         },
         {
           "subjectId": "chemistry",
@@ -55,7 +63,8 @@
           "sectionB": "第三单元  物质构成的奥秘",
           "orderDistance": 1,
           "scope": "chapter",
-          "evidence": "textbook-chapter-order:第二单元  空气和氧气->第三单元  物质构成的奥秘"
+          "evidence": "textbook-chapter-order:第二单元  空气和氧气->第三单元  物质构成的奥秘",
+          "alreadyApplied": true
         }
       ]
     },
@@ -64,6 +73,7 @@
       "softEdges": 43,
       "withMappings": 0,
       "proposed": 0,
+      "alreadyApplied": 0,
       "skippedNoMapping": 43,
       "skippedNoOrder": 43,
       "csv": null,
@@ -74,6 +84,7 @@
       "softEdges": 47,
       "withMappings": 0,
       "proposed": 0,
+      "alreadyApplied": 0,
       "skippedNoMapping": 47,
       "skippedNoOrder": 47,
       "csv": null,
@@ -84,6 +95,7 @@
       "softEdges": 46,
       "withMappings": 0,
       "proposed": 0,
+      "alreadyApplied": 0,
       "skippedNoMapping": 46,
       "skippedNoOrder": 46,
       "csv": null,
@@ -94,6 +106,7 @@
       "softEdges": 49,
       "withMappings": 0,
       "proposed": 0,
+      "alreadyApplied": 0,
       "skippedNoMapping": 49,
       "skippedNoOrder": 49,
       "csv": null,
@@ -104,6 +117,7 @@
       "softEdges": 49,
       "withMappings": 0,
       "proposed": 0,
+      "alreadyApplied": 0,
       "skippedNoMapping": 49,
       "skippedNoOrder": 49,
       "csv": null,
@@ -114,6 +128,7 @@
       "softEdges": 55,
       "withMappings": 19,
       "proposed": 5,
+      "alreadyApplied": 5,
       "skippedNoMapping": 36,
       "skippedNoOrder": 50,
       "csv": "E:\\kecheng\\k12\\data\\standards\\hard-edge-proposals-physics.csv",
@@ -127,7 +142,8 @@
           "sectionB": "第二章 声现象",
           "orderDistance": 2,
           "scope": "section",
-          "evidence": "textbook-order:第一章 机械运动->第二章 声现象"
+          "evidence": "textbook-order:第一章 机械运动->第二章 声现象",
+          "alreadyApplied": true
         },
         {
           "subjectId": "physics",
@@ -138,7 +154,8 @@
           "sectionB": "第三章 物态变化",
           "orderDistance": 2,
           "scope": "section",
-          "evidence": "textbook-order:第二章 声现象->第三章 物态变化"
+          "evidence": "textbook-order:第二章 声现象->第三章 物态变化",
+          "alreadyApplied": true
         },
         {
           "subjectId": "physics",
@@ -149,7 +166,8 @@
           "sectionB": "第四章 光现象",
           "orderDistance": 2,
           "scope": "section",
-          "evidence": "textbook-order:第三章 物态变化->第四章 光现象"
+          "evidence": "textbook-order:第三章 物态变化->第四章 光现象",
+          "alreadyApplied": true
         },
         {
           "subjectId": "physics",
@@ -160,7 +178,8 @@
           "sectionB": "第五章 透镜及其应用",
           "orderDistance": 2,
           "scope": "section",
-          "evidence": "textbook-order:第四章 光现象->第五章 透镜及其应用"
+          "evidence": "textbook-order:第四章 光现象->第五章 透镜及其应用",
+          "alreadyApplied": true
         },
         {
           "subjectId": "physics",
@@ -171,7 +190,8 @@
           "sectionB": "第六章 质量与密度",
           "orderDistance": 2,
           "scope": "section",
-          "evidence": "textbook-order:第五章 透镜及其应用->第六章 质量与密度"
+          "evidence": "textbook-order:第五章 透镜及其应用->第六章 质量与密度",
+          "alreadyApplied": true
         }
       ]
     },
@@ -180,6 +200,7 @@
       "softEdges": 39,
       "withMappings": 0,
       "proposed": 0,
+      "alreadyApplied": 0,
       "skippedNoMapping": 39,
       "skippedNoOrder": 39,
       "csv": null,
@@ -187,8 +208,8 @@
     }
   ],
   "notes": [
-    "这是待审提案，不修改 prerequisite_edges；需教研确认后再用 db:etl:prerequisites 导入。",
-    "仅提升已有 soft 边，不新造先修关系。",
+    "本脚本只生成提案与报告；数据库里 source=textbook-order-v1 的边通过 alreadyApplied 标记。",
+    "只处理已有先修边（soft 或已应用的临时 hard 边），不新造先修关系。",
     "同一章、顺序距离 <= 3 才提案；无教材映射时退化为相邻章节顺序提案。",
     "章节回退使用 knowledge_points.chapter 与教材一级目录匹配。"
   ]

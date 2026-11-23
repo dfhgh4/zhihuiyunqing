@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-22T16:18:03.800Z",
+  "generatedAt": "2026-11-23T04:13:01.292Z",
   "subjectId": "chemistry",
   "mode": "synthetic-baseline",
   "dryRun": false,
@@ -12,10 +12,12 @@
   "source": "synthetic-subject-graph",
   "sourceVersion": "subject-graph-chemistry@v1",
   "file": null,
+  "proposalEdges": null,
   "reviewers": [],
   "total": 20,
   "scenarioCounts": {
-    "insufficient_evidence": 11,
+    "ready": 2,
+    "insufficient_evidence": 9,
     "review": 5,
     "no_issue": 4
   },
@@ -32,20 +34,19 @@
     "signedOff": false,
     "casesPassed": true,
     "crossGradePassed": false,
-    "scenariosPassed": false,
-    "readySupported": false
+    "scenariosPassed": true,
+    "readySupported": true
   },
   "gatePassed": false,
   "blockers": [
     "跨年级案例不足 5 个（实际 0）",
-    "场景覆盖不足：ready",
-    "缺少教研签字（reviewerEmails）",
-    "本学科先修边全部为 soft，合成基线无法生成 ready 案例；需外部教研先修边或真实审核案例。"
+    "缺少教研签字（reviewerEmails）"
   ],
   "validationErrors": [],
   "notes": [
     "合成案例只用于规则一致性回归，不替代真实学生样本与教研签字。",
-    "非数学学科当前只有 soft 先修边，ready 依赖 hard 路径，因此需外部数据补齐。",
+    "gatePassed 只表示案例数量/场景/跨年级；教研签字单独看 gate.signedOff。",
+    "非数学学科大多只有 soft 先修边；物理/化学已加入少量 textbook-order-v1 临时 hard 边。",
     "外部案例文件通过 --file 导入，必须包含 reviewerEmails 才能写库。"
   ]
 }

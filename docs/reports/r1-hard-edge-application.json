@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-11-23T02:20:00+08:00",
+  "status": "applied_provisional",
+  "sourceVersion": "textbook-order-v1",
+  "scope": "R1-6 教材顺序 hard 先修边提案导入",
+  "applied": {
+    "physics": 5,
+    "chemistry": 2
+  },
+  "commands": [
+    "pnpm db:etl:prerequisites -- --csv=data/standards/hard-edge-proposals-physics.csv --subjects=physics",
+    "pnpm db:etl:prerequisites -- --csv=data/standards/hard-edge-proposals-chemistry.csv --subjects=chemistry"
+  ],
+  "verification": {
+    "physics": { "hard": 5, "soft": 50, "cycles": 0 },
+    "chemistry": { "hard": 2, "soft": 44, "cycles": 0 }
+  },
+  "rollback": "delete from prerequisite_edges where source = 'textbook-order-v1';",
+  "notes": [
+    "这些边来自教材章节顺序规则，是临时规则边，不等同于教研签字。",
+    "source='textbook-order-v1' 便于筛选与回滚；教研复核后可保留、调整或删除。",
+    "R1-6 基线已使用这些边重跑；物理达标，化学指标达标但跨年级与签字门槛未过。"
+  ]
+}

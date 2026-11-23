@@ -28,12 +28,12 @@
       "misconceptions": "6/6 pass",
       "notifications": "9/9 pass",
       "observability": "13/13 pass",
-      "subjectCasesPhysics": "20 cases, 5 cross-grade; ready blocked by soft edges",
-      "subjectCasesChemistry": "20 cases, 0 cross-grade; ready blocked by soft edges",
-      "subjectEvalPhysics": "status 1.0, abstention 1.0, no_issue 1.0; Top-1/Top-3 N/A (no ready cases)",
-      "subjectEvalChemistry": "status 1.0, abstention 1.0, no_issue 1.0; Top-1/Top-3 N/A (no ready cases)",
+      "subjectCasesPhysics": "20 cases, 5 ready, 5 cross-grade; gate pass",
+      "subjectCasesChemistry": "20 cases, 2 ready, 0 cross-grade; gate blocked by cross-grade/signature",
+      "subjectEvalPhysics": "status 1.0, Top-1 1.0, Top-3 1.0, abstention 1.0, no_issue 1.0, review 1.0; passed",
+      "subjectEvalChemistry": "status 1.0, Top-1 1.0, Top-3 1.0, abstention 1.0, no_issue 1.0, review 1.0; passed metrics, dataset gate blocked",
       "publicStandards": "physics 56 standards / 31 of 149 KPs candidate (20.8%); chemistry 30 standards / 17 of 84 KPs candidate (20.2%); confirmed 0",
-      "hardEdgeProposals": "7 proposals (physics 5, chemistry 2); not applied",
+      "hardEdgeProposals": "7 proposals (physics 5, chemistry 2) applied provisionally as source=textbook-order-v1",
       "proposalEvalPhysics": "20 cases incl. 5 ready; Top-1 1.0 / Top-3 1.0; dataset gate pass",
       "proposalEvalChemistry": "20 cases incl. 2 ready; Top-1 1.0 / Top-3 1.0; dataset cross-grade 0"
     }
@@ -67,8 +67,8 @@
     },
     {
       "task": "R1-6",
-      "reason": "textbook-order hard edge proposals generated but not applied; proposal-only preview passes physics, chemistry lacks cross-grade cases",
-      "evidence": "docs/reports/r1-hard-edge-proposals.json; r1-subject-eval-physics-proposal.json; r1-subject-eval-chemistry-proposal.json"
+      "reason": "7 textbook-order hard edges applied provisionally; physics baseline passes, chemistry metrics pass but cross-grade/signature gate blocked",
+      "evidence": "docs/reports/r1-hard-edge-application.json; r1-subject-eval-physics.json; r1-subject-eval-chemistry.json"
     },
     {
       "task": "R4-2",
@@ -103,8 +103,8 @@
     "R1-1 的 423 条非数学先修边是规则边（soft），不是教研确认；物理/化学 livebook 知识点仍未接入先修图。",
     "R1-2 已从教育部公开 PDF 抽取物理/化学课标候选并导入；候选映射 confidence < 0.8，confirmedCoverage 仍为 0，需教研确认。",
     "R1-2 的公开 PDF 为扫描件，使用 RapidOCR 识别；来源 URL 与页码记录在 r1-public-standards-extraction-*.json。",
-    "R1-6 已生成 7 条教材顺序 hard 先修边提案（物理 5、化学 2），未写入 prerequisite_edges。",
-    "R1-6 提案预览：物理 20 案例含 5 ready，Top-1/Top-3 均为 1.0 且数据集 gate 通过；化学 20 案例含 2 ready，跨年级 0，仍需补充案例。",
+    "R1-6 已把 7 条教材顺序 hard 提案作为临时边写入 prerequisite_edges，source=textbook-order-v1，可按 source 回滚。",
+    "R1-6 基线：物理 20 案例含 5 ready，Top-1/Top-3 均为 1.0 且数据集 gate 通过；化学 20 案例含 2 ready，指标 1.0 但跨年级 0、未签字。",
     "R2-1 已应用数学 29 节 / 206 切片、物理 12 节 / 554 切片、化学 15 节 / 506 切片。",
     "R2-4 AI 不可用时降级为模板草稿（degraded=true），不阻塞审核链路。",
     "R4-4 通知通过 dedupe_key 去重；重复生成同一周周报不会重复推送。",

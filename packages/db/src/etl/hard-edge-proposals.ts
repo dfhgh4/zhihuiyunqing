@@ -18,7 +18,7 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 
 import { db, queryClient } from "../client";
 import {
@@ -71,6 +71,7 @@ type Proposal = {
   orderDistance: number;
   scope: "section" | "chapter";
   evidence: string;
+  alreadyApplied: boolean;
 };
 
 function chapterCore(title: string): string {
@@ -102,6 +103,7 @@ async function proposeForSubject(subjectId: string): Promise<{
   softEdges: number;
   withMappings: number;
   proposed: number;
+  alreadyApplied: number;
   skippedNoMapping: number;
   skippedNoOrder: number;
   proposals: Proposal[];
@@ -133,18 +135,14 @@ async function proposeForSubject(subjectId: string): Promise<{
       fromKpId: prerequisiteEdges.prerequisiteId,
       toKpId: prerequisiteEdges.topicId,
       strength: prerequisiteEdges.strength,
+      source: prerequisiteEdges.source,
     })
     .from(prerequisiteEdges)
     .innerJoin(
       knowledgePoints,
       eq(knowledgePoints.id, prerequisiteEdges.topicId),
     )
-    .where(
-      and(
-        eq(knowledgePoints.subjectId, subjectId),
-        eq(prerequisiteEdges.strength, "soft"),
-      ),
-    );
+    .where(eq(knowledgePoints.subjectId, subjectId));
 
   const byKp = new Map<string, MappingRow[]>();
   for (const row of mappings) {
@@ -231,6 +229,7 @@ async function proposeForSubject(subjectId: string): Promise<{
             orderDistance: distance,
             scope: "section",
             evidence: `textbook-order:${from.sectionTitle}->${to.sectionTitle}`,
+            alreadyApplied: edge.source === SOURCE_VERSION,
           };
         }
       }
@@ -278,6 +277,7 @@ async function proposeForSubject(subjectId: string): Promise<{
           orderDistance: toRank - fromRank,
           scope: "chapter",
           evidence: `textbook-chapter-order:${titleA}->${titleB}`,
+          alreadyApplied: edge.source === SOURCE_VERSION,
         };
       }
     }
@@ -296,6 +296,7 @@ async function proposeForSubject(subjectId: string): Promise<{
     softEdges: edgeRows.length,
     withMappings,
     proposed: proposals.length,
+    alreadyApplied: proposals.filter((item) => item.alreadyApplied).length,
     skippedNoMapping,
     skippedNoOrder,
     proposals,
@@ -360,10 +361,27 @@ async function main(): Promise<void> {
     }
   }
 
+  const appliedRows = await db
+    .select({
+      subjectId: knowledgePoints.subjectId,
+      total: sql<number>`count(*)::int`,
+    })
+    .from(prerequisiteEdges)
+    .innerJoin(
+      knowledgePoints,
+      eq(knowledgePoints.id, prerequisiteEdges.topicId),
+    )
+    .where(eq(prerequisiteEdges.source, SOURCE_VERSION))
+    .groupBy(knowledgePoints.subjectId);
+  const appliedInDb = Object.fromEntries(
+    appliedRows.map((row) => [row.subjectId, Number(row.total)]),
+  );
+
   const report = {
     generatedAt: new Date().toISOString(),
     sourceVersion: SOURCE_VERSION,
-    applied: false,
+    applied: Object.values(appliedInDb).some((total) => Number(total) > 0),
+    appliedInDb,
     rule: {
       maxOrderDistance: MAX_ORDER_DISTANCE,
       maxChapterDistance: MAX_CHAPTER_DISTANCE,
@@ -376,20 +394,22 @@ async function main(): Promise<void> {
       softEdges: results.reduce((sum, row) => sum + row.softEdges, 0),
       withMappings: results.reduce((sum, row) => sum + row.withMappings, 0),
       proposed: results.reduce((sum, row) => sum + row.proposed, 0),
+      alreadyApplied: results.reduce((sum, row) => sum + row.alreadyApplied, 0),
     },
     bySubject: results.map((result) => ({
       subjectId: result.subjectId,
       softEdges: result.softEdges,
       withMappings: result.withMappings,
       proposed: result.proposed,
+      alreadyApplied: result.alreadyApplied,
       skippedNoMapping: result.skippedNoMapping,
       skippedNoOrder: result.skippedNoOrder,
       csv: csvFiles.find((path) => path.endsWith(`-${result.subjectId}.csv`)) ?? null,
       examples: result.proposals.slice(0, 5),
     })),
     notes: [
-      "这是待审提案，不修改 prerequisite_edges；需教研确认后再用 db:etl:prerequisites 导入。",
-      "仅提升已有 soft 边，不新造先修关系。",
+      "本脚本只生成提案与报告；数据库里 source=textbook-order-v1 的边通过 alreadyApplied 标记。",
+      "只处理已有先修边（soft 或已应用的临时 hard 边），不新造先修关系。",
       "同一章、顺序距离 <= 3 才提案；无教材映射时退化为相邻章节顺序提案。",
       "章节回退使用 knowledge_points.chapter 与教材一级目录匹配。",
     ],

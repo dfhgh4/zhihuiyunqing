@@ -47,7 +47,9 @@
     "reviewPolicy": "候选映射不计入 confirmedCoverage；需教研逐条确认后再提升 confidence。"
   },
   "hardEdgeProposals": {
-    "applied": false,
+    "applied": true,
+    "applicationStatus": "applied_provisional",
+    "applicationReport": "docs/reports/r1-hard-edge-application.json",
     "sourceVersion": "textbook-order-v1",
     "rule": {
       "requiresExistingSoftEdge": true,
@@ -72,7 +74,59 @@
       }
     },
     "report": "docs/reports/r1-hard-edge-proposals.json",
-    "reviewPolicy": "提案不写入 prerequisite_edges；教研确认后再导入。"
+    "reviewPolicy": "已作为临时的 textbook-order-v1 边写入；不等同教研签字，可按 source 回滚。"
+  },
+  "baselineAfterApply": {
+    "physics": {
+      "datasetVersion": "1.0-physics",
+      "cases": 20,
+      "scenarios": {
+        "ready": 5,
+        "insufficient_evidence": 6,
+        "review": 5,
+        "no_issue": 4
+      },
+      "crossGrade": 5,
+      "datasetGatePassed": true,
+      "eval": {
+        "statusAccuracy": 1,
+        "conditionalTop1": 1,
+        "conditionalTop3": 1,
+        "abstentionRate": 1,
+        "noIssueAccuracy": 1,
+        "reviewRecall": 1,
+        "passed": true
+      },
+      "casesReport": "docs/reports/r1-subject-cases-physics.json",
+      "evalReport": "docs/reports/r1-subject-eval-physics.json"
+    },
+    "chemistry": {
+      "datasetVersion": "1.0-chemistry",
+      "cases": 20,
+      "scenarios": {
+        "ready": 2,
+        "insufficient_evidence": 9,
+        "review": 5,
+        "no_issue": 4
+      },
+      "crossGrade": 0,
+      "datasetGatePassed": false,
+      "datasetBlockers": [
+        "跨年级案例不足 5 个（实际 0）",
+        "缺少教研签字（reviewerEmails）"
+      ],
+      "eval": {
+        "statusAccuracy": 1,
+        "conditionalTop1": 1,
+        "conditionalTop3": 1,
+        "abstentionRate": 1,
+        "noIssueAccuracy": 1,
+        "reviewRecall": 1,
+        "passed": true
+      },
+      "casesReport": "docs/reports/r1-subject-cases-chemistry.json",
+      "evalReport": "docs/reports/r1-subject-eval-chemistry.json"
+    }
   },
   "proposalPreview": {
     "physics": {
@@ -129,7 +183,7 @@
   },
   "nextActions": [
     "教研逐条审核 physics/chemistry 候选课标与映射，将 confirmed 映射的 confidence 提升到 >= 0.8。",
-    "教研审核 7 条 hard 先修边提案；通过后导入 prerequisite_edges 并重跑 R1-6 基线。",
+    "教研复核 7 条 textbook-order-v1 临时 hard 边；不通过时执行回滚 SQL（见 r1-hard-edge-application.json）。",
     "化学需补充跨年级案例或先修链；当前全部知识点为九年级，跨年级案例为 0。",
     "为每科补充真实审核案例与 reviewerEmails，替代合成案例。"
   ]

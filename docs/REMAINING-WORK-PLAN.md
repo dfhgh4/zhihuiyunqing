@@ -1187,7 +1187,7 @@ R0 → R1-1 → R1-2 → R1-3 → R1-4 → R1-5 → R1-6 → R1-7
 | R1 | R1-3 去数学硬编码 | P0 | 完成 | `docs/reports/r1-multi-subject-e2e.json`（21/21） |
 | R1 | R1-4 多选与题型统一 | P0 | 完成 | 106 个单测通过 |
 | R1 | R1-5 题库审核与发布门禁 | P0 | 完成 | `docs/reports/r1-question-review.json`（6/6） |
-| R1 | R1-6 分学科诊断评测 | P0 | 进行中（物理 hard 提案预览达标；化学跨年级不足） | `r1-hard-edge-proposals.json`、`r1-subject-eval-{physics,chemistry}-proposal.json` |
+| R1 | R1-6 分学科诊断评测 | P0 | 进行中（物理临时 hard 边已导入并达标；化学跨年级/签字未过） | `r1-hard-edge-application.json`、`r1-subject-eval-{physics,chemistry}.json` |
 | R1 | R1-7 学科练习/诊断上线门禁 | P0 | 完成 | `docs/SUBJECT-ONBOARDING.md`、`r1-subject-readiness.json` |
 | R1 | R1-8 错因库接入 | P2 | 完成 | `docs/reports/r1-misconceptions.json`（6/6）、`r1-misconceptions-etl.json` |
 | R2 | R2-1 教材正文全量解析 | P1 | 完成（数学/物理/化学 3 本） | `docs/reports/r2-textbook-content-*.json` |
@@ -1217,7 +1217,7 @@ R0 → R1-1 → R1-2 → R1-3 → R1-4 → R1-5 → R1-6 → R1-7
 | R6 | R6-4 支付/订单 | N/A | 不适用 | 保留 entitlements |
 | R6 | R6-5 套餐/订阅 UI | N/A | 不适用 | 随 R6-4 |
 
-> 2026-11-23 执行快照：R0、R1-1/R1-3/R1-4/R1-5/R1-7/R1-8、R2-1/R2-2/R2-4/R2-5、R3、R4-1/R4-3/R4-4/R4-5、R6-1/R6-2/R6-3 已完成；部分完成 R1-2、R1-6、R4-2、R4-6、R5-3；R2-3、R2-6、R5-1/R5-2/R5-4 因外部数据/环境阻塞，见 [execution-status-2026-11-22.json](./reports/execution-status-2026-11-22.json) 与 [r1-external-data-intake-2026-11-23.json](./reports/r1-external-data-intake-2026-11-23.json)。
+> 2026-11-23 执行快照：R0、R1-1/R1-3/R1-4/R1-5/R1-7/R1-8、R2-1/R2-2/R2-4/R2-5、R3、R4-1/R4-3/R4-4/R4-5、R6-1/R6-2/R6-3 已完成；部分完成 R1-2、R1-6（7 条临时 hard 边已导入）、R4-2、R4-6、R5-3；R2-3、R2-6、R5-1/R5-2/R5-4 因外部数据/环境阻塞，见 [execution-status-2026-11-22.json](./reports/execution-status-2026-11-22.json) 与 [r1-external-data-intake-2026-11-23.json](./reports/r1-external-data-intake-2026-11-23.json)。
 
 ---
 

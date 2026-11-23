@@ -47,6 +47,8 @@ import { db, queryClient } from "../client";
 import {
   evalDatasets,
   evalItems,
+  evalResults,
+  evalRuns,
   knowledgePoints,
   prerequisiteEdges,
   users,
@@ -882,7 +884,8 @@ async function main(): Promise<void> {
     validationErrors,
     notes: [
       "合成案例只用于规则一致性回归，不替代真实学生样本与教研签字。",
-      "非数学学科当前只有 soft 先修边，ready 依赖 hard 路径，因此需外部数据补齐。",
+      "gatePassed 只表示案例数量/场景/跨年级；教研签字单独看 gate.signedOff。",
+      "非数学学科大多只有 soft 先修边；物理/化学已加入少量 textbook-order-v1 临时 hard 边。",
       "外部案例文件通过 --file 导入，必须包含 reviewerEmails 才能写库。",
       ...(proposalInfo
         ? [
@@ -946,6 +949,21 @@ async function main(): Promise<void> {
       .returning();
 
     if (!row) throw new Error("创建 eval_datasets 失败");
+
+    // 同一版本重建时，先清理旧评测结果，避免 eval_results -> eval_items 外键阻塞。
+    const oldRuns = await tx
+      .select({ id: evalRuns.id })
+      .from(evalRuns)
+      .where(eq(evalRuns.datasetId, row.id));
+    if (oldRuns.length > 0) {
+      await tx.delete(evalResults).where(
+        inArray(
+          evalResults.runId,
+          oldRuns.map((run) => run.id),
+        ),
+      );
+      await tx.delete(evalRuns).where(eq(evalRuns.datasetId, row.id));
+    }
 
     await tx.delete(evalItems).where(eq(evalItems.datasetId, row.id));
     await tx.insert(evalItems).values(
