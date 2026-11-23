@@ -57,6 +57,8 @@ type CsvRow = {
   confidence: number;
   sourcePage: string | null;
   sourceVersion: string | null;
+  reviewerEmail: string | null;
+  reviewNote: string | null;
 };
 
 type IntakeFile = {
@@ -154,6 +156,11 @@ const HEADER_ALIASES: Record<string, string> = {
   页码: "source_page",
   sourceversion: "source_version",
   来源版本: "source_version",
+  revieweremail: "reviewer_email",
+  审核人: "reviewer_email",
+  审核人邮箱: "reviewer_email",
+  reviewnote: "review_note",
+  审核备注: "review_note",
 };
 
 function normalizeHeader(value: string): string {
@@ -219,6 +226,8 @@ function readCsvFile(path: string): IntakeFile {
       confidence,
       sourcePage: get(cells, "source_page") || null,
       sourceVersion: get(cells, "source_version") || null,
+      reviewerEmail: get(cells, "reviewer_email") || null,
+      reviewNote: get(cells, "review_note") || null,
     });
   }
   return { path, format: "csv", rows, errors, warnings };
@@ -313,6 +322,8 @@ function readJsonFile(path: string): IntakeFile {
         confidence,
         sourcePage: mapping.sourcePage ?? null,
         sourceVersion,
+        reviewerEmail: null,
+        reviewNote: null,
       });
     }
   }
@@ -438,6 +449,12 @@ async function main(): Promise<void> {
     await db.transaction(async (tx) => {
       for (const row of rows) {
         const standardId = `cs-${row.subjectId}-${row.standardCode}`;
+        const noteParts = [
+          row.sourceVersion,
+          row.reviewerEmail ? `reviewer=${row.reviewerEmail}` : null,
+          row.reviewNote ? `review=${row.reviewNote}` : null,
+        ].filter((part): part is string => Boolean(part));
+        const note = noteParts.length > 0 ? noteParts.join("; ") : null;
         await tx
           .insert(curriculumStandards)
           .values({
@@ -465,7 +482,7 @@ async function main(): Promise<void> {
             knowledgePointId: row.kpId,
             standardId,
             confidence: String(row.confidence),
-            note: row.sourceVersion,
+            note,
           })
           .onConflictDoUpdate({
             target: [kpStandards.knowledgePointId, kpStandards.standardId],

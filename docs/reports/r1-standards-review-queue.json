@@ -1,0 +1,161 @@
+{
+  "generatedAt": "2026-11-23T08:38:28.117Z",
+  "scope": "R1-2 候选课标映射教研确认",
+  "policy": {
+    "coverageThreshold": 0.8,
+    "confirmedRule": "confidence >= 0.8 且有人工确认记录",
+    "sourceExcluded": "taxonomy* 已视为已整理来源，不进入待确认队列",
+    "decisions": {
+      "confirm": "确认映射；把 confidence 改为 >= 0.8（建议 0.9）",
+      "reject": "拒绝映射；不要导入",
+      "remap": "映射到另一个知识点；填写 correct_kp_id 并更新 kp_id",
+      "add": "为未映射知识点补充课标；填写 standard_code/standard_text",
+      "no_standard": "确认该知识点没有对应课标；不导入"
+    }
+  },
+  "totals": {
+    "subjects": 9,
+    "candidateMappings": 211,
+    "unmappedKnowledgePoints": 425,
+    "tasks": 636
+  },
+  "bySubject": [
+    {
+      "subjectId": "physics",
+      "subjectName": "物理",
+      "priority": "P0",
+      "candidateMappings": 33,
+      "confidenceBuckets": {
+        "high": 31,
+        "medium": 2,
+        "low": 0
+      },
+      "unmappedKnowledgePoints": 118,
+      "totalTasks": 151,
+      "csv": "E:/kecheng/k12/data/incoming/standards-review/physics.csv"
+    },
+    {
+      "subjectId": "chemistry",
+      "subjectName": "化学",
+      "priority": "P0",
+      "candidateMappings": 21,
+      "confidenceBuckets": {
+        "high": 18,
+        "medium": 3,
+        "low": 0
+      },
+      "unmappedKnowledgePoints": 67,
+      "totalTasks": 88,
+      "csv": "E:/kecheng/k12/data/incoming/standards-review/chemistry.csv"
+    },
+    {
+      "subjectId": "chinese",
+      "subjectName": "语文",
+      "priority": "P1",
+      "candidateMappings": 16,
+      "confidenceBuckets": {
+        "high": 11,
+        "medium": 5,
+        "low": 0
+      },
+      "unmappedKnowledgePoints": 34,
+      "totalTasks": 50,
+      "csv": "E:/kecheng/k12/data/incoming/standards-review/chinese.csv"
+    },
+    {
+      "subjectId": "english",
+      "subjectName": "英语",
+      "priority": "P1",
+      "candidateMappings": 4,
+      "confidenceBuckets": {
+        "high": 4,
+        "medium": 0,
+        "low": 0
+      },
+      "unmappedKnowledgePoints": 44,
+      "totalTasks": 48,
+      "csv": "E:/kecheng/k12/data/incoming/standards-review/english.csv"
+    },
+    {
+      "subjectId": "biology",
+      "subjectName": "生物",
+      "priority": "P2",
+      "candidateMappings": 26,
+      "confidenceBuckets": {
+        "high": 20,
+        "medium": 6,
+        "low": 0
+      },
+      "unmappedKnowledgePoints": 32,
+      "totalTasks": 58,
+      "csv": "E:/kecheng/k12/data/incoming/standards-review/biology.csv"
+    },
+    {
+      "subjectId": "science",
+      "subjectName": "科学",
+      "priority": "P2",
+      "candidateMappings": 38,
+      "confidenceBuckets": {
+        "high": 23,
+        "medium": 15,
+        "low": 0
+      },
+      "unmappedKnowledgePoints": 28,
+      "totalTasks": 66,
+      "csv": "E:/kecheng/k12/data/incoming/standards-review/science.csv"
+    },
+    {
+      "subjectId": "history",
+      "subjectName": "历史",
+      "priority": "P2",
+      "candidateMappings": 21,
+      "confidenceBuckets": {
+        "high": 14,
+        "medium": 7,
+        "low": 0
+      },
+      "unmappedKnowledgePoints": 32,
+      "totalTasks": 53,
+      "csv": "E:/kecheng/k12/data/incoming/standards-review/history.csv"
+    },
+    {
+      "subjectId": "geography",
+      "subjectName": "地理",
+      "priority": "P2",
+      "candidateMappings": 7,
+      "confidenceBuckets": {
+        "high": 6,
+        "medium": 1,
+        "low": 0
+      },
+      "unmappedKnowledgePoints": 40,
+      "totalTasks": 47,
+      "csv": "E:/kecheng/k12/data/incoming/standards-review/geography.csv"
+    },
+    {
+      "subjectId": "morals",
+      "subjectName": "道德与法治",
+      "priority": "P2",
+      "candidateMappings": 45,
+      "confidenceBuckets": {
+        "high": 32,
+        "medium": 13,
+        "low": 0
+      },
+      "unmappedKnowledgePoints": 30,
+      "totalTasks": 75,
+      "csv": "E:/kecheng/k12/data/incoming/standards-review/morals.csv"
+    }
+  ],
+  "outputs": {
+    "allCsv": "E:/kecheng/k12/data/incoming/standards-review/standards-review-all.csv",
+    "perSubjectCsvDir": "E:/kecheng/k12/data/incoming/standards-review",
+    "report": "E:/kecheng/k12/docs/reports/r1-standards-review-queue.json",
+    "markdown": "E:/kecheng/k12/docs/STANDARDS-REVIEW-TODO.md"
+  },
+  "notes": [
+    "清单只包含非数学学科 confidence < 0.8 的候选映射与无映射知识点。",
+    "重新生成会覆盖 CSV；请先提交教研填写结果或另存副本。",
+    "确认后的行可直接作为 curriculum-standards 的 CSV 输入。"
+  ]
+}

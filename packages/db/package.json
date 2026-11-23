@@ -29,6 +29,7 @@
     "etl:prerequisites": "tsx src/etl/prerequisites.ts",
     "etl:curriculum-standards": "tsx src/etl/curriculum-standards.ts",
     "etl:standards-from-ocr": "tsx src/etl/standards-from-ocr.ts",
+    "etl:standards-review": "tsx src/etl/standards-review-queue.ts",
     "etl:hard-edge-proposals": "tsx src/etl/hard-edge-proposals.ts",
     "etl:misconceptions": "tsx src/etl/misconceptions.ts",
     "typecheck": "tsc --noEmit"
