@@ -1,0 +1,5 @@
+﻿"subject_id","standard_code","standard_text","stage","kp_id","kp_name","kp_chapter","kp_grade","confidence","source_page","source_version","note"
+,"cms-2022:4.NA.07","能用数轴上的点表示实数，能比较实数的大小。","实数","cnm_179","用勾股定理在数轴上表示无理数","八下 第二十章 勾股定理 20.1","8","0.60","课标印刷页码 55","taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d","source_confidence=inferred"
+,"cms-2022:4.NA.13","了解二次根式、最简二次根式的概念，了解二次根式（根号下仅限于数）加、减、乘、除运算法则，会用它们进行简单的四则运算。","实数","cnm_168","二次根式的性质","八下 第十九章 二次根式 19.1","8","0.60","课标印刷页码 55","taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d","source_confidence=inferred"
+,"cms-2022:4.GG.50","能用尺规作图：过不在同一直线上的三点作圆；作三角形的外接圆、内切圆；作圆的内接正方形和内接正六边形。","圆","cnm_266","正多边形与圆","九上 第三十章 直线与圆的位置关系 30.3","9","0.60","课标印刷页码 67","taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d","source_confidence=inferred"
+,"cms-2022:4.NA.40","能画一次函数的图象，根据图象和表达式y=kx+b（k≠0）探索并理解k>0和k<0时图象的变化情况；理解正比例函数。","一次函数","cnm_241","反比例函数与一次函数的综合","九上 第二十七章 反比例函数 27.2","9","0.60","课标印刷页码 57","taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d","source_confidence=inferred"

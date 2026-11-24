@@ -1,0 +1,2 @@
+subject_id,standard_code,standard_text,stage,kp_id,confidence,source_page,source_version,reviewer_email,review_note
+,cms-2022:4.GG.50,能用尺规作图：过不在同一直线上的三点作圆；作三角形的外接圆、内切圆；作圆的内接正方形和内接正六边形。,圆,cnm_266,0.8,课标印刷页码 67,taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d,lltjyc@gitee.com,math low-confidence AI review confirm; 课标含圆内接正多边形作图要求

@@ -81,7 +81,7 @@ r6-data-export.json
 | 当前题库/教材改动未提交 | 已提交，工作区干净（2026-11-22） | R0-1 |
 | 文档计数与状态过期 | WORK-PLAN 仍写 61 表；实际 67 表 | R0-2 |
 | 5000 道新题直接发布，无逐题审核记录 | 已按策略 C 批量审核并记录审核人；练习门禁已收紧；逐题/抽检审核待 R1-5 | R0-3、R1-5 |
-| 10 学科只有题库，没有先修边、课标映射 | 已导入 2097 条先修边（1279 hard / 818 soft）；物理/化学孤立点已清零，数学业务孤立点 0（保留 1 个 gate0 测试点）；数学课标已确认，其余 9 科均有待审候选 | R1-1、R1-2 |
+| 10 学科只有题库，没有先修边、课标映射 | 已导入 2097 条先修边（1279 hard / 818 soft）；物理/化学孤立点已清零，数学业务孤立点 0（保留 1 个 gate0 测试点）；数学低置信 0，覆盖率 97.40%（900/924，24 个 KP 未映射），其余 9 科均有待审候选 | R1-1、R1-2 |
 | 诊断补测硬编码数学 | 已按目标知识点学科取补测题，待多学科 E2E 验收 | R1-3 |
 | 学习路径硬编码数学 | 已按目标知识点学科写入路径，待多学科 E2E 验收 | R1-3 |
 | 多选题不进入练习 | 已加入 `AUTO_GRADABLE_TYPES` 与多选 UI，待判分/E2E 验证 | R1-4 |
@@ -334,6 +334,12 @@ pnpm db:etl:standards
 **P1 中置信度预审（2026-11-24）**：47 条 `confidence_bucket=medium` 候选逐条给出建议，确认 27 条、拒绝 20 条；确认项以 0.8 置信度落库，低置信映射 370 → 343。覆盖率：生物 32.0%、语文 22.7%、英语 29.2%、地理 14.9%、历史 34.0%、道德与法治 38.0%、科学 30.0%。
 
 **低置信清理（2026-11-24）**：按预审结论删除 20 条非数学低置信映射（备份 `backups/rejected-low-confidence-mappings.csv`），低置信映射 343 → 323；剩余 323 条全部为数学历史遗留，非数学低置信已清零。映射总数 1258 → 1238，非数学覆盖率不变。记录见 [r1-low-confidence-cleanup.json](./reports/r1-low-confidence-cleanup.json)。416 个未映射知识点仍需教研确认。
+
+**数学低置信审核（2026-11-24）**：对 323 条数学低置信映射逐条 AI 复核，确认 166、拒绝 87、保留不确定 70。确认项提升为 0.8，删除 86 条拒绝映射（1 条 AI 置信度 0.8 的拒绝项保留待教研），数学低置信映射 323 → 71。执行中发现 ETL 以 `cs-math-<code>` 新建重复课标，产生 92 条重复课标与 162 条重复映射；已合并回原课标 ID 并删除重复行，ETL 修复为按 `(subject_id, code)` 复用既有课标 ID。数学课标 314 条（修正 541 条跨学科误挂）、映射 914 条，KP 覆盖率 87.88%（812/924），门禁通过。备份：`backups/rejected-math-low-confidence-mappings.csv`、`backups/math-etl-duplicate-mappings.csv`、`backups/math-etl-duplicate-standards.csv`、`backups/math-low-confidence-remaining.csv`。记录见 [r1-math-low-confidence-review.json](./reports/r1-math-low-confidence-review.json)。
+
+**数学低置信清零（2026-11-24）**：对剩余 71 条逐条二次复核，确认 64、拒绝 7、保留不确定 0，数学低置信映射 71 → 0。拒绝项中 3 条存在跨学段更贴切课标（认识线段 → 2.GG.01、尺规作平行线 → 4.GG.21、小数近似数 → 4.NA.12），未自动替换，留教研确认。数学映射 914 → 907，KP 覆盖率 87.45%（808/924），116 个 KP 未映射。备份：`backups/math-low-confidence-71-before.csv`、`backups/rejected-math-low-confidence-71.csv`。证据见 [r1-math-low-confidence-review.json](./reports/r1-math-low-confidence-review.json)。
+
+**数学未映射 KP 对齐（2026-11-25）**：修正 541 条其他学科课标被错误归入 `math` 的问题（按编码前缀回归物理/英语/化学/生物/语文/地理/历史/科学/道德与法治，数学课标 855 → 314，备份 `backups/curriculum-standards-subject-reassign-before.csv`）。对 116 个未映射数学 KP 逐条按学段课标对齐：92 个 KP 新增 104 条映射（53 个题库 KP、14 个初中 taxonomy KP、12 个小学 KP、13 个高中 KP），剩余 24 个为拓展活动、跨学段或 Gate0 测试点。数学映射 907 → 1011，KP 覆盖率 87.45% → 97.40%（900/924），低置信 0。备份 `backups/math-unmapped-kps-before.csv`，证据见 [r1-math-unmapped-kp-alignment.json](./reports/r1-math-unmapped-kp-alignment.json)。
 
 **依赖**：R0、外部课标数据。
 
@@ -1249,7 +1255,7 @@ pnpm db:etl:textbook-content -- --stage=初中 --subject=数学 --grade=七年�
 | 资产 | 用于 | 状态 |
 |---|---|---|
 | 各学科先修关系 CSV/XLSX | R1-1 | 待提供 |
-| 各学科课标条目 | R1-2 | 9 个非数学学科已从教育部公开 PDF 生成待审候选；数学已确认 |
+| 各学科课标条目 | R1-2 | 9 个非数学学科已从教育部公开 PDF 生成待审候选；数学低置信 0，覆盖率 97.40%，24 个 KP 与 3 条跨学段候选待教研 |
 | 各学科 20 个诊断案例 | R1-6 | 物理/化学已有合成基线；真实案例待教研 |
 | 题目审核人/签字 | R1-5 | 待安排 |
 | 教材 PDF 根目录 | R2-1 | 已有 `G:\K12电子教材\教材` |
@@ -1374,7 +1380,7 @@ R0 → R1-1 → R1-2 → R1-3 → R1-4 → R1-5 → R1-6 → R1-7
 | R0 | R0-3 题库发布状态治理 | P0 | 完成 | `docs/reports/r0-question-publish-policy.json` |
 | R0 | R0-4 基线验收与冻结 | P0 | 完成 | `docs/reports/r0-baseline.json` |
 | R1 | R1-1 学科先修边 | P0 | 完成（规则边 + 跨年级 hard 提升） | `docs/reports/r1-multi-subject-prerequisites.json`、`r1-kg-fill-application.json` |
-| R1 | R1-2 学科课标映射 | P0 | 进行中（P0 49 + P1 高置信 163 + 中置信 27 已落库；非数学低置信已清零；剩余 323 条数学低置信待教研） | `r1-p0-standards-application.json`、`r1-p1-standards-application.json`、`r1-p1-medium-review.json`、`r1-low-confidence-cleanup.json`、`r1-multi-subject-standards.json` |
+| R1 | R1-2 学科课标映射 | P0 | 进行中（数学低置信 0；未映射 KP 116 → 24；覆盖率 97.40%（900/924）；24 个 KP 与 3 条跨学段候选待教研；非数学 9 科候选覆盖率仍低于 80%） | `r1-p0-standards-application.json`、`r1-p1-standards-application.json`、`r1-p1-medium-review.json`、`r1-low-confidence-cleanup.json`、`r1-math-low-confidence-review.json`、`r1-math-unmapped-kp-alignment.json`、`r1-multi-subject-standards.json` |
 | R1 | R1-3 去数学硬编码 | P0 | 完成 | `docs/reports/r1-multi-subject-e2e.json`（21/21） |
 | R1 | R1-4 多选与题型统一 | P0 | 完成 | 106 个单测通过 |
 | R1 | R1-5 题库审核与发布门禁 | P0 | 完成 | `docs/reports/r1-question-review.json`（6/6） |

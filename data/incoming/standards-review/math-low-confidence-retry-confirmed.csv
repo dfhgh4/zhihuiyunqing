@@ -1,0 +1,4 @@
+subject_id,standard_code,standard_text,stage,kp_id,confidence,source_page,source_version,reviewer_email,review_note
+,cms-2022:4.IP.02,用数学的思维方法，运用数学与其他相关学科的知识，综合地、有逻辑地分析问题，经历分工合作、试验调查、建立模型、计算反思、解决问题的过程，提升思维能力，逐步形成“会用数学的思维思考现实世界”的核心素养。,项目式学习,cnm_101,0.8,课标印刷页码 78,taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d,lltjyc@gitee.com,math low-confidence AI review confirm; 课标对应综合与实践教学要求
+,cms-2022:4.SP.02,进一步经历收集、整理、描述、分析数据的活动，了解数据处理的过程；能用计算器处理较为复杂的数据。,抽样与数据分析,cnm_218,0.8,课标印刷页码 74,taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d,lltjyc@gitee.com,math low-confidence AI review confirm; 契合数据处理活动的实践要求
+,cms-2022:4.GG.35,探索勾股定理及其逆定理，并能运用它们解决一些简单的实际问题。,三角形,cnm_175,0.8,课标印刷页码 66,taxonomy@402572c24d6a95df355718b5f17fe56d4b4bdc0d,lltjyc@gitee.com,math low-confidence AI review confirm; 探索勾股定理涵盖证明内容

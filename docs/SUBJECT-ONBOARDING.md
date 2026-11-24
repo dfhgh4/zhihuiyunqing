@@ -24,7 +24,7 @@
 
 | 学科 | 题审覆盖 | 先修覆盖 | 课标覆盖 | 诊断案例 | 科学内容审核 | 阻塞项 |
 |---|---|---|---|---|---|---|
-| 数学 math | 12.20% | 99.89% | 93.94% | 100 | N/A | questionReview（taxonomy 3,621 题仍为草稿） |
+| 数学 math | 12.20% | 99.89% | 97.40% | 100 | N/A | questionReview（taxonomy 3,621 题仍为草稿） |
 | 语文 chinese | 100% | 100% | 22.73% | 0 | N/A | standards、diagnosisEval |
 | 英语 english | 100% | 100% | 29.17% | 0 | N/A | standards、diagnosisEval |
 | 物理 physics | 100% | 100% | 21.48% | 0 | 微课已发布（待外部教研签字） | standards、diagnosisEval |
@@ -35,7 +35,7 @@
 | 道德与法治 morals | 100% | 100% | 38.00% | 0 | N/A | standards、diagnosisEval |
 | 科学 science | 100% | 100% | 30.00% | 0 | N/A | standards、diagnosisEval |
 
-> 说明：先修覆盖按 `topic_id` 与 `prerequisite_id` 两端去重统计；物理/化学 livebook 孤立知识点已通过 `kg-fill-v1` 接入先修图，当前两科孤立点均为 0。数学 54 个孤立点已通过 `math-fill-v1` 补 85 条 soft 边，业务孤立点为 0，仅保留 gate0 测试点 `cnm_gate0_001`（不计业务覆盖）。课标覆盖仍为候选/确认混合值，非数学学科尚未达到 80% 确认门禁。
+> 说明：先修覆盖按 `topic_id` 与 `prerequisite_id` 两端去重统计；物理/化学 livebook 孤立知识点已通过 `kg-fill-v1` 接入先修图，当前两科孤立点均为 0。数学 54 个孤立点已通过 `math-fill-v1` 补 85 条 soft 边，业务孤立点为 0，仅保留 gate0 测试点 `cnm_gate0_001`（不计业务覆盖）。数学课标已按编码前缀修正 541 条跨学科误挂（855 → 314 条）；低置信映射为 0，未映射 KP 从 116 降至 24（拓展活动、跨学段或 Gate0 测试点），覆盖率 97.40%（900/924），门禁通过。3 条跨学段候选（2.GG.01、4.GG.21、4.NA.12）待教研确认。非数学学科课标覆盖仍为候选/确认混合值，尚未达到 80% 确认门禁。
 
 ## 3. 打开开关前的操作
 

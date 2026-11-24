@@ -445,10 +445,29 @@ async function main(): Promise<void> {
   }
   rows = valid;
 
+  const standardCodes = [...new Set(rows.map((row) => row.standardCode))];
+  const existingStandardRows =
+    standardCodes.length > 0
+      ? await db
+          .select({
+            id: curriculumStandards.id,
+            subjectId: curriculumStandards.subjectId,
+            code: curriculumStandards.code,
+          })
+          .from(curriculumStandards)
+          .where(inArray(curriculumStandards.code, standardCodes))
+      : [];
+  const standardIdBySubjectCode = new Map(
+    existingStandardRows.map((row) => [`${row.subjectId}::${row.code}`, row.id]),
+  );
+
   if (!dryRun && rows.length > 0) {
     await db.transaction(async (tx) => {
       for (const row of rows) {
-        const standardId = `cs-${row.subjectId}-${row.standardCode}`;
+        const standardId =
+          standardIdBySubjectCode.get(`${row.subjectId}::${row.standardCode}`) ??
+          `cs-${row.subjectId}-${row.standardCode}`;
+        standardIdBySubjectCode.set(`${row.subjectId}::${row.standardCode}`, standardId);
         const noteParts = [
           row.sourceVersion,
           row.reviewerEmail ? `reviewer=${row.reviewerEmail}` : null,

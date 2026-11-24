@@ -1,0 +1,209 @@
+{
+  "generatedAt": "2026-11-24T17:18:46.730Z",
+  "subject": "math",
+  "phase": "unmapped-kp-alignment",
+  "before": {
+    "knowledgePoints": 924,
+    "unmappedKnowledgePoints": 116,
+    "standards": 314,
+    "mappings": 907,
+    "confirmedCoverage": 0.8745
+  },
+  "subjectCorrection": {
+    "reassignedStandards": 541,
+    "from": "math",
+    "to": [
+      "physics",
+      "english",
+      "chemistry",
+      "biology",
+      "chinese",
+      "geography",
+      "history",
+      "science",
+      "morals"
+    ],
+    "reason": "课标编码前缀与 subject_id 不一致，541 条其他学科课标被错误归入 math；按前缀修正，数学课标由 855 恢复为 314。",
+    "backup": "backups/curriculum-standards-subject-reassign-before.csv",
+    "impact": "数学映射原本全部指向 cms-*，未受影响；修正后数学 standards 计数与候选池恢复准确。"
+  },
+  "alignment": {
+    "mappedKnowledgePoints": 92,
+    "newMappings": 104,
+    "mappingFile": "data/incoming/standards-review/math-unmapped-kp-alignments.csv",
+    "bySubjectStage": {
+      "primary": 12,
+      "middleQuestionBank": 53,
+      "middleTaxonomy": 14,
+      "highSchool": 13
+    },
+    "evidenceBackup": "backups/math-unmapped-kps-before.csv",
+    "reviewer": "lltjyc@gitee.com",
+    "note": "内部人工复核对齐；不等同于外部教研签字。"
+  },
+  "after": {
+    "knowledgePoints": 924,
+    "mappedKnowledgePoints": 900,
+    "unmappedKnowledgePoints": 24,
+    "standards": 314,
+    "mappings": 1011,
+    "lowConfidenceMappings": 0,
+    "confirmedCoverage": 0.974,
+    "gatePassed": true
+  },
+  "remaining": {
+    "count": 24,
+    "groups": {
+      "拓展/游戏/数学广角，课标无对应内容": [
+        {
+          "kp_id": "cnm_p271",
+          "kp_name": "数独游戏",
+          "grade": "2",
+          "chapter": "二年级下册 第4单元 万以内的加法和减法"
+        },
+        {
+          "kp_id": "cnm_p151",
+          "kp_name": "植树问题",
+          "grade": "5",
+          "chapter": "五年级上册 第8单元 复习与关联"
+        },
+        {
+          "kp_id": "cnm_p176",
+          "kp_name": "找次品",
+          "grade": "5",
+          "chapter": "五年级下册 第8单元 数学广角——找次品"
+        },
+        {
+          "kp_id": "cnm_p245",
+          "kp_name": "怎样通知最快",
+          "grade": "5",
+          "chapter": "五年级下册 综合与实践 怎样通知最快"
+        },
+        {
+          "kp_id": "cnm_p216",
+          "kp_name": "鸽巢问题",
+          "grade": "6",
+          "chapter": "六年级上册 第6单元 复习与关联"
+        },
+        {
+          "kp_id": "cnm_p200",
+          "kp_name": "数与形",
+          "grade": "6",
+          "chapter": "六年级下册 第6单元 整理和复习"
+        }
+      ],
+      "小数内容，课标未明确或仅跨学段覆盖": [
+        {
+          "kp_id": "cnm_p284",
+          "kp_name": "小数的大小比较",
+          "grade": "3",
+          "chapter": "三年级下册 第6单元 小数的初步认识"
+        },
+        {
+          "kp_id": "cnm_p119",
+          "kp_name": "比较小数的大小",
+          "grade": "4",
+          "chapter": "四年级下册 第4单元 小数的意义和性质"
+        },
+        {
+          "kp_id": "cnm_p120",
+          "kp_name": "小数点移动引起的大小变化",
+          "grade": "4",
+          "chapter": "四年级下册 第4单元 小数的意义和性质"
+        },
+        {
+          "kp_id": "cnm_p121",
+          "kp_name": "求小数的近似数",
+          "grade": "4",
+          "chapter": "四年级下册 第4单元 小数的意义和性质"
+        }
+      ],
+      "倒数概念，课标未单列": [
+        {
+          "kp_id": "cnm_p246",
+          "kp_name": "倒数的认识",
+          "grade": "6",
+          "chapter": "六年级上册 第3单元 分数除法"
+        },
+        {
+          "kp_id": "cnm_016",
+          "kp_name": "倒数",
+          "grade": "7",
+          "chapter": "七上 第二章 有理数的运算 2.2.2"
+        }
+      ],
+      "其他课标未明确内容": [
+        {
+          "kp_id": "cnm_p214",
+          "kp_name": "反比例",
+          "grade": "6",
+          "chapter": "六年级下册 第4单元 比例"
+        },
+        {
+          "kp_id": "cnm_024",
+          "kp_name": "进位制的认识与探究",
+          "grade": "7",
+          "chapter": "七上 第二章 有理数的运算 综合与实践"
+        },
+        {
+          "kp_id": "cnm_299",
+          "kp_name": "用样本百分比估计总体数量",
+          "grade": "7",
+          "chapter": "七下 第十二章 数据的收集、整理与描述 12.1.2"
+        },
+        {
+          "kp_id": "cnm_140",
+          "kp_name": "含 30° 角的直角三角形的性质",
+          "grade": "8",
+          "chapter": "八上 第十五章 轴对称 15.3"
+        },
+        {
+          "kp_id": "cnm_130",
+          "kp_name": "全等三角形的常见辅助线与模型",
+          "grade": "8",
+          "chapter": "八上 第十四章 全等三角形 综合"
+        },
+        {
+          "kp_id": "cnm_192",
+          "kp_name": "四边形中的折叠与动点问题",
+          "grade": "8",
+          "chapter": "八下 第二十一章 四边形 综合"
+        },
+        {
+          "kp_id": "cnm_204",
+          "kp_name": "一次函数图象的平移",
+          "grade": "8",
+          "chapter": "八下 第二十三章 一次函数 23.2"
+        },
+        {
+          "kp_id": "cnm_207",
+          "kp_name": "一次函数与一元一次不等式",
+          "grade": "8",
+          "chapter": "八下 第二十三章 一次函数 23.3"
+        },
+        {
+          "kp_id": "cnm_252",
+          "kp_name": "弧、弦、圆心角的关系",
+          "grade": "9",
+          "chapter": "九上 第二十九章 圆 29.2"
+        },
+        {
+          "kp_id": "cnm_249",
+          "kp_name": "关于原点对称的点的坐标",
+          "grade": "9",
+          "chapter": "九上 第二十八章 旋转 28.2"
+        }
+      ],
+      "Gate0 测试点，不计业务映射": [
+        {
+          "kp_id": "cnm_gate0_001",
+          "kp_name": "有理数的加法",
+          "grade": "7",
+          "chapter": "第一章"
+        }
+      ]
+    },
+    "nextAction": "由教研确认是否补充跨学段映射或新增课标条目；Gate0 测试点保持不映射。"
+  },
+  "coverageReport": "docs/reports/r1-multi-subject-standards.json"
+}
