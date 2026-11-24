@@ -1,0 +1,31 @@
+{
+  "generatedAt": "2026-11-24T09:30:00+08:00",
+  "scope": "R1-2 非数学低置信映射清理",
+  "reason": "这 20 条已在 P1 中置信预审中判定为 reject（课标主题与知识点不一致或证据不足），本次按预审结论从 kp_standards 清理。",
+  "backup": "backups/rejected-low-confidence-mappings.csv",
+  "deleted": 20,
+  "lowConfidenceBefore": 343,
+  "lowConfidenceAfter": 323,
+  "lowConfidenceBySubjectAfter": {
+    "math": 323
+  },
+  "mappingsBefore": 1258,
+  "mappingsAfter": 1238,
+  "coverageUnchanged": {
+    "biology": 0.32,
+    "chemistry": 0.1786,
+    "chinese": 0.2273,
+    "english": 0.2917,
+    "geography": 0.1489,
+    "history": 0.34,
+    "morals": 0.38,
+    "physics": 0.2148,
+    "science": 0.3
+  },
+  "remaining": [
+    "数学 323 条低置信映射为历史遗留，需数学教研确认或清理",
+    "416 个未映射知识点仍需补充课标或确认无对应课标",
+    "非数学学科覆盖率仍未达到 0.8 门槛"
+  ],
+  "report": "docs/reports/r1-multi-subject-standards.json"
+}

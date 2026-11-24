@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24T01:12:12.861Z",
+  "generatedAt": "2026-11-24T01:44:43.268Z",
   "mode": "coverage-only",
   "inputs": [],
   "subjects": [
@@ -26,19 +26,19 @@
   },
   "totals": {
     "standards": 1071,
-    "mappedStandards": 505,
-    "mappings": 1258,
+    "mappedStandards": 491,
+    "mappings": 1238,
     "confirmedMappings": 1238,
-    "lowConfidenceMappings": 343
+    "lowConfidenceMappings": 323
   },
   "bySubject": {
     "biology": {
       "knowledgePoints": 50,
-      "mappedKnowledgePoints": 18,
+      "mappedKnowledgePoints": 16,
       "confirmedMappedKnowledgePoints": 16,
       "standards": 22,
-      "mappedStandards": 22,
-      "candidateCoverage": 0.36,
+      "mappedStandards": 21,
+      "candidateCoverage": 0.32,
       "confirmedCoverage": 0.32,
       "coverage": 0.32,
       "gatePassed": false
@@ -59,7 +59,7 @@
       "mappedKnowledgePoints": 10,
       "confirmedMappedKnowledgePoints": 10,
       "standards": 14,
-      "mappedStandards": 14,
+      "mappedStandards": 13,
       "candidateCoverage": 0.2273,
       "confirmedCoverage": 0.2273,
       "coverage": 0.2273,
@@ -89,11 +89,11 @@
     },
     "history": {
       "knowledgePoints": 50,
-      "mappedKnowledgePoints": 18,
+      "mappedKnowledgePoints": 17,
       "confirmedMappedKnowledgePoints": 17,
       "standards": 16,
-      "mappedStandards": 16,
-      "candidateCoverage": 0.36,
+      "mappedStandards": 13,
+      "candidateCoverage": 0.34,
       "confirmedCoverage": 0.34,
       "coverage": 0.34,
       "gatePassed": false
@@ -111,11 +111,11 @@
     },
     "morals": {
       "knowledgePoints": 50,
-      "mappedKnowledgePoints": 20,
+      "mappedKnowledgePoints": 19,
       "confirmedMappedKnowledgePoints": 19,
       "standards": 41,
       "mappedStandards": 41,
-      "candidateCoverage": 0.4,
+      "candidateCoverage": 0.38,
       "confirmedCoverage": 0.38,
       "coverage": 0.38,
       "gatePassed": false
@@ -136,7 +136,7 @@
       "mappedKnowledgePoints": 12,
       "confirmedMappedKnowledgePoints": 12,
       "standards": 35,
-      "mappedStandards": 35,
+      "mappedStandards": 26,
       "candidateCoverage": 0.3,
       "confirmedCoverage": 0.3,
       "coverage": 0.3,
@@ -151,7 +151,7 @@
       {
         "subjectId": "biology",
         "coverage": 0.32,
-        "candidateCoverage": 0.36,
+        "candidateCoverage": 0.32,
         "reason": "已确认覆盖率低于 80%"
       },
       {
@@ -181,13 +181,13 @@
       {
         "subjectId": "history",
         "coverage": 0.34,
-        "candidateCoverage": 0.36,
+        "candidateCoverage": 0.34,
         "reason": "已确认覆盖率低于 80%"
       },
       {
         "subjectId": "morals",
         "coverage": 0.38,
-        "candidateCoverage": 0.4,
+        "candidateCoverage": 0.38,
         "reason": "已确认覆盖率低于 80%"
       },
       {
