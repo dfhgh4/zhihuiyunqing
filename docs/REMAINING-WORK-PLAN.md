@@ -616,6 +616,7 @@ pnpm --filter @k12/db db:eval:diagnosis -- --subject=chemistry
 ### R1-16 数据保留与 AI 标识（PRD §13.5、§11.2）
 
 - 新增 [DATA-RETENTION.md](./DATA-RETENTION.md)：保留期、删除 SLA、备份轮转与未成年人规则。
+- 第 7 节已整理 12 项法务确认清单与签字栏，法务可直接逐项确认。
 - 学生微课页对 `source=ai` 的内容显示“AI 生成”标识。
 - `users.age_band` 已区分 14 周岁分界；自动到期清理与家长个人导出见 R1-18。
 
