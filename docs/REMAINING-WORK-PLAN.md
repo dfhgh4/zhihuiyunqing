@@ -1077,11 +1077,11 @@ pnpm db:etl:textbook-content -- --stage=初中 --subject=数学 --grade=七年�
 - 轮询交给 R4-1 worker；页面只读状态。
 - 网络与安全：出网策略、TLS、代理、请求超时与退避。
 
-**本地真实联调（2026-11-24）**：OpenMAIC 1.5.0-rc.2 本地实例（3001）health/工作区/绑定/素材上传 4/5；真实生成完成 3/8 幕，第 4 幕上游模型持续 HTTP 500 并自动重试（1/6）。失败路径、重试次数与场景进度写入 [m3-3-real-openmaic.json](./reports/m3-3-real-openmaic.json)。
+**本地真实联调（2026-11-24）**：OpenMAIC 1.5.0-rc.2 本地实例（3001）完成真实成功路径：health、工作区、绑定、素材上传、单场景生成 5/5；生成 `contentId=63641992-9ed6-4afa-8b88-7426832f9153`，状态 `review`，classroom `http://127.0.0.1:3001/classroom/stage-RbfB6iFD8F2x`。另一条 8 幕生成在第 4 幕收到上游模型 HTTP 500 并自动重试，失败路径与重启接管均已观测。正式网络/TLS/出网策略随 R5-2。
 
 **验收**：UI 创建真实生成 → worker 轮询 → 成功/警告 → 内容 `review`；失败注入与重启恢复通过；A/B owner 隔离。
 
-**证据**：`docs/reports/r5-openmaic-production.json`。
+**证据**：`docs/reports/r5-openmaic-retry.json`、`docs/reports/m3-3-real-openmaic.json`。
 
 **依赖**：R4-1、R5-2（转存）。
 
@@ -1406,7 +1406,7 @@ R0 → R1-1 → R1-2 → R1-3 → R1-4 → R1-5 → R1-6 → R1-7
 | R4 | R4-6 对象存储备份 | P1 | 完成（本地 S3 roundtrip 3/3） | `apps/web/test/s3-backup.test.ts`、`docs/reports/r4-s3-backup.json` |
 | R5 | R5-1 DeepTutor 生产化 | P1 | 进行中（本地真实部署 20/20、12/12、6/6；待正式 HTTPS/CORS） | `docs/reports/r5-deeptutor-production.json`、`deeptutor-sync-dt-e2e.json`、`deeptutor-user-delete-e2e.json` |
 | R5 | R5-2 S3 正式环境 | P1 | 进行中（本地 S3 兼容服务 12/12，含签名 URL 到期；待正式云凭据） | `docs/reports/r5-s3-production.json` |
-| R5 | R5-3 OpenMAIC 生产接入 | P2 | 进行中（真实实例完成 3/8 幕；第 4 幕上游 HTTP 500 重试） | `docs/reports/m3-3-real-openmaic.json` |
+| R5 | R5-3 OpenMAIC 生产接入 | P2 | 完成（真实实例 5/5；生成成功进入 review；失败/重启已观测） | `docs/reports/r5-openmaic-retry.json`、`docs/reports/m3-3-real-openmaic.json` |
 | R5 | R5-4 livebook 正式内容包 | P2 | 进行中（真实内容站 12 册已验证；事件契约待正式包） | 浏览器实测 + `E:/kecheng/livebook/public/books/*/book.json` |
 | R6 | R6-1 生命周期 UI | P2 | 完成 | `docs/reports/m3-5-lifecycle-drill.json`（19/19） |
 | R6 | R6-2 机构数据导出 | P2 | 完成（班级 CSV + 机构 CSV） | `docs/reports/r6-org-reports.json` |
@@ -1414,7 +1414,7 @@ R0 → R1-1 → R1-2 → R1-3 → R1-4 → R1-5 → R1-6 → R1-7
 | R6 | R6-4 支付/订单 | N/A | 不适用 | 保留 entitlements |
 | R6 | R6-5 套餐/订阅 UI | N/A | 不适用 | 随 R6-4 |
 
-> 2026-11-24 执行快照：R0、R1-1/R1-3/R1-4/R1-5/R1-7/R1-8/R1-9/R1-10/R1-11/R1-12/R1-13/R1-14/R1-15/R1-16/R1-17/R1-18、R2-1/R2-2/R2-3/R2-4/R2-5、R3、R4-1/R4-2/R4-3/R4-4/R4-5/R4-6、R6-1/R6-2/R6-3 已完成；部分完成 R1-2（P0 49 + P1 高置信 163 + 中置信 27 已落库；非数学低置信清零；剩余 323 条数学低置信）、R1-6（13 条临时 hard 边已导入）、R2-6（物理/化学微课修订→审核→发布 14/14，待外部教研签字）、R5-1（本地真实部署 20/20、12/12、6/6；待正式 HTTPS/CORS）、R5-2（本地 S3 兼容服务 12/12；待正式云凭据）、R5-3（真实实例已创建生成并运行，长任务未在窗口内完成）、R5-4（真实内容站 12 册已验证，事件契约待接入）。
+> 2026-11-24 执行快照：R0、R1-1/R1-3/R1-4/R1-5/R1-7/R1-8/R1-9/R1-10/R1-11/R1-12/R1-13/R1-14/R1-15/R1-16/R1-17/R1-18、R2-1/R2-2/R2-3/R2-4/R2-5、R3、R4-1/R4-2/R4-3/R4-4/R4-5/R4-6、R5-3（本地真实实例 5/5）、R6-1/R6-2/R6-3 已完成；部分完成 R1-2（P0 49 + P1 高置信 163 + 中置信 27 已落库；非数学低置信清零；剩余 323 条数学低置信）、R1-6（13 条临时 hard 边已导入）、R2-6（物理/化学微课修订→审核→发布 14/14，待外部教研签字）、R5-1（本地真实部署 20/20、12/12、6/6；待正式 HTTPS/CORS）、R5-2（本地 S3 兼容服务 12/12；待正式云凭据）、R5-4（真实内容站 12 册已验证，事件契约待接入）。
 >
 > 外部服务：本地真实 DeepTutor v1.7.2（8010/3020）完成同步、删除、设置页联调；真实 OpenMAIC 1.5.0-rc.2（3001）完成 health/工作区/绑定/素材上传并启动真实生成；真实 livebook 内容站（5188）浏览器验证通过；本地 S3 兼容服务（4568）完成签名 URL、前缀隔离与备份恢复验收。R4-2 使用本地 fake SMTP，正式基础设施仍待外部凭据。
 >

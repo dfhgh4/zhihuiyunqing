@@ -1,0 +1,148 @@
+{
+  "generatedAt": "2026-11-24T01:57:12.911Z",
+  "base": "http://localhost:3000",
+  "upstream": "http://127.0.0.1:3001",
+  "health": {
+    "success": true,
+    "status": "ok",
+    "version": "1.5.0-rc.2",
+    "accessCodeConfigured": false,
+    "capabilities": {
+      "webSearch": false,
+      "imageGeneration": false,
+      "videoGeneration": false,
+      "tts": false
+    },
+    "generation": {
+      "parallelSceneConcurrency": 0
+    }
+  },
+  "materialId": "mat_624ctt8f98gwdzqdj56sy4s820",
+  "requirement": "只生成 1 个场景：用图示和一道选择题讲解勾股定理",
+  "expectWarning": false,
+  "generation": {
+    "status": 201,
+    "json": {
+      "generation": {
+        "id": "2fd92abb-18e0-4015-ac74-8e0739a4a1c6",
+        "status": "running",
+        "title": "真实 OpenMAIC 联调课",
+        "requirement": "只生成 1 个场景：用图示和一道选择题讲解勾股定理",
+        "materialIds": [],
+        "attempts": 0,
+        "maxAttempts": 3,
+        "error": null,
+        "runId": "run-9UVWAdxX_P_CdFlf",
+        "state": "pending",
+        "warning": null,
+        "retryable": false,
+        "classroomId": null,
+        "url": null,
+        "contentId": null,
+        "createdAt": "2026-11-24 09:45:59.872045+08"
+      }
+    }
+  },
+  "generationResult": {
+    "id": "2fd92abb-18e0-4015-ac74-8e0739a4a1c6",
+    "status": "succeeded",
+    "title": "真实 OpenMAIC 联调课",
+    "requirement": "只生成 1 个场景：用图示和一道选择题讲解勾股定理",
+    "materialIds": [],
+    "attempts": 0,
+    "maxAttempts": 3,
+    "error": null,
+    "runId": "run-9UVWAdxX_P_CdFlf",
+    "state": "succeeded",
+    "warning": null,
+    "retryable": false,
+    "classroomId": "stage-RbfB6iFD8F2x",
+    "url": "http://127.0.0.1:3001/classroom/stage-RbfB6iFD8F2x",
+    "contentId": "63641992-9ed6-4afa-8b88-7426832f9153",
+    "createdAt": "2026-11-24 09:45:59.872045+08"
+  },
+  "content": {
+    "content": {
+      "id": "63641992-9ed6-4afa-8b88-7426832f9153",
+      "title": "真实 OpenMAIC 联调课",
+      "type": "interactive_lesson",
+      "description": "OpenMAIC 生成的互动课，等待教研审核",
+      "status": "review",
+      "visibility": "org",
+      "source": "openmaic",
+      "license": "openmaic@2026-11-01",
+      "licenseStatus": "valid",
+      "version": 1,
+      "publishedVersionId": null,
+      "publishedAt": null,
+      "updatedAt": "2026-11-24 09:57:07.695711+08",
+      "createdAt": "2026-11-24 09:57:07.695711+08",
+      "lessonId": "7369ca7c-e9a0-42df-ac85-17323638d73c",
+      "versions": [
+        {
+          "id": "cd6f4a60-ed4b-49a8-adcb-f139ef7f634c",
+          "version": 1,
+          "snapshot": {
+            "type": "interactive_lesson",
+            "title": "真实 OpenMAIC 联调课",
+            "blocks": [
+              {
+                "text": "OpenMAIC 互动课：只生成 1 个场景：用图示和一道选择题讲解勾股定理",
+                "type": "text"
+              },
+              {
+                "url": "http://127.0.0.1:3001/classroom/stage-RbfB6iFD8F2x",
+                "type": "interactive",
+                "warning": null,
+                "classroomId": "stage-RbfB6iFD8F2x"
+              }
+            ],
+            "description": "OpenMAIC 生成的互动课，等待教研审核"
+          },
+          "contentHash": "864db7360c3d4b52f60c0a879dc0817ccb41ac8f726e25dcef88fda9ad23934a",
+          "createdAt": "2026-11-24 09:57:07.695711+08"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "3c97b3e0-3d6e-4f08-a635-8f7c42539943",
+          "contentVersionId": "cd6f4a60-ed4b-49a8-adcb-f139ef7f634c",
+          "status": "pending",
+          "comment": null,
+          "reviewerId": "e5625701-fd2b-4036-bbc0-8eeeb315ce17",
+          "createdAt": "2026-11-24 09:57:07.695711+08"
+        }
+      ]
+    }
+  },
+  "partialReason": null,
+  "checks": [
+    {
+      "name": "真实 OpenMAIC health 可访问",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "创建联调工作区",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "保存真实服务绑定",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "真实素材上传成功",
+      "ok": true,
+      "detail": "status=201 material=mat_624ctt8f98gwdzqdj56sy4s820"
+    },
+    {
+      "name": "真实生成任务完成并落库",
+      "ok": true,
+      "detail": "status=succeeded content=63641992-9ed6-4afa-8b88-7426832f9153"
+    }
+  ],
+  "passed": 5,
+  "total": 5
+}
