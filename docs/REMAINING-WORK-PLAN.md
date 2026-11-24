@@ -451,7 +451,7 @@ pnpm --filter @k12/db db:eval:diagnosis -- --subject=chemistry
 
 **证据**：`docs/reports/r1-subject-eval-<subject>.json`。
 
-**提示**：2026-11-23 已应用 13 条 `textbook-order-v1` 临时 hard 边（物理 5、化学 8）。物理 20 案例含 5 ready、5 跨年级，gate 通过；化学 20 案例含 6 ready，指标 1.0，但跨年级 0、未签字。其余学科尚无 hard 边。
+**提示**：2026-11-23 已应用 13 条 `textbook-order-v1` 临时 hard 边（物理 5、化学 8）。物理 20 案例含 5 ready、5 跨年级，gate 通过；化学 20 案例含 6 ready，指标 1.0，但跨年级 0、未签字。化学当前只有九年级上下册，不存在更低年级的化学先修知识点，`ancestor.grade < kp.grade` 的跨年级案例无法从现有图谱生成；需引入高中化学数据或由教研调整门禁定义，签字仍需外部教研完成。其余学科尚无 hard 边。
 
 **依赖**：R1-1、R1-3、R1-5。
 
@@ -1035,6 +1035,8 @@ pnpm db:etl:textbook-content -- --stage=初中 --subject=数学 --grade=七年�
 - 设置页 6/6。
 - 修复：`decode_token` 在用户记录不存在时立即拒绝；`sso.py` 消费 `jti`，同一票据不可重放。
 - 仍待：正式 HTTPS/Cookie Secure/CORS 域名、多 worker 的 jti 共享存储、DeepTutor 备份加密与密钥托管。
+
+**架构决策**：DeepTutor 同步为 DeepTutor 主动拉取快照，主应用不推送同步事件；账号删除在主应用侧失败即中止删除（fail-closed），不会残留 DeepTutor 账号。因此未引入 `outbox_events`；若后续改为推送模型，再补 outbox 与 worker 重试。
 
 **验收**：`node scripts/deeptutor-sync-dt-e2e.mjs`（20/20）、`node scripts/deeptutor-user-delete-e2e.mjs`（12/12）、`node scripts/deeptutor-k12-settings-e2e.mjs`（6/6）。
 
