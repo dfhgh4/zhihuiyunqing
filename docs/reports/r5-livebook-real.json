@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-11-24T10:12:55.070Z",
+  "base": "http://127.0.0.1:3000",
+  "livebookBase": "http://127.0.0.1:5188",
+  "contentId": "458349d0-7693-4167-b5fa-d80baad3b167",
+  "lessonId": "772cf0d0-99fe-46df-96ef-b0c278d5b6f1",
+  "sandbox": "allow-scripts",
+  "checks": [
+    {
+      "name": "创建并发布真实 livebook 互动课",
+      "ok": true,
+      "detail": "lesson=772cf0d0-99fe-46df-96ef-b0c278d5b6f1 content=458349d0-7693-4167-b5fa-d80baad3b167"
+    },
+    {
+      "name": "iframe sandbox 仅允许脚本",
+      "ok": true,
+      "detail": "sandbox=allow-scripts"
+    },
+    {
+      "name": "真实 livebook 事件被接受",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "真实 livebook 课时完成",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "passed": 4,
+  "total": 4
+}

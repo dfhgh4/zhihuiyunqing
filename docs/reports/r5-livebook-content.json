@@ -1,15 +1,23 @@
 {
-  "generatedAt": "2026-11-24T01:54:30+08:00",
-  "scope": "R5-4 livebook 正式内容包（本地真实内容检查）",
+  "generatedAt": "2026-11-24T18:20:00+08:00",
+  "scope": "R5-4 livebook 正式内容包（本地真实内容与事件契约）",
   "deployment": {
     "source": "E:/kecheng/livebook",
     "url": "http://127.0.0.1:5188",
-    "server": "Vite 8.3.5 dev"
+    "server": "Vite 8.3.5 dev（server.cors=true）"
   },
   "results": {
     "home": "PASS：书架正常渲染，显示物理/化学/地理三科",
     "catalog": "PASS：活页总览列出 12 册（物理 3、化学 2、地理 7）",
     "openBook": "PASS：物理八年级上册成功打开，目录与页码完整，无阻塞错误",
+    "eventContract": {
+      "status": "PASS",
+      "report": "docs/reports/r5-livebook-real.json",
+      "checks": 4,
+      "detail": "真实物理活页完成 lesson.started/progress/completed；主应用接受并完成课时",
+      "sandbox": "allow-scripts",
+      "note": "3D 应用在沙箱下因 localStorage 安全错误降级为错误卡，独立事件桥不受影响；正式包需做沙箱兼容。"
+    },
     "manifests": {
       "count": 12,
       "path": "public/books/*/book.json",
@@ -17,8 +25,8 @@
     }
   },
   "remaining": [
-    "真实内容包尚未接入主应用 origin/source/session/lesson/version/seq 事件契约",
     "正式独立域名、TLS、CSP frame-src 白名单与浏览器矩阵（Safari/弱网/离线）未验证",
-    "正式内容授权（CC-BY-NC-SA-4.0）与分发范围待确认"
+    "正式内容授权（CC-BY-NC-SA-4.0）与分发范围待确认",
+    "真实 3D 应用需做 sandbox 兼容（localStorage 等）或由部署方调整 iframe 策略"
   ]
 }
