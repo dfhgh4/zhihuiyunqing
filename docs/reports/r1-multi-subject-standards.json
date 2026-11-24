@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T18:08:02.429Z",
+  "generatedAt": "2026-11-24T01:12:12.861Z",
   "mode": "coverage-only",
   "inputs": [],
   "subjects": [
@@ -28,19 +28,19 @@
     "standards": 1071,
     "mappedStandards": 505,
     "mappings": 1258,
-    "confirmedMappings": 1211,
-    "lowConfidenceMappings": 370
+    "confirmedMappings": 1238,
+    "lowConfidenceMappings": 343
   },
   "bySubject": {
     "biology": {
       "knowledgePoints": 50,
       "mappedKnowledgePoints": 18,
-      "confirmedMappedKnowledgePoints": 12,
+      "confirmedMappedKnowledgePoints": 16,
       "standards": 22,
       "mappedStandards": 22,
       "candidateCoverage": 0.36,
-      "confirmedCoverage": 0.24,
-      "coverage": 0.24,
+      "confirmedCoverage": 0.32,
+      "coverage": 0.32,
       "gatePassed": false
     },
     "chemistry": {
@@ -57,12 +57,12 @@
     "chinese": {
       "knowledgePoints": 44,
       "mappedKnowledgePoints": 10,
-      "confirmedMappedKnowledgePoints": 8,
+      "confirmedMappedKnowledgePoints": 10,
       "standards": 14,
       "mappedStandards": 14,
       "candidateCoverage": 0.2273,
-      "confirmedCoverage": 0.1818,
-      "coverage": 0.1818,
+      "confirmedCoverage": 0.2273,
+      "coverage": 0.2273,
       "gatePassed": false
     },
     "english": {
@@ -79,23 +79,23 @@
     "geography": {
       "knowledgePoints": 47,
       "mappedKnowledgePoints": 7,
-      "confirmedMappedKnowledgePoints": 6,
+      "confirmedMappedKnowledgePoints": 7,
       "standards": 6,
       "mappedStandards": 6,
       "candidateCoverage": 0.1489,
-      "confirmedCoverage": 0.1277,
-      "coverage": 0.1277,
+      "confirmedCoverage": 0.1489,
+      "coverage": 0.1489,
       "gatePassed": false
     },
     "history": {
       "knowledgePoints": 50,
       "mappedKnowledgePoints": 18,
-      "confirmedMappedKnowledgePoints": 14,
+      "confirmedMappedKnowledgePoints": 17,
       "standards": 16,
       "mappedStandards": 16,
       "candidateCoverage": 0.36,
-      "confirmedCoverage": 0.28,
-      "coverage": 0.28,
+      "confirmedCoverage": 0.34,
+      "coverage": 0.34,
       "gatePassed": false
     },
     "math": {
@@ -112,12 +112,12 @@
     "morals": {
       "knowledgePoints": 50,
       "mappedKnowledgePoints": 20,
-      "confirmedMappedKnowledgePoints": 14,
+      "confirmedMappedKnowledgePoints": 19,
       "standards": 41,
       "mappedStandards": 41,
       "candidateCoverage": 0.4,
-      "confirmedCoverage": 0.28,
-      "coverage": 0.28,
+      "confirmedCoverage": 0.38,
+      "coverage": 0.38,
       "gatePassed": false
     },
     "physics": {
@@ -134,12 +134,12 @@
     "science": {
       "knowledgePoints": 40,
       "mappedKnowledgePoints": 12,
-      "confirmedMappedKnowledgePoints": 10,
+      "confirmedMappedKnowledgePoints": 12,
       "standards": 35,
       "mappedStandards": 35,
       "candidateCoverage": 0.3,
-      "confirmedCoverage": 0.25,
-      "coverage": 0.25,
+      "confirmedCoverage": 0.3,
+      "coverage": 0.3,
       "gatePassed": false
     }
   },
@@ -150,7 +150,7 @@
     "failingSubjects": [
       {
         "subjectId": "biology",
-        "coverage": 0.24,
+        "coverage": 0.32,
         "candidateCoverage": 0.36,
         "reason": "已确认覆盖率低于 80%"
       },
@@ -162,7 +162,7 @@
       },
       {
         "subjectId": "chinese",
-        "coverage": 0.1818,
+        "coverage": 0.2273,
         "candidateCoverage": 0.2273,
         "reason": "已确认覆盖率低于 80%"
       },
@@ -174,19 +174,19 @@
       },
       {
         "subjectId": "geography",
-        "coverage": 0.1277,
+        "coverage": 0.1489,
         "candidateCoverage": 0.1489,
         "reason": "已确认覆盖率低于 80%"
       },
       {
         "subjectId": "history",
-        "coverage": 0.28,
+        "coverage": 0.34,
         "candidateCoverage": 0.36,
         "reason": "已确认覆盖率低于 80%"
       },
       {
         "subjectId": "morals",
-        "coverage": 0.28,
+        "coverage": 0.38,
         "candidateCoverage": 0.4,
         "reason": "已确认覆盖率低于 80%"
       },
@@ -198,7 +198,7 @@
       },
       {
         "subjectId": "science",
-        "coverage": 0.25,
+        "coverage": 0.3,
         "candidateCoverage": 0.3,
         "reason": "已确认覆盖率低于 80%"
       }

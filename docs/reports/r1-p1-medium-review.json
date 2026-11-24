@@ -1,0 +1,403 @@
+﻿{
+    "generatedAt":  "2026-11-24T09:11:49+08:00",
+    "scope":  "R1-2 P1 中置信候选映射预审",
+    "reviewer":  "lltjyc@gitee.com",
+    "reviewerNote":  "AI 预检建议，审核人由项目负责人指定；confirm 项落库，reject 项仅记录不导入，均待教研复核。",
+    "totals":  {
+                   "medium":  47,
+                   "confirm":  27,
+                   "reject":  20
+               },
+    "decisions":  [
+                      {
+                          "subject_id":  "chinese",
+                          "standard_code":  "cn-1-2",
+                          "kp_id":  "qbank-chinese-yw-39",
+                          "kp_name":  "传统节日",
+                          "decision":  "reject",
+                          "reason":  "课标主题与知识点名称/章节不一致或证据不足"
+                      },
+                      {
+                          "subject_id":  "chinese",
+                          "standard_code":  "cn-10-2",
+                          "kp_id":  "qbank-chinese-yw-26",
+                          "kp_name":  "说明方法",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "chinese",
+                          "standard_code":  "cn-2-4",
+                          "kp_id":  "qbank-chinese-yw-03",
+                          "kp_name":  "成语积累",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "chinese",
+                          "standard_code":  "cn-3-3",
+                          "kp_id":  "qbank-chinese-yw-03",
+                          "kp_name":  "成语积累",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "chinese",
+                          "standard_code":  "cn-4-3",
+                          "kp_id":  "qbank-chinese-yw-03",
+                          "kp_name":  "成语积累",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "biology",
+                          "standard_code":  "5.3.3",
+                          "kp_id":  "qbank-biology-bio-21",
+                          "kp_name":  "肺泡与血液的气体交换",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "biology",
+                          "standard_code":  "5.5.5",
+                          "kp_id":  "qbank-biology-bio-29",
+                          "kp_name":  "激素调节",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "biology",
+                          "standard_code":  "9.1.3",
+                          "kp_id":  "qbank-biology-bio-20",
+                          "kp_name":  "呼吸系统的组成",
+                          "decision":  "reject",
+                          "reason":  "课标主题与知识点名称/章节不一致或证据不足"
+                      },
+                      {
+                          "subject_id":  "biology",
+                          "standard_code":  "9.1.3",
+                          "kp_id":  "qbank-biology-bio-27",
+                          "kp_name":  "神经系统的组成",
+                          "decision":  "reject",
+                          "reason":  "课标主题与知识点名称/章节不一致或证据不足"
+                      },
+                      {
+                          "subject_id":  "biology",
+                          "standard_code":  "4.3.3",
+                          "kp_id":  "qbank-biology-bio-47",
+                          "kp_name":  "光合作用与呼吸作用的实验探究",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "biology",
+                          "standard_code":  "7.2.4",
+                          "kp_id":  "qbank-biology-bio-40",
+                          "kp_name":  "基因控制生物的性状",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "science",
+                          "standard_code":  "sci-101",
+                          "kp_id":  "qbank-science-kx-01",
+                          "kp_name":  "植物的根",
+                          "decision":  "reject",
+                          "reason":  "课标主题与知识点名称/章节不一致或证据不足"
+                      },
+                      {
+                          "subject_id":  "science",
+                          "standard_code":  "sci-106",
+                          "kp_id":  "qbank-science-kx-01",
+                          "kp_name":  "植物的根",
+                          "decision":  "reject",
+                          "reason":  "课标主题与知识点名称/章节不一致或证据不足"
+                      },
+                      {
+                          "subject_id":  "science",
+                          "standard_code":  "sci-106",
+                          "kp_id":  "qbank-science-kx-04",
+                          "kp_name":  "动物的共同特征",
+                          "decision":  "reject",
+                          "reason":  "课标主题与知识点名称/章节不一致或证据不足"
+                      },
+                      {
+                          "subject_id":  "science",
+                          "standard_code":  "sci-116",
+                          "kp_id":  "qbank-science-kx-01",
+                          "kp_name":  "植物的根",
+                          "decision":  "reject",
+                          "reason":  "课标主题与知识点名称/章节不一致或证据不足"
+                      },
+                      {
+                          "subject_id":  "science",
+                          "standard_code":  "sci-119",
+                          "kp_id":  "qbank-science-kx-01",
+                          "kp_name":  "植物的根",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "science",
+                          "standard_code":  "sci-126",
+                          "kp_id":  "qbank-science-kx-01",
+                          "kp_name":  "植物的根",
+                          "decision":  "reject",
+                          "reason":  "课标主题与知识点名称/章节不一致或证据不足"
+                      },
+                      {
+                          "subject_id":  "science",
+                          "standard_code":  "sci-128",
+                          "kp_id":  "qbank-science-kx-01",
+                          "kp_name":  "植物的根",
+                          "decision":  "reject",
+                          "reason":  "课标主题与知识点名称/章节不一致或证据不足"
+                      },
+                      {
+                          "subject_id":  "science",
+                          "standard_code":  "sci-138",
+                          "kp_id":  "qbank-science-kx-01",
+                          "kp_name":  "植物的根",
+                          "decision":  "reject",
+                          "reason":  "课标主题与知识点名称/章节不一致或证据不足"
+                      },
+                      {
+                          "subject_id":  "science",
+                          "standard_code":  "sci-143",
+                          "kp_id":  "qbank-science-kx-01",
+                          "kp_name":  "植物的根",
+                          "decision":  "reject",
+                          "reason":  "课标主题与知识点名称/章节不一致或证据不足"
+                      },
+                      {
+                          "subject_id":  "science",
+                          "standard_code":  "sci-148",
+                          "kp_id":  "qbank-science-kx-01",
+                          "kp_name":  "植物的根",
+                          "decision":  "reject",
+                          "reason":  "课标主题与知识点名称/章节不一致或证据不足"
+                      },
+                      {
+                          "subject_id":  "science",
+                          "standard_code":  "sci-153",
+                          "kp_id":  "qbank-science-kx-19",
+                          "kp_name":  "光的传播",
+                          "decision":  "reject",
+                          "reason":  "课标主题与知识点名称/章节不一致或证据不足"
+                      },
+                      {
+                          "subject_id":  "science",
+                          "standard_code":  "sci-164",
+                          "kp_id":  "qbank-science-kx-01",
+                          "kp_name":  "植物的根",
+                          "decision":  "reject",
+                          "reason":  "课标主题与知识点名称/章节不一致或证据不足"
+                      },
+                      {
+                          "subject_id":  "science",
+                          "standard_code":  "sci-218",
+                          "kp_id":  "qbank-science-kx-01",
+                          "kp_name":  "植物的根",
+                          "decision":  "reject",
+                          "reason":  "课标主题与知识点名称/章节不一致或证据不足"
+                      },
+                      {
+                          "subject_id":  "science",
+                          "standard_code":  "sci-77",
+                          "kp_id":  "qbank-science-kx-32",
+                          "kp_name":  "信息传递",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "science",
+                          "standard_code":  "sci-78",
+                          "kp_id":  "qbank-science-kx-19",
+                          "kp_name":  "光的传播",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "history",
+                          "standard_code":  "his-1-1.7",
+                          "kp_id":  "qbank-history-ls-16",
+                          "kp_name":  "明清时期的科技与文化",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "history",
+                          "standard_code":  "his-2-1.4",
+                          "kp_id":  "qbank-history-ls-24",
+                          "kp_name":  "国民革命、井冈山与长征",
+                          "decision":  "reject",
+                          "reason":  "课标主题与知识点名称/章节不一致或证据不足"
+                      },
+                      {
+                          "subject_id":  "history",
+                          "standard_code":  "his-5-1.6",
+                          "kp_id":  "qbank-history-ls-41",
+                          "kp_name":  "第一次工业革命",
+                          "decision":  "reject",
+                          "reason":  "课标主题与知识点名称/章节不一致或证据不足"
+                      },
+                      {
+                          "subject_id":  "history",
+                          "standard_code":  "his-6-1.1",
+                          "kp_id":  "qbank-history-ls-48",
+                          "kp_name":  "第二次世界大战",
+                          "decision":  "reject",
+                          "reason":  "课标主题与知识点名称/章节不一致或证据不足"
+                      },
+                      {
+                          "subject_id":  "history",
+                          "standard_code":  "his-6-1.2",
+                          "kp_id":  "qbank-history-ls-48",
+                          "kp_name":  "第二次世界大战",
+                          "decision":  "reject",
+                          "reason":  "课标主题与知识点名称/章节不一致或证据不足"
+                      },
+                      {
+                          "subject_id":  "history",
+                          "standard_code":  "his-1-1.4",
+                          "kp_id":  "qbank-history-ls-06",
+                          "kp_name":  "三国两晋南北朝与江南开发",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "history",
+                          "standard_code":  "his-1-1.7",
+                          "kp_id":  "qbank-history-ls-15",
+                          "kp_name":  "清朝前期与统一多民族国家",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "geography",
+                          "standard_code":  "geo-5-14-7",
+                          "kp_id":  "qbank-geography-geo-38",
+                          "kp_name":  "土地资源与水资源的分布",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "morals",
+                          "standard_code":  "mor-1-1-2",
+                          "kp_id":  "qbank-morals-dd-02",
+                          "kp_name":  "学会学习",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "morals",
+                          "standard_code":  "mor-1-3-2",
+                          "kp_id":  "qbank-morals-dd-02",
+                          "kp_name":  "学会学习",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "morals",
+                          "standard_code":  "mor-2-12-1",
+                          "kp_id":  "qbank-morals-dd-42",
+                          "kp_name":  "民族精神",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "morals",
+                          "standard_code":  "mor-2-12-2",
+                          "kp_id":  "qbank-morals-dd-41",
+                          "kp_name":  "中华文化",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "morals",
+                          "standard_code":  "mor-2-3-7",
+                          "kp_id":  "qbank-morals-dd-02",
+                          "kp_name":  "学会学习",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "morals",
+                          "standard_code":  "mor-3-15-1",
+                          "kp_id":  "qbank-morals-dd-41",
+                          "kp_name":  "中华文化",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "morals",
+                          "standard_code":  "mor-3-6-2",
+                          "kp_id":  "qbank-morals-dd-17",
+                          "kp_name":  "社会规则",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "morals",
+                          "standard_code":  "mor-4-10-4",
+                          "kp_id":  "qbank-morals-dd-41",
+                          "kp_name":  "中华文化",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "morals",
+                          "standard_code":  "mor-4-13-2",
+                          "kp_id":  "qbank-morals-dd-41",
+                          "kp_name":  "中华文化",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "morals",
+                          "standard_code":  "mor-4-18-1",
+                          "kp_id":  "qbank-morals-dd-14",
+                          "kp_name":  "我与社会",
+                          "decision":  "reject",
+                          "reason":  "课标主题与知识点名称/章节不一致或证据不足"
+                      },
+                      {
+                          "subject_id":  "morals",
+                          "standard_code":  "mor-4-7-2",
+                          "kp_id":  "qbank-morals-dd-40",
+                          "kp_name":  "法治中国",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "morals",
+                          "standard_code":  "mor-4-7-3",
+                          "kp_id":  "qbank-morals-dd-25",
+                          "kp_name":  "宪法地位",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      },
+                      {
+                          "subject_id":  "morals",
+                          "standard_code":  "mor-4-8-6",
+                          "kp_id":  "qbank-morals-dd-44",
+                          "kp_name":  "民族团结",
+                          "decision":  "confirm",
+                          "reason":  "课标主题与知识点名称/章节直接对应"
+                      }
+                  ],
+    "applied":  27,
+    "lowConfidenceBefore":  370,
+    "lowConfidenceAfter":  343,
+    "coverageAfter":  {
+                          "biology":  0.32,
+                          "chemistry":  0.1786,
+                          "chinese":  0.2273,
+                          "english":  0.2917,
+                          "geography":  0.1489,
+                          "history":  0.34,
+                          "morals":  0.38,
+                          "physics":  0.2148,
+                          "science":  0.3
+                      }
+}

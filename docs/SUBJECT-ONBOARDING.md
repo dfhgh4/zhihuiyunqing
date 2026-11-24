@@ -5,7 +5,7 @@
 | 用途 | 每个学科打开 `FEATURE_SUBJECT_*` 前的统一检查表 |
 | 依据 | [REMAINING-WORK-PLAN.md](./REMAINING-WORK-PLAN.md) R1-7 |
 | 证据 | `docs/reports/r1-subject-readiness.json`、`docs/reports/r1-subject-eval-<subject>.json`、`docs/reports/r2-science-content-review.json` |
-| 更新日期 | 2026-11-22 |
+| 更新日期 | 2026-11-24 |
 
 ## 1. 上线检查表
 
@@ -20,20 +20,20 @@
 - [ ] 教研签字与日期（M5-3，R2-6）
 - [ ] 打开开关后回归通过；关闭时练习/诊断/路径返回 403
 
-## 2. 当前就绪度（2026-11-23）
+## 2. 当前就绪度（2026-11-24）
 
-| 学科 | 题审覆盖 | 先修覆盖 | 课标覆盖 | 诊断案例 | 阻塞项 |
-|---|---|---|---|---|---|
-| 数学 math | 12.20% | 99.89% | 93.94% | 100 | questionReview（taxonomy 3,621 题仍为草稿） |
-| 语文 chinese | 100% | 100% | 22.73% | 0 | standards、diagnosisEval |
-| 英语 english | 100% | 100% | 29.17% | 0 | standards、diagnosisEval |
-| 物理 physics | 100% | 100% | 21.48% | 0 | standards、diagnosisEval |
-| 化学 chemistry | 100% | 100% | 17.86% | 0 | standards、diagnosisEval |
-| 生物 biology | 100% | 100% | 36.00% | 0 | standards、diagnosisEval |
-| 历史 history | 100% | 100% | 36.00% | 0 | standards、diagnosisEval |
-| 地理 geography | 100% | 100% | 14.89% | 0 | standards、diagnosisEval |
-| 道德与法治 morals | 100% | 100% | 40.00% | 0 | standards、diagnosisEval |
-| 科学 science | 100% | 100% | 30.00% | 0 | standards、diagnosisEval |
+| 学科 | 题审覆盖 | 先修覆盖 | 课标覆盖 | 诊断案例 | 科学内容审核 | 阻塞项 |
+|---|---|---|---|---|---|---|
+| 数学 math | 12.20% | 99.89% | 93.94% | 100 | N/A | questionReview（taxonomy 3,621 题仍为草稿） |
+| 语文 chinese | 100% | 100% | 22.73% | 0 | N/A | standards、diagnosisEval |
+| 英语 english | 100% | 100% | 29.17% | 0 | N/A | standards、diagnosisEval |
+| 物理 physics | 100% | 100% | 21.48% | 0 | 微课已发布（待外部教研签字） | standards、diagnosisEval |
+| 化学 chemistry | 100% | 100% | 17.86% | 0 | 微课已发布（待外部教研签字） | standards、diagnosisEval |
+| 生物 biology | 100% | 100% | 32.00% | 0 | N/A | standards、diagnosisEval |
+| 历史 history | 100% | 100% | 34.00% | 0 | N/A | standards、diagnosisEval |
+| 地理 geography | 100% | 100% | 14.89% | 0 | N/A | standards、diagnosisEval |
+| 道德与法治 morals | 100% | 100% | 38.00% | 0 | N/A | standards、diagnosisEval |
+| 科学 science | 100% | 100% | 30.00% | 0 | N/A | standards、diagnosisEval |
 
 > 说明：先修覆盖按 `topic_id` 与 `prerequisite_id` 两端去重统计；物理/化学 livebook 孤立知识点已通过 `kg-fill-v1` 接入先修图，当前两科孤立点均为 0。数学 54 个孤立点已通过 `math-fill-v1` 补 85 条 soft 边，业务孤立点为 0，仅保留 gate0 测试点 `cnm_gate0_001`（不计业务覆盖）。课标覆盖仍为候选/确认混合值，非数学学科尚未达到 80% 确认门禁。
 

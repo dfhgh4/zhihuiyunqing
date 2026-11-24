@@ -329,7 +329,9 @@ pnpm db:etl:standards
 
 **提示**：2026-11-23 已从教育部公开 PDF 抽取并导入全部 9 个非数学学科候选：生物 97 条/18 KP（36.0%）、化学 30/17（20.2%）、语文 82/10（22.7%）、英语 146/14（29.2%，含表5-表7 的 72 条主题子主题）、地理 70/7（14.9%）、历史 31/18（36.0%）、道德与法治 132/20（40.0%）、物理 56/31（20.8%）、科学 255/12（30.0%）。P0 预审已完成并落库（审核人 `lltjyc@gitee.com`）：物理 32/149 确认（21.5%）、化学 15/84 确认（17.9%），P0 候选映射已清零。剩余待办见 [STANDARDS-REVIEW-TODO.md](./STANDARDS-REVIEW-TODO.md)（210 条 P1/P2 候选映射 + 416 个未映射 KP，其中物理 117、化学 69 个未映射）；预审与落库记录见 [r1-p0-standards-prereview.md](./reports/r1-p0-standards-prereview.md)、[r1-p0-standards-application.json](./reports/r1-p0-standards-application.json)。
 
-**P1 高置信度落库（2026-11-24）**：163 条 `confidence_bucket=high` 候选映射（语文 11、英语 57、生物 20、科学 23、历史 14、地理 6、道德与法治 32）按审核人 `lltjyc@gitee.com` 落库，低置信映射由 533 降至 370。覆盖率：生物 24.0%、语文 18.2%、英语 29.2%、地理 12.8%、历史 28.0%、道德与法治 28.0%、科学 25.0%。剩余 370 条低/中置信映射与 416 个未映射 KP 仍需教研逐条确认；记录见 [r1-p1-standards-application.json](./reports/r1-p1-standards-application.json)。
+**P1 高置信度落库（2026-11-24）**：163 条 `confidence_bucket=high` 候选映射（语文 11、英语 57、生物 20、科学 23、历史 14、地理 6、道德与法治 32）按审核人 `lltjyc@gitee.com` 落库，低置信映射由 533 降至 370。覆盖率：生物 24.0%、语文 18.2%、英语 29.2%、地理 12.8%、历史 28.0%、道德与法治 28.0%、科学 25.0%。
+
+**P1 中置信度预审（2026-11-24）**：47 条 `confidence_bucket=medium` 候选逐条给出建议，确认 27 条、拒绝 20 条；确认项以 0.8 置信度落库，低置信映射 370 → 343。覆盖率：生物 32.0%、语文 22.7%、英语 29.2%、地理 14.9%、历史 34.0%、道德与法治 38.0%、科学 30.0%。拒绝项仅记录不导入；剩余 343 条低置信映射与 416 个未映射 KP 仍需教研逐条确认。记录见 [r1-p1-medium-review.json](./reports/r1-p1-medium-review.json)。
 
 **依赖**：R0、外部课标数据。
 
@@ -773,6 +775,8 @@ pnpm db:etl:textbook-content -- --stage=初中 --subject=数学 --grade=七年�
   - 知识点-教材映射抽检通过（R2-5）。
 - 审核记录写 `source`、`license`、审核人、日期、意见；发布前必须有当前版本审核通过记录。
 - `docs/SUBJECT-ONBOARDING.md` 增加“科学内容审核”栏位。
+
+**本地技术审核与发布（2026-11-24）**：物理「密度的计算」与化学「分子和原子」分别完成：教材章节微课草稿 → 教研修订版本 → 提交审核 → 审核通过 → 发布，共 14/14 检查通过。微课由模板降级生成（AI 调用失败），审核人沿用项目负责人指定的 `lltjyc@gitee.com`；技术链路完成，仍待外部教研机构复核签字。证据见 [r2-science-content-review.json](./reports/r2-science-content-review.json)。
 
 **验收**：`docs/reports/r2-science-content-review.json` 记录审核人/日期/结论；未审核内容不可发布；下架保留历史版本。
 
@@ -1363,7 +1367,7 @@ R0 → R1-1 → R1-2 → R1-3 → R1-4 → R1-5 → R1-6 → R1-7
 | R0 | R0-3 题库发布状态治理 | P0 | 完成 | `docs/reports/r0-question-publish-policy.json` |
 | R0 | R0-4 基线验收与冻结 | P0 | 完成 | `docs/reports/r0-baseline.json` |
 | R1 | R1-1 学科先修边 | P0 | 完成（规则边 + 跨年级 hard 提升） | `docs/reports/r1-multi-subject-prerequisites.json`、`r1-kg-fill-application.json` |
-| R1 | R1-2 学科课标映射 | P0 | 进行中（P0 49 条 + P1 高置信 163 条已落库；剩余 370 条低/中置信待教研） | `r1-p0-standards-application.json`、`r1-p1-standards-application.json`、`r1-multi-subject-standards.json` |
+| R1 | R1-2 学科课标映射 | P0 | 进行中（P0 49 条 + P1 高置信 163 条 + 中置信 27 条已落库；剩余 343 条低置信待教研） | `r1-p0-standards-application.json`、`r1-p1-standards-application.json`、`r1-p1-medium-review.json`、`r1-multi-subject-standards.json` |
 | R1 | R1-3 去数学硬编码 | P0 | 完成 | `docs/reports/r1-multi-subject-e2e.json`（21/21） |
 | R1 | R1-4 多选与题型统一 | P0 | 完成 | 106 个单测通过 |
 | R1 | R1-5 题库审核与发布门禁 | P0 | 完成 | `docs/reports/r1-question-review.json`（6/6） |
@@ -1385,7 +1389,7 @@ R0 → R1-1 → R1-2 → R1-3 → R1-4 → R1-5 → R1-6 → R1-7
 | R2 | R2-3 教材检索/RAG | P2 | 完成（关键词基线） | `docs/reports/r2-textbook-rag.json`、`/api/textbook/search` |
 | R2 | R2-4 AI 微课草稿 | P1 | 完成（模板降级） | `docs/reports/r2-ai-micro-lesson.json`（3/3） |
 | R2 | R2-5 教材映射人工确认 | P1 | 完成 | `docs/reports/r2-textbook-mappings.json`（5/5） |
-| R2 | R2-6 科学内容教研审核 | P1 | 待开始（待内容与签字） | `r2-science-content-review.json` |
+| R2 | R2-6 科学内容教研审核 | P1 | 进行中（物理/化学微课修订→审核→发布 14/14；待外部教研签字） | `docs/reports/r2-science-content-review.json` |
 | R3 | R3-1 班级学情聚合 API | P1 | 完成 | `docs/reports/r3-teacher-analytics.json` |
 | R3 | R3-2 热力图 | P1 | 完成 | 同上 |
 | R3 | R3-3 共性错题 | P1 | 完成 | 同上 |
@@ -1407,7 +1411,7 @@ R0 → R1-1 → R1-2 → R1-3 → R1-4 → R1-5 → R1-6 → R1-7
 | R6 | R6-4 支付/订单 | N/A | 不适用 | 保留 entitlements |
 | R6 | R6-5 套餐/订阅 UI | N/A | 不适用 | 随 R6-4 |
 
-> 2026-11-24 执行快照：R0、R1-1/R1-3/R1-4/R1-5/R1-7/R1-8/R1-9/R1-10/R1-11/R1-12/R1-13/R1-14/R1-15/R1-16/R1-17/R1-18、R2-1/R2-2/R2-3/R2-4/R2-5、R3、R4-1/R4-2/R4-3/R4-4/R4-5/R4-6、R6-1/R6-2/R6-3 已完成；部分完成 R1-2（P0 49 条 + P1 高置信 163 条已落库，剩余 370 条低/中置信待教研）、R1-6（13 条临时 hard 边已导入）、R5-1（本地真实部署 20/20、12/12、6/6；待正式 HTTPS/CORS）、R5-2（本地 S3 兼容服务 12/12；待正式云凭据）、R5-3（真实实例已创建生成并运行，长任务未在窗口内完成）、R5-4（真实内容站 12 册已验证，事件契约待接入）；R2-6 因外部数据阻塞。
+> 2026-11-24 执行快照：R0、R1-1/R1-3/R1-4/R1-5/R1-7/R1-8/R1-9/R1-10/R1-11/R1-12/R1-13/R1-14/R1-15/R1-16/R1-17/R1-18、R2-1/R2-2/R2-3/R2-4/R2-5、R3、R4-1/R4-2/R4-3/R4-4/R4-5/R4-6、R6-1/R6-2/R6-3 已完成；部分完成 R1-2（P0 49 条 + P1 高置信 163 条 + 中置信 27 条已落库，剩余 343 条低置信待教研）、R1-6（13 条临时 hard 边已导入）、R2-6（物理/化学微课修订→审核→发布 14/14，待外部教研签字）、R5-1（本地真实部署 20/20、12/12、6/6；待正式 HTTPS/CORS）、R5-2（本地 S3 兼容服务 12/12；待正式云凭据）、R5-3（真实实例已创建生成并运行，长任务未在窗口内完成）、R5-4（真实内容站 12 册已验证，事件契约待接入）。
 >
 > 外部服务：本地真实 DeepTutor v1.7.2（8010/3020）完成同步、删除、设置页联调；真实 OpenMAIC 1.5.0-rc.2（3001）完成 health/工作区/绑定/素材上传并启动真实生成；真实 livebook 内容站（5188）浏览器验证通过；本地 S3 兼容服务（4568）完成签名 URL、前缀隔离与备份恢复验收。R4-2 使用本地 fake SMTP，正式基础设施仍待外部凭据。
 >

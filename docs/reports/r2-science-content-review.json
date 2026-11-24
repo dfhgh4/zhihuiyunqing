@@ -1,0 +1,115 @@
+{
+  "generatedAt": "2026-11-24T01:18:26.893Z",
+  "base": "http://127.0.0.1:3000",
+  "reviewer": "lltjyc@gitee.com",
+  "reviewerNote": "审核人由项目负责人指定；本记录验证技术审核与发布链路，不替代外部教研机构签字。",
+  "results": [
+    {
+      "subjectId": "physics",
+      "subjectName": "物理",
+      "knowledgePointId": "qbank-physics-ph-19",
+      "knowledgePointName": "密度的计算",
+      "sectionId": "92460204-1fb8-5027-98a3-475095ec544e",
+      "sectionTitle": "第六章 质量与密度",
+      "title": "物理微课：密度的计算 1795483041160",
+      "contentId": "61c00ff0-6fd9-4056-a3eb-e2d092ca6b17",
+      "degraded": true,
+      "generationReason": "AI_CALL_FAILED",
+      "blocks": 5,
+      "versions": 2,
+      "status": "published"
+    },
+    {
+      "subjectId": "chemistry",
+      "subjectName": "化学",
+      "knowledgePointId": "qbank-chemistry-che-08",
+      "knowledgePointName": "分子和原子",
+      "sectionId": "516718d9-db11-5ec2-ae14-80448b494940",
+      "sectionTitle": "课题1 分子和原子",
+      "title": "化学微课：分子和原子 1795483041160",
+      "contentId": "5b9ee29f-830d-4d5a-8d0e-7438f1f8409d",
+      "degraded": true,
+      "generationReason": "AI_CALL_FAILED",
+      "blocks": 5,
+      "versions": 2,
+      "status": "published"
+    }
+  ],
+  "checks": [
+    {
+      "name": "物理微课草稿生成",
+      "ok": true,
+      "detail": "status=201 id=61c00ff0-6fd9-4056-a3eb-e2d092ca6b17 degraded=true"
+    },
+    {
+      "name": "物理草稿包含分块",
+      "ok": true,
+      "detail": "status=200 blocks=5"
+    },
+    {
+      "name": "物理教研修订版本",
+      "ok": true,
+      "detail": "status=201 versions=2"
+    },
+    {
+      "name": "物理提交审核",
+      "ok": true,
+      "detail": "status=200 contentStatus=review"
+    },
+    {
+      "name": "物理审核通过",
+      "ok": true,
+      "detail": "status=200 approved=true"
+    },
+    {
+      "name": "物理发布",
+      "ok": true,
+      "detail": "status=200 contentStatus=published"
+    },
+    {
+      "name": "物理发布状态可读",
+      "ok": true,
+      "detail": "status=200 contentStatus=published"
+    },
+    {
+      "name": "化学微课草稿生成",
+      "ok": true,
+      "detail": "status=201 id=5b9ee29f-830d-4d5a-8d0e-7438f1f8409d degraded=true"
+    },
+    {
+      "name": "化学草稿包含分块",
+      "ok": true,
+      "detail": "status=200 blocks=5"
+    },
+    {
+      "name": "化学教研修订版本",
+      "ok": true,
+      "detail": "status=201 versions=2"
+    },
+    {
+      "name": "化学提交审核",
+      "ok": true,
+      "detail": "status=200 contentStatus=review"
+    },
+    {
+      "name": "化学审核通过",
+      "ok": true,
+      "detail": "status=200 approved=true"
+    },
+    {
+      "name": "化学发布",
+      "ok": true,
+      "detail": "status=200 contentStatus=published"
+    },
+    {
+      "name": "化学发布状态可读",
+      "ok": true,
+      "detail": "status=200 contentStatus=published"
+    }
+  ],
+  "summary": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0
+  }
+}
