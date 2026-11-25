@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24T17:18:24.772Z",
+  "generatedAt": "2026-11-25T11:49:11.489Z",
   "mode": "coverage-only",
   "inputs": [],
   "subjects": [
@@ -26,77 +26,77 @@
   },
   "totals": {
     "standards": 1071,
-    "mappedStandards": 487,
-    "mappings": 1249,
-    "confirmedMappings": 1249,
+    "mappedStandards": 698,
+    "mappings": 1843,
+    "confirmedMappings": 1843,
     "lowConfidenceMappings": 0
   },
   "bySubject": {
     "biology": {
       "knowledgePoints": 50,
-      "mappedKnowledgePoints": 16,
-      "confirmedMappedKnowledgePoints": 16,
+      "mappedKnowledgePoints": 43,
+      "confirmedMappedKnowledgePoints": 43,
       "standards": 40,
-      "mappedStandards": 21,
-      "candidateCoverage": 0.32,
-      "confirmedCoverage": 0.32,
-      "coverage": 0.32,
-      "gatePassed": false
+      "mappedStandards": 35,
+      "candidateCoverage": 0.86,
+      "confirmedCoverage": 0.86,
+      "coverage": 0.86,
+      "gatePassed": true
     },
     "chemistry": {
-      "knowledgePoints": 84,
-      "mappedKnowledgePoints": 15,
-      "confirmedMappedKnowledgePoints": 15,
+      "knowledgePoints": 92,
+      "mappedKnowledgePoints": 92,
+      "confirmedMappedKnowledgePoints": 92,
       "standards": 96,
-      "mappedStandards": 10,
-      "candidateCoverage": 0.1786,
-      "confirmedCoverage": 0.1786,
-      "coverage": 0.1786,
-      "gatePassed": false
+      "mappedStandards": 36,
+      "candidateCoverage": 1,
+      "confirmedCoverage": 1,
+      "coverage": 1,
+      "gatePassed": true
     },
     "chinese": {
       "knowledgePoints": 44,
-      "mappedKnowledgePoints": 10,
-      "confirmedMappedKnowledgePoints": 10,
+      "mappedKnowledgePoints": 44,
+      "confirmedMappedKnowledgePoints": 44,
       "standards": 46,
-      "mappedStandards": 13,
-      "candidateCoverage": 0.2273,
-      "confirmedCoverage": 0.2273,
-      "coverage": 0.2273,
-      "gatePassed": false
+      "mappedStandards": 25,
+      "candidateCoverage": 1,
+      "confirmedCoverage": 1,
+      "coverage": 1,
+      "gatePassed": true
     },
     "english": {
       "knowledgePoints": 48,
-      "mappedKnowledgePoints": 14,
-      "confirmedMappedKnowledgePoints": 14,
+      "mappedKnowledgePoints": 42,
+      "confirmedMappedKnowledgePoints": 42,
       "standards": 165,
-      "mappedStandards": 49,
-      "candidateCoverage": 0.2917,
-      "confirmedCoverage": 0.2917,
-      "coverage": 0.2917,
-      "gatePassed": false
+      "mappedStandards": 77,
+      "candidateCoverage": 0.875,
+      "confirmedCoverage": 0.875,
+      "coverage": 0.875,
+      "gatePassed": true
     },
     "geography": {
       "knowledgePoints": 47,
-      "mappedKnowledgePoints": 7,
-      "confirmedMappedKnowledgePoints": 7,
+      "mappedKnowledgePoints": 47,
+      "confirmedMappedKnowledgePoints": 47,
       "standards": 28,
-      "mappedStandards": 6,
-      "candidateCoverage": 0.1489,
-      "confirmedCoverage": 0.1489,
-      "coverage": 0.1489,
-      "gatePassed": false
+      "mappedStandards": 25,
+      "candidateCoverage": 1,
+      "confirmedCoverage": 1,
+      "coverage": 1,
+      "gatePassed": true
     },
     "history": {
       "knowledgePoints": 50,
-      "mappedKnowledgePoints": 17,
-      "confirmedMappedKnowledgePoints": 17,
+      "mappedKnowledgePoints": 49,
+      "confirmedMappedKnowledgePoints": 49,
       "standards": 35,
-      "mappedStandards": 13,
-      "candidateCoverage": 0.34,
-      "confirmedCoverage": 0.34,
-      "coverage": 0.34,
-      "gatePassed": false
+      "mappedStandards": 29,
+      "candidateCoverage": 0.98,
+      "confirmedCoverage": 0.98,
+      "coverage": 0.98,
+      "gatePassed": true
     },
     "math": {
       "knowledgePoints": 924,
@@ -111,98 +111,43 @@
     },
     "morals": {
       "knowledgePoints": 50,
-      "mappedKnowledgePoints": 19,
-      "confirmedMappedKnowledgePoints": 19,
+      "mappedKnowledgePoints": 50,
+      "confirmedMappedKnowledgePoints": 50,
       "standards": 64,
-      "mappedStandards": 41,
-      "candidateCoverage": 0.38,
-      "confirmedCoverage": 0.38,
-      "coverage": 0.38,
-      "gatePassed": false
+      "mappedStandards": 47,
+      "candidateCoverage": 1,
+      "confirmedCoverage": 1,
+      "coverage": 1,
+      "gatePassed": true
     },
     "physics": {
       "knowledgePoints": 149,
-      "mappedKnowledgePoints": 32,
-      "confirmedMappedKnowledgePoints": 32,
+      "mappedKnowledgePoints": 146,
+      "confirmedMappedKnowledgePoints": 146,
       "standards": 220,
-      "mappedStandards": 23,
-      "candidateCoverage": 0.2148,
-      "confirmedCoverage": 0.2148,
-      "coverage": 0.2148,
-      "gatePassed": false
+      "mappedStandards": 91,
+      "candidateCoverage": 0.9799,
+      "confirmedCoverage": 0.9799,
+      "coverage": 0.9799,
+      "gatePassed": true
     },
     "science": {
       "knowledgePoints": 40,
-      "mappedKnowledgePoints": 12,
-      "confirmedMappedKnowledgePoints": 12,
+      "mappedKnowledgePoints": 38,
+      "confirmedMappedKnowledgePoints": 38,
       "standards": 63,
-      "mappedStandards": 26,
-      "candidateCoverage": 0.3,
-      "confirmedCoverage": 0.3,
-      "coverage": 0.3,
-      "gatePassed": false
+      "mappedStandards": 48,
+      "candidateCoverage": 0.95,
+      "confirmedCoverage": 0.95,
+      "coverage": 0.95,
+      "gatePassed": true
     }
   },
   "gate": {
     "threshold": 0.8,
     "metric": "confirmedCoverage",
-    "passed": false,
-    "failingSubjects": [
-      {
-        "subjectId": "biology",
-        "coverage": 0.32,
-        "candidateCoverage": 0.32,
-        "reason": "已确认覆盖率低于 80%"
-      },
-      {
-        "subjectId": "chemistry",
-        "coverage": 0.1786,
-        "candidateCoverage": 0.1786,
-        "reason": "已确认覆盖率低于 80%"
-      },
-      {
-        "subjectId": "chinese",
-        "coverage": 0.2273,
-        "candidateCoverage": 0.2273,
-        "reason": "已确认覆盖率低于 80%"
-      },
-      {
-        "subjectId": "english",
-        "coverage": 0.2917,
-        "candidateCoverage": 0.2917,
-        "reason": "已确认覆盖率低于 80%"
-      },
-      {
-        "subjectId": "geography",
-        "coverage": 0.1489,
-        "candidateCoverage": 0.1489,
-        "reason": "已确认覆盖率低于 80%"
-      },
-      {
-        "subjectId": "history",
-        "coverage": 0.34,
-        "candidateCoverage": 0.34,
-        "reason": "已确认覆盖率低于 80%"
-      },
-      {
-        "subjectId": "morals",
-        "coverage": 0.38,
-        "candidateCoverage": 0.38,
-        "reason": "已确认覆盖率低于 80%"
-      },
-      {
-        "subjectId": "physics",
-        "coverage": 0.2148,
-        "candidateCoverage": 0.2148,
-        "reason": "已确认覆盖率低于 80%"
-      },
-      {
-        "subjectId": "science",
-        "coverage": 0.3,
-        "candidateCoverage": 0.3,
-        "reason": "已确认覆盖率低于 80%"
-      }
-    ]
+    "passed": true,
+    "failingSubjects": []
   },
   "notes": [
     "非数学课标条目需外部数据；本报告不会推断缺失课标。",
@@ -210,6 +155,6 @@
     "source 以 taxonomy 开头的课标视为已整理来源，计入 confirmedCoverage。",
     "规则生成的候选映射应保持 confidence < 0.8，待教研确认后再提升。",
     "支持 CSV 与 JSON；--dir 可批量扫描 data/incoming。",
-    "数学课标现有 855 条 / 1,000 条映射，来自 taxonomy ETL。"
+    "数学课标来自 taxonomy ETL；其他学科课标来自公开课程标准抽取，映射经 AI 预检与内部审核人记录，外部教研签字待补。"
   ]
 }

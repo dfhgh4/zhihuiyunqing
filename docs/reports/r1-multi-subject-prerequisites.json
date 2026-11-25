@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T10:04:19.366Z",
+  "generatedAt": "2026-11-25T11:54:43.598Z",
   "mode": "validate-existing",
   "csvPath": null,
   "subjects": [
@@ -17,7 +17,7 @@
   "errors": [],
   "csv": null,
   "totals": {
-    "edges": 2097,
+    "edges": 2121,
     "subjects": 10,
     "cycles": []
   },
@@ -31,10 +31,10 @@
       "coverage": 1
     },
     "chemistry": {
-      "total": 83,
-      "hard": 8,
-      "soft": 75,
-      "knowledgePoints": 84,
+      "total": 107,
+      "hard": 22,
+      "soft": 85,
+      "knowledgePoints": 92,
       "isolatedKnowledgePoints": 0,
       "coverage": 1
     },
@@ -104,6 +104,7 @@
     }
   },
   "bySource": {
+    "chem-bridge-v1": 24,
     "kg-fill-v1": 130,
     "math-fill-v1": 85,
     "owner-approved-rule-v1": 47,

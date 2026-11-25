@@ -131,7 +131,7 @@
 | G0-3 OpenMAIC 契约 | 已完成：`docs/OPENMAIC-CONTRACT.md`、`packages/domain/src/openmaic.ts`、15 项契约单测；真实上游联通验收留待 M3 |
 | M3 教师/机构/OpenMAIC | M3-1/2/4/5 已完成；M3-3 适配器、契约桩、真实上游生成、真实 warning 与 A/B owner 隔离均已完成 |
 | M4 私有化/运营 | 私有化安装、备份恢复、权益后台、状态页、内容申诉已完成；支付与催缴按个人自用跳过（不适用） |
-| M5 科学学科 | M5-2 iframe 适配、安全测试与弱网/离线降级已完成；物理/化学教材结构 ETL（130 知识点）与学科开关已完成；全学科题库 5000 题已导入并批量审核，规则先修边 423 条；M5-1 课标映射/分学科评测与 M5-3 教研审核待外部资产与签字 |
+| M5 科学学科 | M5-2 iframe 适配、安全测试与弱网/离线降级已完成；物理/化学教材结构 ETL（130 知识点）与学科开关已完成；全学科题库 5000 题已导入并批量审核，规则先修边 423 条；M5-1 非数学课标映射已完成 AI 预检（10 科均过 80% 门禁），分学科评测与 M5-3 教研签字待外部输入 |
 | DeepTutor C 端 | Phase 1 SSO 已实现；DeepTutor 安装联调、课程/题库快照、学习事件双写、生成内容回传待实施（`docs/DEEPTUTOR-INTEGRATION.md`） |
 
 ### 2.3 数据基线
@@ -140,7 +140,7 @@
 - 物理/化学教材结构 130（物理 93、化学 37），来源 livebook books.json，CC BY-NC-SA 4.0。
 - 先修边 1,459，七上相关 102，其中 18 条指向低年级。
 - 数学题 3,621，七上 266 道可自动判分（上游 268，2 道 `self` 排除）。
-- 课标 855 条，知识点-课标映射 1,000 条。
+- 课标 1,071 条，知识点-课标映射 1,843 条；10 科课标覆盖率 86%–100%。
 - 七上带图题 12 道，已导入内联 SVG（`questions.figure_svg`）并在练习页渲染。
 - 上游 commit：`402572c24d6a95df355718b5f17fe56d4b4bdc0d`。
 
@@ -756,14 +756,14 @@ M0 工程基线与 M1 主链路已完成并通过验证：
 16. M3-5：升班/转班/教师离职交接均支持 dry-run 与 apply；`scripts/lifecycle-drill.mjs` 19 项通过；报告 `docs/reports/m3-5-lifecycle-drill.json`。
 17. M4：`m4_policies.sql` 原子配额函数与 20 并发扣减测试；`/api/admin/entitlements`、`/admin`、`/api/status`、`/status`、内容申诉 API 与 `/appeals`；`scripts/m4-drill.mjs` 12 项通过；支付/催缴按个人自用跳过。
 18. M3-3：OpenMAIC 适配器（owner 绑定、素材上传、生成、轮询、retry、内容落库与审核）与 `scripts/fake-openmaic.mjs` 契约桩；`pnpm e2e:openmaic` 15 项通过；真实上游 9/9、真实 warning 6/6、A/B owner 隔离 22/22。
-19. M5-2：迁移 0007 `interactive_events`、必要交互完成校验、`InteractiveFrame`（sandbox/CSP/postMessage/seq/session 校验）；`pnpm e2e:livebook` 8 项通过。M5-1 全学科题库 5000 题已导入并批量审核，规则先修边 423 条；课标映射、分学科评测与 M5-3 教研签字仍待外部资产。
+19. M5-2：迁移 0007 `interactive_events`、必要交互完成校验、`InteractiveFrame`（sandbox/CSP/postMessage/seq/session 校验）；`pnpm e2e:livebook` 8 项通过。M5-1 全学科题库 5000 题已导入并批量审核，规则先修边 423 条；非数学课标映射已完成 AI 预检并落库 586 条（10 科均过 80% 门禁）；分学科评测与 M5-3 教研签字仍待外部输入。
 20. M1-7：`packages/domain/src/ai/gateway.ts`（8s 超时、1 次重试、熔断）、`diagnosis_explain@v1` 迁移种子、`ai_runs`/`usage_ledger` 成本、`POST /api/diagnoses/:id/explain` 与页面；`scripts/m1-7-smoke.mjs` 7/7（未配置降级与 fake 上游成功、成本 180 micros）。
 21. OpenMAIC 转存与启动校验：素材字节与课堂文档转存 S3/MinIO（`S3_*`，5s 超时，失败只记审计不阻塞），`OPENMAIC_UPSTREAM_VERSION` 与契约版本不一致时启动失败。
 
 ### 19.3 下一步
 
 1. M1-7 与 OpenMAIC 转存/启动校验已完成（2026-11-18）；素材与课堂文档已用 S3 兼容服务联调通过，正式 S3 的签名 URL/生命周期待部署环境确认。
-2. M5-1/M5-3：题库已导入；仍需非数学课标映射、分学科诊断案例、教研签字与内容审核。
+2. M5-1/M5-3：题库已导入；非数学课标映射已完成 AI 预检（586 条，10 科过 80%，剩余 19 个 KP 与 23 条跨学段映射待教研）；仍需分学科诊断案例、教研签字与内容审核。
 3. 真实学校数据接入前：完成正式隐私政策、监护人告知与机构 DPA。
 
 ### 19.4 里程碑演示标准

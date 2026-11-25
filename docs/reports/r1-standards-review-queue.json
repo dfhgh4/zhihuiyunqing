@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T09:03:34.742Z",
+  "generatedAt": "2026-11-25T09:39:08.346Z",
   "scope": "R1-2 候选课标映射教研确认",
   "policy": {
     "coverageThreshold": 0.8,
@@ -14,10 +14,10 @@
     }
   },
   "totals": {
-    "subjects": 9,
-    "candidateMappings": 210,
-    "unmappedKnowledgePoints": 416,
-    "tasks": 626
+    "subjects": 5,
+    "candidateMappings": 0,
+    "unmappedKnowledgePoints": 19,
+    "tasks": 19
   },
   "bySubject": [
     {
@@ -30,121 +30,65 @@
         "medium": 0,
         "low": 0
       },
-      "unmappedKnowledgePoints": 117,
-      "totalTasks": 117,
+      "unmappedKnowledgePoints": 3,
+      "totalTasks": 3,
       "csv": "E:/kecheng/k12/data/incoming/standards-review/physics.csv"
     },
     {
-      "subjectId": "chemistry",
-      "subjectName": "化学",
-      "priority": "P0",
+      "subjectId": "english",
+      "subjectName": "英语",
+      "priority": "P1",
       "candidateMappings": 0,
       "confidenceBuckets": {
         "high": 0,
         "medium": 0,
         "low": 0
       },
-      "unmappedKnowledgePoints": 69,
-      "totalTasks": 69,
-      "csv": "E:/kecheng/k12/data/incoming/standards-review/chemistry.csv"
-    },
-    {
-      "subjectId": "chinese",
-      "subjectName": "语文",
-      "priority": "P1",
-      "candidateMappings": 16,
-      "confidenceBuckets": {
-        "high": 11,
-        "medium": 5,
-        "low": 0
-      },
-      "unmappedKnowledgePoints": 34,
-      "totalTasks": 50,
-      "csv": "E:/kecheng/k12/data/incoming/standards-review/chinese.csv"
-    },
-    {
-      "subjectId": "english",
-      "subjectName": "英语",
-      "priority": "P1",
-      "candidateMappings": 57,
-      "confidenceBuckets": {
-        "high": 57,
-        "medium": 0,
-        "low": 0
-      },
-      "unmappedKnowledgePoints": 34,
-      "totalTasks": 91,
+      "unmappedKnowledgePoints": 6,
+      "totalTasks": 6,
       "csv": "E:/kecheng/k12/data/incoming/standards-review/english.csv"
     },
     {
       "subjectId": "biology",
       "subjectName": "生物",
       "priority": "P2",
-      "candidateMappings": 26,
+      "candidateMappings": 0,
       "confidenceBuckets": {
-        "high": 20,
-        "medium": 6,
+        "high": 0,
+        "medium": 0,
         "low": 0
       },
-      "unmappedKnowledgePoints": 32,
-      "totalTasks": 58,
+      "unmappedKnowledgePoints": 7,
+      "totalTasks": 7,
       "csv": "E:/kecheng/k12/data/incoming/standards-review/biology.csv"
     },
     {
       "subjectId": "science",
       "subjectName": "科学",
       "priority": "P2",
-      "candidateMappings": 38,
+      "candidateMappings": 0,
       "confidenceBuckets": {
-        "high": 23,
-        "medium": 15,
+        "high": 0,
+        "medium": 0,
         "low": 0
       },
-      "unmappedKnowledgePoints": 28,
-      "totalTasks": 66,
+      "unmappedKnowledgePoints": 2,
+      "totalTasks": 2,
       "csv": "E:/kecheng/k12/data/incoming/standards-review/science.csv"
     },
     {
       "subjectId": "history",
       "subjectName": "历史",
       "priority": "P2",
-      "candidateMappings": 21,
+      "candidateMappings": 0,
       "confidenceBuckets": {
-        "high": 14,
-        "medium": 7,
+        "high": 0,
+        "medium": 0,
         "low": 0
       },
-      "unmappedKnowledgePoints": 32,
-      "totalTasks": 53,
+      "unmappedKnowledgePoints": 1,
+      "totalTasks": 1,
       "csv": "E:/kecheng/k12/data/incoming/standards-review/history.csv"
-    },
-    {
-      "subjectId": "geography",
-      "subjectName": "地理",
-      "priority": "P2",
-      "candidateMappings": 7,
-      "confidenceBuckets": {
-        "high": 6,
-        "medium": 1,
-        "low": 0
-      },
-      "unmappedKnowledgePoints": 40,
-      "totalTasks": 47,
-      "csv": "E:/kecheng/k12/data/incoming/standards-review/geography.csv"
-    },
-    {
-      "subjectId": "morals",
-      "subjectName": "道德与法治",
-      "priority": "P2",
-      "candidateMappings": 45,
-      "confidenceBuckets": {
-        "high": 32,
-        "medium": 13,
-        "low": 0
-      },
-      "unmappedKnowledgePoints": 30,
-      "totalTasks": 75,
-      "csv": "E:/kecheng/k12/data/incoming/standards-review/morals.csv"
     }
   ],
   "outputs": {

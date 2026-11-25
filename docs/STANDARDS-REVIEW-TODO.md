@@ -1,13 +1,15 @@
 # 候选课标映射教研确认待办（R1-2）
 
-生成时间：2026-11-23T09:03:34.742Z
+生成时间：2026-11-25T09:39:08.346Z
+
+> 2026-11-25：9 个非数学学科已完成 AI 预检落库（586 条映射，覆盖 401/420 个原未映射 KP），各科 `confirmedCoverage` 为 86%–100%。本清单仅剩 19 个无对应课标的知识点；跨学段与严格复核标记见 [r1-nonmath-standards-alignment.md](./reports/r1-nonmath-standards-alignment.md)。
 
 ## 范围与规则
 
-- 覆盖：9 个非数学学科。
-- 候选映射：210 条（confidence < 0.8）。
-- 未映射知识点：416 个。
-- 待办合计：626 条。
+- 覆盖：5 个非数学学科。
+- 候选映射：0 条（confidence < 0.8）。
+- 未映射知识点：19 个。
+- 待办合计：19 条。
 - 数学 `taxonomy*` 来源已视为已整理，不进入本清单。
 - 只有 `confidence >= 0.8` 且有审核人记录，才计入 `confirmedCoverage`。
 
@@ -15,16 +17,12 @@
 
 | 优先级 | 学科 | 候选映射 | 高置信 | 中置信 | 低置信 | 未映射 KP | 合计 | 清单 |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| P0 | 物理 (physics) | 0 | 0 | 0 | 0 | 117 | 117 | [physics.csv](../data/incoming/standards-review/physics.csv) |
-| P0 | 化学 (chemistry) | 0 | 0 | 0 | 0 | 69 | 69 | [chemistry.csv](../data/incoming/standards-review/chemistry.csv) |
-| P1 | 语文 (chinese) | 16 | 11 | 5 | 0 | 34 | 50 | [chinese.csv](../data/incoming/standards-review/chinese.csv) |
-| P1 | 英语 (english) | 57 | 57 | 0 | 0 | 34 | 91 | [english.csv](../data/incoming/standards-review/english.csv) |
-| P2 | 生物 (biology) | 26 | 20 | 6 | 0 | 32 | 58 | [biology.csv](../data/incoming/standards-review/biology.csv) |
-| P2 | 科学 (science) | 38 | 23 | 15 | 0 | 28 | 66 | [science.csv](../data/incoming/standards-review/science.csv) |
-| P2 | 历史 (history) | 21 | 14 | 7 | 0 | 32 | 53 | [history.csv](../data/incoming/standards-review/history.csv) |
-| P2 | 地理 (geography) | 7 | 6 | 1 | 0 | 40 | 47 | [geography.csv](../data/incoming/standards-review/geography.csv) |
-| P2 | 道德与法治 (morals) | 45 | 32 | 13 | 0 | 30 | 75 | [morals.csv](../data/incoming/standards-review/morals.csv) |
-| 合计 | - | 210 | 163 | 47 | 0 | 416 | 626 | [standards-review-all.csv](../data/incoming/standards-review/standards-review-all.csv) |
+| P0 | 物理 (physics) | 0 | 0 | 0 | 0 | 3 | 3 | [physics.csv](../data/incoming/standards-review/physics.csv) |
+| P1 | 英语 (english) | 0 | 0 | 0 | 0 | 6 | 6 | [english.csv](../data/incoming/standards-review/english.csv) |
+| P2 | 生物 (biology) | 0 | 0 | 0 | 0 | 7 | 7 | [biology.csv](../data/incoming/standards-review/biology.csv) |
+| P2 | 科学 (science) | 0 | 0 | 0 | 0 | 2 | 2 | [science.csv](../data/incoming/standards-review/science.csv) |
+| P2 | 历史 (history) | 0 | 0 | 0 | 0 | 1 | 1 | [history.csv](../data/incoming/standards-review/history.csv) |
+| 合计 | - | 0 | 0 | 0 | 0 | 19 | 19 | [standards-review-all.csv](../data/incoming/standards-review/standards-review-all.csv) |
 
 ## 使用方式
 

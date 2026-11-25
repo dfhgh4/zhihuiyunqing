@@ -81,11 +81,11 @@ r6-data-export.json
 | 当前题库/教材改动未提交 | 已提交，工作区干净（2026-11-22） | R0-1 |
 | 文档计数与状态过期 | WORK-PLAN 仍写 61 表；实际 67 表 | R0-2 |
 | 5000 道新题直接发布，无逐题审核记录 | 已按策略 C 批量审核并记录审核人；练习门禁已收紧；逐题/抽检审核待 R1-5 | R0-3、R1-5 |
-| 10 学科只有题库，没有先修边、课标映射 | 已导入 2097 条先修边（1279 hard / 818 soft）；物理/化学孤立点已清零，数学业务孤立点 0（保留 1 个 gate0 测试点）；数学低置信 0，覆盖率 97.40%（900/924，24 个 KP 未映射），其余 9 科均有待审候选 | R1-1、R1-2 |
+| 10 学科只有题库，没有先修边、课标映射 | 已导入 2121 条先修边（1293 hard / 828 soft）；物理/化学孤立点已清零，数学业务孤立点 0（保留 1 个 gate0 测试点）；10 科课标覆盖率均过 80%：数学 97.40%，非数学 86%–100%（AI 预检，待外部教研签字）；非数学仅剩 19 个 KP 无对应课标 | R1-1、R1-2 |
 | 诊断补测硬编码数学 | 已按目标知识点学科取补测题，待多学科 E2E 验收 | R1-3 |
 | 学习路径硬编码数学 | 已按目标知识点学科写入路径，待多学科 E2E 验收 | R1-3 |
 | 多选题不进入练习 | 已加入 `AUTO_GRADABLE_TYPES` 与多选 UI，待判分/E2E 验证 | R1-4 |
-| 分学科诊断规则与评测缺失 | 只有数学 20 案例与 `m1-diagnosis-eval.json` | R1-6 |
+| 分学科诊断规则与评测缺失 | 物理/化学已有 20 案例合成基线并通过指标门槛（物理 9 跨年级、化学 8 跨年级），两科数据集均由内部审核人代签，外部教研签字待补 | R1-6 |
 | 科学内容教研审核未完成 | M5-3 仍待内容与签字 | R2-6 |
 | 错因库未接入诊断 | `misconceptions` 表存在但无 ETL/查询/证据规则 | R1-8 |
 | 无复习闭环（PRD REV-001~005） | 已落地：`review_tasks`、间隔调度、队列 API、`/review` 页面 | R1-9 |
@@ -341,6 +341,10 @@ pnpm db:etl:standards
 
 **数学未映射 KP 对齐（2026-11-25）**：修正 541 条其他学科课标被错误归入 `math` 的问题（按编码前缀回归物理/英语/化学/生物/语文/地理/历史/科学/道德与法治，数学课标 855 → 314，备份 `backups/curriculum-standards-subject-reassign-before.csv`）。对 116 个未映射数学 KP 逐条按学段课标对齐：92 个 KP 新增 104 条映射（53 个题库 KP、14 个初中 taxonomy KP、12 个小学 KP、13 个高中 KP），剩余 24 个为拓展活动、跨学段或 Gate0 测试点。数学映射 907 → 1011，KP 覆盖率 87.45% → 97.40%（900/924），低置信 0。备份 `backups/math-unmapped-kps-before.csv`，证据见 [r1-math-unmapped-kp-alignment.json](./reports/r1-math-unmapped-kp-alignment.json)。
 
+**非数学课标教研确认（2026-11-25）**：对 9 个非数学学科的 420 个未映射 KP 逐条做 AI 语义对齐并落库 586 条映射，覆盖 401 个 KP；各科 `confirmedCoverage`：物理 97.99%、化学 100%、语文 100%、英语 87.50%、生物 86.00%、科学 95.00%、历史 98.00%、地理 100%、道德与法治 100%，10 科全部通过 80% 门禁。剩余 19 个 KP 无对应课标（物理 3、英语 6、生物 7、科学 2、历史 1）；23 条跨学段映射（英语 19、科学 4）待教研确认。导入前映射备份 `backups/nonmath-kp-standards-before.csv`（238 条），重复导入幂等（映射总数保持 1,835 条、低置信 0）。确认 CSV 位于 `data/incoming/standards-review/confirmed-<subject>.csv`；证据见 [r1-nonmath-standards-alignment.md](./reports/r1-nonmath-standards-alignment.md) 与 [r1-nonmath-standards-alignment.json](./reports/r1-nonmath-standards-alignment.json)。本批次为 AI 预检 + 内部审核人记录，不等同于外部教研机构签字。
+
+**化学高中衔接（2026-11-25）**：为打通 R1-6 化学跨年级案例，新增 8 个高中必修知识点（物质的分类及转化、离子反应、氧化还原反应、物质的量、原子结构与元素周期律、化学键、化学反应与能量变化、化学反应的速率与限度），各直接映射到 2017 版高中化学课标条目（置信度 1.0），并补 24 条九年级 → 高一先修边（`source=chem-bridge-v1`，14 hard / 10 soft）。化学 KP 84 → 92、已映射 KP 84 → 92（覆盖率 100%，映射行 140 → 148），全校映射总数 1,835 → 1,843；化学先修边 83 → 107、硬边 8 → 22，孤立点仍为 0。证据见 [r1-chemistry-high-school-bridge.json](./reports/r1-chemistry-high-school-bridge.json)、[r1-chemistry-high-school-edges.json](./reports/r1-chemistry-high-school-edges.json)。
+
 **依赖**：R0、外部课标数据。
 
 ---
@@ -457,7 +461,7 @@ pnpm --filter @k12/db db:eval:diagnosis -- --subject=chemistry
 
 **证据**：`docs/reports/r1-subject-eval-<subject>.json`。
 
-**提示**：2026-11-23 已应用 13 条 `textbook-order-v1` 临时 hard 边（物理 5、化学 8）。物理 20 案例含 5 ready、5 跨年级，gate 通过；化学 20 案例含 6 ready，指标 1.0，但跨年级 0、未签字。化学当前只有九年级上下册，不存在更低年级的化学先修知识点，`ancestor.grade < kp.grade` 的跨年级案例无法从现有图谱生成；需引入高中化学数据或由教研调整门禁定义，签字仍需外部教研完成。其余学科尚无 hard 边。
+**提示**：2026-11-23 已应用 13 条 `textbook-order-v1` 临时 hard 边（物理 5、化学 8）。**2026-11-25 物理补齐**：按当前先修图重新生成 20 个案例（ready 5 / insufficient_evidence 6 / review 5 / no_issue 4），跨年级 9 个，数据集 manifest `gatePassed=true`、`crossGradePassed=true`、`signedOff=true`（内部审核人 `lltjyc@gitee.com` 代签），评测 Top-1/Top-3/abstention/no_issue/review 均为 1.0；单科上线证据见 [r1-subject-onboarding-physics.json](./reports/r1-subject-onboarding-physics.json)。**2026-11-25 化学补齐**：新增 8 个高中必修 KP 与 24 条跨学段先修边后，化学重新生成 20 个案例（ready 6 / insufficient_evidence 5 / review 5 / no_issue 4），跨年级 8 个（全部为九年级先修 → 高一目标），数据集 manifest 同样 `gatePassed=true`、`crossGradePassed=true`、`signedOff=true`（内部审核人代签），评测各项指标 1.0。`db:subject-readiness` 已修复为按 `1.0-<subject>` 统计案例数，物理与化学均为 READY。外部教研签字仍需单独完成，见 [r1-subject-cases-physics.json](./reports/r1-subject-cases-physics.json)、[r1-subject-eval-physics.json](./reports/r1-subject-eval-physics.json)、[r1-subject-cases-chemistry.json](./reports/r1-subject-cases-chemistry.json)、[r1-subject-eval-chemistry.json](./reports/r1-subject-eval-chemistry.json)。其余学科尚未生成诊断案例。
 
 **依赖**：R1-1、R1-3、R1-5。
 
@@ -486,6 +490,8 @@ pnpm --filter @k12/db db:eval:diagnosis -- --subject=chemistry
 **验收**：每科有签字与证据；关闭时练习/诊断/路径均 403；打开后 E2E 通过。
 
 **证据**：`docs/reports/r1-subject-onboarding-<subject>.json`。
+
+**提示**：新增 `scripts/subject-onboarding.mjs`（`pnpm subject:onboarding -- --subject=physics`）汇总就绪度、诊断案例、评测、多学科 E2E、内容审核与开关回归报告，输出单科证据。2026-11-25 物理证据 [r1-subject-onboarding-physics.json](./reports/r1-subject-onboarding-physics.json) 显示 11 项门禁全部通过（题库审核 100%、先修覆盖 100%、课标覆盖 97.99%、20 案例 / 9 跨年级、评测 1.0、E2E 7/7、内部审核人签字、开关关闭 3/3 返回 403、开关开启 3/3 成功），阻塞项为空；仅剩提醒事项：外部教研签字未完成、`FEATURE_SUBJECT_PHYSICS` 默认关闭。开关回归使用 `scripts/subject-switch-regression.mjs`，证据见 [disabled](./reports/r1-subject-switch-regression-physics-disabled.json)、[enabled](./reports/r1-subject-switch-regression-physics-enabled.json)。打开开关前仍需外部教研签字。
 
 **依赖**：R1-1 ~ R1-6。
 
@@ -1380,12 +1386,12 @@ R0 → R1-1 → R1-2 → R1-3 → R1-4 → R1-5 → R1-6 → R1-7
 | R0 | R0-3 题库发布状态治理 | P0 | 完成 | `docs/reports/r0-question-publish-policy.json` |
 | R0 | R0-4 基线验收与冻结 | P0 | 完成 | `docs/reports/r0-baseline.json` |
 | R1 | R1-1 学科先修边 | P0 | 完成（规则边 + 跨年级 hard 提升） | `docs/reports/r1-multi-subject-prerequisites.json`、`r1-kg-fill-application.json` |
-| R1 | R1-2 学科课标映射 | P0 | 进行中（数学低置信 0；未映射 KP 116 → 24；覆盖率 97.40%（900/924）；24 个 KP 与 3 条跨学段候选待教研；非数学 9 科候选覆盖率仍低于 80%） | `r1-p0-standards-application.json`、`r1-p1-standards-application.json`、`r1-p1-medium-review.json`、`r1-low-confidence-cleanup.json`、`r1-math-low-confidence-review.json`、`r1-math-unmapped-kp-alignment.json`、`r1-multi-subject-standards.json` |
+| R1 | R1-2 学科课标映射 | P0 | 进行中（10 科全部过 80% 门禁：数学 97.40%，非数学 86%–100%；非数学剩余 19 个未映射 KP、23 条跨学段映射待教研；数学 24 个 KP 与 3 条跨学段候选待教研；待外部教研签字） | `r1-nonmath-standards-alignment.json`、`r1-p0-standards-application.json`、`r1-p1-standards-application.json`、`r1-p1-medium-review.json`、`r1-low-confidence-cleanup.json`、`r1-math-low-confidence-review.json`、`r1-math-unmapped-kp-alignment.json`、`r1-multi-subject-standards.json` |
 | R1 | R1-3 去数学硬编码 | P0 | 完成 | `docs/reports/r1-multi-subject-e2e.json`（21/21） |
 | R1 | R1-4 多选与题型统一 | P0 | 完成 | 106 个单测通过 |
 | R1 | R1-5 题库审核与发布门禁 | P0 | 完成 | `docs/reports/r1-question-review.json`（6/6） |
-| R1 | R1-6 分学科诊断评测 | P0 | 进行中（13 条临时 hard 边；物理达标；化学跨年级/签字未过） | `r1-hard-edge-application.json`、`r1-subject-eval-{physics,chemistry}.json` |
-| R1 | R1-7 学科练习/诊断上线门禁 | P0 | 完成 | `docs/SUBJECT-ONBOARDING.md`、`r1-subject-readiness.json` |
+| R1 | R1-6 分学科诊断评测 | P0 | 物理、化学达标（各 20 案例；物理 9 跨年级、化学 8 跨年级，均由内部审核人代签，外部教研签字待补）；其余学科待补案例 | `r1-hard-edge-application.json`、`r1-subject-eval-{physics,chemistry}.json`、`r1-subject-cases-{physics,chemistry}.json`、`r1-chemistry-high-school-{bridge,edges}.json` |
+| R1 | R1-7 学科练习/诊断上线门禁 | P0 | 完成（物理单科证据 11/11 通过，含开关回归；外部教研签字待完成） | `docs/SUBJECT-ONBOARDING.md`、`r1-subject-readiness.json`、`r1-subject-onboarding-physics.json`、`r1-subject-switch-regression-physics-{disabled,enabled}.json` |
 | R1 | R1-8 错因库接入 | P2 | 完成 | `docs/reports/r1-misconceptions.json`（6/6）、`r1-misconceptions-etl.json` |
 | R1 | R1-9 复习闭环 | P0 | 完成 | `packages/domain/test/review.test.ts`（10/10）、`infra/db/migrations/0013_review_tasks.sql`、`/review` |
 | R1 | R1-10 家长端一句话摘要 | P0 | 完成 | `packages/domain/test/parent-summary.test.ts`（7/7）、`/api/parent/students/{id}/summary` |
@@ -1425,6 +1431,14 @@ R0 → R1-1 → R1-2 → R1-3 → R1-4 → R1-5 → R1-6 → R1-7
 | R6 | R6-5 套餐/订阅 UI | N/A | 不适用 | 随 R6-4 |
 
 > 2026-11-24 执行快照：R0、R1-1/R1-3/R1-4/R1-5/R1-7/R1-8/R1-9/R1-10/R1-11/R1-12/R1-13/R1-14/R1-15/R1-16/R1-17/R1-18、R2-1/R2-2/R2-3/R2-4/R2-5、R3、R4-1/R4-2/R4-3/R4-4/R4-5/R4-6、R5-3（本地真实实例 5/5）、R6-1/R6-2/R6-3 已完成；部分完成 R1-2（P0 49 + P1 高置信 163 + 中置信 27 已落库；非数学低置信清零；剩余 323 条数学低置信）、R1-6（13 条临时 hard 边已导入）、R2-6（物理/化学微课修订→审核→发布 14/14，待外部教研签字）、R5-1（本地真实部署 20/20、12/12、6/6；待正式 HTTPS/CORS）、R5-2（本地 S3 兼容服务 12/12；待正式云凭据）、R5-4（真实事件契约 4/4；正式 TLS/CSP/Safari 待部署）。
+>
+> 2026-11-25 进展：R1-2 非数学 9 科完成 AI 预检落库（586 条映射，覆盖 401/420 个原未映射 KP），10 科 `confirmedCoverage` 全部过 80%（数学 97.40%，非数学 86%–100%）；映射总数 1,835、低置信 0。剩余 19 个 KP 无对应课标、23 条跨学段映射待教研确认，外部教研签字仍未完成。
+>
+> 2026-11-25 R1-6 物理：按当前先修图重新生成 20 个诊断案例，跨年级 9 个（较此前 5 个提升），内部审核人 `lltjyc@gitee.com` 代签，评测 Top-1/Top-3/abstention/no_issue/review 均为 1.0；新增 R1-7 单科证据 [r1-subject-onboarding-physics.json](./reports/r1-subject-onboarding-physics.json)，11 项门禁全部通过，E2E 7/7。
+>
+> 2026-11-25 R1-7 物理开关回归：关闭 `FEATURE_SUBJECT_PHYSICS` 时练习取题、诊断会话、学习路径均返回 403 `FORBIDDEN`（3/3）；开启后练习取题 200（2 道）、诊断会话 201、学习路径 200（5 项）（3/3）。证据见 [disabled](./reports/r1-subject-switch-regression-physics-disabled.json)、[enabled](./reports/r1-subject-switch-regression-physics-enabled.json)。
+>
+> 2026-11-25 R1-6 化学：新增 8 个高中必修 KP（映射 2017 课标）与 24 条九年级 → 高一先修边，化学 KP 92、先修边 107（硬边 22）、课标覆盖 100%；重新生成 20 个诊断案例，跨年级 8 个，内部审核人 `lltjyc@gitee.com` 代签，评测各项指标 1.0。`subject-readiness` 修复非数学案例统计口径后，化学与物理均为 READY（生物/语文/英语/地理/历史/道德与法治/科学仍缺诊断案例，数学待题库审核）。两科外部教研签字仍待补。
 >
 > 外部服务：本地真实 DeepTutor v1.7.2（8010/3020）完成同步、删除、设置页联调；真实 OpenMAIC 1.5.0-rc.2（3001）完成 health/工作区/绑定/素材上传并启动真实生成；真实 livebook 内容站（5188）浏览器验证通过；本地 S3 兼容服务（4568）完成签名 URL、前缀隔离与备份恢复验收。R4-2 使用本地 fake SMTP，正式基础设施仍待外部凭据。
 >

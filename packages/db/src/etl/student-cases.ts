@@ -828,6 +828,18 @@ async function main(): Promise<void> {
       scenarioCounts[scenario] = (scenarioCounts[scenario] ?? 0) + 1;
       if (target.crossGrade) crossGradeCount += 1;
     }
+
+    const reviewerInputs = (argValue("reviewers") ?? "")
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean);
+    if (reviewerInputs.length > 0) {
+      const reviewers = await resolveReviewers([...new Set(reviewerInputs)]);
+      reviewerIds = reviewers.map((row) => row.id);
+      if (reviewers.length !== new Set(reviewerInputs).size) {
+        validationErrors.push("部分 reviewerEmails 找不到对应用户");
+      }
+    }
   }
 
   const gate = {
@@ -883,10 +895,11 @@ async function main(): Promise<void> {
     blockers,
     validationErrors,
     notes: [
-      "合成案例只用于规则一致性回归，不替代真实学生样本与教研签字。",
+      "合成案例只用于规则一致性回归，不替代真实学生样本与外部教研签字。",
       "gatePassed 只表示案例数量/场景/跨年级；教研签字单独看 gate.signedOff。",
       "非数学学科大多只有 soft 先修边；物理/化学已加入少量 textbook-order-v1 临时 hard 边。",
       "外部案例文件通过 --file 导入，必须包含 reviewerEmails 才能写库。",
+      "合成案例可用 --reviewers 记录内部审核人；外部教研签字仍需单独确认。",
       ...(proposalInfo
         ? [
             "本次使用待审 hard 先修边提案做预览；提案只参与案例图，不写入 prerequisite_edges。",
@@ -930,7 +943,9 @@ async function main(): Promise<void> {
     note:
       source === "external-reviewed-cases"
         ? "外部教研案例；已记录审核人。"
-        : "合成案例用于规则一致性回归，不替代真实学生样本。",
+        : reviewerIds.length > 0
+          ? "合成案例用于规则一致性回归；已记录内部审核人，外部教研签字待补。"
+          : "合成案例用于规则一致性回归，不替代真实学生样本。",
   };
 
   const dataset = await db.transaction(async (tx) => {

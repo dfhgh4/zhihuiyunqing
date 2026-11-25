@@ -1,0 +1,83 @@
+{
+  "generatedAt": "2026-11-25T11:54:12.978Z",
+  "scope": "R1-6 化学跨年级诊断案例桥接",
+  "dryRun": false,
+  "file": "E:/kecheng/k12/data/incoming/chemistry-high-school-kps.json",
+  "subjectId": "chemistry",
+  "sourceVersion": "普通高中化学课程标准（2017年版2020年修订）",
+  "reviewerEmail": "lltjyc@gitee.com",
+  "counts": {
+    "input": 8,
+    "existing": 8,
+    "toInsert": 0,
+    "standards": 8
+  },
+  "knowledgePoints": [
+    {
+      "id": "chem-hs-2017-B1ST01",
+      "name": "物质的分类及转化",
+      "grade": 10,
+      "semester": "上",
+      "chapter": "必修第一册 第一章 物质及其变化",
+      "standardCode": "cks-hs-2017:B1.ST.01"
+    },
+    {
+      "id": "chem-hs-2017-B1ST02",
+      "name": "离子反应",
+      "grade": 10,
+      "semester": "上",
+      "chapter": "必修第一册 第一章 物质及其变化",
+      "standardCode": "cks-hs-2017:B1.ST.02"
+    },
+    {
+      "id": "chem-hs-2017-B1ST03",
+      "name": "氧化还原反应",
+      "grade": 10,
+      "semester": "上",
+      "chapter": "必修第一册 第一章 物质及其变化",
+      "standardCode": "cks-hs-2017:B1.ST.03"
+    },
+    {
+      "id": "chem-hs-2017-B1ST04",
+      "name": "物质的量",
+      "grade": 10,
+      "semester": "上",
+      "chapter": "必修第一册 第二章 海水中的重要元素——钠和氯",
+      "standardCode": "cks-hs-2017:B1.ST.04"
+    },
+    {
+      "id": "chem-hs-2017-B1ST05",
+      "name": "原子结构与元素周期律",
+      "grade": 10,
+      "semester": "上",
+      "chapter": "必修第一册 第四章 物质结构 元素周期律",
+      "standardCode": "cks-hs-2017:B1.ST.05"
+    },
+    {
+      "id": "chem-hs-2017-B1ST06",
+      "name": "化学键",
+      "grade": 10,
+      "semester": "上",
+      "chapter": "必修第一册 第四章 物质结构 元素周期律",
+      "standardCode": "cks-hs-2017:B1.ST.06"
+    },
+    {
+      "id": "chem-hs-2017-B2ST01",
+      "name": "化学反应与能量变化",
+      "grade": 10,
+      "semester": "下",
+      "chapter": "必修第二册 第六章 化学反应与能量",
+      "standardCode": "cks-hs-2017:B2.ST.01"
+    },
+    {
+      "id": "chem-hs-2017-B2ST02",
+      "name": "化学反应的速率与限度",
+      "grade": 10,
+      "semester": "下",
+      "chapter": "必修第二册 第六章 化学反应与能量",
+      "standardCode": "cks-hs-2017:B2.ST.02"
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

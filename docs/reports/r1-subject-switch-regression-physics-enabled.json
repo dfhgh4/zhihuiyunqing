@@ -1,0 +1,48 @@
+{
+  "reportVersion": 1,
+  "generatedAt": "2026-11-25T12:05:46.189Z",
+  "scope": "R1-7 学科开关回归",
+  "subjectId": "physics",
+  "mode": "enabled",
+  "baseUrl": "http://localhost:3101",
+  "knowledgePointId": "qbank-physics-ph-12",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "取到该学科知识点",
+      "ok": true,
+      "detail": "kp=qbank-physics-ph-12"
+    },
+    {
+      "name": "开启时练习可取题",
+      "ok": true,
+      "detail": "status=200 count=2"
+    },
+    {
+      "name": "开启时诊断会话可创建",
+      "ok": true,
+      "detail": "status=201 id=126c763a-82f5-4a6e-b575-2547af8e3104"
+    },
+    {
+      "name": "开启时学习路径可生成",
+      "ok": true,
+      "detail": "status=200 items=5"
+    }
+  ],
+  "responses": {
+    "practice": {
+      "status": 200,
+      "code": null
+    },
+    "diagnosis": {
+      "status": 201,
+      "code": null
+    },
+    "path": {
+      "status": 200,
+      "code": null
+    }
+  }
+}

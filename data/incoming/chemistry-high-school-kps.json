@@ -1,0 +1,96 @@
+{
+  "subjectId": "chemistry",
+  "sourceVersion": "普通高中化学课程标准（2017年版2020年修订）",
+  "reviewerEmail": "lltjyc@gitee.com",
+  "note": "R1-6 化学跨年级诊断案例桥接知识点；由现有高中化学课标条目派生，不含题库题目。",
+  "knowledgePoints": [
+    {
+      "id": "chem-hs-2017-B1ST01",
+      "name": "物质的分类及转化",
+      "grade": 10,
+      "semester": "上",
+      "chapter": "必修第一册 第一章 物质及其变化",
+      "domain": "物质分类与转化",
+      "description": "能根据组成和性质对物质分类，知道同类物质性质相近，一定条件下各类物质可以相互转化。",
+      "standardCode": "cks-hs-2017:B1.ST.01",
+      "mappingNote": "知识点与课标条目同名同义，直接映射。"
+    },
+    {
+      "id": "chem-hs-2017-B1ST02",
+      "name": "离子反应",
+      "grade": 10,
+      "semester": "上",
+      "chapter": "必修第一册 第一章 物质及其变化",
+      "domain": "离子反应",
+      "description": "认识电解质在水溶液中的电离，能用离子符号表示常见离子，并正确书写简单的离子方程式。",
+      "standardCode": "cks-hs-2017:B1.ST.02",
+      "mappingNote": "知识点与课标条目同名同义，直接映射。"
+    },
+    {
+      "id": "chem-hs-2017-B1ST03",
+      "name": "氧化还原反应",
+      "grade": 10,
+      "semester": "上",
+      "chapter": "必修第一册 第一章 物质及其变化",
+      "domain": "氧化还原反应",
+      "description": "认识氧化还原反应的特征是有元素化合价变化，能判断氧化剂和还原剂。",
+      "standardCode": "cks-hs-2017:B1.ST.03",
+      "mappingNote": "知识点与课标条目同名同义，直接映射。"
+    },
+    {
+      "id": "chem-hs-2017-B1ST04",
+      "name": "物质的量",
+      "grade": 10,
+      "semester": "上",
+      "chapter": "必修第一册 第二章 海水中的重要元素——钠和氯",
+      "domain": "化学计量",
+      "description": "了解物质的量以及与它相关的物理量的含义和用途，会配制一定物质的量浓度的溶液。",
+      "standardCode": "cks-hs-2017:B1.ST.04",
+      "mappingNote": "知识点与课标条目同名同义，直接映射。"
+    },
+    {
+      "id": "chem-hs-2017-B1ST05",
+      "name": "原子结构与元素周期律",
+      "grade": 10,
+      "semester": "上",
+      "chapter": "必修第一册 第四章 物质结构 元素周期律",
+      "domain": "物质结构",
+      "description": "认识原子结构与元素周期表的关系，能说明同周期、同主族元素性质的递变。",
+      "standardCode": "cks-hs-2017:B1.ST.05",
+      "mappingNote": "知识点与课标条目同名同义，直接映射。"
+    },
+    {
+      "id": "chem-hs-2017-B1ST06",
+      "name": "化学键",
+      "grade": 10,
+      "semester": "上",
+      "chapter": "必修第一册 第四章 物质结构 元素周期律",
+      "domain": "物质结构",
+      "description": "认识离子键和共价键，能判断典型离子化合物和共价分子中的化学键。",
+      "standardCode": "cks-hs-2017:B1.ST.06",
+      "mappingNote": "知识点与课标条目同名同义，直接映射。"
+    },
+    {
+      "id": "chem-hs-2017-B2ST01",
+      "name": "化学反应与能量变化",
+      "grade": 10,
+      "semester": "下",
+      "chapter": "必修第二册 第六章 化学反应与能量",
+      "domain": "化学反应与能量",
+      "description": "认识化学反应伴随着能量变化，能区分放热反应和吸热反应，说明化学能与热能、电能的转化。",
+      "standardCode": "cks-hs-2017:B2.ST.01",
+      "mappingNote": "知识点与课标条目同名同义，直接映射。"
+    },
+    {
+      "id": "chem-hs-2017-B2ST02",
+      "name": "化学反应的速率与限度",
+      "grade": 10,
+      "semester": "下",
+      "chapter": "必修第二册 第六章 化学反应与能量",
+      "domain": "化学反应速率与平衡",
+      "description": "能从限度和快慢两个方面认识并调控化学反应，了解可逆反应与化学平衡。",
+      "standardCode": "cks-hs-2017:B2.ST.02",
+      "mappingNote": "知识点与课标条目同名同义，直接映射。"
+    }
+  ]
+}

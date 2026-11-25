@@ -1,0 +1,746 @@
+{
+  "generatedAt": "2026-11-25T09:36:54.500Z",
+  "scope": "R1-2 非数学学科课标映射教研确认（AI 预检 + 内部审核人记录）",
+  "reviewer": {
+    "email": "lltjyc@gitee.com",
+    "role": "项目负责人指定的内部审核人",
+    "note": "本批次为 AI 语义预检与内部复核，不等同于外部教研机构签字；19 个未映射 KP、23 条跨学段映射及严格复核标记项需教研重点确认。"
+  },
+  "policy": {
+    "coverageThreshold": 0.8,
+    "confidenceAssigned": 0.8,
+    "maxStandardsPerKp": 2,
+    "crossStage": "保留并标记，待教研确认；科学 7-9 年级、道德与法治第三学段条目不用于低/高学段 KP。",
+    "strictVerification": "第二轮严格复核在生物、科学两个学科做校准抽样，用于标记覆盖不完整的条目；其余学科按逐条浏览复核。标记项不直接删除主题正确的映射，列入待教研重点确认。"
+  },
+  "totals": {
+    "subjects": 9,
+    "mappings": 586,
+    "mappedKnowledgePoints": 401,
+    "crossStageMappings": 23,
+    "remainingUnmapped": 19,
+    "subjectsPassingGate": 10
+  },
+  "postBridge": {
+    "date": "2026-11-25",
+    "scope": "R1-6 化学高中衔接（在本报告之后执行）",
+    "chemistry": {
+      "knowledgePointsBefore": 84,
+      "knowledgePointsAfter": 92,
+      "addedKnowledgePoints": 8,
+      "mappedKnowledgePointsAfter": 92,
+      "coverageAfter": 1,
+      "mappingRowsBefore": 140,
+      "mappingRowsAfter": 148,
+      "prerequisiteEdgesBefore": 83,
+      "prerequisiteEdgesAfter": 107,
+      "hardEdgesBefore": 8,
+      "hardEdgesAfter": 22
+    },
+    "totalMappingRowsAfter": 1843,
+    "evidence": [
+      "docs/reports/r1-chemistry-high-school-bridge.json",
+      "docs/reports/r1-chemistry-high-school-edges.json",
+      "docs/reports/r1-multi-subject-standards.json"
+    ],
+    "note": "本报告的 subjects/totals 保留 2026-11-25 09:36 的 R1-2 批次快照；高中衔接后化学与全校计数以上述证据为准。"
+  },
+  "subjects": [
+    {
+      "subjectId": "physics",
+      "totalKnowledgePoints": 149,
+      "beforeMapped": 32,
+      "beforeCoverage": 0.2148,
+      "proposedMappings": 167,
+      "newlyMappedKnowledgePoints": 114,
+      "afterMapped": 146,
+      "afterCoverage": 0.9799,
+      "gateAfter": true,
+      "noMatch": [
+        {
+          "kpId": "lb_wuli-8s_pinhole",
+          "kpName": "小孔成像",
+          "reason": "给定课标无对应光的直线传播的相关条目"
+        },
+        {
+          "kpId": "lb_wuli-8s_reboil",
+          "kpName": "重新沸腾的水",
+          "reason": "给定课标无对应绪言趣味实验的相关条目"
+        },
+        {
+          "kpId": "qbank-physics-ph-11",
+          "kpName": "光的直线传播",
+          "reason": "给定课标无光的直线传播对应条目"
+        }
+      ],
+      "crossStage": [],
+      "reviewFocusCount": 0,
+      "reviewFocus": [],
+      "csv": "data/incoming/standards-review/confirmed-physics.csv",
+      "finalCoverage": {
+        "mappedKnowledgePoints": 146,
+        "confirmedCoverage": 0.9799,
+        "gatePassed": true,
+        "standards": 220,
+        "mappedStandards": 91
+      },
+      "remainingUnmappedCount": 3
+    },
+    {
+      "subjectId": "chemistry",
+      "totalKnowledgePoints": 84,
+      "beforeMapped": 15,
+      "beforeCoverage": 0.1786,
+      "proposedMappings": 124,
+      "newlyMappedKnowledgePoints": 69,
+      "afterMapped": 84,
+      "afterCoverage": 1,
+      "gateAfter": true,
+      "noMatch": [],
+      "crossStage": [],
+      "reviewFocusCount": 0,
+      "reviewFocus": [],
+      "csv": "data/incoming/standards-review/confirmed-chemistry.csv",
+      "finalCoverage": {
+        "mappedKnowledgePoints": 84,
+        "confirmedCoverage": 1,
+        "gatePassed": true,
+        "standards": 96,
+        "mappedStandards": 28
+      },
+      "remainingUnmappedCount": 0
+    },
+    {
+      "subjectId": "chinese",
+      "totalKnowledgePoints": 44,
+      "beforeMapped": 10,
+      "beforeCoverage": 0.2273,
+      "proposedMappings": 43,
+      "newlyMappedKnowledgePoints": 34,
+      "afterMapped": 44,
+      "afterCoverage": 1,
+      "gateAfter": true,
+      "noMatch": [],
+      "crossStage": [],
+      "reviewFocusCount": 0,
+      "reviewFocus": [],
+      "csv": "data/incoming/standards-review/confirmed-chinese.csv",
+      "finalCoverage": {
+        "mappedKnowledgePoints": 44,
+        "confirmedCoverage": 1,
+        "gatePassed": true,
+        "standards": 46,
+        "mappedStandards": 25
+      },
+      "remainingUnmappedCount": 0
+    },
+    {
+      "subjectId": "english",
+      "totalKnowledgePoints": 48,
+      "beforeMapped": 14,
+      "beforeCoverage": 0.2917,
+      "proposedMappings": 34,
+      "newlyMappedKnowledgePoints": 28,
+      "afterMapped": 42,
+      "afterCoverage": 0.875,
+      "gateAfter": true,
+      "noMatch": [
+        {
+          "kpId": "qbank-english-eng-22",
+          "kpName": "冠词 a/an/the 与零冠词",
+          "reason": "现有课标条目未涉及冠词用法的相关教学要求"
+        },
+        {
+          "kpId": "qbank-english-eng-47",
+          "kpName": "连词成句（语序）",
+          "reason": "现有课标条目未涉及基础语序与连词成句的相关要求"
+        },
+        {
+          "kpId": "qbank-english-eng-48",
+          "kpName": "英语书写规范",
+          "reason": "现有课标条目未涉及英语书写规范的相关教学要求"
+        },
+        {
+          "kpId": "qbank-english-eng-24",
+          "kpName": "反身代词",
+          "reason": "现有课标条目未涉及反身代词用法的相关教学要求"
+        },
+        {
+          "kpId": "qbank-english-eng-25",
+          "kpName": "不定代词 some/any/many/much",
+          "reason": "现有课标条目未涉及不定代词用法的相关教学要求"
+        },
+        {
+          "kpId": "qbank-english-eng-46",
+          "kpName": "中英句子互译",
+          "reason": "现有课标条目未涉及中英句子互译的相关教学要求"
+        }
+      ],
+      "crossStage": [
+        {
+          "kpId": "qbank-english-eng-01",
+          "kpName": "名词复数（规则变化）",
+          "code": "ces-2022:1.GR.02",
+          "stage": "一级 · 语法"
+        },
+        {
+          "kpId": "qbank-english-eng-03",
+          "kpName": "动词第三人称单数形式",
+          "code": "ces-2022:2.GR.01",
+          "stage": "二级 · 语法"
+        },
+        {
+          "kpId": "qbank-english-eng-04",
+          "kpName": "动词过去式（规则变化）",
+          "code": "ces-2022:2.GR.08",
+          "stage": "二级 · 语法"
+        },
+        {
+          "kpId": "qbank-english-eng-08",
+          "kpName": "基数词与序数词",
+          "code": "ces-2022:1.GR.06",
+          "stage": "一级 · 语法"
+        },
+        {
+          "kpId": "qbank-english-eng-08",
+          "kpName": "基数词与序数词",
+          "code": "ces-2022:2.GR.04",
+          "stage": "二级 · 语法"
+        },
+        {
+          "kpId": "qbank-english-eng-23",
+          "kpName": "人称代词与物主代词",
+          "code": "ces-2022:1.GR.03",
+          "stage": "一级 · 语法"
+        },
+        {
+          "kpId": "qbank-english-eng-23",
+          "kpName": "人称代词与物主代词",
+          "code": "ces-2022:2.GR.05",
+          "stage": "二级 · 语法"
+        },
+        {
+          "kpId": "qbank-english-eng-26",
+          "kpName": "时间介词 in/on/at",
+          "code": "ces-2022:2.GR.04",
+          "stage": "二级 · 语法"
+        },
+        {
+          "kpId": "qbank-english-eng-31",
+          "kpName": "时间与日期表达",
+          "code": "ces-2022:2.FU.01",
+          "stage": "二级 · 日常表达"
+        },
+        {
+          "kpId": "qbank-english-eng-44",
+          "kpName": "祈使句",
+          "code": "ces-2022:2.GR.07",
+          "stage": "二级 · 语法"
+        },
+        {
+          "kpId": "qbank-english-eng-45",
+          "kpName": "情景交际应答",
+          "code": "ces-2022:1.FU.03",
+          "stage": "一级 · 日常表达"
+        },
+        {
+          "kpId": "qbank-english-eng-05",
+          "kpName": "动词过去式（不规则变化）",
+          "code": "ces-2022:2.GR.08",
+          "stage": "二级 · 语法"
+        },
+        {
+          "kpId": "qbank-english-eng-06",
+          "kpName": "形容词比较级",
+          "code": "ces-2022:2.GR.09",
+          "stage": "二级 · 语法"
+        },
+        {
+          "kpId": "qbank-english-eng-19",
+          "kpName": "形容词变副词",
+          "code": "ces-2017:H.B.VO.04",
+          "stage": "必修 · 词汇"
+        },
+        {
+          "kpId": "qbank-english-eng-27",
+          "kpName": "地点与方位介词",
+          "code": "ces-2022:1.GR.04",
+          "stage": "一级 · 语法"
+        },
+        {
+          "kpId": "qbank-english-eng-30",
+          "kpName": "形容词与副词的用法",
+          "code": "ces-2017:H.B.GR.02",
+          "stage": "必修 · 语法"
+        },
+        {
+          "kpId": "qbank-english-eng-38",
+          "kpName": "there be 句型与主谓一致",
+          "code": "ces-2022:2.GR.03",
+          "stage": "二级 · 语法"
+        },
+        {
+          "kpId": "qbank-english-eng-20",
+          "kpName": "同义词辨析",
+          "code": "ces-2022:2.VO.02",
+          "stage": "二级 · 词汇"
+        },
+        {
+          "kpId": "qbank-english-eng-21",
+          "kpName": "反义词辨析",
+          "code": "ces-2022:2.VO.02",
+          "stage": "二级 · 词汇"
+        }
+      ],
+      "reviewFocusCount": 0,
+      "reviewFocus": [],
+      "csv": "data/incoming/standards-review/confirmed-english.csv",
+      "finalCoverage": {
+        "mappedKnowledgePoints": 42,
+        "confirmedCoverage": 0.875,
+        "gatePassed": true,
+        "standards": 165,
+        "mappedStandards": 77
+      },
+      "remainingUnmappedCount": 6
+    },
+    {
+      "subjectId": "biology",
+      "totalKnowledgePoints": 50,
+      "beforeMapped": 16,
+      "beforeCoverage": 0.32,
+      "proposedMappings": 35,
+      "newlyMappedKnowledgePoints": 27,
+      "afterMapped": 43,
+      "afterCoverage": 0.86,
+      "gateAfter": true,
+      "noMatch": [
+        {
+          "kpId": "qbank-biology-bio-02",
+          "kpName": "显微镜的构造与使用",
+          "reason": "现有课标未涉及显微镜构造与使用的相关内容"
+        },
+        {
+          "kpId": "qbank-biology-bio-08",
+          "kpName": "种子的结构与萌发",
+          "reason": "现有课标未涉及种子结构与萌发的相关内容"
+        },
+        {
+          "kpId": "qbank-biology-bio-10",
+          "kpName": "花的结构与果实形成",
+          "reason": "现有课标未涉及花的结构与果实形成相关内容"
+        },
+        {
+          "kpId": "qbank-biology-bio-25",
+          "kpName": "输血与血型",
+          "reason": "现有课标未涉及输血与血型的相关内容"
+        },
+        {
+          "kpId": "qbank-biology-bio-49",
+          "kpName": "科学探究与实验设计",
+          "reason": "现有课标无通用科学探究与实验设计的对应内容"
+        },
+        {
+          "kpId": "qbank-biology-bio-31",
+          "kpName": "动物的运动",
+          "reason": "现有课标未涉及动物运动的相关内容"
+        },
+        {
+          "kpId": "qbank-biology-bio-32",
+          "kpName": "动物的行为",
+          "reason": "现有课标未涉及动物行为的相关内容"
+        }
+      ],
+      "crossStage": [],
+      "reviewFocusCount": 17,
+      "reviewFocus": [
+        {
+          "kpId": "qbank-biology-bio-07",
+          "kpName": "绿色植物的主要类群",
+          "code": "2.2.1",
+          "reason": "课标仅介绍藻类的基本特征，未涉及绿色植物其他类群及类群划分的相关内容，无法覆盖完整知识点"
+        },
+        {
+          "kpId": "qbank-biology-bio-09",
+          "kpName": "根的结构与水分吸收",
+          "code": "4.1.3",
+          "reason": "课标仅说明根的生长与根尖分生区、伸长区的关系，未涉及根的结构及水分吸收的核心内容，与知识点不对应"
+        },
+        {
+          "kpId": "qbank-biology-bio-14",
+          "kpName": "碳氧平衡与植被保护",
+          "code": "cbs-2022:BP.01",
+          "reason": "课标仅提及植物可维持碳氧平衡，未涉及植被保护的相关内容，无法完整覆盖对应知识点"
+        },
+        {
+          "kpId": "qbank-biology-bio-15",
+          "kpName": "人的生殖与发育",
+          "code": "cbs-2022:BH.01",
+          "reason": "课标仅提及需认识生殖过程的基本事实，未覆盖人的发育相关内容，无法完整对应知识点"
+        },
+        {
+          "kpId": "qbank-biology-bio-15",
+          "kpName": "人的生殖与发育",
+          "code": "5.5.7",
+          "reason": "课标仅介绍青春期的生理变化这一发育相关的部分内容，未涉及人的生殖及完整发育的知识点，覆盖范围不足"
+        },
+        {
+          "kpId": "qbank-biology-bio-20",
+          "kpName": "呼吸系统的组成",
+          "code": "5.3.3",
+          "reason": "课标仅描述肺泡与血液、血液与组织细胞的气体交换过程，未涉及呼吸系统组成的相关内容，与知识点不对应"
+        },
+        {
+          "kpId": "qbank-biology-bio-22",
+          "kpName": "血液的组成与功能",
+          "code": "5.2.1",
+          "reason": "课标仅说明血液是血液循环系统的组成部分，未覆盖血液的组成与功能的核心内容，无法对应知识点"
+        },
+        {
+          "kpId": "qbank-biology-bio-23",
+          "kpName": "血管与心脏",
+          "code": "5.2.1",
+          "reason": "课标仅提及心脏、血管是血液循环系统的组成部分，未覆盖血管与心脏的结构、功能等核心知识点内容"
+        },
+        {
+          "kpId": "qbank-biology-bio-27",
+          "kpName": "神经系统的组成",
+          "code": "5.5.2",
+          "reason": "课标仅介绍反射与反射弧的神经调节相关内容，未涉及神经系统组成的知识点，内容不对应"
+        },
+        {
+          "kpId": "qbank-biology-bio-27",
+          "kpName": "神经系统的组成",
+          "code": "cbs-2022:BH.01",
+          "reason": "课标所列的需认识的人体生理过程中未包含神经调节或神经系统相关内容，不覆盖该知识点"
+        },
+        {
+          "kpId": "qbank-biology-bio-48",
+          "kpName": "人体消化、呼吸、循环与泌尿的综合联系",
+          "code": "5.2.2",
+          "reason": "课标仅介绍血液循环的路径与功能，未涉及消化、呼吸、泌尿系统及多系统间综合联系的内容，无法覆盖知识点"
+        },
+        {
+          "kpId": "qbank-biology-bio-38",
+          "kpName": "植物的生殖",
+          "code": "9.2.3",
+          "reason": "课标仅涉及扦插这一植物无性生殖的探究实践活动，未覆盖植物生殖的整体核心内容，无法完整对应知识点"
+        },
+        {
+          "kpId": "qbank-biology-bio-39",
+          "kpName": "昆虫、两栖动物和鸟的生殖发育",
+          "code": "cbs-2022:BG.01",
+          "reason": "课标仅介绍生物生殖的通用类型，未覆盖昆虫、两栖动物、鸟类的生殖发育的具体知识点内容"
+        },
+        {
+          "kpId": "qbank-biology-bio-42",
+          "kpName": "生物的变异与进化",
+          "code": "cbs-2022:BG.02",
+          "reason": "课标仅涉及遗传与变异的相关内容，未覆盖生物进化的部分，无法完整对应生物的变异与进化知识点"
+        },
+        {
+          "kpId": "qbank-biology-bio-42",
+          "kpName": "生物的变异与进化",
+          "code": "cbs-2022:BG.03",
+          "reason": "课标仅涉及生物进化的相关内容，未覆盖生物变异的部分，无法完整对应生物的变异与进化知识点"
+        },
+        {
+          "kpId": "qbank-biology-bio-43",
+          "kpName": "传染病及其预防",
+          "code": "6.1.2",
+          "reason": "该课标条目仅列举常见传染病的类型并说明其对人体健康的威胁，未涉及传染病预防的相关内容，未完整覆盖传染病及其预防知识点，仅属于同一主题范畴"
+        },
+        {
+          "kpId": "qbank-biology-bio-50",
+          "kpName": "生物技术与生物科学素养",
+          "code": "cbs-2022:BX.01",
+          "reason": "该课标条目仅介绍跨学科实践的课时安排、常见活动类型及跨学科知识运用要求，未涉及生物技术与生物科学素养的相关内容，二者不对应"
+        }
+      ],
+      "csv": "data/incoming/standards-review/confirmed-biology.csv",
+      "finalCoverage": {
+        "mappedKnowledgePoints": 43,
+        "confirmedCoverage": 0.86,
+        "gatePassed": true,
+        "standards": 40,
+        "mappedStandards": 35
+      },
+      "remainingUnmappedCount": 7
+    },
+    {
+      "subjectId": "science",
+      "totalKnowledgePoints": 40,
+      "beforeMapped": 12,
+      "beforeCoverage": 0.3,
+      "proposedMappings": 41,
+      "newlyMappedKnowledgePoints": 26,
+      "afterMapped": 38,
+      "afterCoverage": 0.95,
+      "gateAfter": true,
+      "noMatch": [
+        {
+          "kpId": "qbank-science-kx-33",
+          "kpName": "观察与实验方法",
+          "reason": "现有课标未包含通用观察与实验方法的相关内容"
+        },
+        {
+          "kpId": "qbank-science-kx-21",
+          "kpName": "物体的沉浮",
+          "reason": "现有课标未包含物体沉浮的相关内容"
+        }
+      ],
+      "crossStage": [
+        {
+          "kpId": "qbank-science-kx-02",
+          "kpName": "植物的茎与叶",
+          "code": "sci-129",
+          "stage": "1-2年级"
+        },
+        {
+          "kpId": "qbank-science-kx-03",
+          "kpName": "花与果实",
+          "code": "sci-129",
+          "stage": "1-2年级"
+        },
+        {
+          "kpId": "qbank-science-kx-07",
+          "kpName": "种子的萌发",
+          "code": "sci-128",
+          "stage": "1-2年级"
+        },
+        {
+          "kpId": "qbank-science-kx-18",
+          "kpName": "食物与营养",
+          "code": "sci-146",
+          "stage": "5-6年级"
+        }
+      ],
+      "reviewFocusCount": 20,
+      "reviewFocus": [
+        {
+          "kpId": "qbank-science-kx-05",
+          "kpName": "天气与云雨",
+          "code": "css-2022:2.DQ.01",
+          "reason": "课标条目仅涉及气象要素测量、天气描述及岩石土壤相关内容，未明确覆盖云雨相关的知识点内容"
+        },
+        {
+          "kpId": "qbank-science-kx-05",
+          "kpName": "天气与云雨",
+          "code": "css-2022:1.DQ.01",
+          "reason": "课标条目仅提及描述天气、季节变化，未明确覆盖云雨相关的知识点内容"
+        },
+        {
+          "kpId": "qbank-science-kx-06",
+          "kpName": "材料与用途",
+          "code": "css-2022:1.WZ.01",
+          "reason": "课标条目仅涉及常见物体外部特征分类及水的特征相关内容，未覆盖材料与用途的知识点"
+        },
+        {
+          "kpId": "qbank-science-kx-06",
+          "kpName": "材料与用途",
+          "code": "css-2022:1.JG.01",
+          "reason": "课标条目仅涉及用简单材料制作作品及改进想法的工程设计内容，未覆盖材料与用途的知识点"
+        },
+        {
+          "kpId": "qbank-science-kx-07",
+          "kpName": "种子的萌发",
+          "code": "sci-128",
+          "reason": "课标条目仅介绍植物生存生长所需的条件，未涉及种子萌发的相关内容，无法覆盖该知识点"
+        },
+        {
+          "kpId": "qbank-science-kx-08",
+          "kpName": "动物的生命周期",
+          "code": "sci-159",
+          "reason": "课标条目仅涉及胎生、卵生动物的繁殖方式，未覆盖动物完整生命周期的相关内容"
+        },
+        {
+          "kpId": "qbank-science-kx-09",
+          "kpName": "水与空气",
+          "code": "css-2022:2.WZ.01",
+          "reason": "课标条目仅涉及空气的性质相关内容，未提及水的相关知识，无法覆盖水与空气的完整知识点"
+        },
+        {
+          "kpId": "qbank-science-kx-09",
+          "kpName": "水与空气",
+          "code": "css-2022:1.WZ.01",
+          "reason": "课标条目仅涉及水的特征相关内容，未提及空气的相关知识，无法覆盖水与空气的完整知识点"
+        },
+        {
+          "kpId": "qbank-science-kx-11",
+          "kpName": "声音的产生与传播",
+          "code": "css-2022:2.WZ.04",
+          "reason": "课标条目仅涉及声音的产生及声音的强弱、高低特征，未覆盖声音传播的相关内容，无法完整覆盖该知识点"
+        },
+        {
+          "kpId": "qbank-science-kx-13",
+          "kpName": "溶解与分离",
+          "code": "css-2022:2.WZ.02",
+          "reason": "课标条目仅提及部分物质可溶解在水中，未涉及溶解后分离的相关内容，无法覆盖溶解与分离的完整知识点"
+        },
+        {
+          "kpId": "qbank-science-kx-14",
+          "kpName": "气温与气候",
+          "code": "css-2022:2.DQ.01",
+          "reason": "课标条目仅涉及气温测量、天气描述等内容，未提及气候相关知识，无法覆盖气温与气候的完整知识点"
+        },
+        {
+          "kpId": "qbank-science-kx-14",
+          "kpName": "气温与气候",
+          "code": "css-2022:1.DQ.01",
+          "reason": "课标条目仅提及描述天气、季节变化，未涉及气温、气候的相关知识点内容"
+        },
+        {
+          "kpId": "qbank-science-kx-17",
+          "kpName": "岩石与土壤",
+          "code": "css-2022:3.DQ.01",
+          "reason": "课标条目仅涉及地形、地表变化及常见岩石的相关内容，未提及土壤相关知识，无法覆盖岩石与土壤的完整知识点"
+        },
+        {
+          "kpId": "qbank-science-kx-37",
+          "kpName": "声音与乐器",
+          "code": "css-2022:2.WZ.04",
+          "reason": "课标条目仅涉及声音的产生、特征及电路相关内容，未提及声音与乐器的相关知识点"
+        },
+        {
+          "kpId": "qbank-science-kx-38",
+          "kpName": "电与生活",
+          "code": "css-2022:2.WZ.04",
+          "reason": "课标条目仅涉及简单电路、导体绝缘体及用电安全的基础知识，未覆盖电与生活的相关应用类知识点"
+        },
+        {
+          "kpId": "qbank-science-kx-26",
+          "kpName": "形状与结构",
+          "code": "css-2022:3.JG.02",
+          "reason": "课标内容为简单工程任务的实施流程，未涉及形状与结构相关知识点，仅同属工程类主题，未覆盖对应内容"
+        },
+        {
+          "kpId": "qbank-science-kx-26",
+          "kpName": "形状与结构",
+          "code": "css-2022:1.JG.01",
+          "reason": "课标仅要求用简单材料制作作品并说明改进想法，未涉及形状与结构相关知识点，未覆盖对应内容"
+        },
+        {
+          "kpId": "qbank-science-kx-31",
+          "kpName": "太阳系与月相",
+          "code": "css-2022:3.DQ.02",
+          "reason": "课标仅提及认识太阳系，未涉及月相相关核心内容，未完整覆盖太阳系与月相知识点，对应性不足"
+        },
+        {
+          "kpId": "qbank-science-kx-31",
+          "kpName": "太阳系与月相",
+          "code": "css-2022:2.DQ.02",
+          "reason": "课标仅提及太阳、月球的基本特征与影子变化观察，未涉及太阳系、月相的相关内容，未覆盖太阳系与月相知识点"
+        },
+        {
+          "kpId": "qbank-science-kx-34",
+          "kpName": "四季与昼夜",
+          "code": "css-2022:1.DQ.01",
+          "reason": "课标仅提及可描述季节变化、观察日月位置变化，未涉及昼夜交替、四季形成的核心内容，未覆盖四季与昼夜知识点"
+        }
+      ],
+      "csv": "data/incoming/standards-review/confirmed-science.csv",
+      "finalCoverage": {
+        "mappedKnowledgePoints": 38,
+        "confirmedCoverage": 0.95,
+        "gatePassed": true,
+        "standards": 63,
+        "mappedStandards": 48
+      },
+      "remainingUnmappedCount": 2
+    },
+    {
+      "subjectId": "history",
+      "totalKnowledgePoints": 50,
+      "beforeMapped": 17,
+      "beforeCoverage": 0.34,
+      "proposedMappings": 45,
+      "newlyMappedKnowledgePoints": 32,
+      "afterMapped": 49,
+      "afterCoverage": 0.98,
+      "gateAfter": true,
+      "noMatch": [
+        {
+          "kpId": "qbank-history-ls-32",
+          "kpName": "新中国的科技、教育与文化",
+          "reason": "给定课标未涉及相关内容要求"
+        }
+      ],
+      "crossStage": [],
+      "reviewFocusCount": 0,
+      "reviewFocus": [],
+      "csv": "data/incoming/standards-review/confirmed-history.csv",
+      "finalCoverage": {
+        "mappedKnowledgePoints": 49,
+        "confirmedCoverage": 0.98,
+        "gatePassed": true,
+        "standards": 35,
+        "mappedStandards": 29
+      },
+      "remainingUnmappedCount": 1
+    },
+    {
+      "subjectId": "geography",
+      "totalKnowledgePoints": 47,
+      "beforeMapped": 7,
+      "beforeCoverage": 0.1489,
+      "proposedMappings": 48,
+      "newlyMappedKnowledgePoints": 40,
+      "afterMapped": 47,
+      "afterCoverage": 1,
+      "gateAfter": true,
+      "noMatch": [],
+      "crossStage": [],
+      "reviewFocusCount": 0,
+      "reviewFocus": [],
+      "csv": "data/incoming/standards-review/confirmed-geography.csv",
+      "finalCoverage": {
+        "mappedKnowledgePoints": 47,
+        "confirmedCoverage": 1,
+        "gatePassed": true,
+        "standards": 28,
+        "mappedStandards": 25
+      },
+      "remainingUnmappedCount": 0
+    },
+    {
+      "subjectId": "morals",
+      "totalKnowledgePoints": 50,
+      "beforeMapped": 19,
+      "beforeCoverage": 0.38,
+      "proposedMappings": 49,
+      "newlyMappedKnowledgePoints": 31,
+      "afterMapped": 50,
+      "afterCoverage": 1,
+      "gateAfter": true,
+      "noMatch": [],
+      "crossStage": [],
+      "reviewFocusCount": 0,
+      "reviewFocus": [],
+      "csv": "data/incoming/standards-review/confirmed-morals.csv",
+      "finalCoverage": {
+        "mappedKnowledgePoints": 50,
+        "confirmedCoverage": 1,
+        "gatePassed": true,
+        "standards": 64,
+        "mappedStandards": 47
+      },
+      "remainingUnmappedCount": 0
+    }
+  ],
+  "applied": {
+    "appliedAt": "2026-11-25T09:39:32.009Z",
+    "files": 9,
+    "rows": 586,
+    "errors": 0,
+    "warnings": 0,
+    "idempotent": true,
+    "totalMappingsAfter": 1835,
+    "lowConfidenceMappingsAfter": 0
+  },
+  "related": {
+    "coverage": "docs/reports/r1-multi-subject-standards.json",
+    "queue": "docs/reports/r1-standards-review-queue.json",
+    "todo": "docs/STANDARDS-REVIEW-TODO.md",
+    "backup": "backups/nonmath-kp-standards-before.csv"
+  }
+}

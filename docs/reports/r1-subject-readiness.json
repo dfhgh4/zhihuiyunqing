@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T10:04:37.651Z",
+  "generatedAt": "2026-11-25T12:01:14.634Z",
   "thresholds": {
     "questionReviewCoverage": 0.95,
     "prerequisiteCoverage": 0.8,
@@ -8,8 +8,8 @@
   },
   "totals": {
     "subjects": 10,
-    "ready": 0,
-    "blocked": 10
+    "ready": 2,
+    "blocked": 8
   },
   "subjects": [
     {
@@ -28,9 +28,9 @@
         "coverage": 1
       },
       "standards": {
-        "standards": 22,
-        "mappedKnowledgePoints": 18,
-        "coverage": 0.36
+        "standards": 40,
+        "mappedKnowledgePoints": 43,
+        "coverage": 0.86
       },
       "diagnosisEval": {
         "cases": 0
@@ -38,19 +38,18 @@
       "checks": {
         "questionReview": true,
         "prerequisites": true,
-        "standards": false,
+        "standards": true,
         "diagnosisEval": false
       },
       "ready": false,
       "blockedBy": [
-        "standards",
         "diagnosisEval"
       ]
     },
     {
       "subjectId": "chemistry",
       "name": "化学",
-      "knowledgePoints": 84,
+      "knowledgePoints": 92,
       "questions": {
         "total": 500,
         "autoGradable": 500,
@@ -58,29 +57,26 @@
         "reviewCoverage": 1
       },
       "prerequisites": {
-        "edges": 83,
-        "connectedKnowledgePoints": 84,
+        "edges": 107,
+        "connectedKnowledgePoints": 92,
         "coverage": 1
       },
       "standards": {
-        "standards": 10,
-        "mappedKnowledgePoints": 15,
-        "coverage": 0.1786
+        "standards": 96,
+        "mappedKnowledgePoints": 92,
+        "coverage": 1
       },
       "diagnosisEval": {
-        "cases": 0
+        "cases": 20
       },
       "checks": {
         "questionReview": true,
         "prerequisites": true,
-        "standards": false,
-        "diagnosisEval": false
+        "standards": true,
+        "diagnosisEval": true
       },
-      "ready": false,
-      "blockedBy": [
-        "standards",
-        "diagnosisEval"
-      ]
+      "ready": true,
+      "blockedBy": []
     },
     {
       "subjectId": "chinese",
@@ -98,9 +94,9 @@
         "coverage": 1
       },
       "standards": {
-        "standards": 14,
-        "mappedKnowledgePoints": 10,
-        "coverage": 0.2273
+        "standards": 46,
+        "mappedKnowledgePoints": 44,
+        "coverage": 1
       },
       "diagnosisEval": {
         "cases": 0
@@ -108,12 +104,11 @@
       "checks": {
         "questionReview": true,
         "prerequisites": true,
-        "standards": false,
+        "standards": true,
         "diagnosisEval": false
       },
       "ready": false,
       "blockedBy": [
-        "standards",
         "diagnosisEval"
       ]
     },
@@ -133,9 +128,9 @@
         "coverage": 1
       },
       "standards": {
-        "standards": 49,
-        "mappedKnowledgePoints": 14,
-        "coverage": 0.2917
+        "standards": 165,
+        "mappedKnowledgePoints": 42,
+        "coverage": 0.875
       },
       "diagnosisEval": {
         "cases": 0
@@ -143,12 +138,11 @@
       "checks": {
         "questionReview": true,
         "prerequisites": true,
-        "standards": false,
+        "standards": true,
         "diagnosisEval": false
       },
       "ready": false,
       "blockedBy": [
-        "standards",
         "diagnosisEval"
       ]
     },
@@ -168,9 +162,9 @@
         "coverage": 1
       },
       "standards": {
-        "standards": 6,
-        "mappedKnowledgePoints": 7,
-        "coverage": 0.1489
+        "standards": 28,
+        "mappedKnowledgePoints": 47,
+        "coverage": 1
       },
       "diagnosisEval": {
         "cases": 0
@@ -178,12 +172,11 @@
       "checks": {
         "questionReview": true,
         "prerequisites": true,
-        "standards": false,
+        "standards": true,
         "diagnosisEval": false
       },
       "ready": false,
       "blockedBy": [
-        "standards",
         "diagnosisEval"
       ]
     },
@@ -203,9 +196,9 @@
         "coverage": 1
       },
       "standards": {
-        "standards": 16,
-        "mappedKnowledgePoints": 18,
-        "coverage": 0.36
+        "standards": 35,
+        "mappedKnowledgePoints": 49,
+        "coverage": 0.98
       },
       "diagnosisEval": {
         "cases": 0
@@ -213,12 +206,11 @@
       "checks": {
         "questionReview": true,
         "prerequisites": true,
-        "standards": false,
+        "standards": true,
         "diagnosisEval": false
       },
       "ready": false,
       "blockedBy": [
-        "standards",
         "diagnosisEval"
       ]
     },
@@ -238,12 +230,12 @@
         "coverage": 0.9989
       },
       "standards": {
-        "standards": 855,
-        "mappedKnowledgePoints": 868,
-        "coverage": 0.9394
+        "standards": 314,
+        "mappedKnowledgePoints": 900,
+        "coverage": 0.974
       },
       "diagnosisEval": {
-        "cases": 100
+        "cases": 20
       },
       "checks": {
         "questionReview": false,
@@ -272,9 +264,9 @@
         "coverage": 1
       },
       "standards": {
-        "standards": 41,
-        "mappedKnowledgePoints": 20,
-        "coverage": 0.4
+        "standards": 64,
+        "mappedKnowledgePoints": 50,
+        "coverage": 1
       },
       "diagnosisEval": {
         "cases": 0
@@ -282,12 +274,11 @@
       "checks": {
         "questionReview": true,
         "prerequisites": true,
-        "standards": false,
+        "standards": true,
         "diagnosisEval": false
       },
       "ready": false,
       "blockedBy": [
-        "standards",
         "diagnosisEval"
       ]
     },
@@ -307,24 +298,21 @@
         "coverage": 1
       },
       "standards": {
-        "standards": 23,
-        "mappedKnowledgePoints": 32,
-        "coverage": 0.2148
+        "standards": 220,
+        "mappedKnowledgePoints": 146,
+        "coverage": 0.9799
       },
       "diagnosisEval": {
-        "cases": 0
+        "cases": 20
       },
       "checks": {
         "questionReview": true,
         "prerequisites": true,
-        "standards": false,
-        "diagnosisEval": false
+        "standards": true,
+        "diagnosisEval": true
       },
-      "ready": false,
-      "blockedBy": [
-        "standards",
-        "diagnosisEval"
-      ]
+      "ready": true,
+      "blockedBy": []
     },
     {
       "subjectId": "science",
@@ -342,9 +330,9 @@
         "coverage": 1
       },
       "standards": {
-        "standards": 35,
-        "mappedKnowledgePoints": 12,
-        "coverage": 0.3
+        "standards": 63,
+        "mappedKnowledgePoints": 38,
+        "coverage": 0.95
       },
       "diagnosisEval": {
         "cases": 0
@@ -352,19 +340,19 @@
       "checks": {
         "questionReview": true,
         "prerequisites": true,
-        "standards": false,
+        "standards": true,
         "diagnosisEval": false
       },
       "ready": false,
       "blockedBy": [
-        "standards",
         "diagnosisEval"
       ]
     }
   ],
   "notes": [
     "ready 只代表练习/诊断/路径的代码与数据门禁，不代表教研签字。",
-    "非数学课标与诊断案例需外部数据；当前会显示为 blockedBy=standards/diagnosisEval。",
-    "规则先修边为 soft，不是教研确认；物理/化学的 livebook 知识点尚未接入先修图。"
+    "诊断案例按数据集版本统计：数学 1.0，其他学科 1.0-<subject>。",
+    "未生成诊断案例的学科仍会显示 blockedBy=diagnosisEval。",
+    "规则先修边（含临时 hard 边）不是教研确认。"
   ]
 }

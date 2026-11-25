@@ -1,0 +1,48 @@
+{
+  "reportVersion": 1,
+  "generatedAt": "2026-11-25T12:04:57.502Z",
+  "scope": "R1-7 学科开关回归",
+  "subjectId": "physics",
+  "mode": "disabled",
+  "baseUrl": "http://localhost:3100",
+  "knowledgePointId": "qbank-physics-ph-12",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "取到该学科知识点",
+      "ok": true,
+      "detail": "kp=qbank-physics-ph-12"
+    },
+    {
+      "name": "关闭时练习取题返回 403",
+      "ok": true,
+      "detail": "status=403 code=FORBIDDEN"
+    },
+    {
+      "name": "关闭时诊断会话返回 403",
+      "ok": true,
+      "detail": "status=403 code=FORBIDDEN"
+    },
+    {
+      "name": "关闭时学习路径返回 403",
+      "ok": true,
+      "detail": "status=403 code=FORBIDDEN"
+    }
+  ],
+  "responses": {
+    "practice": {
+      "status": 403,
+      "code": "FORBIDDEN"
+    },
+    "diagnosis": {
+      "status": 403,
+      "code": "FORBIDDEN"
+    },
+    "path": {
+      "status": 403,
+      "code": "FORBIDDEN"
+    }
+  }
+}

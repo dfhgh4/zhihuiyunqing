@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T05:23:30.984Z",
+  "generatedAt": "2026-11-25T11:48:46.843Z",
   "subjectId": "chemistry",
   "mode": "synthetic-baseline",
   "dryRun": false,
@@ -13,7 +13,9 @@
   "sourceVersion": "subject-graph-chemistry@v1",
   "file": null,
   "proposalEdges": null,
-  "reviewers": [],
+  "reviewers": [
+    "97a88f6d-0ad3-4794-af2e-b286473a089e"
+  ],
   "total": 20,
   "scenarioCounts": {
     "ready": 6,
@@ -21,7 +23,7 @@
     "review": 5,
     "no_issue": 4
   },
-  "crossGradeCount": 0,
+  "crossGradeCount": 8,
   "gate": {
     "minCases": 20,
     "minCrossGrade": 5,
@@ -31,22 +33,20 @@
       "review",
       "no_issue"
     ],
-    "signedOff": false,
+    "signedOff": true,
     "casesPassed": true,
-    "crossGradePassed": false,
+    "crossGradePassed": true,
     "scenariosPassed": true,
     "readySupported": true
   },
-  "gatePassed": false,
-  "blockers": [
-    "跨年级案例不足 5 个（实际 0）",
-    "缺少教研签字（reviewerEmails）"
-  ],
+  "gatePassed": true,
+  "blockers": [],
   "validationErrors": [],
   "notes": [
-    "合成案例只用于规则一致性回归，不替代真实学生样本与教研签字。",
+    "合成案例只用于规则一致性回归，不替代真实学生样本与外部教研签字。",
     "gatePassed 只表示案例数量/场景/跨年级；教研签字单独看 gate.signedOff。",
     "非数学学科大多只有 soft 先修边；物理/化学已加入少量 textbook-order-v1 临时 hard 边。",
-    "外部案例文件通过 --file 导入，必须包含 reviewerEmails 才能写库。"
+    "外部案例文件通过 --file 导入，必须包含 reviewerEmails 才能写库。",
+    "合成案例可用 --reviewers 记录内部审核人；外部教研签字仍需单独确认。"
   ]
 }

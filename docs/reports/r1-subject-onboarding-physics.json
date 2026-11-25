@@ -1,0 +1,190 @@
+{
+  "reportVersion": 1,
+  "generatedAt": "2026-11-25T12:06:22.598Z",
+  "scope": "R1-7 学科上线门禁证据（physics）",
+  "subjectId": "physics",
+  "ready": true,
+  "blockers": [],
+  "warnings": [
+    "外部教研签字未完成：当前数据集为内部审核人代签，不能替代外部教研机构签字。",
+    "FEATURE_SUBJECT_PHYSICS 未开启（默认关闭）"
+  ],
+  "checks": {
+    "questionReview": true,
+    "prerequisites": true,
+    "standards": true,
+    "diagnosisCases": true,
+    "diagnosisScenarios": true,
+    "crossGradeCases": true,
+    "diagnosisSignedOff": true,
+    "diagnosisEval": true,
+    "multiSubjectE2E": true,
+    "switchDisabled403": true,
+    "switchEnabledOK": true
+  },
+  "sourceReadiness": {
+    "knowledgePoints": 149,
+    "questions": {
+      "total": 500,
+      "autoGradable": 500,
+      "publishedVerifiedReviewer": 500,
+      "reviewCoverage": 1
+    },
+    "prerequisites": {
+      "edges": 148,
+      "connectedKnowledgePoints": 149,
+      "coverage": 1
+    },
+    "standards": {
+      "standards": 220,
+      "mappedKnowledgePoints": 146,
+      "coverage": 0.9799
+    },
+    "diagnosisEval": {
+      "cases": 20
+    }
+  },
+  "diagnosis": {
+    "dataset": {
+      "name": "m1-student-cases",
+      "version": "1.0-physics",
+      "rulesVersion": "diagnosis-rules-v1-physics",
+      "graphVersion": "subject-graph-physics@v1"
+    },
+    "total": 20,
+    "scenarioCounts": {
+      "ready": 5,
+      "insufficient_evidence": 6,
+      "review": 5,
+      "no_issue": 4
+    },
+    "crossGradeCount": 9,
+    "reviewers": [
+      "97a88f6d-0ad3-4794-af2e-b286473a089e"
+    ],
+    "gate": {
+      "minCases": 20,
+      "minCrossGrade": 5,
+      "requiredScenarios": [
+        "ready",
+        "insufficient_evidence",
+        "review",
+        "no_issue"
+      ],
+      "signedOff": true,
+      "casesPassed": true,
+      "crossGradePassed": true,
+      "scenariosPassed": true,
+      "readySupported": true
+    },
+    "gatePassed": true,
+    "casesBlockers": [],
+    "eval": {
+      "passed": true,
+      "metrics": {
+        "total": 20,
+        "statusAccuracy": 1,
+        "conditionalTop1": 1,
+        "conditionalTop3": 1,
+        "abstentionRate": 1,
+        "noIssueAccuracy": 1,
+        "reviewRecall": 1,
+        "avgEvidenceCount": 2
+      },
+      "thresholds": {
+        "conditionalTop1": 0.7,
+        "conditionalTop3": 0.85,
+        "abstentionRate": 1,
+        "noIssueAccuracy": 1
+      },
+      "blockers": []
+    }
+  },
+  "contentReview": {
+    "publishedCount": 1,
+    "entries": [
+      {
+        "knowledgePointId": "qbank-physics-ph-19",
+        "status": "published",
+        "title": "物理微课：密度的计算 1795483041160"
+      }
+    ]
+  },
+  "multiSubjectE2E": {
+    "checks": 7,
+    "failed": 0
+  },
+  "switchRegression": {
+    "disabled": {
+      "report": "docs/reports/r1-subject-switch-regression-physics-disabled.json",
+      "baseUrl": "http://localhost:3100",
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "取到该学科知识点",
+          "ok": true,
+          "detail": "kp=qbank-physics-ph-12"
+        },
+        {
+          "name": "关闭时练习取题返回 403",
+          "ok": true,
+          "detail": "status=403 code=FORBIDDEN"
+        },
+        {
+          "name": "关闭时诊断会话返回 403",
+          "ok": true,
+          "detail": "status=403 code=FORBIDDEN"
+        },
+        {
+          "name": "关闭时学习路径返回 403",
+          "ok": true,
+          "detail": "status=403 code=FORBIDDEN"
+        }
+      ]
+    },
+    "enabled": {
+      "report": "docs/reports/r1-subject-switch-regression-physics-enabled.json",
+      "baseUrl": "http://localhost:3101",
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "取到该学科知识点",
+          "ok": true,
+          "detail": "kp=qbank-physics-ph-12"
+        },
+        {
+          "name": "开启时练习可取题",
+          "ok": true,
+          "detail": "status=200 count=2"
+        },
+        {
+          "name": "开启时诊断会话可创建",
+          "ok": true,
+          "detail": "status=201 id=126c763a-82f5-4a6e-b575-2547af8e3104"
+        },
+        {
+          "name": "开启时学习路径可生成",
+          "ok": true,
+          "detail": "status=200 items=5"
+        }
+      ]
+    }
+  },
+  "featureFlag": {
+    "name": "FEATURE_SUBJECT_PHYSICS",
+    "enabled": false
+  },
+  "evidence": {
+    "readiness": "docs/reports/r1-subject-readiness.json",
+    "cases": "docs/reports/r1-subject-cases-physics.json",
+    "eval": "docs/reports/r1-subject-eval-physics.json",
+    "e2e": "docs/reports/r1-multi-subject-e2e.json",
+    "content": "docs/reports/r2-science-content-review.json",
+    "switchDisabled": "docs/reports/r1-subject-switch-regression-physics-disabled.json",
+    "switchEnabled": "docs/reports/r1-subject-switch-regression-physics-enabled.json"
+  }
+}

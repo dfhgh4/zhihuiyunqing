@@ -99,14 +99,18 @@ async function main(): Promise<void> {
     .groupBy(curriculumStandards.subjectId);
 
   const caseDatasets = await db
-    .select({ name: evalDatasets.name, count: sql<number>`count(${evalItems.id})::int` })
+    .select({
+      name: evalDatasets.name,
+      version: evalDatasets.version,
+      count: sql<number>`count(${evalItems.id})::int`,
+    })
     .from(evalDatasets)
     .leftJoin(evalItems, eq(evalItems.datasetId, evalDatasets.id))
     .where(eq(evalDatasets.kind, "student_case"))
-    .groupBy(evalDatasets.name);
-  const mathCases = caseDatasets
-    .filter((row) => !row.name.includes("physics") && !row.name.includes("chemistry"))
-    .reduce((sum, row) => sum + Number(row.count), 0);
+    .groupBy(evalDatasets.name, evalDatasets.version);
+  const casesByVersion = new Map(
+    caseDatasets.map((row) => [row.version, Number(row.count)]),
+  );
 
   const subjectsReadiness = subjectRows
     .sort((a, b) => a.id.localeCompare(b.id))
@@ -121,7 +125,10 @@ async function main(): Promise<void> {
       const edgeCoverage = kpTotal === 0 ? 0 : Number(edge?.connected ?? 0) / kpTotal;
       const standardCoverage =
         kpTotal === 0 ? 0 : Number(standard?.mappedKps ?? 0) / kpTotal;
-      const evalCases = subject.id === "math" ? mathCases : 0;
+      const evalCases =
+        casesByVersion.get(
+          subject.id === "math" ? "1.0" : `1.0-${subject.id}`,
+        ) ?? 0;
 
       const checks = {
         questionReview: autoGradable > 0 && reviewCoverage >= 0.95,
@@ -176,8 +183,9 @@ async function main(): Promise<void> {
     subjects: subjectsReadiness,
     notes: [
       "ready 只代表练习/诊断/路径的代码与数据门禁，不代表教研签字。",
-      "非数学课标与诊断案例需外部数据；当前会显示为 blockedBy=standards/diagnosisEval。",
-      "规则先修边为 soft，不是教研确认；物理/化学的 livebook 知识点尚未接入先修图。",
+      "诊断案例按数据集版本统计：数学 1.0，其他学科 1.0-<subject>。",
+      "未生成诊断案例的学科仍会显示 blockedBy=diagnosisEval。",
+      "规则先修边（含临时 hard 边）不是教研确认。",
     ],
   };
 

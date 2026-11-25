@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-11-25T11:46:50.920Z",
+  "mode": "csv-apply",
+  "csvPath": "../../data/incoming/chemistry-high-school-edges.csv",
+  "subjects": [
+    "chemistry"
+  ],
+  "errors": [],
+  "csv": {
+    "rows": 24,
+    "applied": 24,
+    "missingKnowledgePoints": [],
+    "crossSubjectRejected": []
+  },
+  "totals": {
+    "edges": 107,
+    "subjects": 1,
+    "cycles": []
+  },
+  "bySubject": {
+    "chemistry": {
+      "total": 107,
+      "hard": 22,
+      "soft": 85,
+      "knowledgePoints": 92,
+      "isolatedKnowledgePoints": 0,
+      "coverage": 1
+    }
+  },
+  "bySource": {
+    "chem-bridge-v1": 24,
+    "kg-fill-v1": 37,
+    "question-bank-rule@v1.0": 38,
+    "textbook-order-v1": 8
+  },
+  "notes": [
+    "from_kp_id = 先修知识点，to_kp_id = 后续知识点。",
+    "规则先修边（question-bank-rule@v1.0）为覆盖表顺序，非教研确认。",
+    "非数学课标映射与教研先修边仍待外部数据。"
+  ]
+}
