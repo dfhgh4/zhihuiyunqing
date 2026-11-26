@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-import { AppShell } from "@/components/app-shell";
+import { PortalShell } from "@/components/portal-shell";
 
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "K12 诊断引擎 · 七年级数学",
-  description: "诊断驱动的初中数学学习引擎：先判分，再沿先修链定位缺口。",
+  title: "K12 诊断引擎 · 学习成长平台",
+  description:
+    "面向学员、家长、教师与机构的 K12 学习诊断平台：先判分，再沿先修链定位缺口。",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="zh-CN">
       <body>
-        <AppShell>{children}</AppShell>
+        <PortalShell>{children}</PortalShell>
       </body>
     </html>
   );

@@ -3,8 +3,10 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 
+import { Icon } from "@/components/icons";
 import { PageActions } from "@/components/page-actions";
 import { PageHeader } from "@/components/page-header";
+import { PortalBanner } from "@/components/portal-banner";
 import { ErrorState, LoadingState } from "@/components/states";
 import { api } from "@/lib/client-api";
 import { SUBJECTS, subjectName } from "@/lib/subjects";
@@ -395,6 +397,7 @@ export default function TeacherPage() {
   return (
     <div>
       <PageHeader
+        eyebrow="教师端 · 教学空间"
         title="教师工作台"
         lede="建班、邀请学生、布置作业并批改。学生可用学号 + 激活码进入机构空间，不强制手机号或邮箱。"
         actions={
@@ -402,14 +405,41 @@ export default function TeacherPage() {
         }
       />
 
+      <PortalBanner
+        icon={isInstitution ? "cap" : "compass"}
+        eyebrow="教学总览"
+        title={
+          isInstitution
+            ? "把时间留给教学，把判断交给证据"
+            : "从一个班级开始，建立你的教学空间"
+        }
+        lede={
+          isInstitution
+            ? "先看班级整体掌握度，再决定讲什么、练什么；作业发布后自动判分，批改只处理需要人判断的部分。"
+            : "个人空间可以继续自学；创建机构工作区后，才能建班、邀请学生、布置作业并查看班级学情。"
+        }
+        stats={
+          isInstitution
+            ? [
+                { value: classes.length, label: "任教班级" },
+                { value: assignments.length, label: "作业" },
+                { value: kps.length, label: "可布置知识点" },
+              ]
+            : undefined
+        }
+      />
+
       <PageActions className="page-actions-before">
         <Link className="btn btn-ghost btn-sm" href="/">
+          <Icon name="home" size={15} />
           返回首页
         </Link>
         <Link className="btn btn-ghost btn-sm" href="/assignments">
+          <Icon name="clipboard" size={15} />
           学生作业页
         </Link>
         <Link className="btn btn-ghost btn-sm" href="/admin/audit">
+          <Icon name="shield" size={15} />
           审计日志
         </Link>
       </PageActions>
@@ -424,7 +454,12 @@ export default function TeacherPage() {
       {invite && (
         <section className="sheet sheet-spaced">
           <div className="sheet-head">
-            <h2 className="sheet-title">学生激活信息</h2>
+            <h2 className="sheet-title has-icon">
+              <span className="title-icon">
+                <Icon name="shield" size={16} />
+              </span>
+              学生激活信息
+            </h2>
             <span className="tag tag-green">仅显示一次</span>
           </div>
           <p className="hint">
@@ -444,7 +479,12 @@ export default function TeacherPage() {
       {!isInstitution && (
         <section className="sheet sheet-spaced">
           <div className="sheet-head">
-            <h2 className="sheet-title">创建机构工作区</h2>
+            <h2 className="sheet-title has-icon">
+              <span className="title-icon">
+                <Icon name="settings" size={16} />
+              </span>
+              创建机构工作区
+            </h2>
             <span className="sheet-note">个人空间不承载班级数据</span>
           </div>
           <p className="hint">
@@ -488,7 +528,12 @@ export default function TeacherPage() {
         <>
           <section className="sheet sheet-spaced">
             <div className="sheet-head">
-              <h2 className="sheet-title">班级</h2>
+              <h2 className="sheet-title has-icon">
+                <span className="title-icon">
+                  <Icon name="users" size={16} />
+                </span>
+                班级
+              </h2>
               <span className="sheet-note">{classes.length} 个</span>
             </div>
 
@@ -576,14 +621,24 @@ export default function TeacherPage() {
           {detail && (
             <section className="sheet sheet-spaced">
               <div className="sheet-head">
-                <h2 className="sheet-title">{detail.klass.name}</h2>
+                <h2 className="sheet-title has-icon">
+                  <span className="title-icon">
+                    <Icon name="users" size={16} />
+                  </span>
+                  {detail.klass.name}
+                </h2>
                 <span className="tag">{detail.klass.grade} 年级</span>
               </div>
               <p className="hint">
                 班级码 {detail.klass.joinCode ?? "—"} · 成员 {detail.members.length} 人
               </p>
 
-              <h3 className="content-subtitle">成员</h3>
+              <h3 className="content-subtitle has-icon">
+                <span className="title-icon is-sm">
+                  <Icon name="users" size={14} />
+                </span>
+                成员
+              </h3>
               {detail.members.length === 0 ? (
                 <p className="hint">还没有成员。</p>
               ) : (
@@ -612,7 +667,12 @@ export default function TeacherPage() {
                 </ul>
               )}
 
-              <h3 className="content-subtitle">邀请学生</h3>
+              <h3 className="content-subtitle has-icon">
+                <span className="title-icon is-sm">
+                  <Icon name="cap" size={14} />
+                </span>
+                邀请学生
+              </h3>
               <div className="content-form">
                 <label className="field">
                   <span className="label">学生姓名</span>
@@ -643,7 +703,12 @@ export default function TeacherPage() {
                 </div>
               </div>
 
-              <h3 className="content-subtitle">添加教师</h3>
+              <h3 className="content-subtitle has-icon">
+                <span className="title-icon is-sm">
+                  <Icon name="user" size={14} />
+                </span>
+                添加教师
+              </h3>
               <div className="content-form">
                 <label className="field">
                   <span className="label">教师邮箱（已注册）</span>
@@ -672,7 +737,12 @@ export default function TeacherPage() {
           {detail && (
             <section className="sheet sheet-spaced">
               <div className="sheet-head">
-                <h2 className="sheet-title">作业</h2>
+                <h2 className="sheet-title has-icon">
+                  <span className="title-icon">
+                    <Icon name="clipboard" size={16} />
+                  </span>
+                  作业
+                </h2>
                 <span className="sheet-note">{assignments.length} 份</span>
               </div>
 
@@ -766,7 +836,12 @@ export default function TeacherPage() {
           {assignmentDetail && (
             <section className="sheet sheet-spaced">
               <div className="sheet-head">
-                <h2 className="sheet-title">{assignmentDetail.assignment.title}</h2>
+                <h2 className="sheet-title has-icon">
+                  <span className="title-icon">
+                    <Icon name="clipboard" size={16} />
+                  </span>
+                  {assignmentDetail.assignment.title}
+                </h2>
                 <span className="tag">
                   {STATUS_LABEL[assignmentDetail.assignment.status] ??
                     assignmentDetail.assignment.status}
@@ -789,7 +864,12 @@ export default function TeacherPage() {
                 </button>
               )}
 
-              <h3 className="content-subtitle">题目</h3>
+              <h3 className="content-subtitle has-icon">
+                <span className="title-icon is-sm">
+                  <Icon name="book" size={14} />
+                </span>
+                题目
+              </h3>
               <ol className="version-list">
                 {assignmentDetail.questions.map((question) => (
                   <li className="version-item" key={question.id}>
@@ -803,7 +883,12 @@ export default function TeacherPage() {
                 ))}
               </ol>
 
-              <h3 className="content-subtitle">提交与批改</h3>
+              <h3 className="content-subtitle has-icon">
+                <span className="title-icon is-sm">
+                  <Icon name="check" size={14} />
+                </span>
+                提交与批改
+              </h3>
               {!assignmentDetail.submissions || assignmentDetail.submissions.length === 0 ? (
                 <p className="hint">还没有学生提交。</p>
               ) : (

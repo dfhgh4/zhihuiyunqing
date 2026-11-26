@@ -12,7 +12,27 @@ export type IconName =
   | "play"
   | "logout"
   | "book"
-  | "clock";
+  | "clock"
+  | "bell"
+  | "cap"
+  | "users"
+  | "chart"
+  | "shield"
+  | "spark"
+  | "clipboard"
+  | "target"
+  | "menu"
+  | "chevron-down"
+  | "calendar"
+  | "award"
+  | "settings"
+  | "lightbulb"
+  | "heart"
+  | "message"
+  | "star"
+  | "trending-up"
+  | "compass"
+  | "layers";
 
 const paths: Record<IconName, ReactNode> = {
   home: (
@@ -78,6 +98,126 @@ const paths: Record<IconName, ReactNode> = {
     <>
       <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" />
       <path d="M12 7v5l3 2" />
+    </>
+  ),
+  bell: (
+    <>
+      <path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6" />
+      <path d="M10.5 20a2 2 0 0 0 3 0" />
+    </>
+  ),
+  cap: (
+    <>
+      <path d="M2.5 9 12 4.5 21.5 9 12 13.5z" />
+      <path d="M6.5 11v4.2c0 1.3 2.5 2.8 5.5 2.8s5.5-1.5 5.5-2.8V11" />
+      <path d="M21.5 9v5" />
+    </>
+  ),
+  users: (
+    <>
+      <path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
+      <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+      <path d="M17 4.5a3.5 3.5 0 0 1 0 7" />
+      <path d="M18.5 14.2A5.8 5.8 0 0 1 22 19.5" />
+    </>
+  ),
+  chart: (
+    <>
+      <path d="M4 4v16h16" />
+      <path d="M8 15v-4" />
+      <path d="M13 15V7" />
+      <path d="M18 15v-7" />
+    </>
+  ),
+  shield: (
+    <>
+      <path d="M12 3 4.5 6v5.5c0 4.5 3 7.6 7.5 9.5 4.5-1.9 7.5-5 7.5-9.5V6z" />
+      <path d="m9 12 2 2 4-4" />
+    </>
+  ),
+  spark: (
+    <>
+      <path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18l-1.8-5.4L4.7 10.8 10.2 9z" />
+      <path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" />
+    </>
+  ),
+  clipboard: (
+    <>
+      <path d="M9 4h6v3H9z" />
+      <path d="M8 5H5v16h14V5h-3" />
+      <path d="M9 12h6M9 16h4" />
+    </>
+  ),
+  target: (
+    <>
+      <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" />
+      <path d="M12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Z" />
+      <path d="M12 13.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" />
+    </>
+  ),
+  menu: (
+    <>
+      <path d="M4 7h16" />
+      <path d="M4 12h16" />
+      <path d="M4 17h16" />
+    </>
+  ),
+  "chevron-down": <path d="m6 9 6 6 6-6" />,
+  calendar: (
+    <>
+      <path d="M5 5h14v15H5z" />
+      <path d="M8 3v4M16 3v4M5 10h14" />
+      <path d="M9 14h2M13 14h2M9 17h2" />
+    </>
+  ),
+  award: (
+    <>
+      <path d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z" />
+      <path d="m8.5 14.2-1.5 6 5-2.5 5 2.5-1.5-6" />
+    </>
+  ),
+  settings: (
+    <>
+      <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" />
+      <path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4.4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4.4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2Z" />
+    </>
+  ),
+  lightbulb: (
+    <>
+      <path d="M9 18h6" />
+      <path d="M10 21h4" />
+      <path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2h5c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z" />
+    </>
+  ),
+  heart: (
+    <path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z" />
+  ),
+  message: (
+    <>
+      <path d="M4 5h16v11H8l-4 4z" />
+      <path d="M8 9h8M8 12h5" />
+    </>
+  ),
+  star: (
+    <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" />
+  ),
+  "trending-up": (
+    <>
+      <path d="m3 17 6-6 4 4 7-7" />
+      <path d="M14 8h6v6" />
+    </>
+  ),
+  compass: (
+    <>
+      <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" />
+      <path d="m15.5 8.5-2.2 5-5 2.2 2.2-5z" />
+    </>
+  ),
+  layers: (
+    <>
+      <path d="m12 3 9 5-9 5-9-5z" />
+      <path d="m3 12 9 5 9-5" />
+      <path d="m3 16 9 5 9-5" />
     </>
   ),
 };

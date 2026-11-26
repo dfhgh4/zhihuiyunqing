@@ -227,13 +227,14 @@ export default function ParentReportsPage() {
   return (
     <div>
       <PageHeader
+        eyebrow="家长端 · 成长报告"
         title="家长周报"
-        lede="只展示已经明确授权的学生。学生在「家长授权」中撤回后，这里会立即失去访问权限。"
+        lede="只展示已经明确授权的学生。孩子在「家长授权」中撤回后，这里会立即失去访问权限。"
       />
 
       <PageActions className="page-actions-before">
-        <Link className="btn btn-ghost btn-sm" href="/guardian">
-          管理家长授权
+        <Link className="btn btn-ghost btn-sm" href="/parent">
+          返回家长首页
         </Link>
       </PageActions>
 
@@ -247,7 +248,7 @@ export default function ParentReportsPage() {
             <h2 className="sheet-title">还没有授权学生</h2>
           </div>
           <p className="hint">
-            请让家长用学生账号登录，在「家长授权」中创建邀请；家长接受后这里会出现学生周报。
+            请让孩子登录学习空间，在「家长授权」中创建邀请；你接受邀请后，这里会出现孩子的学习周报。
           </p>
         </section>
       ) : (

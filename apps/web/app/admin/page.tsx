@@ -3,8 +3,10 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 
+import { Icon } from "@/components/icons";
 import { PageActions } from "@/components/page-actions";
 import { PageHeader } from "@/components/page-header";
+import { PortalBanner } from "@/components/portal-banner";
 import { ErrorState, LoadingState } from "@/components/states";
 import { api } from "@/lib/client-api";
 
@@ -129,28 +131,47 @@ export default function AdminPage() {
   return (
     <div>
       <PageHeader
+        eyebrow="机构端 · 机构运营"
         title="机构后台"
         lede="查看本机构权益与近 30 天用量；配额按月生效，诊断预占由数据库原子扣减。"
         actions={me ? <span className="tag">角色 {me.role}</span> : undefined}
       />
 
+      <PortalBanner
+        icon="shield"
+        eyebrow="运营总览"
+        title="让每一份教学投入，都看得见"
+        lede="权益按月生效，用量按功能单独记账；成员、班级与内容审核在同一工作台完成，敏感操作全部留痕可追溯。"
+        stats={[
+          { value: entitlements.length, label: "权益项" },
+          { value: members.length, label: "机构成员" },
+          { value: usage.length, label: "用量功能" },
+        ]}
+      />
+
       <PageActions className="page-actions-before">
         <Link className="btn btn-ghost btn-sm" href="/teacher">
+          <Icon name="cap" size={15} />
           教师台
         </Link>
         <Link className="btn btn-ghost btn-sm" href="/admin/audit">
+          <Icon name="shield" size={15} />
           审计日志
         </Link>
         <Link className="btn btn-ghost btn-sm" href="/admin/lifecycle">
+          <Icon name="users" size={15} />
           学校生命周期
         </Link>
         <a className="btn btn-ghost btn-sm" href="/api/admin/org-report?format=csv">
+          <Icon name="chart" size={15} />
           导出机构报表
         </a>
         <Link className="btn btn-ghost btn-sm" href="/appeals">
+          <Icon name="alert" size={15} />
           内容申诉
         </Link>
         <Link className="btn btn-ghost btn-sm" href="/status">
+          <Icon name="settings" size={15} />
           系统状态
         </Link>
       </PageActions>
@@ -164,7 +185,12 @@ export default function AdminPage() {
 
       <section className="sheet sheet-spaced">
         <div className="sheet-head">
-          <h2 className="sheet-title">权益</h2>
+          <h2 className="sheet-title has-icon">
+            <span className="title-icon">
+              <Icon name="award" size={16} />
+            </span>
+            权益
+          </h2>
           <span className="sheet-note">{entitlements.length} 项</span>
         </div>
         {entitlements.length === 0 ? (
@@ -223,7 +249,12 @@ export default function AdminPage() {
 
       <section className="sheet sheet-spaced">
         <div className="sheet-head">
-          <h2 className="sheet-title">近 30 天用量</h2>
+          <h2 className="sheet-title has-icon">
+            <span className="title-icon">
+              <Icon name="chart" size={16} />
+            </span>
+            近 30 天用量
+          </h2>
           <span className="sheet-note">按功能汇总</span>
         </div>
         {usage.length === 0 ? (
@@ -246,7 +277,12 @@ export default function AdminPage() {
 
       <section className="sheet sheet-spaced">
         <div className="sheet-head">
-          <h2 className="sheet-title">成员</h2>
+          <h2 className="sheet-title has-icon">
+            <span className="title-icon">
+              <Icon name="users" size={16} />
+            </span>
+            成员
+          </h2>
           <span className="sheet-note">{members.length} 人</span>
         </div>
         {members.length === 0 ? (
@@ -281,6 +317,30 @@ export default function AdminPage() {
         <p className="hint">
           有题目、内容或作业的成员需先转移或归档；删除会同步清理 DeepTutor 账号与学习空间。
         </p>
+      </section>
+
+      <section className="tip-grid" aria-label="运营提示">
+        <article className="tip-card">
+          <span className="tip-icon">
+            <Icon name="shield" size={20} />
+          </span>
+          <strong>敏感操作都有审计记录</strong>
+          <p>成员删除、内容发布与生命周期操作都会写入审计日志，可按时间与操作人追溯。</p>
+        </article>
+        <article className="tip-card is-amber">
+          <span className="tip-icon">
+            <Icon name="chart" size={20} />
+          </span>
+          <strong>用量按功能单独记账</strong>
+          <p>诊断、练习与 AI 配额按月统计；机构用量不会侵蚀个人端的学习额度。</p>
+        </article>
+        <article className="tip-card is-green">
+          <span className="tip-icon">
+            <Icon name="users" size={20} />
+          </span>
+          <strong>毕业与转班先做预检查</strong>
+          <p>学校生命周期支持 dry-run，确认后再执行；原班级会自动归档并保留历史。</p>
+        </article>
       </section>
     </div>
   );

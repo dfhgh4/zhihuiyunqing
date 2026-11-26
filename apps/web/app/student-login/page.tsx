@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { Brand } from "@/components/brand";
+import { Icon } from "@/components/icons";
 import { InlineError } from "@/components/states";
 import { api } from "@/lib/client-api";
 
@@ -44,7 +45,7 @@ export default function StudentLoginPage() {
           }),
         });
       }
-      router.push("/assignments");
+      router.push("/");
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "操作失败");
@@ -62,7 +63,7 @@ export default function StudentLoginPage() {
   return (
     <div className="auth-layout">
       <aside className="auth-aside">
-        <Brand />
+        <Brand subtitle="学生学号登录" />
 
         <p className="auth-quote">
           用学号进入班级，
@@ -182,6 +183,17 @@ export default function StudentLoginPage() {
           <p className="hint">
             教师或家长使用邮箱验证码登录，返回 <Link href="/login">邮箱登录</Link>。
           </p>
+
+          <div className="auth-portals">
+            <Link className="auth-portal" href="/login">
+              <Icon name="users" size={18} />
+              <span>
+                <strong>家长 / 教师 / 机构登录</strong>
+                <br />
+                使用邮箱验证码，登录后选择对应工作台
+              </span>
+            </Link>
+          </div>
         </div>
       </main>
     </div>

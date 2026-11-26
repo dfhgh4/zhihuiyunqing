@@ -1,17 +1,28 @@
 import Link from "next/link";
 
-export function Brand({ compact = false }: { compact?: boolean }) {
+import { Icon } from "./icons";
+
+export function Brand({
+  compact = false,
+  subtitle,
+  href = "/",
+}: {
+  compact?: boolean;
+  subtitle?: string;
+  href?: string;
+}) {
   return (
-    <Link className={`brand${compact ? " brand-compact" : ""}`} href="/">
+    <Link
+      className={`brand${compact ? " brand-compact" : ""}`}
+      href={href}
+      aria-label="K12 诊断引擎"
+    >
       <span className="brand-mark" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <i />
+        <Icon name="cap" size={22} />
       </span>
       <span className="brand-text">
         <strong>K12 诊断引擎</strong>
-        <small>七年级数学 · 个人版</small>
+        <small>{subtitle ?? "因材施教 · 精准诊断"}</small>
       </span>
     </Link>
   );

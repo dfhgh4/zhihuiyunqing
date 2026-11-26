@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { Brand } from "@/components/brand";
+import { Icon } from "@/components/icons";
 import { InlineError } from "@/components/states";
 import { api } from "@/lib/client-api";
 
@@ -42,7 +43,7 @@ export default function LoginPage() {
         method: "POST",
         body: JSON.stringify({ channel: "email", subject: email, code }),
       });
-      router.push("/onboarding");
+      router.push("/");
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "登录失败");
@@ -54,7 +55,7 @@ export default function LoginPage() {
   return (
     <div className="auth-layout">
       <aside className="auth-aside">
-        <Brand />
+        <Brand subtitle="学习成长平台" />
 
         <p className="auth-quote">
           先找到缺的那一步，
@@ -62,17 +63,18 @@ export default function LoginPage() {
         </p>
 
         <p className="auth-meta">
-          诊断驱动学习
+          学员 · 家长 · 教师 · 机构
           <br />
-          个人自用版 · 数据按工作区隔离
+          一个账号，按身份进入不同工作台
         </p>
       </aside>
 
       <main className="auth-panel">
         <div className="auth-form">
-          <h1>登录或创建个人空间</h1>
+          <h1>登录学习成长平台</h1>
           <p className="auth-lede">
-            使用邮箱验证码。第一次登录会自动创建 personal org，并写入免费权益。
+            家长、教师和机构管理员使用邮箱验证码登录。第一次登录会自动创建个人空间，
+            并写入免费权益。
           </p>
 
           <div className="field">
@@ -147,9 +149,27 @@ export default function LoginPage() {
           )}
 
           <p className="hint">
-            学生没有手机号或邮箱？使用
-            <Link href="/student-login"> 学号登录 / 激活</Link>。
+            学生没有手机号或邮箱？使用学号登录或激活账号。
           </p>
+
+          <div className="auth-portals">
+            <Link className="auth-portal" href="/student-login">
+              <Icon name="cap" size={18} />
+              <span>
+                <strong>学生学号登录</strong>
+                <br />
+                使用学校编码、学号与密码进入班级空间
+              </span>
+            </Link>
+            <div className="auth-portal">
+              <Icon name="users" size={18} />
+              <span>
+                <strong>家长 / 教师 / 机构</strong>
+                <br />
+                使用上方邮箱验证码登录，登录后选择工作台
+              </span>
+            </div>
+          </div>
         </div>
       </main>
     </div>

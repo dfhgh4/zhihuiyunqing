@@ -57,8 +57,9 @@ export function AcceptForm({ initialToken }: { initialToken: string }) {
   }
 
   return (
-    <div>
+    <div className="standalone-page">
       <PageHeader
+        eyebrow="家长端 · 授权"
         title="接受家长邀请"
         lede="确认后，你将获得该学生本周学习周报的查看权限。授权可随时由学生或你本人撤回。"
       />
