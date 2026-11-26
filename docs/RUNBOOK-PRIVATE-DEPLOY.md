@@ -32,11 +32,13 @@
 
 ```text
 AUTH_OTP_DEV_CODE=true
+AUTH_ALLOW_INSECURE_OTP_CODE=true
 ```
 
 验证码会写入服务端日志，并在 `/api/auth/otp/send` 响应中返回 `devCode`。
-该开关只适用于单机自用或可信内网，禁止在公网暴露时启用；有 SMTP 时必须保持
-`AUTH_OTP_DEV_CODE=false`。
+`AUTH_ALLOW_INSECURE_OTP_CODE` 是生产环境启用 dev code 的显式确认；只设置
+`AUTH_OTP_DEV_CODE=true` 会导致启动校验失败。该组合只适用于单机自用或可信内网，
+禁止在公网暴露时启用；有 SMTP 时必须保持 `AUTH_OTP_DEV_CODE=false`。
 
 ---
 

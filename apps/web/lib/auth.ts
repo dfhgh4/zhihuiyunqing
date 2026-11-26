@@ -2,6 +2,7 @@ import {
   createHash,
   createHmac,
   randomBytes,
+  randomInt,
   timingSafeEqual,
 } from "node:crypto";
 
@@ -10,17 +11,19 @@ import { cookies } from "next/headers";
 
 import {
   db,
-  entitlements,
   memberships,
   orgs,
   otpChallenges,
-  plans,
   sessions,
   users,
 } from "@k12/db";
 import { AppError } from "@k12/domain";
 
 import { sendOtpMail } from "./mailer";
+import { ensurePersonalOrg } from "./personal-org";
+import { consumeFixedWindow } from "./rate-limit";
+import { otpDevCodeEnabled, resolveSessionSecret } from "./runtime-config";
+import { SESSION_COOKIE } from "./session-cookie";
 
 export type OtpChannel = "email" | "phone";
 
@@ -41,15 +44,15 @@ export type AuthSession = {
   user: SessionUser;
 };
 
-const SESSION_COOKIE = "k12_session";
 const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60;
 const OTP_TTL_MINUTES = 5;
 const OTP_MAX_ATTEMPTS = 5;
 const OTP_RATE_WINDOW_MINUTES = 10;
 const OTP_RATE_LIMIT = 5;
+const OTP_IP_RATE_LIMIT = 60;
 
 function secret(): string {
-  return process.env.SESSION_SECRET ?? "dev-only-change-me";
+  return resolveSessionSecret();
 }
 
 function sha256(input: string): string {
@@ -91,8 +94,20 @@ export function normalizeSubject(
 export async function sendOtp(input: {
   channel: OtpChannel;
   subject: string;
+  clientIp?: string | null;
 }): Promise<{ expiresIn: number; devCode?: string }> {
   const normalized = normalizeSubject(input.channel, input.subject);
+
+  if (
+    input.clientIp &&
+    !consumeFixedWindow(
+      `otp:ip:${sha256(input.clientIp)}`,
+      OTP_IP_RATE_LIMIT,
+      OTP_RATE_WINDOW_MINUTES * 60 * 1000,
+    )
+  ) {
+    throw new AppError("RATE_LIMITED", "验证码发送过于频繁，请稍后再试", 429);
+  }
 
   const [recent] = await db
     .select({ count: sql<number>`count(*)::int` })
@@ -108,7 +123,7 @@ export async function sendOtp(input: {
     throw new AppError("RATE_LIMITED", "验证码发送过于频繁，请稍后再试", 429);
   }
 
-  const code = String(Math.floor(100000 + Math.random() * 900000));
+  const code = String(randomInt(100000, 1000000));
   const expiresAt = new Date(Date.now() + OTP_TTL_MINUTES * 60 * 1000);
 
   await db.insert(otpChallenges).values({
@@ -120,9 +135,7 @@ export async function sendOtp(input: {
     maxAttempts: OTP_MAX_ATTEMPTS,
   });
 
-  const dev =
-    process.env.NODE_ENV !== "production" ||
-    process.env.AUTH_OTP_DEV_CODE === "true";
+  const dev = otpDevCodeEnabled();
   if (dev) {
     console.info(`[otp] ${normalized.channel}:${normalized.subject} code=${code}`);
   }
@@ -200,84 +213,6 @@ async function findOrCreateUser(input: {
     throw new AppError("INTERNAL_ERROR", "创建用户失败", 500);
   }
   return created;
-}
-
-async function ensurePersonalOrg(user: SessionUser): Promise<{ orgId: string; role: string }> {
-  const [personal] = await db
-    .select({ orgId: orgs.id, role: memberships.role })
-    .from(memberships)
-    .innerJoin(orgs, eq(orgs.id, memberships.orgId))
-    .where(
-      and(
-        eq(memberships.userId, user.id),
-        eq(memberships.status, "active"),
-        eq(orgs.type, "personal"),
-      ),
-    )
-    .limit(1);
-
-  if (personal) return personal;
-
-  await db
-    .insert(plans)
-    .values({
-      id: "free",
-      name: "个人免费版",
-      scope: "org",
-      priceCents: 0,
-      currency: "CNY",
-      billingPeriod: "month",
-      features: { diagnosis: 100, practice: null, ai_tutor: 100 },
-      active: true,
-    })
-    .onConflictDoNothing();
-
-  const [org] = await db
-    .insert(orgs)
-    .values({
-      type: "personal",
-      name: `${user.name ?? "我"} 的个人空间`,
-      planId: "free",
-      deploymentMode: "cloud",
-    })
-    .returning({ id: orgs.id });
-
-  if (!org) throw new AppError("INTERNAL_ERROR", "创建个人空间失败", 500);
-
-  await db.insert(memberships).values({
-    orgId: org.id,
-    userId: user.id,
-    role: "owner",
-    status: "active",
-  });
-
-  // 回拨 5 分钟，避免应用与数据库时钟偏差导致新权益在创建瞬间不生效。
-  const periodStart = new Date(Date.now() - 5 * 60 * 1000);
-  const periodEnd = new Date(periodStart.getTime() + 30 * 24 * 60 * 60 * 1000);
-  await db.insert(entitlements).values({
-    orgId: org.id,
-    feature: "diagnosis",
-    quota: 100,
-    used: 0,
-    quotaPeriod: "month",
-    periodStart: periodStart.toISOString(),
-    periodEnd: periodEnd.toISOString(),
-    source: "plan",
-  });
-
-  // C 端 AI 学习空间按个人发放：个人权益优先于机构配额。
-  await db.insert(entitlements).values({
-    userId: user.id,
-    feature: "ai_tutor",
-    quota: 100,
-    used: 0,
-    quotaPeriod: "month",
-    periodStart: periodStart.toISOString(),
-    periodEnd: periodEnd.toISOString(),
-    source: "plan",
-  });
-
-  return { orgId: org.id, role: "owner" };
 }
 
 async function createSession(userId: string, orgId: string): Promise<string> {

@@ -98,7 +98,9 @@ cat <<'EOF'
 
 下一步：
   1. 检查 .env 中的数据库密码、SESSION_SECRET、APP_URL。
-     无 SMTP 的离线环境设置 AUTH_OTP_DEV_CODE=true（仅限内网/单机）。
+     SESSION_SECRET 必须是 ≥32 位高熵随机值（openssl rand -base64 48）。
+     无 SMTP 的离线环境需同时设置 AUTH_OTP_DEV_CODE=true 与
+     AUTH_ALLOW_INSECURE_OTP_CODE=true（仅限内网/单机）。
   2. 启动：pnpm --filter @k12/web start
   3. 验收：node infra/scripts/offline-verify.mjs
   4. 备份：pnpm db:backup
