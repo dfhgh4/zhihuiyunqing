@@ -8,6 +8,7 @@ bases, while the main app owns identity and curriculum data.
 
 from __future__ import annotations
 
+import logging
 import os
 import secrets
 import time
@@ -19,10 +20,13 @@ from jose import JWTError, jwt
 
 from deeptutor.api.routers.auth import _COOKIE_MAX_AGE, _cookie_attrs
 from deeptutor.k12_sync.bindings import save_binding
+from deeptutor.multi_user.grants import grant_path, load_grant, save_grant
 from deeptutor.multi_user.identity import get_user, save_user
+from deeptutor.multi_user.model_access import admin_catalog, is_owner_bound
 from deeptutor.services.auth import AUTH_ENABLED, create_token, hash_password, set_role
 
 router = APIRouter()
+logger = logging.getLogger(__name__)
 
 # 单进程内的 jti 重放表；票据本身只有 60 秒有效期，多 worker 部署时应换成共享存储。
 _USED_JTI: dict[str, float] = {}
@@ -70,6 +74,44 @@ def _safe_redirect(request: Request, target: str | None) -> str:
     if origin.rstrip("/") not in _allowed_redirect_origins(request):
         return "/"
     return target
+
+
+def _ensure_default_llm_grant(record: dict) -> None:
+    """为首次 SSO 登录的账号补上部署当前生效的默认 LLM 授权。
+
+    主应用负责身份与权益，DeepTutor 负责会话与生成。SSO 账号默认没有模型授权，
+    首次进入聊天页会被锁定；这里只在账号还没有授权文件时写入默认模型，
+    已有授权文件（包括管理员显式清空模型）不会被覆盖。
+    """
+    user_id = str(record.get("id") or "").strip()
+    if not user_id:
+        return
+    if grant_path(user_id).exists():
+        return
+
+    grant = load_grant(user_id)
+    catalog = admin_catalog()
+    llm = (catalog.get("services") or {}).get("llm") or {}
+    profile_id = str(llm.get("active_profile_id") or "").strip()
+    model_id = str(llm.get("active_model_id") or "").strip()
+    if not profile_id or not model_id:
+        return
+
+    profile = next(
+        (
+            item
+            for item in (llm.get("profiles") or [])
+            if str(item.get("id") or "") == profile_id
+        ),
+        None,
+    )
+    if profile is None or is_owner_bound(profile):
+        return
+
+    grant.setdefault("models", {})["llm"] = [
+        {"profile_id": profile_id, "model_ids": [model_id]}
+    ]
+    save_grant(user_id, grant)
 
 
 @router.get("/sso")
@@ -137,6 +179,11 @@ async def external_sso(
 
     record = get_user(username) or {}
     role = str(record.get("role") or "user")
+    if role != "admin":
+        try:
+            _ensure_default_llm_grant(record)
+        except Exception:  # noqa: BLE001 - SSO 不因模型授权失败而中断
+            logger.warning("Failed to grant default LLM access for %s", username, exc_info=True)
     # Persist the main-app identity so the K12 sync adapter can pull
     # curriculum and mastery for this account's active org. ``subject`` is the
     # main-app user id; DeepTutor's own record id is a different namespace.
