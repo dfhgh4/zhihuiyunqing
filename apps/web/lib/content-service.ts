@@ -4,6 +4,7 @@ import { and, desc, eq } from "drizzle-orm";
 
 import {
   contentItems,
+  contentKnowledgePoints,
   contentReviews,
   contentVersions,
   lessonBlocks,
@@ -46,7 +47,8 @@ export const CONTENT_SOURCES = [
 
 export type ContentSource = (typeof CONTENT_SOURCES)[number];
 
-const CONTENT_ROLES = ["owner", "admin", "content_editor"] as const;
+const CONTENT_MANAGER_ROLES = ["owner", "admin", "content_editor"] as const;
+const CONTENT_AUTHOR_ROLES = [...CONTENT_MANAGER_ROLES, "teacher"] as const;
 const VISIBILITIES = ["private", "org"] as const;
 export const CONTENT_STATUSES = ["draft", "review", "published", "archived"] as const;
 
@@ -94,9 +96,26 @@ type ContentItemRow = typeof contentItems.$inferSelect;
 type ContentVersionRow = typeof contentVersions.$inferSelect;
 type ContentReviewRow = typeof contentReviews.$inferSelect;
 
-function requireContentRole(ctx: TenantContext): void {
-  if (!CONTENT_ROLES.includes(ctx.role as (typeof CONTENT_ROLES)[number])) {
+/** 教师可以创建自己班级的备课草稿；审核与发布仍由内容管理员负责。 */
+function requireContentAuthor(ctx: TenantContext): void {
+  if (!CONTENT_AUTHOR_ROLES.includes(ctx.role as (typeof CONTENT_AUTHOR_ROLES)[number])) {
     throw new AppError("FORBIDDEN", "当前角色不能管理内容", 403);
+  }
+}
+
+function requireContentManager(ctx: TenantContext): void {
+  if (!CONTENT_MANAGER_ROLES.includes(ctx.role as (typeof CONTENT_MANAGER_ROLES)[number])) {
+    throw new AppError("FORBIDDEN", "只有内容管理员可以审核或发布内容", 403);
+  }
+}
+
+/** 教师只能读取、修改和提交自己创建的内容。 */
+function assertContentOwnership(
+  ctx: TenantContext,
+  item: ContentItemRow,
+): void {
+  if (ctx.role === "teacher" && item.createdBy !== ctx.userId) {
+    throw new AppError("FORBIDDEN", "只能管理自己创建的备课草稿", 403);
   }
 }
 
@@ -270,15 +289,16 @@ export async function listContentItems(
   ctx: TenantContext,
   status?: (typeof CONTENT_STATUSES)[number],
 ): Promise<ContentItemSummary[]> {
-  requireContentRole(ctx);
+  requireContentAuthor(ctx);
+  const conditions = [eq(contentItems.ownerOrgId, ctx.orgId)];
+  if (status) conditions.push(eq(contentItems.status, status));
+  if (ctx.role === "teacher") {
+    conditions.push(eq(contentItems.createdBy, ctx.userId));
+  }
   const rows = await tx
     .select()
     .from(contentItems)
-    .where(
-      status
-        ? and(eq(contentItems.ownerOrgId, ctx.orgId), eq(contentItems.status, status))
-        : eq(contentItems.ownerOrgId, ctx.orgId),
-    )
+    .where(and(...conditions))
     .orderBy(desc(contentItems.updatedAt))
     .limit(100);
   return rows.map(toSummary);
@@ -289,8 +309,9 @@ export async function getContentDetail(
   ctx: TenantContext,
   contentId: string,
 ): Promise<ContentDetail> {
-  requireContentRole(ctx);
+  requireContentAuthor(ctx);
   const item = await requireItem(tx, ctx, contentId);
+  assertContentOwnership(ctx, item);
 
   const versions = await tx
     .select()
@@ -329,14 +350,17 @@ export async function createContentItem(
     source?: ContentSource;
     subjectId?: string;
     license?: string;
+    knowledgePointIds?: string[];
     blocks: ContentBlock[];
   },
 ): Promise<ContentDetail> {
-  requireContentRole(ctx);
+  requireContentAuthor(ctx);
   if (!CONTENT_TYPES.includes(input.type)) {
     throw new AppError("VALIDATION_ERROR", "内容类型不合法", 400);
   }
-  const visibility = input.visibility ?? "private";
+  // 教师草稿需进入机构审核流程，统一为机构可见。
+  const visibility =
+    ctx.role === "teacher" ? "org" : (input.visibility ?? "private");
   if (!VISIBILITIES.includes(visibility)) {
     throw new AppError("VALIDATION_ERROR", "可见范围只能是 private 或 org", 400);
   }
@@ -382,6 +406,17 @@ export async function createContentItem(
     createdBy: ctx.userId,
   });
 
+  const kpIds = [...new Set(input.knowledgePointIds ?? [])].filter(Boolean);
+  if (kpIds.length > 0) {
+    await tx.insert(contentKnowledgePoints).values(
+      kpIds.map((knowledgePointId, index) => ({
+        contentId,
+        knowledgePointId,
+        isPrimary: index === 0,
+      })),
+    );
+  }
+
   // 微课/互动课同时创建 lesson 骨架；blocks 在发布时同步到已发布版本。
   await ensureLesson(tx, contentId, input.type, snapshot);
 
@@ -398,8 +433,12 @@ export async function createContentVersion(
     description?: string;
   },
 ): Promise<ContentDetail> {
-  requireContentRole(ctx);
+  requireContentAuthor(ctx);
   const item = await requireItem(tx, ctx, contentId);
+  assertContentOwnership(ctx, item);
+  if (ctx.role === "teacher" && item.status !== "draft") {
+    throw new AppError("CONFLICT", "审核中的内容不能修改", 409);
+  }
   const nextVersion = item.version + 1;
   const title = input.title ?? item.title;
   const description =
@@ -440,7 +479,7 @@ export async function submitContentReview(
   ctx: TenantContext,
   contentId: string,
 ): Promise<ContentDetail> {
-  requireContentRole(ctx);
+  requireContentManager(ctx);
   const item = await requireItem(tx, ctx, contentId);
   const version = await latestVersion(tx, item);
 
@@ -483,7 +522,7 @@ export async function reviewContent(
     comment?: string;
   },
 ): Promise<ContentDetail> {
-  requireContentRole(ctx);
+  requireContentManager(ctx);
   const item = await requireItem(tx, ctx, contentId);
   const version = await latestVersion(tx, item);
 
@@ -517,7 +556,7 @@ export async function publishContent(
   ctx: TenantContext,
   contentId: string,
 ): Promise<ContentDetail> {
-  requireContentRole(ctx);
+  requireContentManager(ctx);
   const item = await requireItem(tx, ctx, contentId);
   if (
     !isLicenseUsable(
@@ -600,7 +639,7 @@ export async function archiveContent(
   ctx: TenantContext,
   contentId: string,
 ): Promise<ContentDetail> {
-  requireContentRole(ctx);
+  requireContentManager(ctx);
   const item = await requireItem(tx, ctx, contentId);
 
   await tx
@@ -618,7 +657,7 @@ export async function setContentLicenseStatus(
   contentId: string,
   licenseStatus: LicenseStatus,
 ): Promise<ContentDetail> {
-  requireContentRole(ctx);
+  requireContentManager(ctx);
   if (!LICENSE_STATUSES.includes(licenseStatus)) {
     throw new AppError("VALIDATION_ERROR", "许可状态不合法", 400);
   }

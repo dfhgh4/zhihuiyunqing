@@ -35,6 +35,12 @@ const ACTION_LABEL: Record<string, string> = {
   "guardian.link_revoked": "撤回家长授权",
   "guardian.link_updated": "更新家长授权",
   "entitlement.granted": "发放权益",
+  "member.added": "添加成员",
+  "member.updated": "调整成员",
+  "admin.export": "导出数据",
+  "content.submitted": "提交内容审核",
+  "teacher.prepare.generated": "AI 备课生成",
+  "class.report.exported": "导出班级报告",
   "appeal.resolved": "处理申诉",
 };
 

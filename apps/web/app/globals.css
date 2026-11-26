@@ -4033,3 +4033,110 @@ select.input {
   }
 }
 
+/* 学情：章节掌握热力图与近 28 天学习日历 */
+.heat-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.heat-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.heat-label {
+  flex: 0 0 132px;
+  overflow: hidden;
+  color: var(--ink-3);
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.heat-cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.heat-cell {
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(15, 32, 64, 0.06);
+  border-radius: 6px;
+  transition: transform 0.15s ease, outline-color 0.15s ease;
+}
+
+.heat-cell:hover {
+  transform: scale(1.18);
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+
+.heat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-top: 14px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+
+.heat-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.heat-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 14px);
+  gap: 6px;
+}
+
+.activity-cell {
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(15, 32, 64, 0.04);
+  border-radius: 4px;
+}
+
+/* 班级报告：打印/另存 PDF 时隐藏导航与操作区，保留报告内容。 */
+@media print {
+  .app-shell {
+    display: block;
+    min-height: auto;
+    background: #ffffff;
+  }
+
+  .sidebar,
+  .topbar,
+  .page-actions,
+  .skip-link {
+    display: none !important;
+  }
+
+  .page {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  .sheet,
+  .metric-strip,
+  .detail-grid > * {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+}
+
+

@@ -46,6 +46,7 @@ export const PORTALS: Record<PortalId, PortalMeta> = {
           { href: "/diagnosis", label: "单元诊断", icon: "target" },
           { href: "/path", label: "学习路径", icon: "route" },
           { href: "/practice", label: "题库练习", icon: "book" },
+          { href: "/mistakes", label: "错题本", icon: "layers" },
           { href: "/review", label: "复习中心", icon: "clock" },
         ],
       },
@@ -66,6 +67,7 @@ export const PORTALS: Record<PortalId, PortalMeta> = {
       {
         title: "成长",
         items: [
+          { href: "/progress", label: "学情", icon: "trending-up" },
           { href: "/report", label: "每周报告", icon: "chart" },
           {
             href: "/notifications",
@@ -115,6 +117,7 @@ export const PORTALS: Record<PortalId, PortalMeta> = {
         title: "教学",
         items: [
           { href: "/teacher", label: "教师工作台", icon: "home" },
+          { href: "/teacher/prepare", label: "AI 备课", icon: "spark" },
           { href: "/appeals", label: "内容申诉", icon: "alert" },
         ],
       },
@@ -144,6 +147,11 @@ export const PORTALS: Record<PortalId, PortalMeta> = {
         title: "机构运营",
         items: [
           { href: "/admin", label: "机构概览", icon: "home" },
+          { href: "/admin/classes", label: "班级管理", icon: "users" },
+          { href: "/admin/members", label: "成员管理", icon: "users" },
+          { href: "/admin/ai-usage", label: "AI 用量", icon: "chart" },
+          { href: "/admin/license", label: "许可与用量", icon: "award" },
+          { href: "/admin/exports", label: "数据导出", icon: "chart" },
           { href: "/admin/lifecycle", label: "学校生命周期", icon: "users" },
           { href: "/admin/audit", label: "审计日志", icon: "shield" },
         ],
@@ -165,6 +173,7 @@ export const PORTALS: Record<PortalId, PortalMeta> = {
         title: "治理",
         items: [
           { href: "/appeals", label: "内容申诉", icon: "alert" },
+          { href: "/admin/jobs", label: "任务中心", icon: "settings" },
           { href: "/status", label: "系统状态", icon: "settings" },
           {
             href: "/notifications",

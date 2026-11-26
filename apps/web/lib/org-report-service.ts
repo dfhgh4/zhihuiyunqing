@@ -12,8 +12,6 @@ import {
 } from "@k12/db";
 import { AppError } from "@k12/domain";
 
-import { writeAudit } from "./audit";
-
 export type OrgReportRow = {
   classId: string;
   className: string;
@@ -146,16 +144,4 @@ export function orgReportToCsv(report: OrgReport): string {
     ]),
   ];
   return `\uFEFF${rows.map((row) => row.map(cell).join(",")).join("\n")}\n`;
-}
-
-export async function auditOrgReportExport(
-  ctx: TenantContext,
-  tx: RuntimeTransaction,
-  report: OrgReport,
-): Promise<void> {
-  await writeAudit(tx, "org.report.exported", "org", ctx.orgId, {
-    classes: report.totals.classes,
-    students: report.totals.students,
-    attempts: report.totals.attempts,
-  });
 }

@@ -170,7 +170,7 @@ bash infra/scripts/db-apply-rls.sh <数据库名> --all
 
 ## 5. 安全与合规
 
-- SSO 票据 60 秒有效，单次使用；生产环境可加 `jti` 重放表。
+- SSO 票据 60 秒有效，单次使用；配置 `K12_SSO_JTI_DB` 后使用 SQLite 共享重放表，支持多进程/多 worker，未配置时回退单进程内存表。
 - Cookie：`HttpOnly`、`SameSite=Lax`；HTTPS 下 `Secure`。
 - CORS：DeepTutor 开启鉴权后必须显式配置 `CORS_ORIGINS`，只允许 `ai.<domain>`。
 - PII：主应用只传必要字段（`sub/email/name/orgId`）；DeepTutor 不存密码。

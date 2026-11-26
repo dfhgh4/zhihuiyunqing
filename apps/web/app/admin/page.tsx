@@ -158,6 +158,22 @@ export default function AdminPage() {
           <Icon name="shield" size={15} />
           审计日志
         </Link>
+        <Link className="btn btn-ghost btn-sm" href="/admin/members">
+          <Icon name="users" size={15} />
+          成员管理
+        </Link>
+        <Link className="btn btn-ghost btn-sm" href="/admin/exports">
+          <Icon name="chart" size={15} />
+          数据导出
+        </Link>
+        <Link className="btn btn-ghost btn-sm" href="/admin/license">
+          <Icon name="award" size={15} />
+          许可与用量
+        </Link>
+        <Link className="btn btn-ghost btn-sm" href="/admin/jobs">
+          <Icon name="settings" size={15} />
+          任务中心
+        </Link>
         <Link className="btn btn-ghost btn-sm" href="/admin/lifecycle">
           <Icon name="users" size={15} />
           学校生命周期

@@ -93,6 +93,8 @@ export async function generateMicroLessonDraft(
   reason: string | null;
   model: string | null;
   sections: number;
+  knowledgePointName: string;
+  preview: Array<{ heading: string; body: string }>;
 }> {
   const [kp] = await contentDb
     .select({
@@ -199,6 +201,7 @@ export async function generateMicroLessonDraft(
       visibility: "org",
       source: "ai",
       subjectId: input.subjectId,
+      knowledgePointIds: [kp.id],
       blocks: blocksFromSections(sections),
     }),
   );
@@ -226,5 +229,7 @@ export async function generateMicroLessonDraft(
     reason,
     model,
     sections: sections.length,
+    knowledgePointName: kp.name,
+    preview: sections,
   };
 }

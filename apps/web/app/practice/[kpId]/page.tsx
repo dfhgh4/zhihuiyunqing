@@ -47,20 +47,24 @@ export default function PracticePage() {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [reviewTaskId, setReviewTaskId] = useState<string | null>(null);
+  const [redoQuestionId, setRedoQuestionId] = useState<string | null>(null);
   const attemptIds = useRef<Record<string, string>>({});
 
   useEffect(() => {
-    setReviewTaskId(new URLSearchParams(window.location.search).get("reviewTaskId"));
+    const search = new URLSearchParams(window.location.search);
+    setReviewTaskId(search.get("reviewTaskId"));
+    setRedoQuestionId(search.get("redoQuestionId"));
   }, []);
 
   const loadPractice = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
+      const endpoint = redoQuestionId
+        ? `/api/practice/questions?redoQuestionId=${encodeURIComponent(redoQuestionId)}&limit=1`
+        : `/api/practice/questions?kpId=${encodeURIComponent(kpId)}&limit=5`;
       const [questionData, kpData] = await Promise.all([
-        api<{ questions: Question[] }>(
-          `/api/practice/questions?kpId=${encodeURIComponent(kpId)}&limit=5`,
-        ),
+        api<{ questions: Question[] }>(endpoint),
         api<{ knowledgePoints: Array<{ id: string; name: string }> }>(
           `/api/knowledge-points?ids=${encodeURIComponent(kpId)}`,
         ).catch(() => ({ knowledgePoints: [] })),
@@ -72,7 +76,7 @@ export default function PracticePage() {
     } finally {
       setLoading(false);
     }
-  }, [kpId]);
+  }, [kpId, redoQuestionId]);
 
   useEffect(() => {
     void loadPractice();
@@ -135,27 +139,45 @@ export default function PracticePage() {
   return (
     <div>
       <PageHeader
-        title={kpName ? `练习 · ${kpName}` : "练习"}
+        title={
+          redoQuestionId
+            ? kpName
+              ? `错题重做 · ${kpName}`
+              : "错题重做"
+            : kpName
+              ? `练习 · ${kpName}`
+              : "练习"
+        }
         lede={
-          reviewTaskId
-            ? "这是一次复习任务：提交后会自动完成当前复习，并按答题表现安排下一次复习。"
-            : "提交前只展示题干和选项；答案与解析在提交后返回。错误作答可以直接进入诊断。"
+          redoQuestionId
+            ? "这是错题本中的重做：答对后这道题会标记为已订正，答错则继续留在待订正。"
+            : reviewTaskId
+              ? "这是一次复习任务：提交后会自动完成当前复习，并按答题表现安排下一次复习。"
+              : "提交前只展示题干和选项；答案与解析在提交后返回。错误作答可以直接进入诊断。"
         }
         actions={
           !loading && !error ? (
             <span className="tag">
-              {questions.length} 题 · {reviewTaskId ? "复习" : "客观题"}
+              {redoQuestionId
+                ? "1 题 · 错题重做"
+                : `${questions.length} 题 · ${reviewTaskId ? "复习" : "客观题"}`}
             </span>
           ) : undefined
         }
       />
 
       <PageActions className="page-actions-before">
-        <Link className="btn btn-ghost btn-sm" href="/practice">
-          返回题库
+        <Link
+          className="btn btn-ghost btn-sm"
+          href={redoQuestionId ? "/mistakes" : "/practice"}
+        >
+          {redoQuestionId ? "返回错题本" : "返回题库"}
         </Link>
-        <Link className="btn btn-ghost btn-sm" href={reviewTaskId ? "/review" : "/path"}>
-          {reviewTaskId ? "返回复习中心" : "返回路径"}
+        <Link
+          className="btn btn-ghost btn-sm"
+          href={redoQuestionId ? "/practice" : reviewTaskId ? "/review" : "/path"}
+        >
+          {redoQuestionId ? "去题库练习" : reviewTaskId ? "返回复习中心" : "返回路径"}
         </Link>
         <Link className="btn btn-ghost btn-sm" href="/report">
           查看周报

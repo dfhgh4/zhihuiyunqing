@@ -24,6 +24,7 @@ import { ensurePersonalOrg } from "./personal-org";
 import { consumeFixedWindow } from "./rate-limit";
 import { otpDevCodeEnabled, resolveSessionSecret } from "./runtime-config";
 import { SESSION_COOKIE } from "./session-cookie";
+import { sendOtpSms } from "./sms";
 
 export type OtpChannel = "email" | "phone";
 
@@ -152,6 +153,24 @@ export async function sendOtp(input: {
     if (!mail.delivered) {
       if (dev) {
         console.warn(`[otp] 邮件未投递（${mail.reason ?? "unknown"}），继续使用开发验证码`);
+      } else {
+        throw new AppError("INTERNAL_ERROR", "验证码发送失败，请稍后重试", 502);
+      }
+    }
+  }
+
+  const shouldSendSms =
+    process.env.NODE_ENV === "production" ||
+    process.env.AUTH_OTP_SEND_SMS === "true";
+  if (normalized.channel === "phone" && shouldSendSms) {
+    const sms = await sendOtpSms({
+      to: normalized.subject,
+      code,
+      expiresInSeconds: OTP_TTL_MINUTES * 60,
+    });
+    if (!sms.delivered) {
+      if (dev) {
+        console.warn(`[otp] 短信未投递（${sms.reason ?? "unknown"}），继续使用开发验证码`);
       } else {
         throw new AppError("INTERNAL_ERROR", "验证码发送失败，请稍后重试", 502);
       }

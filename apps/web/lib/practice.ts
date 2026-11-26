@@ -1,4 +1,4 @@
-import { and, asc, eq, inArray, or } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, or } from "drizzle-orm";
 
 import {
   contentDb,
@@ -192,6 +192,55 @@ export async function getQuestionForGrading(
     throw new AppError("NOT_FOUND", "题目不存在", 404);
   }
   return row;
+}
+
+export async function getQuestionForRedo(
+  questionId: string,
+  ctx: { orgId: string },
+): Promise<PracticeQuestion | null> {
+  const [row] = await contentDb
+    .select({
+      id: questions.id,
+      subjectId: questions.subjectId,
+      stem: questions.stem,
+      type: questions.type,
+      options: questions.options,
+      difficulty: questions.difficulty,
+      figureSvg: questions.figureSvg,
+      hints: questions.hints,
+    })
+    .from(questions)
+    .where(
+      and(
+        eq(questions.id, questionId),
+        studentVisibleQuestionCondition(),
+        or(
+          eq(questions.visibility, "platform"),
+          eq(questions.ownerOrgId, ctx.orgId),
+        ),
+      ),
+    )
+    .limit(1);
+  if (!row) return null;
+
+  const [primary] = await contentDb
+    .select({ name: knowledgePoints.name })
+    .from(questionKnowledgePoints)
+    .innerJoin(
+      knowledgePoints,
+      eq(knowledgePoints.id, questionKnowledgePoints.knowledgePointId),
+    )
+    .where(eq(questionKnowledgePoints.questionId, questionId))
+    .orderBy(
+      desc(questionKnowledgePoints.isPrimary),
+      desc(questionKnowledgePoints.weight),
+    )
+    .limit(1);
+
+  return {
+    ...row,
+    hints: normalizeQuestionHints(row.hints, primary?.name ?? "知识点"),
+  };
 }
 
 export async function getQuestionKnowledgePoints(

@@ -39,6 +39,21 @@ type Analytics = {
     wrongAttempts: number;
     knowledgePointNames: string[];
   }>;
+  prepResources: Array<{
+    kpId: string;
+    kpName: string;
+    chapter: string | null;
+    average: number | null;
+    textbookSections: Array<{
+      id: string;
+      editionId: string;
+      editionTitle: string;
+      title: string;
+      number: string | null;
+    }>;
+    lessons: Array<{ lessonId: string; contentId: string; title: string }>;
+    practiceHref: string;
+  }>;
 };
 
 function heatClass(score: number | null): string {
@@ -108,15 +123,6 @@ export default function ClassAnalyticsPage({
     );
   }, [data]);
 
-  const suggestions = useMemo(() => {
-    if (!data) return [];
-    return data.knowledgePoints
-      .map((kp) => ({ kp, average: kpAverages.get(kp.id) ?? null }))
-      .filter((item) => item.average !== null && item.average < 0.6)
-      .sort((a, b) => (a.average ?? 1) - (b.average ?? 1))
-      .slice(0, 5);
-  }, [data, kpAverages]);
-
   if (loading) return <LoadingState label="正在加载班级学情…" lines={6} />;
   if (error) return <ErrorState message={error} onRetry={() => classId && void load(classId)} />;
   if (!data) return <EmptyState title="没有班级数据" description="请返回教师台选择班级。" />;
@@ -135,6 +141,12 @@ export default function ClassAnalyticsPage({
         </Link>
         <Link className="btn btn-ghost btn-sm" href="/textbook">
           打开教材
+        </Link>
+        <Link
+          className="btn btn-ghost btn-sm"
+          href={`/teacher/classes/${data.class.id}/report`}
+        >
+          班级报告
         </Link>
         <a
           className="btn btn-ghost btn-sm"
@@ -191,7 +203,13 @@ export default function ClassAnalyticsPage({
               <tbody>
                 {data.students.map((student) => (
                   <tr key={student.id}>
-                    <th scope="row">{student.name ?? "未命名学生"}</th>
+                    <th scope="row">
+                      <Link
+                        href={`/teacher/classes/${data.class.id}/students/${student.id}`}
+                      >
+                        {student.name ?? "未命名学生"}
+                      </Link>
+                    </th>
                     {data.knowledgePoints.map((kp) => {
                       const cell = masteryMap.get(`${student.id}:${kp.id}`);
                       const score = cell?.score ?? null;
@@ -247,7 +265,12 @@ export default function ClassAnalyticsPage({
                       {item.wrongStudents} 人错 / {item.wrongAttempts} 次
                     </span>
                   </span>
-                  <span className="tag tag-red">{item.wrongStudents}</span>
+                  <Link
+                    className="tag"
+                    href={`/teacher/classes/${data.class.id}/mistakes/${item.questionId}`}
+                  >
+                    查看详情
+                  </Link>
                 </article>
               ))}
             </div>
@@ -259,24 +282,56 @@ export default function ClassAnalyticsPage({
             <h2 className="sheet-title">备课建议</h2>
             <span className="sheet-note">规则推荐，非 AI 决策</span>
           </div>
-          {suggestions.length === 0 ? (
+          {data.prepResources.length === 0 ? (
             <p className="hint">
               班级掌握度暂无明显薄弱项，或还没有掌握度证据。先完成一次作业批改。
             </p>
           ) : (
             <div className="thread">
-              {suggestions.map(({ kp, average }) => (
-                <article className="data-row" key={kp.id}>
+              {data.prepResources.map((resource) => (
+                <article className="data-row" key={resource.kpId}>
                   <span>
-                    <strong>{kp.name}</strong>
+                    <strong>{resource.kpName}</strong>
                     <span className="candidate-meta">
-                      {kp.chapter ?? "未分章"} · 班级平均{" "}
-                      {average === null ? "—" : `${Math.round(average * 100)}%`}
+                      {resource.chapter ?? "未分章"} · 班级平均{" "}
+                      {resource.average === null
+                        ? "—"
+                        : `${Math.round(resource.average * 100)}%`}
+                    </span>
+                    <span className="candidate-meta">
+                      {resource.textbookSections.length > 0
+                        ? `教材：${resource.textbookSections
+                            .map((section) => section.title)
+                            .join(" / ")}`
+                        : "暂无已确认教材章节"}
+                      {resource.lessons.length > 0
+                        ? ` · 微课：${resource.lessons
+                            .map((lesson) => lesson.title)
+                            .join(" / ")}`
+                        : ""}
                     </span>
                   </span>
-                  <Link className="btn btn-ghost btn-sm" href="/textbook">
-                    找教材
-                  </Link>
+                  <span className="content-actions">
+                    {resource.textbookSections[0] && (
+                      <Link
+                        className="btn btn-ghost btn-sm"
+                        href={`/textbook/${resource.textbookSections[0].editionId}`}
+                      >
+                        教材
+                      </Link>
+                    )}
+                    {resource.lessons[0] && (
+                      <Link
+                        className="btn btn-ghost btn-sm"
+                        href={`/learn/${resource.lessons[0].lessonId}`}
+                      >
+                        微课
+                      </Link>
+                    )}
+                    <Link className="btn btn-ghost btn-sm" href={resource.practiceHref}>
+                      练习
+                    </Link>
+                  </span>
                 </article>
               ))}
             </div>

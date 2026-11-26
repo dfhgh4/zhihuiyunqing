@@ -1,79 +1,62 @@
-import { writeAudit } from "@/lib/audit";
-import { apiHandler } from "@/lib/http";
-import { getClassAnalytics } from "@/lib/teacher-analytics";
+import { AppError } from "@k12/domain";
+
+import {
+  buildClassReport,
+  classReportToCsv,
+  recordClassReportExport,
+} from "@/lib/class-report-service";
+import { apiHandler, ok } from "@/lib/http";
 import { withSessionTenant } from "@/lib/tenant";
 
-function csvCell(value: unknown): string {
-  const text = String(value ?? "");
-  if (/[",\n]/.test(text)) return `"${text.replace(/"/g, '""')}"`;
-  return text;
-}
-
-function toCsv(rows: unknown[][]): string {
-  return `\uFEFF${rows.map((row) => row.map(csvCell).join(",")).join("\n")}\n`;
-}
-
+/**
+ * 无 format：返回报告 JSON，供报告页面展示。
+ * format=csv|json：下载文件并写入导出审计。
+ */
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
 ): Promise<Response> {
   return apiHandler(async ({ requestId }) => {
     const { id } = await params;
-    const url = new URL(request.url);
-    const format = url.searchParams.get("format") ?? "csv";
-    if (format !== "csv") {
-      return new Response(JSON.stringify({ code: "VALIDATION_ERROR", message: "只支持 csv" }), {
-        status: 400,
-        headers: { "content-type": "application/json", "x-request-id": requestId },
-      });
+    const format = new URL(request.url).searchParams.get("format");
+
+    if (!format) {
+      const report = await withSessionTenant((ctx, tx) =>
+        buildClassReport(tx, ctx, id),
+      );
+      return ok({ report }, requestId);
     }
 
-    const csv = await withSessionTenant(async (ctx, tx) => {
-      const analytics = await getClassAnalytics(tx, ctx, id);
-      await writeAudit(tx, "class.report.exported", "class", id, {
-        format,
-        students: analytics.overview.students,
-        assignments: analytics.overview.assignments,
-        attempts: analytics.overview.attempts,
-      });
+    if (format !== "csv" && format !== "json") {
+      throw new AppError("VALIDATION_ERROR", "导出格式只支持 csv 或 json", 400);
+    }
 
-      const rows: unknown[][] = [
-        ["班级", analytics.class.name],
-        ["年级", analytics.class.grade],
-        ["学生数", analytics.overview.students],
-        ["作业数", analytics.overview.assignments],
-        ["作答数", analytics.overview.attempts],
-        ["错误作答数", analytics.overview.wrongAttempts],
-        [],
-        ["知识点", "班级平均掌握度"],
-      ];
-      for (const kp of analytics.knowledgePoints) {
-        const scores = analytics.mastery
-          .filter((row) => row.kpId === kp.id && row.score !== null)
-          .map((row) => row.score as number);
-        const average =
-          scores.length === 0
-            ? ""
-            : (scores.reduce((sum, score) => sum + score, 0) / scores.length).toFixed(4);
-        rows.push([kp.name, average]);
+    const file = await withSessionTenant(async (ctx, tx) => {
+      const report = await buildClassReport(tx, ctx, id);
+      await recordClassReportExport(tx, ctx, id, format, report);
+      if (format === "json") {
+        return {
+          body: JSON.stringify(
+            { dataset: "class-report", generatedAt: report.generatedAt, report },
+            null,
+            2,
+          ),
+          contentType: "application/json; charset=utf-8",
+          filename: `class-report-${id}.json`,
+        };
       }
-      rows.push([], ["共性错题", "错误人数", "错误次数", "知识点"]);
-      for (const item of analytics.commonMistakes) {
-        rows.push([
-          item.stem,
-          item.wrongStudents,
-          item.wrongAttempts,
-          item.knowledgePointNames.join(" / "),
-        ]);
-      }
-      return toCsv(rows);
+      return {
+        body: classReportToCsv(report),
+        contentType: "text/csv; charset=utf-8",
+        filename: `class-report-${id}.csv`,
+      };
     });
 
-    return new Response(csv, {
+    return new Response(file.body, {
       status: 200,
       headers: {
-        "content-type": "text/csv; charset=utf-8",
-        "content-disposition": `attachment; filename="class-${id}.csv"`,
+        "content-type": file.contentType,
+        "content-disposition": `attachment; filename="${file.filename}"`,
         "x-request-id": requestId,
       },
     });
