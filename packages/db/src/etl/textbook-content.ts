@@ -16,12 +16,19 @@
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  unlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { sql } from "drizzle-orm";
+import { and, eq, inArray, notInArray, sql } from "drizzle-orm";
 
 import { db, queryClient } from "../client";
 import {
@@ -30,6 +37,16 @@ import {
   textbookEditions,
   textbookSections,
 } from "../schema";
+import {
+  computeContentVersion,
+  computeSectionHashes,
+  computeStructureHash,
+  decideApplyMode,
+  readPreviousContentVersion,
+  reconcileVerifiedMappings,
+  type ContentVersionInfo,
+  type MappingReconciliation,
+} from "./textbook-content-version";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = process.env.TEXTBOOK_ROOT ?? "G:\\K12电子教材\\教材";
@@ -66,6 +83,9 @@ const SUBJECT_ID_BY_NAME: Record<string, string> = {
 };
 const MAX_CHUNK_CHARS = 1400;
 const CHUNK_OVERLAP = 100;
+const SNAPSHOT_VERSION = 1;
+const SNAPSHOT_KEEP = 5;
+const DEFAULT_SNAPSHOT_DIR = resolve(HERE, "../../../../backups/textbook-content-snapshots");
 
 type TocEntry = {
   kind: "chapter" | "section" | "practice";
@@ -98,6 +118,8 @@ type EditionRow = {
   audience: string;
   relative_path: string;
   title: string;
+  sha256: string | null;
+  metadata: Record<string, unknown> | null;
 };
 
 type SectionDraft = {
@@ -148,12 +170,78 @@ type BookPlan = {
   totalKps: number;
   unmappedKps: Array<{ id: string; name: string; chapter: string | null }>;
   warnings: string[];
+  contentVersion: ContentVersionInfo;
+  sectionHashes: Map<string, string>;
 };
 
-type Plan = {
-  books: BookPlan[];
-  errors: string[];
-  warnings: string[];
+type ApplyOutcome = {
+  status: "committed" | "skipped";
+  reason: string;
+  previousContentVersion: string | null;
+  contentVersion: string;
+  reconciliation: MappingReconciliation | null;
+  snapshotPath: string | null;
+};
+
+type BookRun = {
+  edition: EditionRow;
+  status: "committed" | "failed" | "skipped";
+  reason: string | null;
+  error: string | null;
+  plan: BookPlan | null;
+  outcome: ApplyOutcome | null;
+};
+
+type SnapshotSection = {
+  id: string;
+  parentId: string | null;
+  sectionKey: string;
+  level: number;
+  number: string | null;
+  title: string;
+  pageStart: number | null;
+  pageEnd: number | null;
+  pdfPageStart: number | null;
+  pdfPageEnd: number | null;
+  orderIndex: number;
+  metadata: Record<string, unknown>;
+  createdAt: string;
+};
+
+type SnapshotChunk = {
+  sectionId: string;
+  chunkIndex: number;
+  headingPath: string | null;
+  pageStart: number | null;
+  pageEnd: number | null;
+  content: string;
+  contentHash: string;
+  charCount: number;
+  metadata: Record<string, unknown>;
+  createdAt: string;
+};
+
+type SnapshotMapping = {
+  knowledgePointId: string;
+  sectionId: string;
+  confidence: string;
+  method: string;
+  verified: boolean;
+  verifiedBy: string | null;
+  verifiedAt: string | null;
+  note: string | null;
+  createdAt: string;
+};
+
+type Snapshot = {
+  snapshotVersion: number;
+  editionId: string;
+  contentVersion: Pick<ContentVersionInfo, "version" | "counts"> | null;
+  capturedAt: string;
+  edition: { sha256: string | null; pageCount: number | null };
+  sections: SnapshotSection[];
+  chunks: SnapshotChunk[];
+  mappings: SnapshotMapping[];
 };
 
 function uuidFrom(seed: string): string {
@@ -170,8 +258,8 @@ function uuidFrom(seed: string): string {
   ].join("-");
 }
 
-function sha256(text: string): string {
-  return createHash("sha256").update(text).digest("hex");
+function sha256(input: string | Buffer): string {
+  return createHash("sha256").update(input).digest("hex");
 }
 
 function normalizeHeading(text: string): string {
@@ -835,7 +923,8 @@ function readScope(): Scope {
 
 async function selectEditions(scope: Scope): Promise<EditionRow[]> {
   const rows = await queryClient<EditionRow[]>`
-    select id, stage, subject, edition, grade, grade_level, semester, audience, relative_path, title
+    select id, stage, subject, edition, grade, grade_level, semester, audience,
+           relative_path, title, sha256, metadata
     from textbook_editions
     where (${scope.stage}::text is null or stage = ${scope.stage})
       and (${scope.subject}::text is null or subject = ${scope.subject})
@@ -857,6 +946,8 @@ async function buildBookPlan(edition: EditionRow, root: string): Promise<BookPla
     throw new Error(`PDF 不存在：${pdfPath}`);
   }
 
+  const sourceSha256 = sha256(readFileSync(pdfPath));
+  const extractorHash = sha256(readFileSync(PYTHON_SCRIPT)).slice(0, 16);
   const extract = runExtractor(pdfPath);
   if (!extract.ok) {
     throw new Error(extract.error ?? "PDF 抽取失败");
@@ -866,6 +957,9 @@ async function buildBookPlan(edition: EditionRow, root: string): Promise<BookPla
   }
 
   const { sections, warnings } = buildSections(extract);
+  if (sections.length === 0) {
+    throw new Error(`未解析出章节，拒绝重建以免清空既有内容：${warnings.join("；")}`);
+  }
   const chunks = buildChunks(extract, sections);
   assertUniqueChunks(chunks);
 
@@ -890,6 +984,36 @@ async function buildBookPlan(edition: EditionRow, root: string): Promise<BookPla
 
   const { mappings, unmapped } = buildMappings(sections, kps, prefix);
 
+  const sectionHashes = computeSectionHashes(chunks);
+  const structureHash = computeStructureHash({
+    sections: sections.map((section) => ({
+      key: section.key,
+      parentKey: section.parentKey,
+      level: section.level,
+      number: section.number,
+      title: section.title,
+      pageStart: section.pageStart,
+      pageEnd: section.pageEnd,
+      pdfPageStart: section.pdfPageStart,
+      pdfPageEnd: section.pdfPageEnd,
+      orderIndex: section.orderIndex,
+      kind: section.kind,
+    })),
+    chunks,
+    mappings,
+  });
+  const contentVersion = computeContentVersion({
+    sourceSha256,
+    extractorHash,
+    structureHash,
+    counts: {
+      sections: sections.length,
+      chunks: chunks.length,
+      mappings: mappings.length,
+      knowledgePoints: kps.length,
+    },
+  });
+
   return {
     edition,
     tocSource: extract.tocSource ?? "toc",
@@ -902,35 +1026,241 @@ async function buildBookPlan(edition: EditionRow, root: string): Promise<BookPla
     totalKps: kps.length,
     unmappedKps: unmapped,
     warnings,
+    contentVersion,
+    sectionHashes,
   };
 }
 
-async function applyBookPlan(book: BookPlan): Promise<void> {
+const EMPTY_CONTENT_HASH = sha256("");
+
+type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
+
+function contentHashFromMetadata(metadata: unknown): string | null {
+  if (!metadata || typeof metadata !== "object") return null;
+  const value = (metadata as { contentHash?: unknown }).contentHash;
+  return typeof value === "string" && value.length > 0 ? value : null;
+}
+
+function snapshotFile(dir: string, version: string): string {
+  return join(dir, `${version.replace(/[^a-zA-Z0-9_-]/g, "_")}__${Date.now()}.json`);
+}
+
+function listSnapshots(dir: string, version?: string): string[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((file) => file.endsWith(".json"))
+    .filter((file) => (version ? file.startsWith(`${version.replace(/[^a-zA-Z0-9_-]/g, "_")}__`) : true))
+    .sort((a, b) => a.localeCompare(b));
+}
+
+function pruneSnapshots(dir: string): void {
+  const files = listSnapshots(dir);
+  for (const file of files.slice(0, Math.max(0, files.length - SNAPSHOT_KEEP))) {
+    unlinkSync(join(dir, file));
+  }
+}
+
+/** 写库前保存上一版内容快照，用于按内容版本回滚（T-03）。 */
+async function captureSnapshot(
+  tx: Tx,
+  editionId: string,
+  editionState: { sha256: string | null; pageCount: number | null },
+  previous: Pick<ContentVersionInfo, "version" | "counts"> | null,
+  snapshotRoot: string,
+): Promise<string | null> {
+  const snapshotDir = join(snapshotRoot, editionId);
+  const sections = await tx
+    .select({
+      id: textbookSections.id,
+      parentId: textbookSections.parentId,
+      sectionKey: textbookSections.sectionKey,
+      level: textbookSections.level,
+      number: textbookSections.number,
+      title: textbookSections.title,
+      pageStart: textbookSections.pageStart,
+      pageEnd: textbookSections.pageEnd,
+      pdfPageStart: textbookSections.pdfPageStart,
+      pdfPageEnd: textbookSections.pdfPageEnd,
+      orderIndex: textbookSections.orderIndex,
+      metadata: textbookSections.metadata,
+      createdAt: textbookSections.createdAt,
+    })
+    .from(textbookSections)
+    .where(eq(textbookSections.textbookEditionId, editionId))
+    .orderBy(textbookSections.orderIndex);
+  const chunks = await tx
+    .select({
+      sectionId: contentChunks.sectionId,
+      chunkIndex: contentChunks.chunkIndex,
+      headingPath: contentChunks.headingPath,
+      pageStart: contentChunks.pageStart,
+      pageEnd: contentChunks.pageEnd,
+      content: contentChunks.content,
+      contentHash: contentChunks.contentHash,
+      charCount: contentChunks.charCount,
+      metadata: contentChunks.metadata,
+      createdAt: contentChunks.createdAt,
+    })
+    .from(contentChunks)
+    .where(eq(contentChunks.textbookEditionId, editionId))
+    .orderBy(contentChunks.sectionId, contentChunks.chunkIndex);
+  const mappings = await tx
+    .select({
+      knowledgePointId: kpTextbookMappings.knowledgePointId,
+      sectionId: kpTextbookMappings.sectionId,
+      confidence: kpTextbookMappings.confidence,
+      method: kpTextbookMappings.method,
+      verified: kpTextbookMappings.verified,
+      verifiedBy: kpTextbookMappings.verifiedBy,
+      verifiedAt: kpTextbookMappings.verifiedAt,
+      note: kpTextbookMappings.note,
+      createdAt: kpTextbookMappings.createdAt,
+    })
+    .from(kpTextbookMappings)
+    .where(eq(kpTextbookMappings.textbookEditionId, editionId));
+
+  if (sections.length === 0 && chunks.length === 0 && mappings.length === 0) {
+    return null;
+  }
+
+  const snapshot: Snapshot = {
+    snapshotVersion: SNAPSHOT_VERSION,
+    editionId,
+    contentVersion: previous,
+    capturedAt: new Date().toISOString(),
+    edition: { sha256: editionState.sha256, pageCount: editionState.pageCount },
+    sections: sections as SnapshotSection[],
+    chunks: chunks as SnapshotChunk[],
+    mappings: mappings as SnapshotMapping[],
+  };
+
+  mkdirSync(snapshotDir, { recursive: true });
+  const file = snapshotFile(snapshotDir, previous?.version ?? "unknown");
+  writeFileSync(file, `${JSON.stringify(snapshot)}\n`, "utf8");
+  pruneSnapshots(snapshotDir);
+  return file;
+}
+
+async function applyBookPlan(
+  book: BookPlan,
+  options: { force: boolean; snapshotDir: string | null },
+): Promise<ApplyOutcome> {
   const editionId = book.edition.id;
 
-  await db.transaction(async (tx) => {
+  return db.transaction(async (tx) => {
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`textbook-content:${editionId}`}))`);
+
+    const [editionRow] = await tx
+      .select({
+        sha256: textbookEditions.sha256,
+        pageCount: textbookEditions.pageCount,
+        metadata: textbookEditions.metadata,
+      })
+      .from(textbookEditions)
+      .where(eq(textbookEditions.id, editionId))
+      .limit(1);
+    if (!editionRow) throw new Error(`教材记录不存在：${editionId}`);
+
+    const previous = readPreviousContentVersion(editionRow.metadata);
+    const [sectionCount] = await tx
+      .select({ count: sql<number>`count(*)::int` })
+      .from(textbookSections)
+      .where(eq(textbookSections.textbookEditionId, editionId));
+    const [chunkCount] = await tx
+      .select({ count: sql<number>`count(*)::int` })
+      .from(contentChunks)
+      .where(eq(contentChunks.textbookEditionId, editionId));
+
+    const decision = decideApplyMode({
+      force: options.force,
+      previous,
+      next: book.contentVersion,
+      existingCounts: {
+        sections: sectionCount?.count ?? 0,
+        chunks: chunkCount?.count ?? 0,
+      },
+    });
+
+    if (decision.mode === "skip") {
+      return {
+        status: "skipped",
+        reason: decision.reason,
+        previousContentVersion: previous?.version ?? null,
+        contentVersion: book.contentVersion.version,
+        reconciliation: null,
+        snapshotPath: null,
+      };
+    }
+
+    const existingSections = await tx
+      .select({
+        id: textbookSections.id,
+        sectionKey: textbookSections.sectionKey,
+        metadata: textbookSections.metadata,
+      })
+      .from(textbookSections)
+      .where(eq(textbookSections.textbookEditionId, editionId));
+
+    const verifiedRows = await tx
+      .select({
+        id: kpTextbookMappings.id,
+        knowledgePointId: kpTextbookMappings.knowledgePointId,
+        sectionKey: textbookSections.sectionKey,
+        sectionMetadata: textbookSections.metadata,
+      })
+      .from(kpTextbookMappings)
+      .innerJoin(textbookSections, eq(textbookSections.id, kpTextbookMappings.sectionId))
+      .where(
+        and(
+          eq(kpTextbookMappings.textbookEditionId, editionId),
+          eq(kpTextbookMappings.verified, true),
+        ),
+      );
+
+    const newSectionHashes = new Map<string, string>();
+    for (const section of book.sections) {
+      newSectionHashes.set(
+        section.key,
+        book.sectionHashes.get(section.key) ?? EMPTY_CONTENT_HASH,
+      );
+    }
+    const reconciliation = reconcileVerifiedMappings({
+      verified: verifiedRows.map((row) => ({
+        id: row.id,
+        knowledgePointId: row.knowledgePointId,
+        sectionKey: row.sectionKey,
+        sectionContentHash: contentHashFromMetadata(row.sectionMetadata),
+      })),
+      nextSectionHashes: newSectionHashes,
+    });
+
+    const snapshotPath = options.snapshotDir
+      ? await captureSnapshot(
+          tx,
+          editionId,
+          { sha256: editionRow.sha256, pageCount: editionRow.pageCount },
+          previous,
+          options.snapshotDir,
+        )
+      : null;
+
     await tx
       .delete(kpTextbookMappings)
-      .where(sql`${kpTextbookMappings.textbookEditionId} = ${editionId} and ${kpTextbookMappings.verified} = false`);
-    await tx.delete(contentChunks).where(sql`${contentChunks.textbookEditionId} = ${editionId}`);
-
-    const [verified] = await tx
-      .select({ count: sql<number>`count(*)::int` })
-      .from(kpTextbookMappings)
-      .where(sql`${kpTextbookMappings.textbookEditionId} = ${editionId} and ${kpTextbookMappings.verified} = true`);
-    if ((verified?.count ?? 0) === 0) {
-      await tx.delete(textbookSections).where(sql`${textbookSections.textbookEditionId} = ${editionId}`);
-    }
+      .where(
+        and(
+          eq(kpTextbookMappings.textbookEditionId, editionId),
+          eq(kpTextbookMappings.verified, false),
+        ),
+      );
+    await tx.delete(contentChunks).where(eq(contentChunks.textbookEditionId, editionId));
 
     const idByKey = new Map<string, string>();
     for (const section of book.sections) {
-      const id = uuidFrom(`section:${editionId}:${section.key}`);
-      idByKey.set(section.key, id);
       const parentId = section.parentKey ? idByKey.get(section.parentKey) ?? null : null;
-      await tx
+      const [row] = await tx
         .insert(textbookSections)
         .values({
-          id,
+          id: uuidFrom(`section:${editionId}:${section.key}`),
           textbookEditionId: editionId,
           parentId,
           sectionKey: section.key,
@@ -942,7 +1272,11 @@ async function applyBookPlan(book: BookPlan): Promise<void> {
           pdfPageStart: section.pdfPageStart,
           pdfPageEnd: section.pdfPageEnd,
           orderIndex: section.orderIndex,
-          metadata: { kind: section.kind },
+          metadata: {
+            kind: section.kind,
+            contentHash: newSectionHashes.get(section.key),
+            contentVersion: book.contentVersion.version,
+          },
         })
         .onConflictDoUpdate({
           target: [textbookSections.textbookEditionId, textbookSections.sectionKey],
@@ -959,9 +1293,26 @@ async function applyBookPlan(book: BookPlan): Promise<void> {
             metadata: sql`excluded.metadata`,
             updatedAt: sql`now()`,
           },
-        });
+        })
+        .returning({ id: textbookSections.id, sectionKey: textbookSections.sectionKey });
+      if (!row) throw new Error(`章节写入失败：${section.key}`);
+      idByKey.set(row.sectionKey, row.id);
     }
 
+    // 删除新解析结果中不存在的旧章节，避免过期章节/映射继续可见（T-02）。
+    const nextKeys = book.sections.map((section) => section.key);
+    await tx
+      .delete(textbookSections)
+      .where(
+        nextKeys.length > 0
+          ? and(
+              eq(textbookSections.textbookEditionId, editionId),
+              notInArray(textbookSections.sectionKey, nextKeys),
+            )
+          : eq(textbookSections.textbookEditionId, editionId),
+      );
+
+    let chunkRows = 0;
     for (let index = 0; index < book.chunks.length; index += 200) {
       const part = book.chunks.slice(index, index + 200);
       const values = part
@@ -978,13 +1329,23 @@ async function applyBookPlan(book: BookPlan): Promise<void> {
             content: chunk.content,
             contentHash: chunk.contentHash,
             charCount: chunk.charCount,
-            metadata: chunk.metadata,
+            metadata: {
+              ...chunk.metadata,
+              chunkKey: `${chunk.sectionKey}:${chunk.chunkIndex}`,
+              contentVersion: book.contentVersion.version,
+            },
           };
         })
         .filter((value): value is NonNullable<typeof value> => value !== null);
       if (values.length > 0) {
         await tx.insert(contentChunks).values(values);
+        chunkRows += values.length;
       }
+    }
+    if (chunkRows !== book.chunks.length) {
+      throw new Error(
+        `切片写入不完整：计划 ${book.chunks.length}，写入 ${chunkRows}（章节映射缺失）`,
+      );
     }
 
     for (let index = 0; index < book.mappings.length; index += 200) {
@@ -1009,19 +1370,188 @@ async function applyBookPlan(book: BookPlan): Promise<void> {
       }
     }
 
+    if (reconciliation.removed.length > 0) {
+      await tx.delete(kpTextbookMappings).where(
+        inArray(
+          kpTextbookMappings.id,
+          reconciliation.removed.map((item) => item.id),
+        ),
+      );
+    }
+    for (const item of reconciliation.needsReview) {
+      const note =
+        item.reason === "content_changed"
+          ? `内容重建后章节内容已变化（${(item.previousContentHash ?? "").slice(0, 12)} → ${(
+              item.nextContentHash ?? ""
+            ).slice(0, 12)}），需重新复核`
+          : `旧数据缺少章节内容指纹，已在内容版本 ${book.contentVersion.version.slice(
+              0,
+              12,
+            )} 下标记需复核`;
+      await tx
+        .update(kpTextbookMappings)
+        .set({
+          verified: false,
+          verifiedBy: null,
+          verifiedAt: null,
+          note: sql`coalesce(${kpTextbookMappings.note} || ' | ', '') || ${note}`,
+          updatedAt: sql`now()`,
+        })
+        .where(eq(kpTextbookMappings.id, item.id));
+    }
+
     await tx
       .update(textbookEditions)
       .set({
         ...(book.pageCount > 0 ? { pageCount: book.pageCount } : {}),
+        sha256: book.contentVersion.sourceSha256,
         metadata: sql`${textbookEditions.metadata} || ${JSON.stringify({
           textChars: book.textChars,
           lowTextPages: book.lowTextPages,
           extractedAt: new Date().toISOString(),
+          contentVersion: book.contentVersion,
         })}::jsonb`,
         updatedAt: sql`now()`,
       })
-      .where(sql`${textbookEditions.id} = ${editionId}`);
+      .where(eq(textbookEditions.id, editionId));
+
+    return {
+      status: "committed",
+      reason: decision.reason,
+      previousContentVersion: previous?.version ?? null,
+      contentVersion: book.contentVersion.version,
+      reconciliation,
+      snapshotPath,
+    };
   });
+}
+
+async function runRollback(input: {
+  target: string;
+  snapshotDir: string;
+  dryRun: boolean;
+}): Promise<{
+  editionId: string;
+  restoredVersion: string | null;
+  snapshotPath: string;
+  capturedAt: string;
+  counts: { sections: number; chunks: number; mappings: number };
+}> {
+  const at = input.target.lastIndexOf("@");
+  const editionId = at > 0 ? input.target.slice(0, at) : input.target;
+  const version = at > 0 ? input.target.slice(at + 1) : undefined;
+  if (!editionId) throw new Error("--rollback 需要教材 editionId");
+
+  const dir = join(input.snapshotDir, editionId);
+  const files = listSnapshots(dir, version);
+  const file = files[files.length - 1];
+  if (!file) {
+    throw new Error(
+      `未找到内容快照：${dir}${version ? `（版本 ${version}）` : ""}；快照在每次重建前自动生成`,
+    );
+  }
+  const snapshotPath = join(dir, file);
+  const snapshot = JSON.parse(readFileSync(snapshotPath, "utf8")) as Snapshot;
+  if (snapshot.snapshotVersion !== SNAPSHOT_VERSION || snapshot.editionId !== editionId) {
+    throw new Error(`快照格式不匹配：${snapshotPath}`);
+  }
+
+  const summary = {
+    editionId,
+    restoredVersion: snapshot.contentVersion?.version ?? null,
+    snapshotPath,
+    capturedAt: snapshot.capturedAt,
+    counts: {
+      sections: snapshot.sections.length,
+      chunks: snapshot.chunks.length,
+      mappings: snapshot.mappings.length,
+    },
+  };
+  if (input.dryRun) return summary;
+
+  await db.transaction(async (tx) => {
+    await tx.execute(
+      sql`select pg_advisory_xact_lock(hashtext(${`textbook-content:${editionId}`}))`,
+    );
+    await tx
+      .delete(kpTextbookMappings)
+      .where(eq(kpTextbookMappings.textbookEditionId, editionId));
+    await tx.delete(contentChunks).where(eq(contentChunks.textbookEditionId, editionId));
+    await tx.delete(textbookSections).where(eq(textbookSections.textbookEditionId, editionId));
+
+    const insertSections = async (rows: SnapshotSection[]): Promise<void> => {
+      for (let index = 0; index < rows.length; index += 100) {
+        const part = rows.slice(index, index + 100).map((row) => ({
+          id: row.id,
+          textbookEditionId: editionId,
+          parentId: row.parentId,
+          sectionKey: row.sectionKey,
+          level: row.level,
+          number: row.number,
+          title: row.title,
+          pageStart: row.pageStart,
+          pageEnd: row.pageEnd,
+          pdfPageStart: row.pdfPageStart,
+          pdfPageEnd: row.pdfPageEnd,
+          orderIndex: row.orderIndex,
+          metadata: row.metadata,
+          createdAt: row.createdAt,
+        }));
+        if (part.length > 0) await tx.insert(textbookSections).values(part);
+      }
+    };
+    await insertSections(snapshot.sections.filter((section) => !section.parentId));
+    await insertSections(snapshot.sections.filter((section) => section.parentId));
+
+    for (let index = 0; index < snapshot.chunks.length; index += 200) {
+      const part = snapshot.chunks.slice(index, index + 200).map((chunk) => ({
+        textbookEditionId: editionId,
+        sectionId: chunk.sectionId,
+        chunkIndex: chunk.chunkIndex,
+        headingPath: chunk.headingPath,
+        pageStart: chunk.pageStart,
+        pageEnd: chunk.pageEnd,
+        content: chunk.content,
+        contentHash: chunk.contentHash,
+        charCount: chunk.charCount,
+        metadata: chunk.metadata,
+        createdAt: chunk.createdAt,
+      }));
+      if (part.length > 0) await tx.insert(contentChunks).values(part);
+    }
+
+    for (let index = 0; index < snapshot.mappings.length; index += 200) {
+      const part = snapshot.mappings.slice(index, index + 200).map((mapping) => ({
+        knowledgePointId: mapping.knowledgePointId,
+        sectionId: mapping.sectionId,
+        textbookEditionId: editionId,
+        confidence: mapping.confidence,
+        method: mapping.method,
+        verified: mapping.verified,
+        verifiedBy: mapping.verifiedBy,
+        verifiedAt: mapping.verifiedAt,
+        note: mapping.note,
+        createdAt: mapping.createdAt,
+      }));
+      if (part.length > 0) await tx.insert(kpTextbookMappings).values(part);
+    }
+
+    await tx
+      .update(textbookEditions)
+      .set({
+        ...(snapshot.edition.pageCount ? { pageCount: snapshot.edition.pageCount } : {}),
+        ...(snapshot.edition.sha256 ? { sha256: snapshot.edition.sha256 } : {}),
+        metadata: sql`${textbookEditions.metadata} || ${JSON.stringify({
+          contentVersion: snapshot.contentVersion,
+          restoredAt: new Date().toISOString(),
+          restoredFrom: snapshot.capturedAt,
+        })}::jsonb`,
+        updatedAt: sql`now()`,
+      })
+      .where(eq(textbookEditions.id, editionId));
+  });
+
+  return summary;
 }
 
 function describeError(error: unknown): string {
@@ -1036,11 +1566,39 @@ function describeError(error: unknown): string {
 
 async function main(): Promise<void> {
   const dryRun = process.argv.includes("--dry-run");
+  const force = process.argv.includes("--force");
   const root = resolve(argValue("root") ?? DEFAULT_ROOT);
   const reportPath = resolve(argValue("report") ?? DEFAULT_REPORT_PATH);
+  const snapshotDir = process.argv.includes("--no-snapshot")
+    ? null
+    : resolve(argValue("snapshot-dir") ?? DEFAULT_SNAPSHOT_DIR);
 
   if (!existsSync(PYTHON_SCRIPT)) {
     throw new Error(`缺少 PDF 抽取脚本：${PYTHON_SCRIPT}`);
+  }
+
+  const rollbackTarget = argValue("rollback");
+  if (rollbackTarget) {
+    const result = await runRollback({
+      target: rollbackTarget,
+      snapshotDir: snapshotDir ?? DEFAULT_SNAPSHOT_DIR,
+      dryRun,
+    });
+    const report = {
+      reportVersion: 2,
+      mode: "rollback",
+      generatedAt: new Date().toISOString(),
+      dryRun,
+      ...result,
+      validation: { ok: true, errors: [], warnings: [] },
+    };
+    mkdirSync(dirname(reportPath), { recursive: true });
+    writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
+    console.log(
+      `[etl] rollback ${result.editionId} -> ${result.restoredVersion ?? "unknown"} | 章节 ${result.counts.sections} | 切片 ${result.counts.chunks} | 映射 ${result.counts.mappings}${dryRun ? "（dry-run）" : ""}`,
+    );
+    console.log(`[etl] report: ${reportPath}`);
+    return;
   }
 
   const scope = readScope();
@@ -1049,33 +1607,63 @@ async function main(): Promise<void> {
     throw new Error("没有匹配的教材记录，请检查 --stage/--subject/--edition/--grade 参数");
   }
 
-  console.log(`[etl] textbook-content: ${editions.length} 册 | dry-run=${dryRun}`);
-  const plan: Plan = { books: [], errors: [], warnings: [] };
+  console.log(`[etl] textbook-content: ${editions.length} 册 | dry-run=${dryRun} | force=${force}`);
+  const runs: BookRun[] = [];
+  const warnings: string[] = [];
 
   for (const edition of editions) {
     try {
       const book = await buildBookPlan(edition, root);
-      plan.books.push(book);
       if (book.lowTextPages / Math.max(1, book.pageCount) > 0.5) {
-        plan.warnings.push(`${edition.title}：超过 50% 页面缺少文本层，疑似扫描版`);
+        warnings.push(`${edition.title}：超过 50% 页面缺少文本层，疑似扫描版`);
       }
+      if (dryRun) {
+        runs.push({
+          edition,
+          status: "skipped",
+          reason: "dry_run",
+          error: null,
+          plan: book,
+          outcome: null,
+        });
+        console.log(
+          `[etl] planned ${edition.grade ?? ""}${edition.semester ?? ""} ${edition.title}: 章节 ${book.sections.length} | 切片 ${book.chunks.length} | 映射 ${book.mappings.length}/${book.totalKps}`,
+        );
+        continue;
+      }
+      const outcome = await applyBookPlan(book, { force, snapshotDir });
+      runs.push({
+        edition,
+        status: outcome.status,
+        reason: outcome.reason,
+        error: null,
+        plan: book,
+        outcome,
+      });
       console.log(
-        `[etl] ${edition.grade ?? ""}${edition.semester ?? ""} ${edition.title}: 章节 ${book.sections.length} | 切片 ${book.chunks.length} | 映射 ${book.mappings.length}/${book.totalKps}`,
+        `[etl] ${outcome.status} ${edition.grade ?? ""}${edition.semester ?? ""} ${edition.title}: 章节 ${book.sections.length} | 切片 ${book.chunks.length} | 映射 ${book.mappings.length}/${book.totalKps} | ${outcome.reason}${outcome.reconciliation ? ` | 复核映射 保留 ${outcome.reconciliation.kept.length} / 待复核 ${outcome.reconciliation.needsReview.length} / 删除 ${outcome.reconciliation.removed.length}` : ""}`,
       );
-      if (!dryRun) {
-        await applyBookPlan(book);
-      }
     } catch (error) {
       const message = describeError(error);
-      plan.errors.push(`${edition.relative_path}: ${message}`);
+      runs.push({
+        edition,
+        status: "failed",
+        reason: null,
+        error: message,
+        plan: null,
+        outcome: null,
+      });
       console.error(`[etl] 失败 ${edition.relative_path}: ${message}`);
     }
   }
 
+  const planned = runs.filter((run) => run.plan !== null);
+  const failed = runs.filter((run) => run.status === "failed");
   const report = {
-    reportVersion: 1,
+    reportVersion: 2,
     generatedAt: new Date().toISOString(),
     dryRun,
+    force,
     scope: {
       stage: scope.stage,
       subject: scope.subject,
@@ -1085,51 +1673,92 @@ async function main(): Promise<void> {
       semester: scope.semester,
     },
     totals: {
-      books: plan.books.length,
-      sections: plan.books.reduce((sum, book) => sum + book.sections.length, 0),
-      chunks: plan.books.reduce((sum, book) => sum + book.chunks.length, 0),
-      mappings: plan.books.reduce((sum, book) => sum + book.mappings.length, 0),
-      knowledgePoints: plan.books.reduce((sum, book) => sum + book.totalKps, 0),
-      unmappedKnowledgePoints: plan.books.reduce((sum, book) => sum + book.unmappedKps.length, 0),
+      books: runs.length,
+      committed: runs.filter((run) => run.status === "committed").length,
+      failed: failed.length,
+      skipped: runs.filter((run) => run.status === "skipped").length,
+      sections: planned.reduce((sum, run) => sum + (run.plan?.sections.length ?? 0), 0),
+      chunks: planned.reduce((sum, run) => sum + (run.plan?.chunks.length ?? 0), 0),
+      mappings: planned.reduce((sum, run) => sum + (run.plan?.mappings.length ?? 0), 0),
+      knowledgePoints: planned.reduce((sum, run) => sum + (run.plan?.totalKps ?? 0), 0),
+      unmappedKnowledgePoints: planned.reduce(
+        (sum, run) => sum + (run.plan?.unmappedKps.length ?? 0),
+        0,
+      ),
     },
-    books: plan.books.map((book) => ({
-      editionId: book.edition.id,
-      title: book.edition.title,
-      edition: book.edition.edition,
-      audience: book.edition.audience,
-      grade: book.edition.grade,
-      semester: book.edition.semester,
-      pageCount: book.pageCount,
-      textChars: book.textChars,
-      lowTextPages: book.lowTextPages,
-      tocSource: book.tocSource,
-      sections: book.sections.length,
-      chunks: book.chunks.length,
-      mappings: book.mappings.length,
-      knowledgePoints: book.totalKps,
-      unmappedKnowledgePoints: book.unmappedKps.length,
-      unmapped: book.unmappedKps.slice(0, 100),
-      warnings: book.warnings,
-    })),
+    books: runs.map((run) => {
+      const plan = run.plan;
+      const reconciliation = run.outcome?.reconciliation ?? null;
+      return {
+        editionId: run.edition.id,
+        title: run.edition.title,
+        edition: run.edition.edition,
+        audience: run.edition.audience,
+        grade: run.edition.grade,
+        semester: run.edition.semester,
+        status: run.status,
+        reason: run.reason,
+        error: run.error,
+        contentVersion: run.outcome?.contentVersion ?? plan?.contentVersion.version ?? null,
+        previousContentVersion:
+          run.outcome?.previousContentVersion ??
+          readPreviousContentVersion(run.edition.metadata)?.version ??
+          null,
+        sourceSha256: plan?.contentVersion.sourceSha256 ?? null,
+        parserVersion: plan?.contentVersion.parserVersion ?? null,
+        mappingRulesVersion: plan?.contentVersion.mappingRulesVersion ?? null,
+        structureHash: plan?.contentVersion.structureHash ?? null,
+        pageCount: plan?.pageCount ?? null,
+        textChars: plan?.textChars ?? null,
+        lowTextPages: plan?.lowTextPages ?? null,
+        tocSource: plan?.tocSource ?? null,
+        sections: plan?.sections.length ?? null,
+        chunks: plan?.chunks.length ?? null,
+        mappings: plan?.mappings.length ?? null,
+        knowledgePoints: plan?.totalKps ?? null,
+        unmappedKnowledgePoints: plan?.unmappedKps.length ?? null,
+        unmapped: plan?.unmappedKps.slice(0, 100) ?? [],
+        warnings: plan?.warnings ?? [],
+        snapshotPath: run.outcome?.snapshotPath ?? null,
+        mappingReconciliation: reconciliation
+          ? {
+              total: reconciliation.total,
+              kept: reconciliation.kept.length,
+              needsReview: reconciliation.needsReview,
+              removed: reconciliation.removed,
+            }
+          : null,
+      };
+    }),
     validation: {
-      ok: plan.errors.length === 0,
-      errors: plan.errors,
-      warnings: plan.warnings,
+      ok: failed.length === 0,
+      errors: failed.map((run) => `${run.edition.relative_path}: ${run.error ?? "unknown"}`),
+      warnings,
     },
   };
 
   mkdirSync(dirname(reportPath), { recursive: true });
   writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
+  console.log(
+    `[etl] committed ${report.totals.committed} | failed ${report.totals.failed} | skipped ${report.totals.skipped}`,
+  );
   console.log(`[etl] report: ${reportPath}`);
 
-  if (plan.errors.length > 0) process.exitCode = 1;
+  if (failed.length > 0) process.exitCode = 1;
 }
 
-main()
-  .catch((error: unknown) => {
-    console.error("[etl] 失败：", describeError(error));
-    process.exitCode = 1;
-  })
-  .finally(async () => {
-    await queryClient.end({ timeout: 5 });
-  });
+const entry = process.argv[1];
+const isDirectRun = entry
+  ? resolve(entry).toLowerCase() === fileURLToPath(import.meta.url).toLowerCase()
+  : false;
+
+if (isDirectRun) {
+  main()
+    .catch((error: unknown) => {
+      console.error("[etl] 失败：", describeError(error));
+      process.exitCode = 1;
+    })
+    .finally(async () => {
+      await queryClient.end({ timeout: 5 });
+    });
+}
