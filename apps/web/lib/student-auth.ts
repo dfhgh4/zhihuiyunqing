@@ -131,6 +131,39 @@ export type StudentSessionView = {
   role: "student";
 };
 
+/**
+ * 原子激活：只有仍处于 invited、且激活码哈希未变化的记录才能被激活。
+ * 并发请求中只有一个会更新成功，避免后者覆盖先设置的密码。
+ */
+export async function activateStudentCredential(input: {
+  credentialId: string;
+  submittedHash: string;
+  password: string;
+}): Promise<boolean> {
+  const now = new Date().toISOString();
+  const updated = await db
+    .update(studentCredentials)
+    .set({
+      status: "active",
+      passwordHash: hashPassword(input.password),
+      activatedAt: now,
+      activationTokenHash: null,
+      activationExpiresAt: null,
+      failedAttempts: 0,
+      lockedUntil: null,
+      updatedAt: now,
+    })
+    .where(
+      and(
+        eq(studentCredentials.id, input.credentialId),
+        eq(studentCredentials.status, "invited"),
+        eq(studentCredentials.activationTokenHash, input.submittedHash),
+      ),
+    )
+    .returning({ id: studentCredentials.id });
+  return updated.length > 0;
+}
+
 async function openStudentSession(input: {
   credential: typeof studentCredentials.$inferSelect;
   org: StudentOrg;
@@ -211,20 +244,18 @@ export async function activateStudent(input: {
     throw new AppError("AUTH_REQUIRED", "激活码错误", 401);
   }
 
-  const now = new Date().toISOString();
-  await db
-    .update(studentCredentials)
-    .set({
-      status: "active",
-      passwordHash: hashPassword(input.password),
-      activatedAt: now,
-      activationTokenHash: null,
-      activationExpiresAt: null,
-      failedAttempts: 0,
-      lockedUntil: null,
-      updatedAt: now,
-    })
-    .where(eq(studentCredentials.id, credential.id));
+  const activated = await activateStudentCredential({
+    credentialId: credential.id,
+    submittedHash: submitted,
+    password: input.password,
+  });
+  if (!activated) {
+    throw new AppError(
+      "CONFLICT",
+      "该学号已被激活或激活码已更新，请直接登录或联系教师",
+      409,
+    );
+  }
 
   await db.insert(auditLog).values({
     orgId: org.id,

@@ -110,6 +110,8 @@ export const invitations = pgTable("invitations", {
 		}),
 	unique("invitations_token_hash_key").on(table.tokenHash),
 	pgPolicy("rls_invitations_all", { as: "permissive", for: "all", to: ["app_runtime"], using: sql`((org_id = app_current_org_id()) AND app_is_org_admin())`, withCheck: sql`((org_id = app_current_org_id()) AND app_is_org_admin())`  }),
+	pgPolicy("rls_invitations_inviter_select", { as: "permissive", for: "select", to: ["app_runtime"], using: sql`((org_id = app_current_org_id()) AND (invited_by = app_current_user_id()))` }),
+	pgPolicy("rls_invitations_inviter_insert", { as: "permissive", for: "insert", to: ["app_runtime"], withCheck: sql`((org_id = app_current_org_id()) AND (invited_by = app_current_user_id()) AND (role = 'parent'::text))` }),
 	check("invitations_check", sql`(phone IS NOT NULL) OR (email IS NOT NULL)`),
 ]);
 

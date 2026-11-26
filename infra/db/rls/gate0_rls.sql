@@ -567,6 +567,21 @@ CREATE POLICY rls_invitations_all ON invitations
   USING (org_id = app_current_org_id() AND app_is_org_admin())
   WITH CHECK (org_id = app_current_org_id() AND app_is_org_admin());
 
+-- 学生本人（含个人空间 owner）可以创建并查看自己的家长邀请。
+DROP POLICY IF EXISTS rls_invitations_inviter_select ON invitations;
+CREATE POLICY rls_invitations_inviter_select ON invitations
+  FOR SELECT TO app_runtime
+  USING (org_id = app_current_org_id() AND invited_by = app_current_user_id());
+
+DROP POLICY IF EXISTS rls_invitations_inviter_insert ON invitations;
+CREATE POLICY rls_invitations_inviter_insert ON invitations
+  FOR INSERT TO app_runtime
+  WITH CHECK (
+    org_id = app_current_org_id()
+    AND invited_by = app_current_user_id()
+    AND role = 'parent'
+  );
+
 DROP POLICY IF EXISTS rls_guardian_links_select ON guardian_links;
 CREATE POLICY rls_guardian_links_select ON guardian_links
   FOR SELECT TO app_runtime

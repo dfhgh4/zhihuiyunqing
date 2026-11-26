@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+import { diagnosisAttempts } from "@k12/db";
+import { AppError } from "@k12/domain";
+
 import { createGradedAttempt } from "@/lib/attempt-service";
 import {
   evaluateDiagnosis,
@@ -9,7 +12,6 @@ import {
 } from "@/lib/diagnosis-service";
 import { apiHandler, ok, readJson } from "@/lib/http";
 import { withSessionTenant } from "@/lib/tenant";
-import { diagnosisAttempts } from "@k12/db";
 
 const schema = z.object({
   answers: z
@@ -34,26 +36,38 @@ export async function POST(
     const body = schema.parse(await readJson(request));
 
     const result = await withSessionTenant(async (ctx, tx) => {
-      await getDiagnosis(tx, ctx, id);
+      const diagnosis = await getDiagnosis(tx, ctx, id);
+      const recommendedProbeKpIds = new Set(
+        Array.isArray(diagnosis.recommendedProbeKpIds)
+          ? diagnosis.recommendedProbeKpIds.filter(
+              (item): item is string => typeof item === "string",
+            )
+          : [],
+      );
       const graded = [];
 
       for (const item of body.answers) {
         const primaryKpId = await getPrimaryKnowledgePoint(item.questionId);
+        if (!primaryKpId || !recommendedProbeKpIds.has(primaryKpId)) {
+          throw new AppError(
+            "VALIDATION_ERROR",
+            "补测题目不在该诊断的推荐范围内",
+            400,
+          );
+        }
         const attempt = await createGradedAttempt(tx, ctx, {
           ...item,
           context: "diagnostic",
         });
-        if (primaryKpId) {
-          await tx
-            .insert(diagnosisAttempts)
-            .values({
-              diagnosisId: id,
-              attemptId: attempt.attempt.id,
-              knowledgePointId: primaryKpId,
-              evidenceRole: "probe",
-            })
-            .onConflictDoNothing();
-        }
+        await tx
+          .insert(diagnosisAttempts)
+          .values({
+            diagnosisId: id,
+            attemptId: attempt.attempt.id,
+            knowledgePointId: primaryKpId,
+            evidenceRole: "probe",
+          })
+          .onConflictDoNothing();
         graded.push({
           questionId: item.questionId,
           attemptId: attempt.attempt.id,

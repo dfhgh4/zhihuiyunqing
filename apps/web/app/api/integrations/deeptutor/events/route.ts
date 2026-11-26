@@ -6,7 +6,7 @@ import { AppError } from "@k12/domain";
 
 import { createGradedAttempt } from "@/lib/attempt-service";
 import { writeAudit } from "@/lib/audit";
-import { verifyDeeptutorSyncRequest } from "@/lib/deeptutor-sync";
+import { verifyDeeptutorSyncRequest, requireDeeptutorMembership } from "@/lib/deeptutor-sync";
 import { apiHandler, ok } from "@/lib/http";
 
 const bodySchema = z.object({
@@ -42,6 +42,8 @@ export async function POST(request: Request): Promise<Response> {
     const result = await withTenant(
       { orgId: body.orgId, userId: body.userId, role: "student" },
       async (tx) => {
+        await requireDeeptutorMembership(tx, body.orgId, body.userId);
+
         const attempt = await createGradedAttempt(tx, {
           orgId: body.orgId,
           userId: body.userId,

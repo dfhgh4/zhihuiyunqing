@@ -1,12 +1,11 @@
 import { createHash } from "node:crypto";
 
-import { and, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { z } from "zod";
 
 import {
   contentItems,
   contentVersions,
-  memberships,
   subjects,
   withTenant,
   type TenantContext,
@@ -14,7 +13,10 @@ import {
 import { AppError } from "@k12/domain";
 
 import { writeAudit } from "@/lib/audit";
-import { verifyDeeptutorSyncRequest } from "@/lib/deeptutor-sync";
+import {
+  requireDeeptutorMembership,
+  verifyDeeptutorSyncRequest,
+} from "@/lib/deeptutor-sync";
 import { apiHandler, ok } from "@/lib/http";
 
 const CONTENT_TYPES = [
@@ -59,35 +61,25 @@ export async function POST(request: Request): Promise<Response> {
       throw new AppError("VALIDATION_ERROR", "内容 payload 过大", 400);
     }
 
-    const [subject] = await withTenant(
+    const role = await withTenant(
       { orgId: body.orgId, userId: body.userId, role: "student" },
-      (tx) =>
-        tx
+      async (tx) => {
+        const [subject] = await tx
           .select({ id: subjects.id })
           .from(subjects)
           .where(eq(subjects.id, body.subjectId))
-          .limit(1),
+          .limit(1);
+        if (!subject) {
+          throw new AppError("VALIDATION_ERROR", "学科不存在", 400);
+        }
+        return requireDeeptutorMembership(
+          tx,
+          body.orgId,
+          body.userId,
+          STAFF_ROLES,
+        );
+      },
     );
-    if (!subject) {
-      throw new AppError("VALIDATION_ERROR", "学科不存在", 400);
-    }
-
-    const memberRows = await withTenant(
-      { orgId: body.orgId, userId: body.userId, role: "student" },
-      (tx) =>
-        tx
-          .select({ role: memberships.role, status: memberships.status })
-          .from(memberships)
-          .where(
-            and(eq(memberships.orgId, body.orgId), eq(memberships.userId, body.userId)),
-          ),
-    );
-    const role = STAFF_ROLES.find((candidate) =>
-      memberRows.some((row) => row.role === candidate && row.status === "active"),
-    );
-    if (!role) {
-      throw new AppError("FORBIDDEN", "仅机构教师或管理员可回传生成内容", 403);
-    }
 
     const snapshot = {
       title: body.title,

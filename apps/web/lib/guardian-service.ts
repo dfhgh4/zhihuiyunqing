@@ -17,7 +17,7 @@ import { normalizeSubject } from "./auth";
 import type { WeeklyReportPayload } from "./report-service";
 
 const INVITE_TTL_DAYS = 7;
-const INVITER_ROLES = ["owner", "admin"] as const;
+const INVITER_ROLES = ["owner", "student"] as const;
 
 export type GuardianInvitationView = {
   id: string;
@@ -58,7 +58,7 @@ function sha256(input: string): string {
 
 function requireInviterRole(ctx: TenantContext): void {
   if (!INVITER_ROLES.includes(ctx.role as (typeof INVITER_ROLES)[number])) {
-    throw new AppError("FORBIDDEN", "只有工作区所有者可以邀请家长", 403);
+    throw new AppError("FORBIDDEN", "只有学生本人可以邀请家长", 403);
   }
 }
 

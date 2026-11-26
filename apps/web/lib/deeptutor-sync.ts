@@ -1,5 +1,8 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
+import { and, eq } from "drizzle-orm";
+
+import { memberships, type RuntimeTransaction } from "@k12/db";
 import { AppError } from "@k12/domain";
 
 /**
@@ -85,4 +88,30 @@ export function verifyDeeptutorSyncRequest(
   if (left.length !== right.length || !timingSafeEqual(left, right)) {
     throw new AppError("AUTH_REQUIRED", "同步签名校验失败", 401);
   }
+}
+
+/**
+ * 校验同步请求中的 userId 确实是 orgId 的有效成员。
+ * HMAC 只证明调用方是 DeepTutor 服务，不能证明它代言的用户属于该机构；
+ * 所有带 userId/orgId 的同步读写都必须再过这一层对象授权。
+ */
+export async function requireDeeptutorMembership(
+  tx: RuntimeTransaction,
+  orgId: string,
+  userId: string,
+  allowedRoles?: readonly string[],
+): Promise<string> {
+  const [row] = await tx
+    .select({ role: memberships.role, status: memberships.status })
+    .from(memberships)
+    .where(and(eq(memberships.orgId, orgId), eq(memberships.userId, userId)))
+    .limit(1);
+
+  if (!row || row.status !== "active") {
+    throw new AppError("FORBIDDEN", "该用户不属于目标机构", 403);
+  }
+  if (allowedRoles && !allowedRoles.includes(row.role)) {
+    throw new AppError("FORBIDDEN", "当前角色无权执行该同步操作", 403);
+  }
+  return row.role;
 }

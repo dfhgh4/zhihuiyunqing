@@ -303,6 +303,33 @@ async function findDiagnosisByCurrentAttempt(
   return row?.diagnosis ?? null;
 }
 
+/**
+ * 按客户端幂等键查找已生成的诊断。
+ * 用于在扣减配额前识别重试请求，避免同一 clientAttemptId 重复消耗诊断额度。
+ */
+export async function findDiagnosisByClientAttemptId(
+  tx: RuntimeTransaction,
+  ctx: TenantContext,
+  clientAttemptId: string,
+): Promise<DiagnosisRow | null> {
+  const [row] = await tx
+    .select({ diagnosis: diagnoses })
+    .from(attempts)
+    .innerJoin(diagnosisAttempts, eq(diagnosisAttempts.attemptId, attempts.id))
+    .innerJoin(diagnoses, eq(diagnoses.id, diagnosisAttempts.diagnosisId))
+    .where(
+      and(
+        eq(attempts.orgId, ctx.orgId),
+        eq(attempts.userId, ctx.userId),
+        eq(attempts.clientAttemptId, clientAttemptId),
+        eq(diagnosisAttempts.evidenceRole, "current"),
+      ),
+    )
+    .orderBy(desc(diagnoses.createdAt))
+    .limit(1);
+  return row?.diagnosis ?? null;
+}
+
 export async function createDiagnosis(
   tx: RuntimeTransaction,
   ctx: TenantContext,

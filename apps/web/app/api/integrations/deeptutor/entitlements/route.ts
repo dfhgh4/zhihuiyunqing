@@ -3,7 +3,7 @@ import { z } from "zod";
 import { withTenant } from "@k12/db";
 
 import { readEffectiveEntitlement } from "@/lib/deeptutor-entitlement";
-import { verifyDeeptutorSyncRequest } from "@/lib/deeptutor-sync";
+import { requireDeeptutorMembership, verifyDeeptutorSyncRequest } from "@/lib/deeptutor-sync";
 import { apiHandler, ok } from "@/lib/http";
 
 const querySchema = z.object({
@@ -26,7 +26,10 @@ export async function GET(request: Request): Promise<Response> {
 
     const status = await withTenant(
       { orgId: query.orgId, userId: query.userId, role: "student" },
-      (tx) => readEffectiveEntitlement(tx, query.feature),
+      async (tx) => {
+        await requireDeeptutorMembership(tx, query.orgId, query.userId);
+        return readEffectiveEntitlement(tx, query.feature);
+      },
     );
 
     return ok(

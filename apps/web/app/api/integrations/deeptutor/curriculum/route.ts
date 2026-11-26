@@ -11,11 +11,13 @@ import {
   contentVersions,
   kpStandards,
   knowledgePoints,
+  orgs,
   prerequisiteEdges,
   questionKnowledgePoints,
   questions,
   subjects,
 } from "@k12/db";
+import { AppError } from "@k12/domain";
 
 import { verifyDeeptutorSyncRequest } from "@/lib/deeptutor-sync";
 import { apiHandler, ok } from "@/lib/http";
@@ -43,6 +45,16 @@ export async function GET(request: Request): Promise<Response> {
       version: url.searchParams.get("version") ?? undefined,
     });
     const orgId = query.orgId ?? null;
+    if (orgId) {
+      const [org] = await contentDb
+        .select({ status: orgs.status })
+        .from(orgs)
+        .where(eq(orgs.id, orgId))
+        .limit(1);
+      if (!org || org.status !== "active") {
+        throw new AppError("FORBIDDEN", "机构不存在或已停用", 403);
+      }
+    }
 
     const [subjectRows, kpRows, edgeRows, standardRows, kpStandardRows, questionRows, contentRows] =
       await Promise.all([

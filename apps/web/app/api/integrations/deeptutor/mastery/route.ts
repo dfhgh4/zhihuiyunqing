@@ -3,7 +3,7 @@ import { z } from "zod";
 
 import { mastery, withTenant } from "@k12/db";
 
-import { verifyDeeptutorSyncRequest } from "@/lib/deeptutor-sync";
+import { requireDeeptutorMembership, verifyDeeptutorSyncRequest } from "@/lib/deeptutor-sync";
 import { apiHandler, ok } from "@/lib/http";
 
 const querySchema = z.object({
@@ -24,8 +24,9 @@ export async function GET(request: Request): Promise<Response> {
 
     const rows = await withTenant(
       { orgId: query.orgId, userId: query.userId, role: "student" },
-      (tx) =>
-        tx
+      async (tx) => {
+        await requireDeeptutorMembership(tx, query.orgId, query.userId);
+        return tx
           .select({
             knowledgePointId: mastery.knowledgePointId,
             score: mastery.score,
@@ -38,7 +39,8 @@ export async function GET(request: Request): Promise<Response> {
           .from(mastery)
           .where(and(eq(mastery.orgId, query.orgId), eq(mastery.userId, query.userId)))
           .orderBy(asc(mastery.knowledgePointId))
-          .limit(500),
+          .limit(500);
+      },
     );
 
     return ok(

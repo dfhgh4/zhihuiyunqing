@@ -5,7 +5,7 @@ import { usageLedger, withTenant } from "@k12/db";
 import { AppError } from "@k12/domain";
 
 import { readEffectiveEntitlement } from "@/lib/deeptutor-entitlement";
-import { verifyDeeptutorSyncRequest } from "@/lib/deeptutor-sync";
+import { requireDeeptutorMembership, verifyDeeptutorSyncRequest } from "@/lib/deeptutor-sync";
 import { consumeEntitlement } from "@/lib/entitlement-service";
 import { apiHandler, ok } from "@/lib/http";
 
@@ -38,6 +38,8 @@ export async function POST(request: Request): Promise<Response> {
     const ctx = { orgId: body.orgId, userId: body.userId, role: "student" };
 
     const result = await withTenant(ctx, async (tx) => {
+      await requireDeeptutorMembership(tx, body.orgId, body.userId);
+
       const [existing] = await tx
         .select({ status: usageLedger.status, refType: usageLedger.refType })
         .from(usageLedger)
