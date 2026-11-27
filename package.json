@@ -57,6 +57,7 @@
     "worker:enqueue-retention": "pnpm --filter @k12/db exec tsx src/worker.ts --enqueue-retention",
     "worker:once": "pnpm --filter @k12/db exec tsx src/worker.ts --once",
     "worker:loop": "pnpm --filter @k12/db exec tsx src/worker.ts --loop",
+    "e2e:page-plan": "node scripts/page-plan-e2e.mjs",
     "e2e:annotation": "node scripts/annotation-e2e.mjs",
     "e2e:content": "node scripts/content-e2e.mjs",
     "e2e:lesson": "node scripts/lesson-e2e.mjs",

@@ -254,6 +254,10 @@ async function run(browser) {
     serious.map((violation) => violation.id).join(","),
   );
 
+  await page.goto(`${BASE}/internal/content/${content.id}`, {
+    waitUntil: "networkidle",
+  });
+  await page.getByRole("button", { name: "下架" }).waitFor({ timeout: 20000 });
   await page.getByRole("button", { name: "下架" }).click();
   await page.getByText("已下架").first().waitFor({ timeout: 20000 });
   const archived = await request(contextA, "GET", `/api/content/${content.id}`);

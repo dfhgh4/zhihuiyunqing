@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
 import { EmptyState } from "@/components/empty-state";
+import { LearningReportTabs } from "@/components/learning-report-tabs";
 import { WeakBar } from "@/components/mastery-bar";
 import { PageActions } from "@/components/page-actions";
 import { PageHeader } from "@/components/page-header";
@@ -67,6 +68,7 @@ export default function ReportPage() {
     return (
       <div>
         <PageHeader title="每周报告" lede="本周学习数据与掌握度变化。" />
+        <LearningReportTabs />
         <ErrorState
           message={error}
           onRetry={loadReport}
@@ -84,6 +86,7 @@ export default function ReportPage() {
     return (
       <div>
         <PageHeader title="每周报告" lede="本周学习数据与掌握度变化。" />
+        <LearningReportTabs />
         <LoadingState label="正在加载周报…" lines={4} />
       </div>
     );
@@ -100,6 +103,7 @@ export default function ReportPage() {
           </span>
         }
       />
+      <LearningReportTabs />
 
       <section className="metric-strip" aria-label="本周概览">
         <div className="metric">

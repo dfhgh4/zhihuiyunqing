@@ -1,0 +1,61 @@
+{
+  "generatedAt": "2026-11-26T17:14:06.843Z",
+  "base": "http://localhost:3000",
+  "checks": [
+    {
+      "name": "未登录访问教师端跳转登录页",
+      "ok": true,
+      "detail": "http://localhost:3000/login"
+    },
+    {
+      "name": "个人空间访问教师端跳转 403",
+      "ok": true,
+      "detail": "http://localhost:3000/403"
+    },
+    {
+      "name": "个人空间访问机构端跳转 403",
+      "ok": true,
+      "detail": "http://localhost:3000/403"
+    },
+    {
+      "name": "403 页面可独立打开",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "未知路由返回自定义 404",
+      "ok": true,
+      "detail": "status=404"
+    },
+    {
+      "name": "学员作业列表可打开",
+      "ok": true,
+      "detail": "http://localhost:3000/assignments"
+    },
+    {
+      "name": "学情与报告页签可打开",
+      "ok": true,
+      "detail": "http://localhost:3000/progress"
+    },
+    {
+      "name": "账号设置页可打开",
+      "ok": true,
+      "detail": "http://localhost:3000/settings"
+    },
+    {
+      "name": "隐私授权页可打开",
+      "ok": true,
+      "detail": "http://localhost:3000/settings/privacy"
+    },
+    {
+      "name": "AI 学习落地页可打开",
+      "ok": true,
+      "detail": "http://localhost:3000/ai"
+    },
+    {
+      "name": "个人空间内容运营页可打开",
+      "ok": true,
+      "detail": "http://localhost:3000/internal/content"
+    }
+  ]
+}

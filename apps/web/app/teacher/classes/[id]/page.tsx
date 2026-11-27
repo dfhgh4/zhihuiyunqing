@@ -132,12 +132,32 @@ export default function ClassAnalyticsPage({
       <PageHeader
         title={`${data.class.name} · 学情`}
         lede={`${data.class.grade} 年级 · ${subjectName(data.class.subjectId ?? "math")}。热力图只展示本班学生；空白表示暂无掌握度证据。`}
+        backHref="/teacher/classes"
+        backLabel="返回班级列表"
         actions={<span className="tag">{data.overview.students} 名学生</span>}
       />
 
       <PageActions className="page-actions-before">
-        <Link className="btn btn-ghost btn-sm" href="/teacher">
-          返回教师台
+        <Link className="btn btn-ghost btn-sm" href="/teacher/classes">
+          返回班级列表
+        </Link>
+        <Link
+          className="btn btn-ghost btn-sm"
+          href={`/teacher/classes/${data.class.id}/students`}
+        >
+          学生管理
+        </Link>
+        <Link
+          className="btn btn-ghost btn-sm"
+          href={`/teacher/assignments?classId=${data.class.id}`}
+        >
+          班级作业
+        </Link>
+        <Link
+          className="btn btn-ghost btn-sm"
+          href={`/teacher/assignments/new?classId=${data.class.id}`}
+        >
+          布置作业
         </Link>
         <Link className="btn btn-ghost btn-sm" href="/textbook">
           打开教材

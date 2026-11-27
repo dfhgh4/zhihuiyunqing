@@ -45,6 +45,11 @@ export type AssignmentView = {
   questionCount: number;
 };
 
+export type TeacherAssignmentView = AssignmentView & {
+  submissionCount: number;
+  pendingGrading: number;
+};
+
 export type SubmissionView = {
   id: string;
   studentId: string;
@@ -143,6 +148,75 @@ export async function listClassAssignments(
     .orderBy(desc(assignments.createdAt));
 
   return rows.map((row) => ({ ...row, questionCount: Number(row.questionCount) }));
+}
+
+/**
+ * 教师端跨班级作业列表：管理员看全机构，教师/助教只看自己任教的班级。
+ */
+export async function listTeacherAssignments(
+  tx: RuntimeTransaction,
+  ctx: TenantContext,
+  filters: { status?: string; classId?: string } = {},
+): Promise<TeacherAssignmentView[]> {
+  if (!isStaff(ctx)) {
+    throw new AppError("FORBIDDEN", "只有教职工可以查看作业列表", 403);
+  }
+
+  const isAdmin = ctx.role === "owner" || ctx.role === "admin";
+  let classIds: string[] | null = null;
+  if (!isAdmin) {
+    const rows = await tx
+      .select({ classId: classMembers.classId })
+      .from(classMembers)
+      .where(
+        and(
+          eq(classMembers.userId, ctx.userId),
+          sql`${classMembers.role} in ('teacher','assistant')`,
+        ),
+      );
+    classIds = rows.map((row) => row.classId);
+    if (classIds.length === 0) return [];
+  }
+
+  const conditions = [eq(assignments.orgId, ctx.orgId)];
+  if (filters.status) conditions.push(eq(assignments.status, filters.status));
+  if (filters.classId) conditions.push(eq(assignments.classId, filters.classId));
+  if (classIds) conditions.push(inArray(assignments.classId, classIds));
+
+  const rows = await tx
+    .select({
+      id: assignments.id,
+      classId: assignments.classId,
+      title: assignments.title,
+      description: assignments.description,
+      status: assignments.status,
+      dueAt: assignments.dueAt,
+      createdAt: assignments.createdAt,
+      className: classes.name,
+      questionCount: sql<number>`(
+        select count(*)::int from assignment_questions aq
+        where aq.assignment_id = ${assignments.id}
+      )`,
+      submissionCount: sql<number>`(
+        select count(*)::int from submissions s
+        where s.assignment_id = ${assignments.id}
+      )`,
+      pendingGrading: sql<number>`(
+        select count(*)::int from submissions s
+        where s.assignment_id = ${assignments.id} and s.status = 'submitted'
+      )`,
+    })
+    .from(assignments)
+    .leftJoin(classes, eq(classes.id, assignments.classId))
+    .where(and(...conditions))
+    .orderBy(desc(assignments.createdAt));
+
+  return rows.map((row) => ({
+    ...row,
+    questionCount: Number(row.questionCount),
+    submissionCount: Number(row.submissionCount),
+    pendingGrading: Number(row.pendingGrading),
+  }));
 }
 
 export async function createAssignment(

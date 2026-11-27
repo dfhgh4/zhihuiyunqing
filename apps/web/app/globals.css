@@ -616,6 +616,18 @@ a:hover {
   margin-bottom: 26px;
 }
 
+.page-back {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  text-decoration: none;
+}
+
+.page-back:hover {
+  color: var(--brand);
+}
+
 .page-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -2369,6 +2381,38 @@ select.input {
   font-size: 13px;
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+/* ---------- Learning report tabs ---------- */
+
+.learning-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.learning-tab {
+  padding: 7px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  color: var(--ink-3);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.learning-tab:hover {
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.learning-tab.is-active {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 600;
 }
 
 /* ---------- Content admin ---------- */

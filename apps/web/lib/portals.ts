@@ -2,6 +2,11 @@ import type { IconName } from "@/components/icons";
 
 export type PortalId = "student" | "parent" | "teacher" | "admin";
 
+export type NavAccess = {
+  roles?: string[];
+  orgTypes?: string[];
+};
+
 export type PortalNavItem = {
   href: string;
   label: string;
@@ -10,11 +15,13 @@ export type PortalNavItem = {
   external?: boolean;
   /** 需要显示未读数的入口。 */
   badge?: "notifications" | "ai";
+  access?: NavAccess;
 };
 
 export type PortalNavSection = {
   title: string;
   items: PortalNavItem[];
+  access?: NavAccess;
 };
 
 export type PortalMeta = {
@@ -27,6 +34,8 @@ export type PortalMeta = {
   description: string;
   highlights: string[];
   nav: PortalNavSection[];
+  /** 移动端底部导航，按顺序取可见入口。 */
+  mobileNav: string[];
 };
 
 export const PORTALS: Record<PortalId, PortalMeta> = {
@@ -55,10 +64,9 @@ export const PORTALS: Record<PortalId, PortalMeta> = {
         items: [
           { href: "/textbook", label: "教材库", icon: "book" },
           {
-            href: "/api/deeptutor/sso",
+            href: "/ai",
             label: "AI 学习空间",
             icon: "spark",
-            external: true,
             badge: "ai",
           },
           { href: "/assignments", label: "我的作业", icon: "clipboard" },
@@ -67,8 +75,7 @@ export const PORTALS: Record<PortalId, PortalMeta> = {
       {
         title: "成长",
         items: [
-          { href: "/progress", label: "学情", icon: "trending-up" },
-          { href: "/report", label: "每周报告", icon: "chart" },
+          { href: "/progress", label: "学情与报告", icon: "trending-up" },
           {
             href: "/notifications",
             label: "站内通知",
@@ -76,9 +83,11 @@ export const PORTALS: Record<PortalId, PortalMeta> = {
             badge: "notifications",
           },
           { href: "/guardian", label: "家长授权", icon: "users" },
+          { href: "/settings", label: "账号与设置", icon: "settings" },
         ],
       },
     ],
+    mobileNav: ["/student", "/diagnosis", "/practice", "/mistakes", "/progress"],
   },
   parent: {
     id: "parent",
@@ -93,6 +102,7 @@ export const PORTALS: Record<PortalId, PortalMeta> = {
         title: "孩子成长",
         items: [
           { href: "/parent", label: "家长首页", icon: "home" },
+          { href: "/parent/children", label: "孩子与授权", icon: "users" },
           { href: "/parent/reports", label: "学习报告", icon: "chart" },
           {
             href: "/notifications",
@@ -100,9 +110,11 @@ export const PORTALS: Record<PortalId, PortalMeta> = {
             icon: "bell",
             badge: "notifications",
           },
+          { href: "/settings", label: "账号与设置", icon: "settings" },
         ],
       },
     ],
+    mobileNav: ["/parent", "/parent/reports", "/notifications"],
   },
   teacher: {
     id: "teacher",
@@ -117,6 +129,8 @@ export const PORTALS: Record<PortalId, PortalMeta> = {
         title: "教学",
         items: [
           { href: "/teacher", label: "教师工作台", icon: "home" },
+          { href: "/teacher/classes", label: "班级", icon: "users" },
+          { href: "/teacher/assignments", label: "作业", icon: "clipboard" },
           { href: "/teacher/prepare", label: "AI 备课", icon: "spark" },
           { href: "/appeals", label: "内容申诉", icon: "alert" },
         ],
@@ -130,8 +144,16 @@ export const PORTALS: Record<PortalId, PortalMeta> = {
             icon: "bell",
             badge: "notifications",
           },
+          { href: "/settings", label: "账号与设置", icon: "settings" },
         ],
       },
+    ],
+    mobileNav: [
+      "/teacher",
+      "/teacher/classes",
+      "/teacher/assignments",
+      "/teacher/prepare",
+      "/notifications",
     ],
   },
   admin: {
@@ -145,6 +167,7 @@ export const PORTALS: Record<PortalId, PortalMeta> = {
     nav: [
       {
         title: "机构运营",
+        access: { roles: ["owner", "admin"] },
         items: [
           { href: "/admin", label: "机构概览", icon: "home" },
           { href: "/admin/classes", label: "班级管理", icon: "users" },
@@ -158,6 +181,7 @@ export const PORTALS: Record<PortalId, PortalMeta> = {
       },
       {
         title: "内容教研",
+        access: { roles: ["owner", "admin", "content_editor"] },
         items: [
           { href: "/internal/content", label: "内容库", icon: "book" },
           { href: "/internal/questions", label: "题目审核", icon: "clipboard" },
@@ -171,9 +195,15 @@ export const PORTALS: Record<PortalId, PortalMeta> = {
       },
       {
         title: "治理",
+        access: { roles: ["owner", "admin", "content_editor"] },
         items: [
           { href: "/appeals", label: "内容申诉", icon: "alert" },
-          { href: "/admin/jobs", label: "任务中心", icon: "settings" },
+          {
+            href: "/admin/jobs",
+            label: "任务中心",
+            icon: "settings",
+            access: { roles: ["owner", "admin"] },
+          },
           { href: "/status", label: "系统状态", icon: "settings" },
           {
             href: "/notifications",
@@ -181,14 +211,100 @@ export const PORTALS: Record<PortalId, PortalMeta> = {
             icon: "bell",
             badge: "notifications",
           },
+          { href: "/settings", label: "账号与设置", icon: "settings" },
         ],
       },
+    ],
+    mobileNav: [
+      "/admin",
+      "/admin/classes",
+      "/admin/members",
+      "/admin/ai-usage",
+      "/admin/license",
     ],
   },
 };
 
+export type PortalNavContext = {
+  role: string;
+  orgType?: string | null;
+  hasGuardian: boolean;
+} | null;
+
+function canAccessNav(access: NavAccess | undefined, ctx: PortalNavContext): boolean {
+  if (!access || !ctx) return true;
+  if (access.roles && !access.roles.includes(ctx.role)) return false;
+  if (access.orgTypes && !access.orgTypes.includes(ctx.orgType ?? "")) return false;
+  return true;
+}
+
+export function canEnterContent(role: string): boolean {
+  return ["owner", "admin", "content_editor"].includes(role);
+}
+
+export function filterPortalSections(
+  portal: PortalId,
+  ctx: PortalNavContext,
+): PortalNavSection[] {
+  if (!ctx) return PORTALS[portal].nav;
+  if (portal === "teacher" && !canEnterTeacher(ctx.role, ctx.orgType ?? undefined)) {
+    return [];
+  }
+  if (portal === "admin") {
+    const institutionAllowed = canEnterAdmin(
+      ctx.role,
+      ctx.orgType ?? undefined,
+    );
+    if (!institutionAllowed && !canEnterContent(ctx.role)) return [];
+    const sections = institutionAllowed
+      ? PORTALS.admin.nav
+      : PORTALS.admin.nav.filter(
+          (section) => section.title === "内容教研" || section.title === "治理",
+        );
+    return sections
+      .filter((section) => canAccessNav(section.access, ctx))
+      .map((section) => ({
+        ...section,
+        items: section.items.filter((item) => canAccessNav(item.access, ctx)),
+      }))
+      .filter((section) => section.items.length > 0);
+  }
+  return PORTALS[portal].nav
+    .filter((section) => canAccessNav(section.access, ctx))
+    .map((section) => ({
+      ...section,
+      items: section.items.filter((item) => canAccessNav(item.access, ctx)),
+    }))
+    .filter((section) => section.items.length > 0);
+}
+
+export function resolveMobileNav(
+  portal: PortalId,
+  ctx: PortalNavContext,
+): PortalNavItem[] {
+  const sections = filterPortalSections(portal, ctx);
+  const byHref = new Map<string, PortalNavItem>();
+  for (const section of sections) {
+    for (const item of section.items) byHref.set(item.href, item);
+  }
+  const configured = PORTALS[portal].mobileNav
+    .map((href) => byHref.get(href))
+    .filter((item): item is PortalNavItem => Boolean(item));
+  if (configured.length > 0) return configured.slice(0, 5);
+
+  return sections
+    .flatMap((section) => section.items)
+    .filter(
+      (item) =>
+        !item.external &&
+        item.href !== PORTALS[portal].home &&
+        !SHARED_PAGES.includes(item.href),
+    )
+    .slice(0, 4);
+}
+
 /** 共享页面：沿用当前工作台外观，避免跳转后身份错乱。 */
-const SHARED_PAGES = ["/notifications", "/appeals", "/status"];
+const SHARED_PAGES = ["/notifications", "/appeals", "/status", "/settings"];
 
 const STUDENT_PREFIXES = [
   "/student",
@@ -202,6 +318,7 @@ const STUDENT_PREFIXES = [
   "/report",
   "/guardian",
   "/onboarding",
+  "/ai",
 ];
 
 export function portalByPath(pathname: string): PortalId | null {

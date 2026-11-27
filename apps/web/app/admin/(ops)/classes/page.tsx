@@ -78,7 +78,7 @@ export default function AdminClassesPage() {
       <PageHeader
         eyebrow="机构端 · 班级管理"
         title="班级管理"
-        lede="按机构查看全部班级的教师、学生与作业规模；建班后到教师工作台邀请学生、分配教师并布置作业。"
+        lede="按机构查看全部班级的教师、学生与作业规模；进入班级详情可邀请学生、分配教师，学情分析仍由教师端查看。"
         actions={<span className="tag">{data.overview.classes} 个班级</span>}
       />
 
@@ -127,7 +127,7 @@ export default function AdminClassesPage() {
           <EmptyState
             as="h3"
             title="还没有班级"
-            description="先在下方创建第一个班级，再到教师工作台邀请学生和分配教师。"
+            description="先在下方创建第一个班级，再进入班级详情邀请学生和分配教师。"
           />
         ) : (
           <ul className="version-list">
@@ -151,8 +151,11 @@ export default function AdminClassesPage() {
                   >
                     查看学情
                   </Link>
-                  <Link className="btn btn-ghost btn-sm" href="/teacher">
-                    成员与作业
+                  <Link
+                    className="btn btn-ghost btn-sm"
+                    href={`/admin/classes/${item.id}`}
+                  >
+                    班级详情
                   </Link>
                 </div>
               </li>

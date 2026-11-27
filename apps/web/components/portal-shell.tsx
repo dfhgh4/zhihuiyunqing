@@ -16,9 +16,12 @@ import {
   PORTALS,
   ROLE_LABEL,
   canEnterAdmin,
+  canEnterContent,
   canEnterTeacher,
+  filterPortalSections,
   isPortalId,
   portalByPath,
+  resolveMobileNav,
   type PortalId,
   type PortalNavItem,
 } from "@/lib/portals";
@@ -43,7 +46,7 @@ type MePayload = {
   workspaces: Workspace[];
 };
 
-const BARE_PREFIXES = ["/login", "/student-login", "/parent/accept"];
+const BARE_PREFIXES = ["/login", "/student-login", "/parent/accept", "/403"];
 const LAST_PORTAL_KEY = "k12.portal";
 
 function isBarePath(pathname: string): boolean {
@@ -171,11 +174,34 @@ export function PortalShell({ children }: { children: ReactNode }) {
     () => me?.workspaces.find((item) => item.id === me.activeOrgId),
     [me],
   );
+  const navContext = useMemo(
+    () =>
+      me
+        ? {
+            role: me.role,
+            orgType: activeWorkspace?.type ?? null,
+            hasGuardian,
+          }
+        : null,
+    [me, activeWorkspace, hasGuardian],
+  );
+  const navSections = useMemo(
+    () => filterPortalSections(portal, navContext),
+    [portal, navContext],
+  );
+  const bottomNav = useMemo(
+    () => resolveMobileNav(portal, navContext),
+    [portal, navContext],
+  );
 
   const teacherAllowed = me
     ? canEnterTeacher(me.role, activeWorkspace?.type)
     : true;
-  const adminAllowed = me ? canEnterAdmin(me.role, activeWorkspace?.type) : true;
+  const adminAllowed = me
+    ? pathname.startsWith("/internal")
+      ? canEnterContent(me.role)
+      : canEnterAdmin(me.role, activeWorkspace?.type)
+    : true;
   const denied =
     me !== null &&
     ((portal === "teacher" && !teacherAllowed) ||
@@ -260,14 +286,6 @@ export function PortalShell({ children }: { children: ReactNode }) {
     return <>{children}</>;
   }
 
-  const flatNav = meta.nav.flatMap((section) => section.items);
-  const bottomItems = flatNav
-    .filter((item) => !item.external && item.href !== meta.home)
-    .slice(0, 4);
-  const bottomNav = [flatNav[0], ...bottomItems].filter(
-    (item): item is PortalNavItem => Boolean(item),
-  );
-
   const roleLabel = me
     ? portal === "parent"
       ? "家长"
@@ -291,7 +309,7 @@ export function PortalShell({ children }: { children: ReactNode }) {
         </span>
 
         <nav className="side-nav" aria-label={`${meta.name}导航`}>
-          {meta.nav.map((section) => (
+          {navSections.map((section) => (
             <div className="nav-section" key={section.title}>
               <span className="nav-section-title">{section.title}</span>
               {section.items.map(renderNavItem)}
@@ -355,6 +373,10 @@ export function PortalShell({ children }: { children: ReactNode }) {
                 ))}
               </select>
             )}
+
+            <Link className="icon-btn" href="/settings" aria-label="账号与设置">
+              <Icon name="settings" size={18} />
+            </Link>
 
             <Link className="icon-btn" href="/notifications" aria-label="站内通知">
               <Icon name="bell" size={18} />

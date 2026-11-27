@@ -306,17 +306,23 @@ export default function StudentHomePage() {
           ) : (
             <ul className="task-list">
               {pendingAssignments.slice(0, 4).map((item) => (
-                <li className="task-item" key={item.id}>
-                  <span className="task-check">
-                    <Icon name="clipboard" size={17} />
-                  </span>
-                  <div className="task-main">
-                    <strong>{item.title}</strong>
-                    <span>
-                      {item.className ?? "班级作业"} · 截止 {formatDate(item.dueAt)}
+                <li key={item.id}>
+                  <Link
+                    className="task-item"
+                    href={`/assignments/${item.id}`}
+                    style={{ textDecoration: "none" }}
+                  >
+                    <span className="task-check">
+                      <Icon name="clipboard" size={17} />
                     </span>
-                  </div>
-                  <span className="task-side">待完成</span>
+                    <div className="task-main">
+                      <strong>{item.title}</strong>
+                      <span>
+                        {item.className ?? "班级作业"} · 截止 {formatDate(item.dueAt)}
+                      </span>
+                    </div>
+                    <span className="task-side">待完成</span>
+                  </Link>
                 </li>
               ))}
             </ul>

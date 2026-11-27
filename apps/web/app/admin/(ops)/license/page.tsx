@@ -92,6 +92,10 @@ export default function AdminLicensePage() {
   const [data, setData] = useState<Overview | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [feature, setFeature] = useState("diagnosis");
+  const [quota, setQuota] = useState("100");
+  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setError(null);
@@ -107,6 +111,27 @@ export default function AdminLicensePage() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  async function grant() {
+    setBusy(true);
+    setError(null);
+    setStatus(null);
+    try {
+      await api("/api/admin/entitlements", {
+        method: "POST",
+        body: JSON.stringify({
+          feature,
+          quota: quota.trim() === "" ? null : Number(quota),
+        }),
+      });
+      setStatus("权益已保存（本月生效，可覆盖同来源配额）");
+      await load();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "保存权益失败");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   if (loading) return <LoadingState label="正在加载许可与用量…" lines={5} />;
   if (error && !data) {
@@ -151,6 +176,11 @@ export default function AdminLicensePage() {
       </PageActions>
 
       {error && <ErrorState message={error} onRetry={load} />}
+      {status && (
+        <p className="hint" role="status">
+          {status}
+        </p>
+      )}
 
       <section className="metric-strip" aria-label="许可概览">
         <div className="metric">
@@ -296,6 +326,44 @@ export default function AdminLicensePage() {
             ))}
           </ul>
         )}
+      </section>
+
+      <section className="sheet sheet-spaced">
+        <div className="sheet-head">
+          <h2 className="sheet-title">发放 / 调整权益</h2>
+          <span className="sheet-note">按月生效</span>
+        </div>
+        <div className="content-form">
+          <label className="field">
+            <span className="label">功能</span>
+            <select
+              className="input"
+              value={feature}
+              onChange={(event) => setFeature(event.target.value)}
+            >
+              {Object.entries(FEATURE_LABEL).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="field">
+            <span className="label">配额（留空表示不限）</span>
+            <input
+              className="input"
+              type="number"
+              min={0}
+              value={quota}
+              onChange={(event) => setQuota(event.target.value)}
+            />
+          </label>
+          <div className="content-actions">
+            <button className="btn" type="button" onClick={grant} disabled={busy}>
+              {busy ? "保存中…" : "保存权益"}
+            </button>
+          </div>
+        </div>
       </section>
 
       <section className="sheet sheet-spaced">

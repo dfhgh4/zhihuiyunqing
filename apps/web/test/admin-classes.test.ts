@@ -14,7 +14,10 @@ import {
   withTenant,
 } from "@k12/db";
 
-import { getAdminClassOverview } from "../lib/admin-class-service";
+import {
+  getAdminClassDetail,
+  getAdminClassOverview,
+} from "../lib/admin-class-service";
 
 const orgId = randomUUID();
 const adminId = randomUUID();
@@ -118,5 +121,38 @@ describe("机构端班级总览", () => {
     await expect(
       withTenant(ctx, (tx) => getAdminClassOverview(tx, ctx)),
     ).rejects.toMatchObject({ code: "FORBIDDEN" });
+  });
+});
+
+describe("机构端班级详情", () => {
+  it("管理员看到花名册与教师，不包含学习数据", async () => {
+    const ctx = { orgId, userId: adminId, role: "owner" };
+    const detail = await withTenant(ctx, (tx) =>
+      getAdminClassDetail(tx, ctx, classA),
+    );
+    expect(detail.klass).toMatchObject({
+      id: classA,
+      teachers: 1,
+      students: 1,
+      assignments: 2,
+    });
+    expect(detail.teachers.map((row) => row.role)).toContain("teacher");
+    expect(detail.students.map((row) => row.userId)).toContain(studentA);
+    expect(detail).not.toHaveProperty("mastery");
+    expect(detail).not.toHaveProperty("attempts");
+  });
+
+  it("普通教师不能读取机构班级详情", async () => {
+    const ctx = { orgId, userId: teacherId, role: "teacher" };
+    await expect(
+      withTenant(ctx, (tx) => getAdminClassDetail(tx, ctx, classA)),
+    ).rejects.toMatchObject({ code: "FORBIDDEN" });
+  });
+
+  it("跨机构或不存在的班级返回 404", async () => {
+    const ctx = { orgId, userId: adminId, role: "owner" };
+    await expect(
+      withTenant(ctx, (tx) => getAdminClassDetail(tx, ctx, randomUUID())),
+    ).rejects.toMatchObject({ code: "NOT_FOUND" });
   });
 });

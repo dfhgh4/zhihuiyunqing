@@ -426,6 +426,36 @@ async function run() {
       teacherText.includes("教师工作台") && teacherText.includes("七（1）班"),
       `len=${teacherText.length}`,
     );
+
+    await teacherView.goto(`${BASE}/teacher/classes`, { waitUntil: "networkidle" });
+    const classesText = await teacherView.locator("body").innerText();
+    check(
+      "教师班级列表可打开",
+      classesText.includes("我的班级") && classesText.includes("七（1）班"),
+      `len=${classesText.length}`,
+    );
+
+    await teacherView.goto(`${BASE}/teacher/assignments`, {
+      waitUntil: "networkidle",
+    });
+    const assignmentsText = await teacherView.locator("body").innerText();
+    check(
+      "教师作业列表可打开并显示作业",
+      assignmentsText.includes("作业管理") &&
+        assignmentsText.includes("有理数加法巩固"),
+      `len=${assignmentsText.length}`,
+    );
+
+    await teacherView.goto(`${BASE}/teacher/assignments/${assignmentId}`, {
+      waitUntil: "networkidle",
+    });
+    const assignmentDetailText = await teacherView.locator("body").innerText();
+    check(
+      "教师作业详情可打开并显示提交",
+      assignmentDetailText.includes("有理数加法巩固") &&
+        assignmentDetailText.includes("学生提交"),
+      `len=${assignmentDetailText.length}`,
+    );
     await teacherPage.close();
 
     const studentPage = await browser.newContext({

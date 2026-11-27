@@ -4,6 +4,7 @@ import {
   assignments,
   classMembers,
   classes,
+  users,
   type RuntimeTransaction,
   type TenantContext,
 } from "@k12/db";
@@ -33,6 +34,20 @@ export type AdminClassOverview = {
     assignments: number;
   };
   classes: AdminClassRow[];
+};
+
+export type AdminClassMember = {
+  userId: string;
+  name: string | null;
+  email: string | null;
+  role: string;
+  joinedAt: string;
+};
+
+export type AdminClassDetail = {
+  klass: AdminClassRow;
+  teachers: AdminClassMember[];
+  students: AdminClassMember[];
 };
 
 export function isOrgAdminRole(role: string): boolean {
@@ -131,5 +146,70 @@ export async function getAdminClassOverview(
       assignments: classRows.reduce((sum, row) => sum + row.assignments, 0),
     },
     classes: classRows,
+  };
+}
+
+/**
+ * 机构端班级详情：只返回花名册与教师，不返回掌握度、作答或错题数据。
+ */
+export async function getAdminClassDetail(
+  tx: RuntimeTransaction,
+  ctx: TenantContext,
+  classId: string,
+): Promise<AdminClassDetail> {
+  if (!isOrgAdminRole(ctx.role)) {
+    throw new AppError("FORBIDDEN", "只有机构管理员可以查看班级详情", 403);
+  }
+
+  const [row] = await tx
+    .select()
+    .from(classes)
+    .where(and(eq(classes.id, classId), eq(classes.orgId, ctx.orgId)))
+    .limit(1);
+  if (!row) {
+    throw new AppError("NOT_FOUND", "班级不存在或无权访问", 404);
+  }
+
+  const members = await tx
+    .select({
+      userId: classMembers.userId,
+      role: classMembers.role,
+      joinedAt: classMembers.joinedAt,
+      name: users.name,
+      email: users.email,
+    })
+    .from(classMembers)
+    .innerJoin(users, eq(users.id, classMembers.userId))
+    .where(eq(classMembers.classId, classId))
+    .orderBy(asc(classMembers.joinedAt));
+
+  const [assignmentCount] = await tx
+    .select({ count: sql<number>`count(*)::int` })
+    .from(assignments)
+    .where(
+      and(eq(assignments.orgId, ctx.orgId), eq(assignments.classId, classId)),
+    );
+
+  const teachers = members.filter((member) =>
+    ["teacher", "assistant"].includes(member.role),
+  );
+  const students = members.filter((member) => member.role === "student");
+
+  return {
+    klass: {
+      id: row.id,
+      name: row.name,
+      grade: row.grade,
+      subjectId: row.subjectId,
+      joinCode: row.joinCode,
+      status: row.status,
+      createdAt: row.createdAt,
+      teachers: teachers.filter((member) => member.role === "teacher").length,
+      assistants: teachers.filter((member) => member.role === "assistant").length,
+      students: students.length,
+      assignments: Number(assignmentCount?.count ?? 0),
+    },
+    teachers,
+    students,
   };
 }

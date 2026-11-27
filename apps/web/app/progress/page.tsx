@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import { EmptyState } from "@/components/empty-state";
 import { Icon } from "@/components/icons";
+import { LearningReportTabs } from "@/components/learning-report-tabs";
 import { MasteryBar } from "@/components/mastery-bar";
 import { PageHeader } from "@/components/page-header";
 import { ErrorState, LoadingState } from "@/components/states";
@@ -100,6 +101,8 @@ export default function ProgressPage() {
           ) : undefined
         }
       />
+
+      <LearningReportTabs />
 
       {error && <ErrorState message={error} onRetry={load} />}
 
