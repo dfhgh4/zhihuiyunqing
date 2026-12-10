@@ -95,9 +95,9 @@ pnpm db:roundtrip
 
 | 检查 | 期望 |
 |---|---|
-| `tablesMatch` | 61 = 61 |
-| `rlsMatch` | 61 = 61 |
-| `policiesMatch` | 105 = 105 |
+| `tablesMatch` | 源库与恢复库一致（当前 70） |
+| `rlsMatch` | 源库与恢复库一致（当前 70） |
+| `policiesMatch` | 源库与恢复库一致（当前 123） |
 | `questionCountMatch` | 源库与恢复库一致 |
 | `rlsDefaultDeny` | 无上下文查询 `attempts` 返回 0 |
 
@@ -158,6 +158,7 @@ bash infra/scripts/upgrade-rollback.sh rollback backups/k12-<时间>.dump --yes 
 - [ ] `pnpm build` 后启动 `pnpm start`，确认 `/api/health` 返回 200。
 - [ ] 执行一次 `pnpm db:roundtrip`，确认备份链路可用。
 - [ ] 执行 `node infra/scripts/offline-verify.mjs`，确认无外部服务/CDN 依赖。
+- [ ] 执行 `pnpm prod:preflight`（公网部署加 `--strict`），确认生产配置、RLS、响应头与备份新鲜度。
 - [ ] 记录本次安装的 commit、dump sha256、验收人。
 
 ---

@@ -6,8 +6,6 @@ import Link from "next/link";
 
 import { AnnotationBox } from "@/components/annotation-box";
 import { EmptyState } from "@/components/empty-state";
-import { PageActions } from "@/components/page-actions";
-import { PageHeader } from "@/components/page-header";
 import { QuestionBlock } from "@/components/question-block";
 import { QuestionSheet } from "@/components/question-sheet";
 import { ErrorState, LoadingState } from "@/components/states";
@@ -136,53 +134,67 @@ export default function PracticePage() {
     }
   }
 
+  const submittedCount = questions.filter((question) => results[question.id]).length;
+  const progressPercent = questions.length
+    ? Math.round((submittedCount / questions.length) * 100)
+    : 0;
+  const title = redoQuestionId
+    ? kpName
+      ? `错题重做 · ${kpName}`
+      : "错题重做"
+    : kpName
+      ? `练习 · ${kpName}`
+      : "练习";
+  const lede = redoQuestionId
+    ? "这是错题本中的重做：答对后这道题会标记为已订正，答错则继续留在待订正。"
+    : reviewTaskId
+      ? "这是一次复习任务：提交后会自动完成当前复习，并按答题表现安排下一次复习。"
+      : "提交前只展示题干和选项；答案与解析在提交后返回。错误作答可以直接进入诊断。";
+
   return (
     <div>
-      <PageHeader
-        title={
-          redoQuestionId
-            ? kpName
-              ? `错题重做 · ${kpName}`
-              : "错题重做"
-            : kpName
-              ? `练习 · ${kpName}`
-              : "练习"
-        }
-        lede={
-          redoQuestionId
-            ? "这是错题本中的重做：答对后这道题会标记为已订正，答错则继续留在待订正。"
-            : reviewTaskId
-              ? "这是一次复习任务：提交后会自动完成当前复习，并按答题表现安排下一次复习。"
-              : "提交前只展示题干和选项；答案与解析在提交后返回。错误作答可以直接进入诊断。"
-        }
-        actions={
-          !loading && !error ? (
-            <span className="tag">
-              {redoQuestionId
-                ? "1 题 · 错题重做"
-                : `${questions.length} 题 · ${reviewTaskId ? "复习" : "客观题"}`}
-            </span>
-          ) : undefined
-        }
-      />
+      <header className="study-head">
+        <div>
+          <h1 className="study-title">{title}</h1>
+          <p className="study-lede">{lede}</p>
+        </div>
+        {!loading && !error && (
+          <span className="tag">
+            {redoQuestionId
+              ? "1 题 · 错题重做"
+              : `${questions.length} 题 · ${reviewTaskId ? "复习" : "客观题"}`}
+          </span>
+        )}
+      </header>
 
-      <PageActions className="page-actions-before">
+      <div className="study-toolbar">
         <Link
-          className="btn btn-ghost btn-sm"
+          className="study-link"
           href={redoQuestionId ? "/mistakes" : "/practice"}
         >
           {redoQuestionId ? "返回错题本" : "返回题库"}
         </Link>
         <Link
-          className="btn btn-ghost btn-sm"
+          className="study-link"
           href={redoQuestionId ? "/practice" : reviewTaskId ? "/review" : "/path"}
         >
           {redoQuestionId ? "去题库练习" : reviewTaskId ? "返回复习中心" : "返回路径"}
         </Link>
-        <Link className="btn btn-ghost btn-sm" href="/report">
+        <Link className="study-link" href="/report">
           查看周报
         </Link>
-      </PageActions>
+      </div>
+
+      {questions.length > 0 && (
+        <div className="study-progress">
+          <div className="study-progress-bar">
+            <span style={{ width: `${progressPercent}%` }} />
+          </div>
+          <span className="study-progress-label">
+            已提交 {submittedCount} / {questions.length} 题
+          </span>
+        </div>
+      )}
 
       {error && (
         <ErrorState message={error} onRetry={loadPractice} />
@@ -208,6 +220,14 @@ export default function PracticePage() {
 
       {questions.length > 0 && (
         <QuestionSheet>
+          <div className="sheet-head">
+            <h2 className="sheet-title">
+              {redoQuestionId ? "重做这道错题" : "按顺序作答"}
+            </h2>
+            <span className="tag">
+              {redoQuestionId ? "答对后标记已订正" : "提交后显示解析"}
+            </span>
+          </div>
           {questions.map((question, index) => {
             const result = results[question.id];
             const hintLevel = hintLevels[question.id] ?? 0;
@@ -235,7 +255,7 @@ export default function PracticePage() {
                       </button>
                       {result?.attempt.isCorrect === false && (
                         <button
-                          className="btn btn-red"
+                          className="btn btn-ghost"
                           onClick={() => diagnose(question)}
                           type="button"
                         >
@@ -272,49 +292,83 @@ export default function PracticePage() {
                 />
 
                 {!result && (
-                  <div className="hint-block">
-                    <div className="q-actions">
-                      <button
-                        className="btn btn-ghost btn-sm"
-                        onClick={() =>
-                          setHintLevels((prev) => ({
-                            ...prev,
-                            [question.id]: Math.max(prev[question.id] ?? 0, 1),
-                          }))
-                        }
-                        disabled={hintLevel >= 1}
-                        type="button"
-                      >
-                        提示 1：概念
-                      </button>
-                      <button
-                        className="btn btn-ghost btn-sm"
-                        onClick={() =>
-                          setHintLevels((prev) => ({
-                            ...prev,
-                            [question.id]: Math.max(prev[question.id] ?? 0, 2),
-                          }))
-                        }
-                        disabled={hintLevel < 1 || hintLevel >= 2}
-                        type="button"
-                      >
-                        提示 2：步骤
-                      </button>
-                      {hintLevel > 0 && (
-                        <span className="tag">已使用 {hintLevel} 级提示</span>
+                  <div className="hint-stack">
+                    <div className="hint-stack-head">
+                      <strong>提示</strong>
+                      <span className="hint">已用 {hintLevel} / 2 级</span>
+                    </div>
+
+                    <div className="hint-level">
+                      <span className="today-step-no">1</span>
+                      <div className="hint-level-main">
+                        <strong>概念提示</strong>
+                        <span>
+                          {hintLevel >= 1 && hints[0]
+                            ? hints[0]
+                            : "先说出自己卡在哪一步，再打开概念。"}
+                        </span>
+                      </div>
+                      {!hints[0] ? (
+                        <span className="tag gray">暂无</span>
+                      ) : hintLevel >= 1 ? (
+                        <span className="tag">已打开</span>
+                      ) : (
+                        <button
+                          className="btn btn-ghost btn-sm"
+                          onClick={() =>
+                            setHintLevels((prev) => ({
+                              ...prev,
+                              [question.id]: Math.max(prev[question.id] ?? 0, 1),
+                            }))
+                          }
+                          type="button"
+                        >
+                          打开
+                        </button>
                       )}
                     </div>
-                    {hintLevel >= 1 && hints[0] && (
-                      <p className="hint">提示 1：{hints[0]}</p>
-                    )}
-                    {hintLevel >= 2 && hints[1] && (
-                      <p className="hint">提示 2：{hints[1]}</p>
-                    )}
-                    {hintLevel > 0 && (
-                      <p className="hint">
-                        完整解析在提交后显示；使用提示后的正确不会计为独立正确。
-                      </p>
-                    )}
+
+                    <div className={`hint-level${hintLevel < 1 ? " is-locked" : ""}`}>
+                      <span className="today-step-no">2</span>
+                      <div className="hint-level-main">
+                        <strong>步骤提示</strong>
+                        <span>
+                          {hintLevel >= 2 && hints[1]
+                            ? hints[1]
+                            : hintLevel < 1
+                              ? "打开概念提示后可用。"
+                              : "先按概念试一步，再看步骤。"}
+                        </span>
+                      </div>
+                      {!hints[1] ? (
+                        <span className="tag gray">暂无</span>
+                      ) : hintLevel >= 2 ? (
+                        <span className="tag">已打开</span>
+                      ) : (
+                        <button
+                          className="btn btn-ghost btn-sm"
+                          disabled={hintLevel < 1}
+                          onClick={() =>
+                            setHintLevels((prev) => ({
+                              ...prev,
+                              [question.id]: Math.max(prev[question.id] ?? 0, 2),
+                            }))
+                          }
+                          type="button"
+                        >
+                          打开
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="hint-level is-locked">
+                      <span className="today-step-no">3</span>
+                      <div className="hint-level-main">
+                        <strong>完整解析</strong>
+                        <span>提交后显示；使用提示后的正确不计为独立正确。</span>
+                      </div>
+                      <span className="tag gray">提交后</span>
+                    </div>
                   </div>
                 )}
               </div>

@@ -162,27 +162,24 @@ async function claim(): Promise<Job | null> {
   return rows[0] ?? null;
 }
 
-function runWeeklyReport(weekStart: string): Promise<void> {
+function runWebScript(script: string, args: string[]): Promise<void> {
   return new Promise((resolvePromise, reject) => {
     const command = process.platform === "win32" ? "pnpm.cmd" : "pnpm";
     const child = spawn(
       command,
-      [
-        "--filter",
-        "@k12/web",
-        "exec",
-        "tsx",
-        "scripts/weekly-report.ts",
-        `--week-start=${weekStart}`,
-      ],
+      ["--filter", "@k12/web", "exec", "tsx", `scripts/${script}`, ...args],
       { cwd: ROOT, stdio: "inherit", shell: process.platform === "win32" },
     );
     child.on("error", reject);
     child.on("exit", (code) => {
       if (code === 0) resolvePromise();
-      else reject(new Error(`weekly-report exited with code ${code}`));
+      else reject(new Error(`${script} exited with code ${code}`));
     });
   });
+}
+
+function runWeeklyReport(weekStart: string): Promise<void> {
+  return runWebScript("weekly-report.ts", [`--week-start=${weekStart}`]);
 }
 
 async function handle(job: Job): Promise<void> {
@@ -195,6 +192,12 @@ async function handle(job: Job): Promise<void> {
     } else if (job.type === "retention_cleanup") {
       const dryRun = job.payload.dryRun === true;
       result = { ...result, dryRun, ...(await runRetentionCleanup(dryRun)) };
+    } else if (job.type === "question_recognize") {
+      await runWebScript("question-recognize.ts", [`--job=${job.id}`]);
+      result = { ...result, jobId: job.id };
+    } else if (job.type === "paper_export") {
+      await runWebScript("paper-export.ts", [`--job=${job.id}`]);
+      result = { ...result, jobId: job.id };
     } else if (job.type === "noop") {
       // 用于队列健康检查。
     } else {

@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 
-import { and, asc, eq, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, isNull, sql } from "drizzle-orm";
 
 import {
   auditLog,
@@ -460,5 +460,162 @@ export async function addTeacher(
     email: teacher.email,
     role: "teacher",
     joinedAt: new Date().toISOString(),
+  };
+}
+
+export type BoundStudentResult = {
+  userId: string;
+  name: string | null;
+  email: string | null;
+  phone: string | null;
+  role: "student";
+};
+
+const STAFF_ROLES = ["owner", "admin", "teacher", "assistant", "content_editor"];
+
+function phoneVariants(value: string): string[] {
+  const normalized = value.replace(/[\s-]/g, "");
+  const variants = new Set([normalized]);
+  if (normalized.startsWith("+86")) variants.add(normalized.slice(3));
+  if (normalized.startsWith("86") && normalized.length >= 13) {
+    variants.add(normalized.slice(2));
+  }
+  return [...variants];
+}
+
+/**
+ * 把已自助注册的账号按邮箱或手机号绑定进班级。
+ * 学员保留原有登录方式，不生成学号与激活码。
+ */
+export async function bindExistingStudent(
+  ctx: TenantContext,
+  classId: string,
+  input: { channel: "email" | "phone"; subject: string },
+): Promise<BoundStudentResult> {
+  const klass = await loadClassForProvisioning(classId, ctx);
+  const subject = input.subject.trim();
+  if (!subject) {
+    throw new AppError("VALIDATION_ERROR", "请填写邮箱或手机号", 400);
+  }
+
+  const conditions =
+    input.channel === "email"
+      ? and(sql`lower(${users.email}) = ${subject.toLowerCase()}`, isNull(users.deletedAt))
+      : and(inArray(users.phone, phoneVariants(subject)), isNull(users.deletedAt));
+
+  const [target] = await db
+    .select({
+      id: users.id,
+      name: users.name,
+      email: users.email,
+      phone: users.phone,
+      status: users.status,
+    })
+    .from(users)
+    .where(conditions)
+    .limit(1);
+
+  if (!target) {
+    throw new AppError(
+      "NOT_FOUND",
+      "该账号尚未注册，请让学员先用邮箱或手机号自助注册",
+      404,
+    );
+  }
+  if (target.id === ctx.userId) {
+    throw new AppError("VALIDATION_ERROR", "不能把当前登录账号绑定为学生", 400);
+  }
+  if (target.status !== "active") {
+    throw new AppError("FORBIDDEN", "该账号已停用", 403);
+  }
+
+  const membershipsInOrg = await db
+    .select({ role: memberships.role, status: memberships.status })
+    .from(memberships)
+    .where(
+      and(
+        eq(memberships.orgId, klass.orgId),
+        eq(memberships.userId, target.id),
+      ),
+    );
+
+  if (membershipsInOrg.some((item) => STAFF_ROLES.includes(item.role))) {
+    throw new AppError(
+      "CONFLICT",
+      "该账号已是本机构教职工，不能绑定为学员",
+      409,
+    );
+  }
+  const studentMembership = membershipsInOrg.find(
+    (item) => item.role === "student",
+  );
+  if (studentMembership?.status === "disabled") {
+    throw new AppError(
+      "CONFLICT",
+      "该学员在本机构已停用，请先在成员管理中启用",
+      409,
+    );
+  }
+
+  const [existingMember] = await db
+    .select({ role: classMembers.role })
+    .from(classMembers)
+    .where(
+      and(eq(classMembers.classId, classId), eq(classMembers.userId, target.id)),
+    )
+    .limit(1);
+
+  if (existingMember) {
+    if (existingMember.role === "student") {
+      throw new AppError("CONFLICT", "该学员已在本班", 409);
+    }
+    throw new AppError(
+      "CONFLICT",
+      "该账号已在本班担任教师或助教，不能绑定为学员",
+      409,
+    );
+  }
+
+  const now = new Date().toISOString();
+  await db.transaction(async (tx) => {
+    await tx
+      .insert(memberships)
+      .values({
+        orgId: klass.orgId,
+        userId: target.id,
+        role: "student",
+        status: "active",
+        joinedAt: now,
+      })
+      .onConflictDoUpdate({
+        target: [memberships.orgId, memberships.userId, memberships.role],
+        set: { status: "active", updatedAt: now },
+      });
+
+    await tx
+      .insert(classMembers)
+      .values({ classId, userId: target.id, role: "student" })
+      .onConflictDoNothing();
+
+    await tx.insert(auditLog).values({
+      orgId: klass.orgId,
+      actorId: ctx.userId,
+      action: "class.student_bound",
+      targetType: "class_member",
+      targetId: `${classId}:${target.id}`,
+      after: {
+        classId,
+        studentId: target.id,
+        channel: input.channel,
+      },
+    });
+  });
+
+  return {
+    userId: target.id,
+    name: target.name,
+    email: target.email,
+    phone: target.phone,
+    role: "student",
   };
 }

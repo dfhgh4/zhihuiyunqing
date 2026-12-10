@@ -13,6 +13,8 @@ export const users = pgTable("users", {
 	passwordHash: text("password_hash"),
 	status: text().default('active').notNull(),
 	ageBand: text("age_band"),
+	gradeLevel: smallint("grade_level"),
+	notificationPreferences: jsonb("notification_preferences").default(sql`'{}'::jsonb`).notNull(),
 	lastLoginAt: timestamp("last_login_at", { withTimezone: true, mode: 'string' }),
 	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
 	updatedAt: timestamp("updated_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
@@ -25,6 +27,7 @@ export const users = pgTable("users", {
 	pgPolicy("rls_users_update", { as: "permissive", for: "update", to: ["app_runtime"] }),
 	check("users_status_check", sql`status = ANY (ARRAY['active'::text, 'disabled'::text, 'deleted'::text])`),
 	check("users_age_band_check", sql`age_band = ANY (ARRAY['under14'::text, 'age_14_17'::text, 'adult'::text])`),
+	check("users_grade_level_check", sql`grade_level IS NULL OR (grade_level >= 1 AND grade_level <= 12)`),
 ]);
 
 export const studentCredentials = pgTable("student_credentials", {
@@ -94,6 +97,7 @@ export const invitations = pgTable("invitations", {
 	role: text().notNull(),
 	tokenHash: text("token_hash").notNull(),
 	invitedBy: uuid("invited_by").notNull(),
+	studentUserId: uuid("student_user_id"),
 	expiresAt: timestamp("expires_at", { withTimezone: true, mode: 'string' }).notNull(),
 	acceptedAt: timestamp("accepted_at", { withTimezone: true, mode: 'string' }),
 	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
@@ -108,7 +112,13 @@ export const invitations = pgTable("invitations", {
 			foreignColumns: [users.id],
 			name: "invitations_invited_by_fkey"
 		}),
+	foreignKey({
+			columns: [table.studentUserId],
+			foreignColumns: [users.id],
+			name: "invitations_student_user_id_fkey"
+		}).onDelete("cascade"),
 	unique("invitations_token_hash_key").on(table.tokenHash),
+	index("invitations_org_student_idx").using("btree", table.orgId.asc().nullsLast().op("uuid_ops"), table.studentUserId.asc().nullsLast().op("uuid_ops")),
 	pgPolicy("rls_invitations_all", { as: "permissive", for: "all", to: ["app_runtime"], using: sql`((org_id = app_current_org_id()) AND app_is_org_admin())`, withCheck: sql`((org_id = app_current_org_id()) AND app_is_org_admin())`  }),
 	pgPolicy("rls_invitations_inviter_select", { as: "permissive", for: "select", to: ["app_runtime"], using: sql`((org_id = app_current_org_id()) AND (invited_by = app_current_user_id()))` }),
 	pgPolicy("rls_invitations_inviter_insert", { as: "permissive", for: "insert", to: ["app_runtime"], withCheck: sql`((org_id = app_current_org_id()) AND (invited_by = app_current_user_id()) AND (role = 'parent'::text))` }),
@@ -841,7 +851,192 @@ export const assets = pgTable("assets", {
 		}).onDelete("cascade"),
 	pgPolicy("rls_assets_select", { as: "permissive", for: "select", to: ["app_runtime"], using: sql`app_can_read_asset(id)` }),
 	pgPolicy("rls_assets_write", { as: "permissive", for: "all", to: ["app_runtime"] }),
-	check("assets_type_check", sql`type = ANY (ARRAY['image'::text, 'audio'::text, 'video'::text, 'pdf'::text, 'html'::text, 'pptx'::text])`),
+	check("assets_type_check", sql`type = ANY (ARRAY['image'::text, 'audio'::text, 'video'::text, 'pdf'::text, 'html'::text, 'pptx'::text, 'docx'::text, 'zip'::text])`),
+]);
+
+export const paperImports = pgTable("paper_imports", {
+	id: uuid().defaultRandom().primaryKey().notNull(),
+	orgId: uuid("org_id").notNull(),
+	subjectId: text("subject_id").notNull(),
+	grade: smallint().notNull(),
+	title: text().notNull(),
+	sourceType: text("source_type").default('pdf').notNull(),
+	originalAssetId: uuid("original_asset_id"),
+	pageCount: integer("page_count").default(0).notNull(),
+	targetVisibility: text("target_visibility").default('org').notNull(),
+	status: text().default('uploaded').notNull(),
+	metadata: jsonb().default({}).notNull(),
+	createdBy: uuid("created_by"),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+	updatedAt: timestamp("updated_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+}, (table) => [
+	index("paper_imports_org_time_idx").using("btree", table.orgId.asc().nullsLast().op("uuid_ops"), table.createdAt.desc().nullsFirst().op("timestamptz_ops")),
+	index("paper_imports_status_idx").using("btree", table.orgId.asc().nullsLast().op("uuid_ops"), table.status.asc().nullsLast().op("text_ops")),
+	foreignKey({
+			columns: [table.orgId],
+			foreignColumns: [orgs.id],
+			name: "paper_imports_org_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.subjectId],
+			foreignColumns: [subjects.id],
+			name: "paper_imports_subject_id_fkey"
+		}),
+	foreignKey({
+			columns: [table.originalAssetId],
+			foreignColumns: [assets.id],
+			name: "paper_imports_original_asset_id_fkey"
+		}).onDelete("set null"),
+	foreignKey({
+			columns: [table.createdBy],
+			foreignColumns: [users.id],
+			name: "paper_imports_created_by_fkey"
+		}).onDelete("set null"),
+	check("paper_imports_grade_check", sql`(grade >= 1) AND (grade <= 14)`),
+	check("paper_imports_source_type_check", sql`source_type = ANY (ARRAY['pdf'::text, 'image'::text, 'docx'::text])`),
+	check("paper_imports_target_visibility_check", sql`target_visibility = ANY (ARRAY['platform'::text, 'org'::text])`),
+	check("paper_imports_status_check", sql`status = ANY (ARRAY['uploaded'::text, 'cropping'::text, 'recognizing'::text, 'reviewing'::text, 'completed'::text, 'archived'::text])`),
+]);
+
+export const questionRegions = pgTable("question_regions", {
+	id: uuid().defaultRandom().primaryKey().notNull(),
+	importId: uuid("import_id").notNull(),
+	pageStart: integer("page_start").notNull(),
+	pageEnd: integer("page_end").notNull(),
+	rects: jsonb().default([]).notNull(),
+	cropAssetId: uuid("crop_asset_id"),
+	answerCropAssetId: uuid("answer_crop_asset_id"),
+	sortOrder: integer("sort_order").default(0).notNull(),
+	status: text().default('cropped').notNull(),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+	updatedAt: timestamp("updated_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+}, (table) => [
+	index("question_regions_import_idx").using("btree", table.importId.asc().nullsLast().op("uuid_ops"), table.sortOrder.asc().nullsLast().op("int4_ops")),
+	foreignKey({
+			columns: [table.importId],
+			foreignColumns: [paperImports.id],
+			name: "question_regions_import_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.cropAssetId],
+			foreignColumns: [assets.id],
+			name: "question_regions_crop_asset_id_fkey"
+		}).onDelete("set null"),
+	foreignKey({
+			columns: [table.answerCropAssetId],
+			foreignColumns: [assets.id],
+			name: "question_regions_answer_crop_asset_id_fkey"
+		}).onDelete("set null"),
+	check("question_regions_page_check", sql`(page_start >= 1) AND (page_end >= page_start)`),
+	check("question_regions_status_check", sql`status = ANY (ARRAY['cropped'::text, 'queued'::text, 'recognizing'::text, 'recognized'::text, 'failed'::text])`),
+]);
+
+export const questionDrafts = pgTable("question_drafts", {
+	id: uuid().defaultRandom().primaryKey().notNull(),
+	regionId: uuid("region_id").notNull(),
+	orgId: uuid("org_id").notNull(),
+	questionId: uuid("question_id"),
+	payload: jsonb().default({}).notNull(),
+	rawOutput: text("raw_output"),
+	model: text(),
+	promptVersionId: uuid("prompt_version_id"),
+	confidence: numeric({ precision: 3, scale: 2 }),
+	status: text().default('pending').notNull(),
+	reviewNote: text("review_note"),
+	createdBy: uuid("created_by"),
+	reviewedBy: uuid("reviewed_by"),
+	reviewedAt: timestamp("reviewed_at", { withTimezone: true, mode: 'string' }),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+	updatedAt: timestamp("updated_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+}, (table) => [
+	unique("question_drafts_region_id_key").on(table.regionId),
+	index("question_drafts_org_status_idx").using("btree", table.orgId.asc().nullsLast().op("uuid_ops"), table.status.asc().nullsLast().op("text_ops")),
+	foreignKey({
+			columns: [table.regionId],
+			foreignColumns: [questionRegions.id],
+			name: "question_drafts_region_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.orgId],
+			foreignColumns: [orgs.id],
+			name: "question_drafts_org_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.questionId],
+			foreignColumns: [questions.id],
+			name: "question_drafts_question_id_fkey"
+		}).onDelete("set null"),
+	foreignKey({
+			columns: [table.promptVersionId],
+			foreignColumns: [promptVersions.id],
+			name: "question_drafts_prompt_version_id_fkey"
+		}).onDelete("set null"),
+	foreignKey({
+			columns: [table.createdBy],
+			foreignColumns: [users.id],
+			name: "question_drafts_created_by_fkey"
+		}).onDelete("set null"),
+	foreignKey({
+			columns: [table.reviewedBy],
+			foreignColumns: [users.id],
+			name: "question_drafts_reviewed_by_fkey"
+		}).onDelete("set null"),
+	check("question_drafts_confidence_check", sql`(confidence IS NULL) OR ((confidence >= 0) AND (confidence <= 1))`),
+	check("question_drafts_status_check", sql`status = ANY (ARRAY['pending'::text, 'ready'::text, 'failed'::text, 'published'::text, 'rejected'::text])`),
+]);
+
+export const questionAssets = pgTable("question_assets", {
+	questionId: uuid("question_id").notNull(),
+	assetId: uuid("asset_id").notNull(),
+	role: text().notNull(),
+	sortOrder: integer("sort_order").default(0).notNull(),
+}, (table) => [
+	index("question_assets_question_idx").using("btree", table.questionId.asc().nullsLast().op("uuid_ops"), table.role.asc().nullsLast().op("text_ops"), table.sortOrder.asc().nullsLast().op("int4_ops")),
+	foreignKey({
+			columns: [table.questionId],
+			foreignColumns: [questions.id],
+			name: "question_assets_question_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.assetId],
+			foreignColumns: [assets.id],
+			name: "question_assets_asset_id_fkey"
+		}).onDelete("cascade"),
+	primaryKey({ columns: [table.questionId, table.assetId, table.role], name: "question_assets_pkey" }),
+	check("question_assets_role_check", sql`role = ANY (ARRAY['stem_figure'::text, 'option_figure'::text, 'answer_figure'::text, 'solution_figure'::text])`),
+]);
+
+export const paperExports = pgTable("paper_exports", {
+	id: uuid().defaultRandom().primaryKey().notNull(),
+	orgId: uuid("org_id").notNull(),
+	title: text().notNull(),
+	format: text().notNull(),
+	options: jsonb().default({}).notNull(),
+	status: text().default('queued').notNull(),
+	resultAssetId: uuid("result_asset_id"),
+	error: text(),
+	createdBy: uuid("created_by"),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+	finishedAt: timestamp("finished_at", { withTimezone: true, mode: 'string' }),
+}, (table) => [
+	index("paper_exports_org_time_idx").using("btree", table.orgId.asc().nullsLast().op("uuid_ops"), table.createdAt.desc().nullsFirst().op("timestamptz_ops")),
+	foreignKey({
+			columns: [table.orgId],
+			foreignColumns: [orgs.id],
+			name: "paper_exports_org_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.resultAssetId],
+			foreignColumns: [assets.id],
+			name: "paper_exports_result_asset_id_fkey"
+		}).onDelete("set null"),
+	foreignKey({
+			columns: [table.createdBy],
+			foreignColumns: [users.id],
+			name: "paper_exports_created_by_fkey"
+		}).onDelete("set null"),
+	check("paper_exports_format_check", sql`format = ANY (ARRAY['pdf'::text, 'docx'::text, 'pptx'::text, 'zip'::text])`),
+	check("paper_exports_status_check", sql`status = ANY (ARRAY['queued'::text, 'running'::text, 'succeeded'::text, 'failed'::text])`),
 ]);
 
 export const curriculumStandards = pgTable("curriculum_standards", {
@@ -879,7 +1074,7 @@ export const otpChallenges = pgTable("otp_challenges", {
 	index("otp_expiry_idx").using("btree", table.expiresAt.asc().nullsLast().op("timestamptz_ops")).where(sql`(consumed_at IS NULL)`),
 	index("otp_subject_purpose_idx").using("btree", table.subjectHash.asc().nullsLast().op("timestamptz_ops"), table.purpose.asc().nullsLast().op("text_ops"), table.createdAt.desc().nullsFirst().op("text_ops")),
 	check("otp_challenges_subject_type_check", sql`subject_type = ANY (ARRAY['phone'::text, 'email'::text])`),
-	check("otp_challenges_purpose_check", sql`purpose = ANY (ARRAY['login'::text, 'reset'::text, 'guardian_verify'::text])`),
+	check("otp_challenges_purpose_check", sql`purpose = ANY (ARRAY['login'::text, 'reset'::text, 'guardian_verify'::text, 'email_change'::text, 'account_delete'::text])`),
 ]);
 
 export const memberships = pgTable("memberships", {

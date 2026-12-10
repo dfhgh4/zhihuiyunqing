@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 
 import { PageActions } from "@/components/page-actions";
 import { PageHeader } from "@/components/page-header";
@@ -124,11 +123,7 @@ function signed(value: number | null): string {
 }
 
 export default function ParentReportsPage() {
-  const router = useRouter();
   const [students, setStudents] = useState<Student[]>([]);
-  const [selectedStudentId, setSelectedStudentId] = useState("");
-  const [weekStart, setWeekStart] = useState("");
-  const [ready, setReady] = useState(false);
   const [reports, setReports] = useState<Record<string, StudentReport | null>>({});
   const [summaries, setSummaries] = useState<Record<string, ParentSummary | null>>({});
   const [diagnoses, setDiagnoses] = useState<Record<string, ParentDiagnosis | null>>({});
@@ -149,14 +144,11 @@ export default function ParentReportsPage() {
     const visible = studentData.students.filter(
       (student) => student.orgId === meData.activeOrgId,
     );
-    const weeklySuffix = weekStart
-      ? `?weekStart=${encodeURIComponent(weekStart)}`
-      : "";
     const entries = await Promise.all(
       visible.map(async (student) => {
         const [data, summary, diagnosis] = await Promise.all([
           api<StudentReport>(
-            `/api/parent/students/${student.studentUserId}/weekly${weeklySuffix}`,
+            `/api/parent/students/${student.studentUserId}/weekly`,
           ).catch(() => null),
           api<ParentSummary>(
             `/api/parent/students/${student.studentUserId}/summary`,
@@ -197,20 +189,10 @@ export default function ParentReportsPage() {
       ).catch(() => ({ knowledgePoints: [] as Kp[] }));
       setKps(kpData.knowledgePoints);
     }
-  }, [weekStart]);
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    setSelectedStudentId(params.get("studentId") ?? "");
-    setWeekStart(params.get("weekStart") ?? "");
-    setReady(true);
   }, []);
 
   useEffect(() => {
-    if (!ready) return;
     let active = true;
-    setLoading(true);
-    setError(null);
     load()
       .catch((err) => {
         if (active) setError(err instanceof Error ? err.message : "加载家长周报失败");
@@ -221,7 +203,7 @@ export default function ParentReportsPage() {
     return () => {
       active = false;
     };
-  }, [ready, load]);
+  }, [load]);
 
   async function switchTo(orgId: string) {
     if (busy) return;
@@ -241,21 +223,6 @@ export default function ParentReportsPage() {
   }
 
   const nameById = useMemo(() => new Map(kps.map((kp) => [kp.id, kp.name])), [kps]);
-  const visibleStudents = useMemo(
-    () =>
-      selectedStudentId
-        ? students.filter((student) => student.studentUserId === selectedStudentId)
-        : students,
-    [selectedStudentId, students],
-  );
-
-  function syncUrl(studentId: string, week: string) {
-    const params = new URLSearchParams();
-    if (studentId) params.set("studentId", studentId);
-    if (week) params.set("weekStart", week);
-    const suffix = params.toString() ? `?${params.toString()}` : "";
-    router.replace(`/parent/reports${suffix}`);
-  }
 
   return (
     <div>
@@ -269,47 +236,7 @@ export default function ParentReportsPage() {
         <Link className="btn btn-ghost btn-sm" href="/parent">
           返回家长首页
         </Link>
-        <Link className="btn btn-ghost btn-sm" href="/parent/children">
-          孩子与授权
-        </Link>
       </PageActions>
-
-      {students.length > 0 && (
-        <div className="content-form">
-          <label className="field">
-            <span className="label">孩子</span>
-            <select
-              className="input"
-              value={selectedStudentId}
-              onChange={(event) => {
-                const next = event.target.value;
-                setSelectedStudentId(next);
-                syncUrl(next, weekStart);
-              }}
-            >
-              <option value="">全部孩子</option>
-              {students.map((student) => (
-                <option value={student.studentUserId} key={student.linkId}>
-                  {student.studentName ?? "学生账号"}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="field">
-            <span className="label">周起始日</span>
-            <input
-              className="input"
-              type="date"
-              value={weekStart}
-              onChange={(event) => {
-                const next = event.target.value;
-                setWeekStart(next);
-                syncUrl(selectedStudentId, next);
-              }}
-            />
-          </label>
-        </div>
-      )}
 
       {error && <ErrorState message={error} onRetry={load} />}
 
@@ -324,10 +251,8 @@ export default function ParentReportsPage() {
             请让孩子登录学习空间，在「家长授权」中创建邀请；你接受邀请后，这里会出现孩子的学习周报。
           </p>
         </section>
-      ) : visibleStudents.length === 0 ? (
-        <p className="hint">没有找到对应的孩子，请确认授权是否仍然有效。</p>
       ) : (
-        visibleStudents.map((student) => {
+        students.map((student) => {
           const inWorkspace = me?.activeOrgId === student.orgId;
           const report = reports[student.studentUserId] ?? null;
           const summary = summaries[student.studentUserId] ?? null;

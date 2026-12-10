@@ -1,11 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
 import { EmptyState } from "@/components/empty-state";
+import { Icon } from "@/components/icons";
+import { QuestionBankPanel } from "@/components/paper-import/question-bank-panel";
 import { ErrorState, LoadingState } from "@/components/states";
-import { PageActions } from "@/components/page-actions";
-import { PageHeader } from "@/components/page-header";
 import { api } from "@/lib/client-api";
 import { SUBJECTS, subjectName } from "@/lib/subjects";
 
@@ -139,40 +140,22 @@ export default function QuestionReviewPage() {
 
   return (
     <div>
-      <PageHeader
-        title="题库审核"
-        lede="平台题库的发布门禁：通过后学生可见；打回归入草稿；归档不再进入练习与诊断。"
-        actions={<span className="tag">{total} 题匹配</span>}
-      />
+      <header className="study-head">
+        <div>
+          <h1 className="study-title">题库审核</h1>
+          <p className="study-lede">
+            平台题库的发布门禁：通过后学生可见；打回归入草稿；归档不再进入练习与诊断。
+          </p>
+        </div>
+        <div className="study-head-actions">
+          <span className="tag">{total} 题匹配</span>
+          <Link className="btn btn-ghost btn-sm" href="/internal/questions/imports">
+            试卷导入
+          </Link>
+        </div>
+      </header>
 
-      <PageActions className="page-actions-before">
-        <button
-          className="btn btn-ghost btn-sm"
-          type="button"
-          onClick={() => void bulkReview("pass")}
-          disabled={busy}
-        >
-          批量通过
-        </button>
-        <button
-          className="btn btn-ghost btn-sm"
-          type="button"
-          onClick={() => void bulkReview("fix")}
-          disabled={busy}
-        >
-          批量打回
-        </button>
-        <button
-          className="btn btn-ghost btn-sm"
-          type="button"
-          onClick={() => void bulkReview("reject")}
-          disabled={busy}
-        >
-          批量归档
-        </button>
-      </PageActions>
-
-      <section className="toolbar">
+      <section className="toolbar" aria-label="题目筛选">
         <label className="field">
           <span className="label">学科</span>
           <select
@@ -233,66 +216,155 @@ export default function QuestionReviewPage() {
         </p>
       )}
 
-      {loading && <LoadingState label="正在加载题目…" lines={6} />}
+      <div className="study-grid" style={{ marginTop: 16 }}>
+        <div className="today-main">
+          <section className="panel study-panel">
+            <div className="panel-head">
+              <h2 className="panel-title has-icon">
+                <span className="title-icon is-sm">
+                  <Icon name="clipboard" size={15} />
+                </span>
+                题目列表
+              </h2>
+              <span className="tag">{items.length} 条展示</span>
+            </div>
 
-      {!loading && !error && items.length === 0 && (
-        <EmptyState
-          title="没有匹配的题目"
-          description="调整学科、状态或来源筛选后再试。"
-        />
-      )}
+            <div className="content-actions" role="group" aria-label="批量审核">
+              <button
+                className="btn btn-ghost btn-sm"
+                type="button"
+                onClick={() => void bulkReview("pass")}
+                disabled={busy}
+              >
+                批量通过
+              </button>
+              <button
+                className="btn btn-ghost btn-sm"
+                type="button"
+                onClick={() => void bulkReview("fix")}
+                disabled={busy}
+              >
+                批量打回
+              </button>
+              <button
+                className="btn btn-ghost btn-sm"
+                type="button"
+                onClick={() => void bulkReview("reject")}
+                disabled={busy}
+              >
+                批量归档
+              </button>
+            </div>
 
-      {!loading && items.length > 0 && (
-        <div className="thread">
-          {items.map((item) => (
-            <article className="sheet sheet-spaced" key={item.id}>
-              <div className="sheet-head">
-                <h2 className="sheet-title">
-                  {subjectName(item.subjectId)} · {TYPE_LABEL[item.type] ?? item.type} · 难度{" "}
-                  {item.difficulty}
-                </h2>
-                <span className="tag">{STATUS_LABEL[item.status] ?? item.status}</span>
-              </div>
-              <p className="question-stem">{item.stem}</p>
-              <details className="hint">
-                <summary>查看答案与解析</summary>
-                <pre className="answer-block">{JSON.stringify(item.answer, null, 2)}</pre>
-                {item.solution && <p className="hint">{item.solution}</p>}
-              </details>
-              <p className="candidate-meta">
-                来源 {item.source ?? "—"} · {item.sourceRef ?? "—"} ·{" "}
-                {item.verified ? `已核验 ${item.verifiedBy ?? ""}` : "未核验"}
-              </p>
-              <div className="content-actions">
-                <button
-                  className="btn btn-sm"
-                  type="button"
-                  disabled={busy}
-                  onClick={() => void review(item.id, "pass")}
-                >
-                  通过并发布
-                </button>
-                <button
-                  className="btn btn-ghost btn-sm"
-                  type="button"
-                  disabled={busy}
-                  onClick={() => void review(item.id, "fix")}
-                >
-                  打回草稿
-                </button>
-                <button
-                  className="btn btn-ghost btn-sm"
-                  type="button"
-                  disabled={busy}
-                  onClick={() => void review(item.id, "reject")}
-                >
-                  归档
-                </button>
-              </div>
-            </article>
-          ))}
+            {loading ? (
+              <LoadingState label="正在加载题目…" lines={6} />
+            ) : !error && items.length === 0 ? (
+              <EmptyState
+                title="没有匹配的题目"
+                description="调整学科、状态或来源筛选后再试。"
+              />
+            ) : (
+              <ul className="version-list" style={{ marginTop: 8 }}>
+                {items.map((item) => (
+                  <li className="version-item" key={item.id}>
+                    <div className="version-head">
+                      <strong>
+                        {subjectName(item.subjectId)} ·{" "}
+                        {TYPE_LABEL[item.type] ?? item.type} · 难度{" "}
+                        {item.difficulty}
+                      </strong>
+                      <span className="tag">
+                        {STATUS_LABEL[item.status] ?? item.status}
+                      </span>
+                    </div>
+                    <p className="question-stem">{item.stem}</p>
+                    <details className="hint">
+                      <summary>查看答案与解析</summary>
+                      <pre className="answer-block">
+                        {JSON.stringify(item.answer, null, 2)}
+                      </pre>
+                      {item.solution && <p className="hint">{item.solution}</p>}
+                    </details>
+                    <p className="candidate-meta">
+                      来源 {item.source ?? "—"} · {item.sourceRef ?? "—"} ·{" "}
+                      {item.verified
+                        ? `已核验 ${item.verifiedBy ?? ""}`
+                        : "未核验"}
+                    </p>
+                    <div className="content-actions">
+                      <button
+                        className="btn btn-sm"
+                        type="button"
+                        disabled={busy}
+                        onClick={() => void review(item.id, "pass")}
+                      >
+                        通过并发布
+                      </button>
+                      <button
+                        className="btn btn-ghost btn-sm"
+                        type="button"
+                        disabled={busy}
+                        onClick={() => void review(item.id, "fix")}
+                      >
+                        打回草稿
+                      </button>
+                      <button
+                        className="btn btn-ghost btn-sm"
+                        type="button"
+                        disabled={busy}
+                        onClick={() => void review(item.id, "reject")}
+                      >
+                        归档
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
         </div>
-      )}
+
+        <aside className="study-side">
+          <section className="panel study-panel">
+            <div className="panel-head">
+              <h2 className="panel-title">审核口径</h2>
+              <span className="tag">{total} 题匹配</span>
+            </div>
+            <div className="study-steps">
+              <div className="study-step">
+                <span className="today-step-no">1</span>
+                <div className="study-step-main">
+                  <strong>通过并发布</strong>
+                  <span>通过后学生可见，可进入练习与诊断。</span>
+                </div>
+              </div>
+              <div className="study-step">
+                <span className="today-step-no">2</span>
+                <div className="study-step-main">
+                  <strong>打回草稿</strong>
+                  <span>回到草稿继续修改，不进入学生题库。</span>
+                </div>
+              </div>
+              <div className="study-step">
+                <span className="today-step-no">3</span>
+                <div className="study-step-main">
+                  <strong>归档</strong>
+                  <span>不再进入练习与诊断，保留历史记录。</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <p className="study-note">
+            批量操作按当前筛选生效，最多 500 题；操作前会二次确认。
+          </p>
+        </aside>
+      </div>
+
+      <QuestionBankPanel
+        title="平台题库管理"
+        description="检索、校对、归档平台题；勾选题目后可导出 PDF/Word/PPT/题图包。"
+      />
     </div>
   );
 }

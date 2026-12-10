@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { PortalShell } from "@/components/portal-shell";
 
 import "./globals.css";
+import "katex/dist/katex.min.css";
 
 export const metadata: Metadata = {
   title: "K12 诊断引擎 · 学习成长平台",

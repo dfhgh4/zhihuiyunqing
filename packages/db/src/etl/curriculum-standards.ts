@@ -662,7 +662,7 @@ async function main(): Promise<void> {
       "source 以 taxonomy 开头的课标视为已整理来源，计入 confirmedCoverage。",
       "规则生成的候选映射应保持 confidence < 0.8，待教研确认后再提升。",
       "支持 CSV 与 JSON；--dir 可批量扫描 data/incoming。",
-      "数学课标来自 taxonomy ETL；其他学科课标来自公开课程标准抽取，映射经 AI 预检与内部审核人记录，外部教研签字待补。",
+      "数学课标现有 855 条 / 1,000 条映射，来自 taxonomy ETL。",
     ],
   };
 

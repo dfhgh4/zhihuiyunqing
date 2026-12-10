@@ -104,6 +104,8 @@ type PdfExtract = {
   tocSource?: "toc" | "body";
   offset: number | null;
   tocEntries: TocEntry[];
+  ocrMode?: "off" | "auto" | "always";
+  ocrPages?: number;
   pages: Array<{ pdfPage: number; text: string }>;
 };
 
@@ -535,7 +537,10 @@ function buildSections(extract: PdfExtract): { sections: SectionDraft[]; warning
         end === null ? findContentEndPage(extract, draft.pdfPageStart ?? extract.pageCount) : extract.pageCount;
       const bookmarkEnd =
         extract.offset !== null ? Math.max(1, contentEndPdf - extract.offset) : contentEndPdf;
-      draft.pageEnd = end !== null ? Math.max(draft.pageStart ?? 1, end) : bookmarkEnd;
+      draft.pageEnd =
+        end !== null
+          ? Math.max(draft.pageStart ?? 1, end)
+          : Math.max(draft.pageStart ?? 1, bookmarkEnd);
       draft.pdfPageEnd =
         draft.pageEnd === null
           ? null
@@ -581,7 +586,10 @@ function buildSections(extract: PdfExtract): { sections: SectionDraft[]; warning
   const conflicts: string[] = [];
   for (const draft of sectionDrafts) {
     if (draft.kind === "chapter" && draft.chapterNumber !== null) {
-      if (chapterNumbers.has(draft.chapterNumber)) conflicts.push(`章号重复 ${draft.chapterNumber}`);
+      if (chapterNumbers.has(draft.chapterNumber)) {
+        // 跨单元章号重排很常见（如两个“第1章”），章节键含顺序仍唯一，按标题与顺序区分。
+        warnings.push(`章号重复 ${draft.chapterNumber}，按标题与顺序区分`);
+      }
       chapterNumbers.add(draft.chapterNumber);
     }
     if (sectionKeys.has(draft.key)) conflicts.push(`章节键重复 ${draft.key}`);
@@ -659,11 +667,19 @@ function buildChunks(extract: PdfExtract, sections: SectionDraft[]): ChunkDraft[
     let headingPath: string;
 
     if (section.kind === "chapter") {
-      const firstChild = sections.find((item) => item.parentKey === section.key);
-      if (!firstChild || firstChild.pdfPageStart === null) continue;
-      if (firstChild.pdfPageStart <= pageStart) continue;
-      pageEnd = firstChild.pdfPageStart - 1;
-      headingPath = section.title;
+      const firstChild = sections.find(
+        (item) => item.parentKey === section.key && item.pdfPageStart !== null,
+      );
+      const firstChildPage = firstChild?.pdfPageStart ?? null;
+      // 只有章、没有节条目的教材：整章正文直接切片，避免 0 切片。
+      if (firstChildPage === null) {
+        pageEnd = Math.min(section.pdfPageEnd ?? extract.pageCount, extract.pageCount);
+        headingPath = section.title;
+      } else {
+        if (firstChildPage <= pageStart) continue;
+        pageEnd = Math.min(pageEnd, firstChildPage - 1);
+        headingPath = section.title;
+      }
     } else {
       headingPath = chapter ? `${chapter.title} > ${section.title}` : section.title;
     }
@@ -678,7 +694,9 @@ function buildChunks(extract: PdfExtract, sections: SectionDraft[]): ChunkDraft[
 
       for (const part of splitChunks(cleaned)) {
         if (part.trim().length < 30) continue;
-        const printedPage = extract.offset !== null ? page - extract.offset : section.pageStart;
+        const derivedPage = extract.offset !== null ? page - extract.offset : section.pageStart;
+        // 偏移误判时印刷页码可能为负；回退到 PDF 页码，满足 page_start >= 1 约束。
+        const printedPage = derivedPage !== null && derivedPage >= 1 ? derivedPage : page;
         out.push({
           sectionKey: section.key,
           chunkIndex,
@@ -752,13 +770,87 @@ function chapterTitlesMatch(a: string, b: string): boolean {
   return a.includes(b) || b.includes(a);
 }
 
+type ManualAliasTarget = { kind: "chapter" | "section" | "practice"; title: string };
+
+/**
+ * 知识点图谱与教材版本口径不一致时的人工映射。
+ * 目标按章节标题子串解析，避免依赖 order 生成的 sectionKey；
+ * 仅当知识点没有自动映射时生效。
+ */
+const MANUAL_SECTION_ALIASES: Record<
+  string,
+  Record<string, { targets: ManualAliasTarget[]; note: string }>
+> = {
+  "f3fe945c-bf2f-5674-a458-9f0bff00598e": {
+    "qbank-biology-bio-38": {
+      targets: [{ kind: "chapter", title: "生物的生殖" }],
+      note: "人工映射：旧版“植物的生殖”对应 2022 修订版第一章 生物的生殖，待教研复核",
+    },
+    "qbank-biology-bio-39": {
+      targets: [{ kind: "section", title: "有性生殖" }],
+      note: "人工映射：旧版“昆虫、两栖动物和鸟的生殖发育”对应 2022 修订版第一节有性生殖，待教研复核",
+    },
+    "qbank-biology-bio-40": {
+      targets: [{ kind: "section", title: "基因与生物性状" }],
+      note: "人工映射：旧版“基因控制生物的性状”对应 2022 修订版第一节 基因与生物性状的关系，待教研复核",
+    },
+    "qbank-biology-bio-41": {
+      targets: [{ kind: "section", title: "人的性别决定" }],
+      note: "人工映射：旧版“人的性别决定”对应 2022 修订版第四节 人的性别决定，待教研复核",
+    },
+    "qbank-biology-bio-42": {
+      targets: [
+        { kind: "section", title: "生物的变异" },
+        { kind: "chapter", title: "生物的进化" },
+      ],
+      note: "人工映射：旧版“生物的变异与进化”拆分为 2022 修订版第二章第五节与第三章，待教研复核",
+    },
+  },
+  "d53dc3c5-244b-5ba5-9693-98b9a77f3118": {
+    "qbank-biology-bio-43": {
+      targets: [{ kind: "section", title: "传染病及其预防" }],
+      note: "人工映射：北京版八下第1章第1节 传染病及其预防，待教研复核",
+    },
+    "qbank-biology-bio-44": {
+      targets: [{ kind: "section", title: "免疫" }],
+      note: "人工映射：北京版八下第1章第2节 免疫，待教研复核",
+    },
+    "qbank-biology-bio-45": {
+      targets: [{ kind: "section", title: "急救" }],
+      note: "人工映射：北京版八下第1章第3节 疾病防治与急救，待教研复核",
+    },
+    "qbank-biology-bio-46": {
+      targets: [{ kind: "chapter", title: "守护健康" }],
+      note: "人工映射：北京版八下第1章 守护健康（健康生活方式为章内综合内容），待教研复核",
+    },
+  },
+};
+
+function resolveManualTargets(
+  sections: SectionDraft[],
+  targets: ManualAliasTarget[],
+): SectionDraft[] {
+  const resolved: SectionDraft[] = [];
+  for (const target of targets) {
+    const match = sections.find(
+      (section) => section.kind === target.kind && section.title.includes(target.title),
+    );
+    if (match && !resolved.some((section) => section.key === match.key)) {
+      resolved.push(match);
+    }
+  }
+  return resolved;
+}
+
 function buildMappings(
   sections: SectionDraft[],
   kps: Array<{ id: string; name: string; chapter: string | null }>,
   prefix: string | null,
+  editionId: string,
 ): { mappings: MappingDraft[]; unmapped: Array<{ id: string; name: string; chapter: string | null }> } {
   const mappings: MappingDraft[] = [];
   const unmapped: Array<{ id: string; name: string; chapter: string | null }> = [];
+  const manualAliases = MANUAL_SECTION_ALIASES[editionId] ?? null;
   const chapters = sections.filter((section) => section.kind === "chapter");
   const chaptersByNumber = new Map<number, SectionDraft>();
   const chapterByTitle = new Map<string, SectionDraft>();
@@ -771,6 +863,23 @@ function buildMappings(
   for (const kp of kps) {
     const parsed = parseKpChapter(kp.chapter);
     if (prefix && parsed.prefix !== null && parsed.prefix !== prefix) continue;
+
+    const alias = manualAliases?.[kp.id];
+    if (alias) {
+      const targets = resolveManualTargets(sections, alias.targets);
+      if (targets.length > 0) {
+        for (const target of targets) {
+          mappings.push({
+            knowledgePointId: kp.id,
+            sectionKey: target.key,
+            confidence: "0.60",
+            method: "manual",
+            note: alias.note,
+          });
+        }
+        continue;
+      }
+    }
 
     let chapter = parsed.chapter !== null ? chaptersByNumber.get(parsed.chapter) : undefined;
     let matchedByTitle = false;
@@ -867,10 +976,23 @@ function runExtractor(pdfPath: string): PdfExtract {
     tmpdir(),
     `k12-pdf-${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}.json`,
   );
+  const args = [PYTHON_SCRIPT, "--pdf", pdfPath, "--out", outPath];
+  const ocrMode = process.env.PDF_OCR_MODE;
+  if (ocrMode && ocrMode !== "off") args.push(`--ocr=${ocrMode}`);
+  if (process.env.PDF_OCR_DPI) args.push(`--ocr-dpi=${process.env.PDF_OCR_DPI}`);
+  if (process.env.PDF_OCR_MIN_CHARS) {
+    args.push(`--ocr-min-chars=${process.env.PDF_OCR_MIN_CHARS}`);
+  }
+  if (process.env.PDF_OCR_CACHE) args.push(`--ocr-cache=${process.env.PDF_OCR_CACHE}`);
+  if (process.env.PDF_OCR_THREADS) args.push(`--ocr-threads=${process.env.PDF_OCR_THREADS}`);
+  if (process.env.PDF_OCR_ENGINE) args.push(`--ocr-engine=${process.env.PDF_OCR_ENGINE}`);
+  if (process.env.PDF_OCR_LANG) args.push(`--ocr-lang=${process.env.PDF_OCR_LANG}`);
+  if (process.env.PDF_TESSDATA) args.push(`--tessdata=${process.env.PDF_TESSDATA}`);
   try {
-    execFileSync(python, [PYTHON_SCRIPT, "--pdf", pdfPath, "--out", outPath], {
+    execFileSync(python, args, {
       encoding: "utf8",
       maxBuffer: 64 * 1024 * 1024,
+      timeout: Number(process.env.PDF_EXTRACT_TIMEOUT_MS ?? 180000),
       windowsHide: true,
       env: { ...process.env, PYTHONIOENCODING: "utf-8" },
     });
@@ -909,11 +1031,14 @@ type Scope = {
 function readScope(): Scope {
   const editionId = argValue("edition-id");
   const allEditions = process.argv.includes("--all-editions");
+  const allScopes = process.argv.includes("--all");
+  const allSubjects = process.argv.includes("--all-subjects");
   const exactEdition = Boolean(editionId);
   return {
-    stage: argValue("stage") ?? (exactEdition ? null : "初中"),
-    subject: argValue("subject") ?? (exactEdition ? null : "数学"),
-    edition: argValue("edition") ?? (exactEdition || allEditions ? null : "人教版"),
+    stage: argValue("stage") ?? (exactEdition || allScopes ? null : "初中"),
+    subject:
+      argValue("subject") ?? (exactEdition || allScopes || allSubjects ? null : "数学"),
+    edition: argValue("edition") ?? (exactEdition || allEditions || allScopes ? null : "人教版"),
     editionId,
     grade: intArg("grade"),
     semester: argValue("semester"),
@@ -922,22 +1047,36 @@ function readScope(): Scope {
 }
 
 async function selectEditions(scope: Scope): Promise<EditionRow[]> {
+  const missingOnly = process.argv.includes("--missing-only");
   const rows = await queryClient<EditionRow[]>`
-    select id, stage, subject, edition, grade, grade_level, semester, audience,
-           relative_path, title, sha256, metadata
-    from textbook_editions
-    where (${scope.stage}::text is null or stage = ${scope.stage})
-      and (${scope.subject}::text is null or subject = ${scope.subject})
-      and (${scope.edition}::text is null or edition = ${scope.edition})
-      and (${scope.editionId}::uuid is null or id = ${scope.editionId})
-      and (${scope.grade}::int is null or grade_level = ${scope.grade})
-      and (${scope.semester}::text is null or semester = ${scope.semester})
-    order by grade_level nulls last, semester nulls last, edition nulls last, title
+    select e.id, e.stage, e.subject, e.edition, e.grade, e.grade_level, e.semester, e.audience,
+           e.relative_path, e.title, e.sha256, e.metadata
+    from textbook_editions e
+    where (${scope.stage}::text is null or e.stage = ${scope.stage})
+      and (${scope.subject}::text is null or e.subject = ${scope.subject})
+      and (${scope.edition}::text is null or e.edition = ${scope.edition})
+      and (${scope.editionId}::uuid is null or e.id = ${scope.editionId})
+      and (${scope.grade}::int is null or e.grade_level = ${scope.grade})
+      and (${scope.semester}::text is null or e.semester = ${scope.semester})
+      and (${missingOnly}::boolean = false or not exists (
+        select 1 from content_chunks c where c.textbook_edition_id = e.id
+      ))
+    order by e.grade_level nulls last, e.semester nulls last, e.edition nulls last, e.title
     limit ${scope.limit ?? 200}
   `;
   return process.argv.includes("--include-special")
     ? rows
     : rows.filter((row) => row.audience === "普通");
+}
+
+async function hasOnlyFallbackSections(editionId: string): Promise<boolean> {
+  const [row] = await queryClient<{ total: number; fallback: number }[]>`
+    select count(*)::int as total,
+           count(*) filter (where section_key = 'ch-all-1')::int as fallback
+    from textbook_sections
+    where textbook_edition_id = ${editionId}
+  `;
+  return Boolean(row && row.total > 0 && row.total === row.fallback);
 }
 
 async function buildBookPlan(edition: EditionRow, root: string): Promise<BookPlan> {
@@ -956,12 +1095,39 @@ async function buildBookPlan(edition: EditionRow, root: string): Promise<BookPla
     throw new Error("PDF 无有效页面（可能是占位文件）");
   }
 
-  const { sections, warnings } = buildSections(extract);
+  let { sections, warnings } = buildSections(extract);
   if (sections.length === 0) {
-    throw new Error(`未解析出章节，拒绝重建以免清空既有内容：${warnings.join("；")}`);
+    // 新书或此前就是降级结构的书允许再次降级；已有正式章节的书仍拒绝重建，避免清空结构。
+    if (
+      readPreviousContentVersion(edition.metadata) &&
+      !(await hasOnlyFallbackSections(edition.id))
+    ) {
+      throw new Error(`未解析出章节，拒绝重建以免清空既有内容：${warnings.join("；")}`);
+    }
+    sections = [
+      {
+        id: uuidFrom(`section:book:${edition.id}`),
+        key: "ch-all-1",
+        parentKey: null,
+        level: 1,
+        number: null,
+        title: "全书（目录未识别）",
+        pageStart: 1,
+        pageEnd: extract.pageCount,
+        pdfPageStart: 1,
+        pdfPageEnd: extract.pageCount,
+        orderIndex: 1,
+        chapterNumber: null,
+        kind: "chapter",
+      },
+    ];
+    warnings = [...warnings, "目录未识别，按全书单一章节切片"];
   }
   const chunks = buildChunks(extract, sections);
   assertUniqueChunks(chunks);
+  if (chunks.length === 0) {
+    throw new Error("未抽取到可用正文（可能是扫描版或空白页）");
+  }
 
   const prefix = bookPrefix(edition.grade_level, edition.semester);
   const subjectId = SUBJECT_ID_BY_NAME[edition.subject] ?? null;
@@ -982,7 +1148,7 @@ async function buildBookPlan(edition: EditionRow, root: string): Promise<BookPla
           return !prefix || parsed.prefix === null || parsed.prefix === prefix;
         });
 
-  const { mappings, unmapped } = buildMappings(sections, kps, prefix);
+  const { mappings, unmapped } = buildMappings(sections, kps, prefix, edition.id);
 
   const sectionHashes = computeSectionHashes(chunks);
   const structureHash = computeStructureHash({

@@ -89,8 +89,6 @@ app.include_router(k12_sync_router)
 K12_SSO_SECRET=<与主应用 DEEPTUTOR_SSO_SECRET 相同>
 K12_SSO_REDIRECT_ORIGINS=http://127.0.0.1:3020
 K12_SSO_ADMIN_EMAILS=
-# 多进程/多 worker 时配置共享 jti 重放表；未配置则回退单进程内存表。
-K12_SSO_JTI_DB=/var/lib/deeptutor/sso-jti.sqlite3
 K12_API_URL=http://127.0.0.1:3000
 K12_SYNC_SECRET=<与主应用 DEEPTUTOR_SYNC_SECRET 相同>
 K12_SYNC_TIMEOUT_SECONDS=30

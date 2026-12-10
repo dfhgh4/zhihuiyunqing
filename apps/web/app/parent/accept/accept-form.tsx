@@ -73,7 +73,7 @@ export function AcceptForm({ initialToken }: { initialToken: string }) {
             <span className="tag tag-green">同意版本 parental-consent-v1</span>
           </div>
           <p className="hint">
-            已绑定学生账号 {result.studentUserId.slice(0, 8)}…。切换到学生工作区后即可查看周报。
+            已绑定学生账号。切换到学生工作区后即可查看周报。
           </p>
           <div className="content-actions">
             <button className="btn" type="button" onClick={openReports} disabled={busy}>

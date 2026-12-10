@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { and, asc, eq, or } from "drizzle-orm";
+import { and, asc, eq, isNull, or } from "drizzle-orm";
 
 import { contentDb, textbookEditions } from "@k12/db";
 
@@ -8,6 +8,12 @@ import { EmptyState } from "@/components/empty-state";
 import { PageActions } from "@/components/page-actions";
 import { PageHeader } from "@/components/page-header";
 import { getSession } from "@/lib/auth";
+import {
+  GRADE_OPTIONS,
+  gradeLabel,
+  gradeStage,
+  parseGradeLevel,
+} from "@/lib/grades";
 import { searchTextbookChunks } from "@/lib/textbook-search-service";
 
 export const dynamic = "force-dynamic";
@@ -27,11 +33,20 @@ export default async function TextbookCatalogPage({
   const session = await getSession();
   if (!session) redirect("/login");
   const query = await searchParams;
+  const userGrade = session.user.gradeLevel ?? null;
+  const selectedGrade =
+    query.grade === "all"
+      ? null
+      : query.grade
+        ? (parseGradeLevel(query.grade) ?? userGrade)
+        : userGrade;
+
   const searchResults = query.q?.trim()
     ? await searchTextbookChunks({
         orgId: session.orgId,
         query: query.q,
         subject: query.subject,
+        gradeLevel: selectedGrade,
         limit: 20,
       })
     : [];
@@ -43,7 +58,22 @@ export default async function TextbookCatalogPage({
     ),
   ];
   if (query.subject) conditions.push(eq(textbookEditions.subject, query.subject));
-  if (query.grade) conditions.push(eq(textbookEditions.grade, query.grade));
+  if (selectedGrade !== null) {
+    const stage = gradeStage(selectedGrade);
+    if (stage === "高中") {
+      conditions.push(eq(textbookEditions.stage, "高中"));
+    } else if (stage) {
+      conditions.push(
+        or(
+          eq(textbookEditions.gradeLevel, selectedGrade),
+          and(
+            eq(textbookEditions.stage, stage),
+            isNull(textbookEditions.gradeLevel),
+          ),
+        )!,
+      );
+    }
+  }
 
   const rows = await contentDb
     .select({
@@ -86,7 +116,7 @@ export default async function TextbookCatalogPage({
     <div>
       <PageHeader
         title="教材库"
-        lede="按学段、学科、版本和年级浏览教材章节。正文切片来自本地 PDF 文本层；扫描版或未解析页面会显示空态。"
+        lede="按学段、学科、版本和年级浏览教材章节。已设置年级时默认匹配对应教材，也可以切换到全部年级。"
         actions={<span className="tag">{rows.length} 册</span>}
       />
 
@@ -120,10 +150,18 @@ export default async function TextbookCatalogPage({
             ))}
           </select>
         </label>
+        <input type="hidden" name="grade" value={query.grade ?? ""} />
         <button className="btn btn-sm" type="submit">
           搜索
         </button>
       </form>
+
+      {selectedGrade !== null && (
+        <p className="hint hint-before">
+          已按 {gradeLabel(selectedGrade)} 匹配教材；需要调整可在
+          <Link href="/settings">账号与设置</Link>修改。
+        </p>
+      )}
 
       {query.q?.trim() && (
         <section className="sheet sheet-spaced" aria-label="教材搜索结果">
@@ -174,15 +212,17 @@ export default async function TextbookCatalogPage({
         </label>
         <label className="field">
           <span className="label">年级</span>
-          <select className="input" name="grade" defaultValue={query.grade ?? ""}>
-            <option value="">全部</option>
-            {["一年级", "二年级", "三年级", "四年级", "五年级", "六年级", "七年级", "八年级", "九年级"].map(
-              (grade) => (
-                <option value={grade} key={grade}>
-                  {grade}
-                </option>
-              ),
-            )}
+          <select
+            className="input"
+            name="grade"
+            defaultValue={selectedGrade === null ? "all" : String(selectedGrade)}
+          >
+            <option value="all">全部年级</option>
+            {GRADE_OPTIONS.map((option) => (
+              <option value={option.level} key={option.level}>
+                {option.stage} · {option.label}
+              </option>
+            ))}
           </select>
         </label>
         <button className="btn btn-sm" type="submit">
@@ -193,7 +233,18 @@ export default async function TextbookCatalogPage({
       {groups.length === 0 && (
         <EmptyState
           title="没有匹配的教材"
-          description="调整学科或年级筛选，或先运行教材目录 ETL。"
+          description={
+            selectedGrade === null
+              ? "调整学科或年级筛选，或先运行教材目录 ETL。"
+              : "可以切换到全部年级，或检查该年级的教材是否已导入。"
+          }
+          action={
+            selectedGrade === null ? undefined : (
+              <Link className="btn btn-ghost" href="/textbook?grade=all">
+                查看全部年级
+              </Link>
+            )
+          }
         />
       )}
 

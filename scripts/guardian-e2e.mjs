@@ -293,7 +293,7 @@ async function run(browser) {
 
   const parentPage = await parentContext.newPage();
   await parentPage.goto(`${BASE}/parent/reports`, { waitUntil: "networkidle" });
-  await parentPage.waitForSelector(".sheet", { timeout: 20000 });
+  await parentPage.waitForSelector(".panel.study-panel", { timeout: 20000 });
   await parentPage.screenshot({
     path: `${OUT}/parent-reports.png`,
     fullPage: true,

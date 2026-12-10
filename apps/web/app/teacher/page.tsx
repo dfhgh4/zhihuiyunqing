@@ -5,9 +5,6 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { EmptyState } from "@/components/empty-state";
 import { Icon } from "@/components/icons";
-import { PageActions } from "@/components/page-actions";
-import { PageHeader } from "@/components/page-header";
-import { PortalBanner } from "@/components/portal-banner";
 import { ErrorState, LoadingState } from "@/components/states";
 import { api } from "@/lib/client-api";
 import { formatAssignmentDate } from "@/lib/assignment-format";
@@ -140,65 +137,47 @@ export default function TeacherHomePage() {
 
   return (
     <div>
-      <PageHeader
-        eyebrow="教师端 · 教学空间"
-        title="教师工作台"
-        lede="先看班级整体掌握度，再决定讲什么、练什么；作业发布后自动判分，批改只处理需要人判断的部分。"
-        actions={
-          activeWorkspace ? (
+      <header className="study-head">
+        <div>
+          <h1 className="study-title">教师工作台</h1>
+          <p className="study-lede">
+            {isInstitution
+              ? "先看班级整体掌握度，再决定讲什么、练什么；作业发布后自动判分，批改只处理需要人判断的部分。"
+              : "个人空间可以继续自学；创建机构工作区后，才能建班、邀请学生、布置作业并查看班级学情。"}
+          </p>
+        </div>
+        <div className="study-head-actions">
+          {activeWorkspace ? (
             <span className="tag">
-              {activeWorkspace.name} · {ROLE_LABEL[me?.role ?? ""] ?? me?.role}
+              {activeWorkspace.name} ·{" "}
+              {activeWorkspace.type === "personal"
+                ? "独立教师"
+                : ROLE_LABEL[me?.role ?? ""] ?? me?.role}
             </span>
-          ) : undefined
-        }
-      />
+          ) : null}
+          {isInstitution && (
+            <Link className="btn" href="/teacher/assignments/new">
+              布置作业
+            </Link>
+          )}
+        </div>
+      </header>
 
-      <PortalBanner
-        icon={isInstitution ? "cap" : "compass"}
-        eyebrow="教学总览"
-        title={
-          isInstitution
-            ? "把时间留给教学，把判断交给证据"
-            : "从一个班级开始，建立你的教学空间"
-        }
-        lede={
-          isInstitution
-            ? "班级学情、作业发布与批改已经拆成独立页面；工作台只保留今天最需要处理的信号。"
-            : "个人空间可以继续自学；创建机构工作区后，才能建班、邀请学生、布置作业并查看班级学情。"
-        }
-        stats={
-          isInstitution
-            ? [
-                { value: classes.length, label: "任教班级" },
-                { value: assignments.length, label: "作业" },
-                { value: pendingGrading, label: "待批改" },
-              ]
-            : undefined
-        }
-      />
-
-      <PageActions className="page-actions-before">
-        <Link className="btn btn-ghost btn-sm" href="/">
-          <Icon name="home" size={15} />
+      <div className="study-toolbar">
+        <Link className="study-link" href="/">
           返回首页
         </Link>
         {isInstitution && (
           <>
-            <Link className="btn btn-ghost btn-sm" href="/teacher/classes">
-              <Icon name="users" size={15} />
+            <Link className="study-link" href="/teacher/classes">
               全部班级
             </Link>
-            <Link className="btn btn-ghost btn-sm" href="/teacher/assignments">
-              <Icon name="clipboard" size={15} />
+            <Link className="study-link" href="/teacher/assignments">
               全部作业
-            </Link>
-            <Link className="btn" href="/teacher/assignments/new">
-              <Icon name="clipboard" size={15} />
-              布置作业
             </Link>
           </>
         )}
-      </PageActions>
+      </div>
 
       {error && <ErrorState message={error} onRetry={load} />}
       {status && (
@@ -208,17 +187,17 @@ export default function TeacherHomePage() {
       )}
 
       {!isInstitution && (
-        <section className="sheet sheet-spaced">
-          <div className="sheet-head">
-            <h2 className="sheet-title has-icon">
+        <section className="panel study-panel">
+          <div className="panel-head">
+            <h2 className="panel-title has-icon">
               <span className="title-icon">
                 <Icon name="settings" size={16} />
               </span>
               创建机构工作区
             </h2>
-            <span className="sheet-note">个人空间不承载班级数据</span>
+            <span className="tag">个人空间不承载班级数据</span>
           </div>
-          <p className="hint">
+          <p className="study-note">
             当前工作区是个人空间。创建一个机构工作区后，才能建班、邀请学生和布置作业；数据仍按
             org_id 隔离。
           </p>
@@ -256,101 +235,161 @@ export default function TeacherHomePage() {
       )}
 
       {isInstitution && (
-        <div className="dash-grid">
-          <section className="panel">
-            <div className="panel-head">
-              <h2 className="panel-title has-icon">
-                <span className="title-icon is-sm">
-                  <Icon name="users" size={15} />
-                </span>
-                任教班级
-              </h2>
-              <Link className="section-link" href="/teacher/classes">
-                全部班级
-              </Link>
+        <>
+          <div className="review-summary">
+            <div className="review-stat">
+              <b>{classes.length}</b>
+              <span>任教班级</span>
             </div>
-            {classes.length === 0 ? (
-              <EmptyState
-                title="还没有班级"
-                description="创建班级后可以邀请学生、布置作业并查看班级学情。"
-                action={
-                  <Link className="btn btn-sm" href="/teacher/classes">
-                    创建班级
-                  </Link>
-                }
-              />
-            ) : (
-              <ul className="content-list">
-                {classes.map((item) => (
-                  <li key={item.id}>
-                    <Link
-                      className="content-list-item"
-                      href={`/teacher/classes/${item.id}`}
-                    >
-                      <span>{item.name}</span>
-                      <span className="candidate-meta">
-                        {item.grade} 年级 · {subjectName(item.subjectId ?? "math")}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
+            <div className="review-stat">
+              <b>{assignments.length}</b>
+              <span>作业</span>
+            </div>
+            <div className="review-stat">
+              <b>{pendingGrading}</b>
+              <span>待批改</span>
+            </div>
+          </div>
 
-          <section className="panel">
-            <div className="panel-head">
-              <h2 className="panel-title has-icon">
-                <span className="title-icon is-sm">
-                  <Icon name="clipboard" size={15} />
-                </span>
-                最近作业
-              </h2>
-              <Link className="section-link" href="/teacher/assignments">
-                全部作业
-              </Link>
-            </div>
-            {assignments.length === 0 ? (
-              <EmptyState
-                title="还没有作业"
-                description="选择班级和知识点后可以创建作业草稿。"
-                action={
-                  <Link className="btn btn-sm" href="/teacher/assignments/new">
-                    布置作业
+          <div className="study-grid" style={{ marginTop: 16 }}>
+            <div className="today-main">
+              <section className="panel study-panel">
+                <div className="panel-head">
+                  <h2 className="panel-title has-icon">
+                    <span className="title-icon is-sm">
+                      <Icon name="users" size={15} />
+                    </span>
+                    任教班级
+                  </h2>
+                  <Link className="section-link" href="/teacher/classes">
+                    全部班级
                   </Link>
-                }
-              />
-            ) : (
-              <ul className="task-list">
-                {assignments.slice(0, 5).map((item) => (
-                  <li key={item.id}>
-                    <Link
-                      className="task-item"
-                      href={`/teacher/assignments/${item.id}`}
-                      style={{ textDecoration: "none" }}
-                    >
-                      <span className="task-check">
-                        <Icon name="clipboard" size={17} />
-                      </span>
-                      <div className="task-main">
-                        <strong>{item.title}</strong>
-                        <span>
-                          {item.className ?? "班级"} · 截止{" "}
-                          {formatAssignmentDate(item.dueAt)}
-                        </span>
-                      </div>
-                      <span className="task-side">
-                        {item.pendingGrading > 0
-                          ? `待批改 ${item.pendingGrading}`
-                          : ASSIGNMENT_STATUS_LABEL[item.status] ?? item.status}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        </div>
+                </div>
+                {classes.length === 0 ? (
+                  <EmptyState
+                    title="还没有班级"
+                    description="创建班级后可以邀请学生、布置作业并查看班级学情。"
+                    action={
+                      <Link className="btn btn-sm" href="/teacher/classes">
+                        创建班级
+                      </Link>
+                    }
+                  />
+                ) : (
+                  <ul className="content-list">
+                    {classes.map((item) => (
+                      <li key={item.id}>
+                        <Link
+                          className="content-list-item"
+                          href={`/teacher/classes/${item.id}`}
+                        >
+                          <span>{item.name}</span>
+                          <span className="candidate-meta">
+                            {item.grade} 年级 · {subjectName(item.subjectId ?? "math")}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+
+              <section className="panel study-panel">
+                <div className="panel-head">
+                  <h2 className="panel-title has-icon">
+                    <span className="title-icon is-sm">
+                      <Icon name="clipboard" size={15} />
+                    </span>
+                    最近作业
+                  </h2>
+                  <Link className="section-link" href="/teacher/assignments">
+                    全部作业
+                  </Link>
+                </div>
+                {assignments.length === 0 ? (
+                  <EmptyState
+                    title="还没有作业"
+                    description="选择班级和知识点后可以创建作业草稿。"
+                    action={
+                      <Link className="btn btn-ghost btn-sm" href="/teacher/assignments/new">
+                        布置作业
+                      </Link>
+                    }
+                  />
+                ) : (
+                  <ul className="task-list">
+                    {assignments.slice(0, 5).map((item) => (
+                      <li key={item.id}>
+                        <Link
+                          className="task-item"
+                          href={`/teacher/assignments/${item.id}`}
+                          style={{ textDecoration: "none" }}
+                        >
+                          <span className="task-check">
+                            <Icon name="clipboard" size={17} />
+                          </span>
+                          <div className="task-main">
+                            <strong>{item.title}</strong>
+                            <span>
+                              {item.className ?? "班级"} · 截止{" "}
+                              {formatAssignmentDate(item.dueAt)}
+                            </span>
+                          </div>
+                          <span className="task-side">
+                            {item.pendingGrading > 0
+                              ? `待批改 ${item.pendingGrading}`
+                              : ASSIGNMENT_STATUS_LABEL[item.status] ?? item.status}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            </div>
+
+            <aside className="study-side">
+              <section className="panel study-panel">
+                <div className="panel-head">
+                  <h2 className="panel-title">待批改</h2>
+                  <span className="tag">{pendingGrading} 份</span>
+                </div>
+                {pendingGrading === 0 ? (
+                  <p className="hint">当前没有待批改作业。</p>
+                ) : (
+                  <div className="study-steps">
+                    {assignments
+                      .filter((item) => item.pendingGrading > 0)
+                      .slice(0, 5)
+                      .map((item) => (
+                        <Link
+                          className="today-step"
+                          key={item.id}
+                          href={`/teacher/assignments/${item.id}`}
+                        >
+                          <span className="today-step-no">
+                            {item.pendingGrading}
+                          </span>
+                          <div className="study-step-main">
+                            <strong>{item.title}</strong>
+                            <span>
+                              {item.className ?? "班级"} · 待批改{" "}
+                              {item.pendingGrading} 份
+                            </span>
+                          </div>
+                        </Link>
+                      ))}
+                  </div>
+                )}
+              </section>
+
+              <p className="study-note">
+                把时间留给教学，把判断交给证据。班级学情、作业发布与批改已经拆成独立页面；
+                工作台只保留今天最需要处理的信号。
+              </p>
+            </aside>
+          </div>
+        </>
       )}
     </div>
   );

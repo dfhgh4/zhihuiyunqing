@@ -130,6 +130,7 @@ export const PORTALS: Record<PortalId, PortalMeta> = {
         items: [
           { href: "/teacher", label: "教师工作台", icon: "home" },
           { href: "/teacher/classes", label: "班级", icon: "users" },
+          { href: "/teacher/question-bank", label: "校本题库", icon: "book" },
           { href: "/teacher/assignments", label: "作业", icon: "clipboard" },
           { href: "/teacher/prepare", label: "AI 备课", icon: "spark" },
           { href: "/appeals", label: "内容申诉", icon: "alert" },
@@ -158,7 +159,7 @@ export const PORTALS: Record<PortalId, PortalMeta> = {
   },
   admin: {
     id: "admin",
-    name: "机构端",
+    name: "机构后台",
     tagline: "机构运营",
     home: "/admin",
     icon: "shield",
@@ -185,6 +186,7 @@ export const PORTALS: Record<PortalId, PortalMeta> = {
         items: [
           { href: "/internal/content", label: "内容库", icon: "book" },
           { href: "/internal/questions", label: "题目审核", icon: "clipboard" },
+          { href: "/internal/questions/imports", label: "试卷导入", icon: "layers" },
           {
             href: "/internal/textbook-mappings",
             label: "教材映射",
@@ -316,6 +318,8 @@ const STUDENT_PREFIXES = [
   "/learn",
   "/assignments",
   "/report",
+  "/progress",
+  "/mistakes",
   "/guardian",
   "/onboarding",
   "/ai",
@@ -358,7 +362,9 @@ const TEACHER_ROLES = ["owner", "admin", "teacher", "assistant"];
 const ADMIN_ROLES = ["owner", "admin", "content_editor"];
 
 export function canEnterTeacher(role: string, orgType?: string): boolean {
-  return TEACHER_ROLES.includes(role) && ["school", "training"].includes(orgType ?? "");
+  if (!TEACHER_ROLES.includes(role)) return false;
+  // 个人空间也可以进入教师端：独立教师先使用工作台，再按需创建机构工作区。
+  return ["school", "training", "personal"].includes(orgType ?? "");
 }
 
 export function canEnterAdmin(role: string, orgType?: string): boolean {

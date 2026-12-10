@@ -67,7 +67,7 @@ async function capture(browser, name, viewport, tag) {
   await login(context, tag);
 
   await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
-  await page.waitForSelector(".hero-title");
+  await page.waitForSelector(".today-title, .hero-title");
   await page.screenshot({ path: `${OUT}/${name}-home.png`, fullPage: true });
   await page.screenshot({ path: `${OUT}/${name}-home-viewport.png`, fullPage: false });
   await checkOverflow(page, `${name}-home`, errors);
@@ -127,7 +127,7 @@ async function capture(browser, name, viewport, tag) {
   if (
     printState.sidebar !== "none" ||
     printState.bottomNav !== "none" ||
-    printState.mobileBar !== "none" ||
+    (printState.mobileBar !== "none" && printState.mobileBar !== "missing") ||
     printState.printButton !== "none" ||
     printState.printFooter === "none" ||
     printState.printFooter === "missing"
@@ -165,7 +165,7 @@ async function captureStates(browser, viewport) {
   const errors = [];
   await login(context, "states");
 
-  await context.route("**/api/onboarding/calibration", async (route) => {
+  await context.route("**/api/onboarding/calibration*", async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 1200));
     await route.continue();
   });
@@ -174,9 +174,9 @@ async function captureStates(browser, viewport) {
   await loadingPage.waitForSelector(".skeleton-line", { timeout: 8000 });
   await loadingPage.screenshot({ path: `${OUT}/desktop-loading.png`, fullPage: true });
   await loadingPage.close();
-  await context.unroute("**/api/onboarding/calibration");
+  await context.unroute("**/api/onboarding/calibration*");
 
-  await context.route("**/api/onboarding/calibration", (route) =>
+  await context.route("**/api/onboarding/calibration*", (route) =>
     route.fulfill({
       status: 500,
       contentType: "application/json",

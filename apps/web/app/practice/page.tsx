@@ -12,6 +12,14 @@ import {
 import { EmptyState } from "@/components/empty-state";
 import { PageActions } from "@/components/page-actions";
 import { PageHeader } from "@/components/page-header";
+import { getSession } from "@/lib/auth";
+import { isSubjectEnabled } from "@/lib/features";
+import {
+  GRADE_OPTIONS,
+  gradeLabel,
+  matchesGradeScope,
+  parseGradeLevel,
+} from "@/lib/grades";
 import { AUTO_GRADABLE_TYPES } from "@/lib/practice";
 import { studentVisibleQuestionCondition } from "@/lib/question-visibility";
 
@@ -31,13 +39,9 @@ const SUBJECT_ORDER = [
   "science",
 ];
 
-const GRADE_CN = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
-const HIGH_CN = ["一", "二", "三"];
-
-function gradeLabel(grade: number, semester: string | null): string {
-  const suffix = semester ?? "";
-  if (grade <= 9) return `${GRADE_CN[grade] ?? grade}年级${suffix}`;
-  return `高${HIGH_CN[grade - 10] ?? grade}${suffix}`;
+function gradeHeading(grade: number, semester: string | null): string {
+  const label = gradeLabel(grade) ?? `${grade}年级`;
+  return `${label}${semester ?? ""}`;
 }
 
 function subjectRank(subjectId: string): number {
@@ -55,37 +59,31 @@ type KpRow = {
   subjectName: string;
 };
 
-export default async function PracticeCatalogPage() {
-  const kpRows = await contentDb
-    .select({
-      id: knowledgePoints.id,
-      name: knowledgePoints.name,
-      grade: knowledgePoints.grade,
-      semester: knowledgePoints.semester,
-      chapter: knowledgePoints.chapter,
-      subjectId: knowledgePoints.subjectId,
-      subjectName: subjects.name,
-    })
-    .from(knowledgePoints)
-    .innerJoin(subjects, eq(subjects.id, knowledgePoints.subjectId))
-    .where(eq(knowledgePoints.source, "imported"))
-    .orderBy(
-      asc(knowledgePoints.grade),
-      asc(knowledgePoints.semester),
-      asc(knowledgePoints.chapter),
-      asc(knowledgePoints.name),
-    );
+export default async function PracticeCatalogPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ grade?: string }>;
+}) {
+  const query = await searchParams;
+  const session = await getSession();
+  const userGrade = session?.user.gradeLevel ?? null;
+  const selectedGrade =
+    query.grade === "all"
+      ? null
+      : query.grade
+        ? (parseGradeLevel(query.grade) ?? userGrade)
+        : userGrade;
 
   const countRows = await contentDb
     .select({
       kpId: questionKnowledgePoints.knowledgePointId,
-      count: sql<number>`count(*)::int`,
+      count: sql<number>`count(distinct ${questions.id})::int`,
     })
     .from(questionKnowledgePoints)
     .innerJoin(questions, eq(questions.id, questionKnowledgePoints.questionId))
     .where(
       and(
-        eq(questions.source, "imported"),
+        eq(questionKnowledgePoints.isPrimary, true),
         inArray(questions.type, [...AUTO_GRADABLE_TYPES]),
         studentVisibleQuestionCondition(),
       ),
@@ -93,6 +91,30 @@ export default async function PracticeCatalogPage() {
     .groupBy(questionKnowledgePoints.knowledgePointId);
 
   const countByKp = new Map(countRows.map((row) => [row.kpId, Number(row.count)]));
+  const kpIds = [...countByKp.keys()];
+
+  const kpRows =
+    kpIds.length === 0
+      ? []
+      : await contentDb
+          .select({
+            id: knowledgePoints.id,
+            name: knowledgePoints.name,
+            grade: knowledgePoints.grade,
+            semester: knowledgePoints.semester,
+            chapter: knowledgePoints.chapter,
+            subjectId: knowledgePoints.subjectId,
+            subjectName: subjects.name,
+          })
+          .from(knowledgePoints)
+          .innerJoin(subjects, eq(subjects.id, knowledgePoints.subjectId))
+          .where(inArray(knowledgePoints.id, kpIds))
+          .orderBy(
+            asc(knowledgePoints.grade),
+            asc(knowledgePoints.semester),
+            asc(knowledgePoints.chapter),
+            asc(knowledgePoints.name),
+          );
 
   const subjectGroups = new Map<
     string,
@@ -105,6 +127,9 @@ export default async function PracticeCatalogPage() {
     }
   >();
   for (const kp of kpRows) {
+    if (!isSubjectEnabled(kp.subjectId)) continue;
+    if (!matchesGradeScope(kp.grade, selectedGrade)) continue;
+
     let group = subjectGroups.get(kp.subjectId);
     if (!group) {
       group = {
@@ -116,7 +141,7 @@ export default async function PracticeCatalogPage() {
       };
       subjectGroups.set(kp.subjectId, group);
     }
-    const label = gradeLabel(kp.grade, kp.semester);
+    const label = gradeHeading(kp.grade, kp.semester);
     const bucket = group.grades.get(label) ?? [];
     bucket.push(kp);
     group.grades.set(label, bucket);
@@ -150,13 +175,52 @@ export default async function PracticeCatalogPage() {
         </Link>
       </PageActions>
 
+      <form className="toolbar" method="get">
+        <label className="field">
+          <span className="label">年级</span>
+          <select
+            className="input"
+            name="grade"
+            defaultValue={selectedGrade === null ? "all" : String(selectedGrade)}
+          >
+            <option value="all">全部年级</option>
+            {GRADE_OPTIONS.map((option) => (
+              <option value={option.level} key={option.level}>
+                {option.stage} · {option.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button className="btn btn-sm" type="submit">
+          筛选
+        </button>
+      </form>
+
+      {selectedGrade !== null && (
+        <p className="hint hint-before">
+          已按 {gradeLabel(selectedGrade)} 匹配题库；需要调整可在
+          <Link href="/settings">账号与设置</Link>修改。
+        </p>
+      )}
+
       {groups.length === 0 ? (
         <EmptyState
-          title="题库还没有可练习的知识点"
-          description="请先执行 pnpm db:etl:question-bank 导入题库。"
+          title={
+            selectedGrade === null
+              ? "题库还没有可练习的知识点"
+              : `暂时没有 ${gradeLabel(selectedGrade)} 的练习题`
+          }
+          description={
+            selectedGrade === null
+              ? "请先执行 pnpm db:etl:question-bank 导入题库。"
+              : "可以切换到全部年级，或先到教材库查看对应年级的教材。"
+          }
           action={
-            <Link className="btn btn-ghost" href="/path">
-              返回学习路径
+            <Link
+              className="btn btn-ghost"
+              href={selectedGrade === null ? "/path" : "/practice?grade=all"}
+            >
+              {selectedGrade === null ? "返回学习路径" : "查看全部年级"}
             </Link>
           }
         />

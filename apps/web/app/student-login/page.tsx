@@ -79,6 +79,11 @@ export default function StudentLoginPage() {
 
       <main className="auth-panel">
         <div className="auth-form">
+          <Link className="auth-back" href="/login">
+            <Icon name="arrow-left" size={14} />
+            返回登录入口
+          </Link>
+
           <h1>{mode === "login" ? "学号登录" : "激活学生账号"}</h1>
           <p className="auth-lede">
             {mode === "login"
@@ -181,19 +186,8 @@ export default function StudentLoginPage() {
           </div>
 
           <p className="hint">
-            教师或家长使用邮箱验证码登录，返回 <Link href="/login">邮箱登录</Link>。
+            没有学号？<Link href="/login/student">用邮箱或手机号登录</Link>
           </p>
-
-          <div className="auth-portals">
-            <Link className="auth-portal" href="/login">
-              <Icon name="users" size={18} />
-              <span>
-                <strong>家长 / 教师 / 机构登录</strong>
-                <br />
-                使用邮箱验证码，登录后选择对应工作台
-              </span>
-            </Link>
-          </div>
         </div>
       </main>
     </div>

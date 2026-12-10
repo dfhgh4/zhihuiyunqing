@@ -206,6 +206,35 @@ CORS_ORIGINS=http://127.0.0.1:3020
 
 DeepTutor 需开启鉴权（`data/user/settings/auth.json` 中 `enabled=true`），否则 SSO 端点返回 400。
 
+### 生产环境（HTTPS）
+
+```env
+# 主应用
+APP_URL=https://app.example.com
+DEEPTUTOR_API_URL=https://ai.example.com
+DEEPTUTOR_WEB_URL=https://ai.example.com
+DEEPTUTOR_SSO_SECRET=<32+ chars>
+DEEPTUTOR_SSO_TTL_SECONDS=60
+DEEPTUTOR_SYNC_SECRET=<32+ chars，与 DeepTutor K12_SYNC_SECRET 相同>
+NEXT_PUBLIC_DEEPTUTOR_ORIGIN=https://ai.example.com
+```
+
+```env
+# DeepTutor
+K12_SSO_SECRET=<same as DEEPTUTOR_SSO_SECRET>
+K12_SSO_REDIRECT_ORIGINS=https://ai.example.com
+K12_API_URL=https://app.example.com
+K12_SYNC_SECRET=<same as DEEPTUTOR_SYNC_SECRET>
+CORS_ORIGINS=https://ai.example.com
+# 多进程/多 worker 时使用共享 JTI 重放表
+K12_SSO_JTI_DB=/data/k12-sso-jti.sqlite
+```
+
+- `CORS_ORIGINS` 只允许 `https://ai.<domain>`，不要把主应用域名加入。
+- HTTPS 下 `dt_token` 使用 `Secure`；主应用会话 Cookie 同样为 `HttpOnly + Secure + SameSite=Lax`。
+- 修改 `NEXT_PUBLIC_DEEPTUTOR_ORIGIN` 后必须重新构建主应用：CSP `frame-src` 在构建期固化。
+- 反向代理为 `app.<domain>` 与 `ai.<domain>` 分别签发证书；上线前执行 `pnpm prod:preflight -- --strict`。
+
 ## 7. 实施阶段
 
 | 阶段 | 内容 | 状态 |
@@ -296,7 +325,7 @@ DeepTutor 需开启鉴权（`data/user/settings/auth.json` 中 `enabled=true`）
 
 报告：`docs/reports/deeptutor-k12-settings-ui.json`。
 
-下一步：生产化（HTTPS/Cookie、正式 CORS、完整依赖与模块）。
+下一步：在正式环境配置 HTTPS、`CORS_ORIGINS` 与 `K12_SSO_REDIRECT_ORIGINS`（主应用侧 CSP/Cookie/生产预检已就绪），并安装 DeepTutor 完整模块依赖。
 
 ## 9. 未决问题
 

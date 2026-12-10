@@ -2,7 +2,15 @@
 
 import type { ReactNode } from "react";
 
+import { RichQuestionText } from "./rich-question-text";
+
 export type QuestionOption = { key: string; text: string };
+
+export type QuestionAsset = {
+  id: string;
+  role: string;
+  url: string | null;
+};
 
 export type QuestionData = {
   id: string;
@@ -11,6 +19,7 @@ export type QuestionData = {
   options?: QuestionOption[] | null;
   difficulty?: number;
   figureSvg?: string | null;
+  assets?: QuestionAsset[] | null;
 };
 
 export function QuestionBlock({
@@ -56,7 +65,22 @@ export function QuestionBlock({
         </span>
       </div>
 
-      <Heading className="q-stem">{question.stem}</Heading>
+      <Heading className="q-stem">
+        <RichQuestionText text={question.stem} />
+      </Heading>
+
+      {question.assets
+        ?.filter((asset) => asset.url && asset.role !== "answer_figure")
+        .map((asset) => (
+          // 题目配图来自 S3 签名 URL，尺寸未知，用原生 img 保持原始比例。
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            className="q-figure"
+            key={asset.id}
+            src={asset.url!}
+            alt="题目配图"
+          />
+        ))}
 
       {question.figureSvg && (
         // data URI SVG 无法交给 next/image 优化，这里用原生 img 并提供 alt。
@@ -92,7 +116,7 @@ export function QuestionBlock({
                 }}
               />
               <span>
-                {option.key}. {option.text}
+                {option.key}. <RichQuestionText text={option.text} />
               </span>
             </label>
           ))}

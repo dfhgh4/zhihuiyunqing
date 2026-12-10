@@ -28,3 +28,9 @@ export function isOpenmaicGenerationEnabled(): boolean {
   const flag = process.env.FEATURE_OPENMAIC_GENERATION;
   return flag === "true" || flag === "1";
 }
+
+/** 试卷导入 / AI 识别 / 题目导出总开关；默认关闭，内部灰度验收后再开。 */
+export function isPaperIngestionEnabled(): boolean {
+  const flag = process.env.FEATURE_PAPER_INGESTION;
+  return flag === "true" || flag === "1";
+}

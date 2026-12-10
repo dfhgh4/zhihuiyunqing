@@ -23,7 +23,7 @@
 |---|---|
 | Monorepo、Next.js、TypeScript strict、CI | `package.json`、`pnpm-workspace.yaml`、`infra/scripts/ci.sh` |
 | 日志、请求上下文、统一错误响应 | `apps/web/lib/logger.ts`、`request-context.ts`、`http.ts` |
-| PostgreSQL 16 + pgvector、65 表、108 条 RLS 策略 | `packages/db/src/schema.ts`、`gate0:smoke` |
+| PostgreSQL 16 + pgvector、75 表、138 条 RLS 策略 | `packages/db/src/schema.ts`、`gate0:smoke` |
 | 注册、personal org、运行时 RLS | `apps/web/lib/auth.ts`、`tenant.ts` |
 | 判分、attempt 幂等、练习取题 | `packages/domain/src/grading.ts`、`apps/web/lib/attempt-service.ts` |
 | 校准入口 | `/api/onboarding/calibration` |
@@ -32,6 +32,8 @@
 | 学习路径 | `packages/domain/src/path.ts`、`path-service.ts` |
 | 周报 | `apps/web/lib/report-service.ts`、`/api/reports/weekly` |
 | 学生端页面 | `/login`、`/onboarding`、`/path`、`/practice/[kpId]`、`/diagnosis/[id]`、`/report` |
+| 试卷导入与题目生产 | `infra/db/migrations/0021_paper_ingestion.sql`、`apps/web/lib/paper-import-service.ts`、`question-recognition-service.ts`、`question-publish-service.ts`、`/internal/questions/imports`、`/teacher/question-bank` |
+| 组卷导出 | `apps/web/lib/paper-export-render.ts`、`paper-export-service.ts`、`/api/paper-exports` |
 | 端到端冒烟 | 注册 → 校准 → 错题 → 诊断（证据不足）→ 补测 → ready → 路径 → 周报 |
 
 ### 1.2 未完成

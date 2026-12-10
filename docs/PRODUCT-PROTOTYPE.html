@@ -1,0 +1,1543 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>K12 诊断引擎 · 产品原型</title>
+  <style>
+    :root {
+      --paper: #f3f1ea;
+      --paper-2: #e8e5db;
+      --sheet: #fbfaf6;
+      --ink: #161c18;
+      --ink-2: #3b4740;
+      --ink-3: #5d6861;
+      --line: #dcd8cd;
+      --line-2: #c2beb1;
+      --brand: #2563eb;
+      --brand-2: #1d4ed8;
+      --brand-soft: #e7eefc;
+      --brand-ink: #1c3f92;
+      --red: #c23b22;
+      --red-soft: #f6e6e1;
+      --green: #1f6b4a;
+      --green-soft: #e5efe8;
+      --amber: #8a5a00;
+      --amber-soft: #f5ecd9;
+      --radius: 10px;
+      --radius-lg: 14px;
+      --shadow: 0 1px 2px rgba(22, 28, 24, .05), 0 12px 34px rgba(22, 28, 24, .06);
+      --font: "PingFang SC", "Microsoft YaHei", "Noto Sans SC",
+        "Source Han Sans SC", system-ui, -apple-system, sans-serif;
+      --mono: "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scrollbar-color: var(--line-2) var(--paper); }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 15px/1.75 var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ::selection { background: var(--brand); color: #fff; }
+    a:focus-visible, .btn:focus-visible, .btn-mini:focus-visible {
+      outline: 2px solid var(--brand); outline-offset: 3px;
+    }
+    [tabindex="0"]:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; letter-spacing: -.035em; font-weight: 750; }
+    h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.25; letter-spacing: -.02em; margin: 0; }
+    h3 { font-size: 14px; margin: 0 0 4px; letter-spacing: -.01em; }
+    .ic { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+    .doc { max-width: 1240px; margin: 0 auto; padding: 44px clamp(20px, 4vw, 56px) 96px; }
+
+    /* ---------- Doc header ---------- */
+    .doc-head { padding-bottom: 30px; border-bottom: 1px solid var(--line-2); }
+    .doc-brand { display: flex; align-items: center; gap: 12px; font-weight: 750; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 10px; background: var(--brand);
+      color: #fff; display: grid; place-items: center; flex: none;
+    }
+    .doc-brand small { display: block; color: var(--ink-3); font-size: 11.5px; font-weight: 500; }
+    .doc-head h1 { max-width: 24ch; margin: 26px 0 12px; }
+    .doc-lede { max-width: 64ch; color: var(--ink-2); font-size: 16px; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 20px; color: var(--ink-3); font-size: 12px; }
+    .doc-meta b { color: var(--ink-2); font-weight: 600; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .toc a {
+      padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px;
+      background: var(--sheet); color: var(--ink-2); font-size: 12px;
+    }
+    .toc a:hover { border-color: var(--brand); color: var(--brand-ink); text-decoration: none; }
+
+    /* ---------- Sections ---------- */
+    .sec { margin-top: 68px; }
+    .sec-head {
+      display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+      padding-bottom: 10px; margin-bottom: 24px; border-bottom: 1px solid var(--line);
+    }
+    .sec-no { font: 650 12px/1 var(--font); letter-spacing: .14em; color: var(--brand); }
+    .sec-lede { margin: 0 0 0 auto; max-width: 50ch; color: var(--ink-3); font-size: 12.5px; }
+    .subhead { margin: 34px 0 14px; font-size: 13px; font-weight: 700; letter-spacing: .01em; }
+    .subhead span { color: var(--ink-3); font-weight: 500; margin-left: 8px; }
+
+    /* ---------- Structure ---------- */
+    .role-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .role {
+      padding: 16px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--sheet); box-shadow: var(--shadow);
+    }
+    .role.is-main {
+      grid-column: 1 / -1; display: flex; align-items: center; gap: 12px 14px;
+      flex-wrap: wrap; border-color: color-mix(in srgb, var(--brand) 42%, var(--line));
+    }
+    .role.is-main .role-top { display: contents; }
+    .role.is-main .role-icon { order: 1; }
+    .role.is-main .role-badge { order: 2; }
+    .role.is-main strong { order: 3; font-size: 15px; }
+    .role.is-main p { order: 4; flex: 1 1 260px; margin: 0; }
+    .role.is-main ul { order: 5; margin: 0; }
+    .role.is-admin { background: #f1f2f3; }
+    .role-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .role-icon {
+      width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center;
+      background: var(--brand-soft); color: var(--brand);
+    }
+    .role.is-admin .role-icon { background: #eceff2; color: #4a6076; }
+    .role strong { display: block; font-size: 13.5px; }
+    .role p { margin: 4px 0 0; color: var(--ink-3); font-size: 11.5px; line-height: 1.6; }
+    .role ul { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px; }
+    .role li { padding: 2px 7px; border: 1px solid var(--line); border-radius: 99px; font-size: 10.5px; color: var(--ink-2); }
+    .role-badge { font-size: 10.5px; font-weight: 700; color: var(--brand-ink); background: var(--brand-soft); padding: 2px 7px; border-radius: 99px; }
+    .role.is-admin .role-badge { background: #e2e6e9; color: #33475a; }
+
+    .rule-note {
+      display: flex; gap: 10px; align-items: flex-start;
+      margin-top: 14px; padding: 12px 14px; border: 1px dashed var(--line-2);
+      border-radius: var(--radius); background: color-mix(in srgb, var(--sheet) 60%, transparent);
+      color: var(--ink-2); font-size: 12px;
+    }
+    .rule-note .ic { color: var(--brand); margin-top: 2px; }
+
+    .flow {
+      display: flex; align-items: stretch; flex-wrap: wrap; gap: 6px;
+      margin-top: 22px; padding: 16px; border: 1px solid var(--line);
+      border-radius: var(--radius-lg); background: var(--sheet);
+    }
+    .flow-step {
+      display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+      border: 1px solid var(--line); border-radius: 8px; background: var(--paper);
+      font-size: 12px; font-weight: 600;
+    }
+    .flow-step i {
+      width: 20px; height: 20px; border-radius: 50%; background: var(--brand-soft);
+      color: var(--brand-ink); display: grid; place-items: center;
+      font: 700 10px/1 var(--font); font-style: normal;
+    }
+    .flow-arrow { display: grid; place-items: center; color: var(--ink-3); padding: 0 2px; }
+
+    /* ---------- Tokens ---------- */
+    .token-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+    .swatch { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--sheet); }
+    .swatch i { display: block; height: 54px; border-bottom: 1px solid var(--line); }
+    .swatch span { display: block; padding: 7px 9px; font-size: 10.5px; color: var(--ink-3); }
+    .swatch b { display: block; padding: 0 9px 8px; font: 600 11px/1.2 var(--mono); color: var(--ink-2); }
+    .spec-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; margin-top: 16px; }
+    .spec { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); }
+    .spec h4 { font-size: 12px; margin: 0 0 10px; color: var(--ink-3); font-weight: 600; }
+    .type-h1 { font-size: 30px; line-height: 1.2; letter-spacing: -.035em; font-weight: 750; margin: 0 0 6px; }
+    .type-body { color: var(--ink-2); font-size: 13px; margin: 0 0 6px; }
+    .type-num { font: 650 22px/1 var(--mono); font-variant-numeric: tabular-nums; }
+    .rule-list { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 12px; }
+    .rule-list li + li { margin-top: 5px; }
+
+    /* ---------- Screen cards ---------- */
+    .screen-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .screen-grid.phones { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .screen-card {
+      padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-lg);
+      background: var(--sheet); box-shadow: var(--shadow); min-width: 0;
+    }
+    .screen-card > .hint { color: var(--ink-3); font-size: 11.5px; margin-bottom: 12px; }
+    .screen-card .cap { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+    .screen-card .cap p { margin: 0; color: var(--ink-3); font-size: 11.5px; line-height: 1.65; }
+    .screen-card .cap p + p { margin-top: 4px; }
+    .screen-card .cap b { color: var(--ink-2); font-weight: 600; }
+
+    /* ---------- Phone ---------- */
+    .phone-wrap { display: flex; flex-direction: column; align-items: center; gap: 0; }
+    .phone {
+      width: 340px; max-width: 100%; height: 700px;
+      border: 8px solid var(--ink); border-radius: 36px; background: var(--sheet);
+      box-shadow: 0 18px 40px rgba(22, 28, 24, .14);
+      overflow: hidden; display: flex; flex-direction: column; position: relative;
+    }
+    .phone::before {
+      content: ""; position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+      width: 74px; height: 4px; border-radius: 99px; background: var(--line-2); z-index: 3;
+    }
+    .screen { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: var(--paper); }
+    .m-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 22px 14px 9px; background: var(--sheet); border-bottom: 1px solid var(--line);
+    }
+    .m-brand { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; }
+    .m-brand .mark { width: 22px; height: 22px; border-radius: 6px; background: var(--brand); color: #fff; display: grid; place-items: center; }
+    .m-brand .mark .ic { width: 13px; height: 13px; }
+    .m-top-title { font-size: 12.5px; font-weight: 650; }
+    .m-top-side { display: flex; align-items: center; gap: 8px; color: var(--ink-3); }
+    .m-body { flex: 1; overflow-y: auto; padding: 14px 14px 18px; scrollbar-width: thin; }
+    .m-tab {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
+      padding: 6px 4px 9px; border-top: 1px solid var(--line); background: var(--sheet);
+    }
+    .m-tab.has-3 { grid-template-columns: repeat(3, 1fr); }
+    .m-tab span {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 9.5px; color: var(--ink-3); padding: 3px 0;
+    }
+    .m-tab span.active { color: var(--brand-ink); font-weight: 700; }
+    .m-tab .ic { width: 17px; height: 17px; }
+
+    /* mini components */
+    .m-greet { font-size: 11.5px; color: var(--ink-3); }
+    .m-title { font-size: 20px; line-height: 1.3; letter-spacing: -.025em; margin: 1px 0 12px; font-weight: 750; }
+    .m-title small { display: block; font-size: 11.5px; color: var(--ink-3); font-weight: 500; letter-spacing: 0; margin-top: 4px; }
+    .card { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+    .card + .card { margin-top: 10px; }
+    .card.dark { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .card.dark .muted, .card.dark .hint, .card.dark p { color: rgba(255, 255, 255, .78); }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .card-head strong { font-size: 12.5px; }
+    .hint { color: var(--ink-3); font-size: 11px; }
+    .muted { color: var(--ink-3); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 36px; padding: 0 13px; border: 1px solid var(--brand);
+      border-radius: 6px; background: var(--brand); color: #fff;
+      font: 650 12px/1 var(--font); cursor: default;
+    }
+    .btn .ic { width: 14px; height: 14px; }
+    .btn.ghost { background: transparent; color: var(--brand-ink); border-color: var(--line-2); }
+    .btn.light { background: #fff; color: var(--brand-ink); border-color: #fff; }
+    .btn.block { width: 100%; }
+    .btn-mini {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 8px; border: 1px solid var(--line-2); border-radius: 5px;
+      background: var(--sheet); color: var(--brand-ink);
+      font: 600 10px/1.2 var(--font); white-space: nowrap;
+    }
+    .tag {
+      display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px;
+      border-radius: 99px; background: var(--brand-soft); color: var(--brand-ink);
+      font-size: 9.5px; font-weight: 700; white-space: nowrap;
+    }
+    .tag.red { background: var(--red-soft); color: #9a2b17; }
+    .tag.green { background: var(--green-soft); color: var(--green); }
+    .tag.amber { background: var(--amber-soft); color: var(--amber); }
+    .tag.gray { background: var(--paper-2); color: var(--ink-2); }
+
+    .plan-step { display: flex; align-items: flex-start; gap: 9px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+    .plan-step:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .step-no {
+      width: 22px; height: 22px; border-radius: 50%; background: var(--brand-soft);
+      color: var(--brand-ink); display: grid; place-items: center;
+      font: 700 10px/1 var(--font); flex: none; margin-top: 1px;
+    }
+    .plan-step.done .step-no { background: var(--green-soft); color: var(--green); }
+    .step-main { min-width: 0; flex: 1; }
+    .step-main strong { display: block; font-size: 12px; line-height: 1.45; }
+    .step-main span { display: block; color: var(--ink-3); font-size: 10.5px; line-height: 1.5; }
+    .step-side { color: var(--ink-3); font-size: 10px; flex: none; padding-top: 2px; }
+
+    .rhythm { display: flex; align-items: flex-end; gap: 7px; height: 42px; margin-top: 6px; }
+    .rhythm i {
+      flex: 1; border-radius: 3px 3px 0 0; background: var(--paper-2);
+      height: 40%; position: relative;
+    }
+    .rhythm i.on { background: var(--brand); }
+    .rhythm i.today { background: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft); }
+    .rhythm-labels { display: flex; gap: 7px; margin-top: 4px; }
+    .rhythm-labels span { flex: 1; text-align: center; font-size: 9px; color: var(--ink-3); }
+
+    .mistake-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+    .mistake-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .mistake-mark { width: 24px; height: 24px; border-radius: 6px; background: var(--red-soft); color: var(--red); display: grid; place-items: center; flex: none; }
+    .mistake-main { flex: 1; min-width: 0; }
+    .mistake-main strong { display: block; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mistake-main span { display: block; color: var(--ink-3); font-size: 10px; }
+
+    /* ---------- Desktop mock ---------- */
+    .desktop-scroll {
+      overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-lg);
+      background: var(--sheet); box-shadow: var(--shadow);
+    }
+    .d-ui {
+      display: grid; grid-template-columns: 190px 1fr; min-width: 900px; height: 640px;
+      background: var(--paper);
+    }
+    .d-ui.admin { --brand: #4a6076; --brand-2: #38495a; --brand-soft: #eceff2; --brand-ink: #2b3b49; }
+    .d-side {
+      background: var(--sheet); border-right: 1px solid var(--line);
+      padding: 16px 12px; display: flex; flex-direction: column; gap: 16px; min-width: 0;
+    }
+    .d-brand { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 750; }
+    .d-brand .mark { width: 26px; height: 26px; border-radius: 7px; background: var(--brand); color: #fff; display: grid; place-items: center; flex: none; }
+    .d-brand .mark .ic { width: 15px; height: 15px; }
+    .d-brand small { display: block; font-size: 9.5px; color: var(--ink-3); font-weight: 500; }
+    .d-nav { display: flex; flex-direction: column; gap: 3px; }
+    .d-link {
+      display: flex; align-items: center; gap: 8px; padding: 6px 8px;
+      border-radius: 6px; color: var(--ink-2); font-size: 11.5px;
+    }
+    .d-link .ic { width: 15px; height: 15px; }
+    .d-link.active { background: var(--brand-soft); color: var(--brand-ink); font-weight: 650; }
+    .d-side-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+    .d-side-foot p { margin: 0 0 8px; color: var(--ink-3); font-size: 10px; line-height: 1.6; }
+    .d-back {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px;
+      border: 1px dashed var(--line-2); border-radius: 6px;
+      color: var(--ink-2); font-size: 10.5px; font-weight: 600;
+    }
+    .d-main { display: flex; flex-direction: column; min-width: 0; }
+    .d-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 11px 18px; border-bottom: 1px solid var(--line);
+      background: var(--sheet); font-size: 11.5px;
+    }
+    .d-top-title { display: flex; align-items: center; gap: 7px; font-weight: 650; }
+    .d-top-side { display: flex; align-items: center; gap: 10px; color: var(--ink-3); }
+    .d-avatar { width: 24px; height: 24px; border-radius: 50%; background: var(--brand-soft); color: var(--brand-ink); display: grid; place-items: center; font-size: 10px; font-weight: 700; }
+    .d-body { padding: 16px 18px; overflow-y: auto; }
+    .d-h1 { font-size: 21px; line-height: 1.3; letter-spacing: -.025em; margin: 0 0 3px; font-weight: 750; }
+    .d-lede { margin: 0 0 14px; color: var(--ink-3); font-size: 11.5px; }
+    .d-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, .7fr); gap: 14px; }
+    .d-card { padding: 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); }
+    .d-card + .d-card { margin-top: 12px; }
+    .d-card h4 { margin: 0 0 2px; font-size: 12.5px; }
+    .d-card .hint { font-size: 10.5px; }
+    .d-stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .d-stat { padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+    .d-stat b { display: block; font: 700 19px/1.1 var(--mono); font-variant-numeric: tabular-nums; }
+    .d-stat span { display: block; color: var(--ink-3); font-size: 10px; margin-top: 2px; }
+    .d-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 11px; }
+    .d-row:last-child { border-bottom: 0; }
+    .d-row .grow { flex: 1; min-width: 0; }
+    .d-row strong { display: block; font-size: 11.5px; }
+    .d-row span { display: block; color: var(--ink-3); font-size: 10px; }
+    .bar { height: 5px; border-radius: 99px; background: var(--paper-2); overflow: hidden; }
+    .bar i { display: block; height: 100%; background: var(--brand); border-radius: 99px; }
+    .bar.green i { background: var(--green); }
+    .bar.red i { background: var(--red); }
+    .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .stamp {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px;
+      border: 1.5px solid var(--green); border-radius: 4px; color: var(--green);
+      font-size: 10px; font-weight: 700; letter-spacing: .04em;
+    }
+    .d-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .d-table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+    .d-table th { text-align: left; color: var(--ink-3); font-weight: 600; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+    .d-table td { padding: 7px 4px; border-bottom: 1px dashed var(--line); color: var(--ink-2); }
+    .d-table tr:last-child td { border-bottom: 0; }
+    .d-callout {
+      margin-top: 12px; padding: 11px 12px; border: 1px dashed var(--line-2);
+      border-radius: 8px; background: var(--paper); font-size: 10.5px; color: var(--ink-2); line-height: 1.65;
+    }
+    .d-callout b { color: var(--ink); }
+
+    /* ---------- Screen captions ---------- */
+    .annot { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .annot p { margin: 0; color: var(--ink-3); font-size: 11.5px; line-height: 1.65; }
+    .annot p + p { margin-top: 4px; }
+    .annot b { color: var(--ink-2); font-weight: 600; }
+
+    /* ---------- States & specs ---------- */
+    .state-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .state-card { padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); }
+    .state-card h3 { font-size: 12.5px; margin-bottom: 2px; }
+    .state-card > .hint { margin: 0 0 10px; }
+    .mini-state { min-height: 122px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+    .mini-state.is-center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; }
+    .mini-state strong { font-size: 11.5px; }
+    .mini-icon {
+      width: 30px; height: 30px; border-radius: 50%; background: var(--green-soft);
+      color: var(--green); display: grid; place-items: center; margin-bottom: 2px;
+    }
+    .mini-icon .ic { width: 15px; height: 15px; }
+    .skeleton { border-radius: 3px; background: var(--paper-2); }
+    .error-line { display: flex; align-items: center; gap: 6px; color: var(--red); font-size: 11.5px; font-weight: 650; }
+    .error-line .ic { width: 14px; height: 14px; }
+    .state-stamp {
+      display: inline-flex; padding: 2px 7px; border: 1.5px solid var(--red);
+      border-radius: 4px; color: var(--red); font-size: 10px; font-weight: 700;
+    }
+    .annot-line { margin: 10px 0 0; color: var(--ink-3); font-size: 10.5px; line-height: 1.6; }
+    .annot-line b { color: var(--ink-2); }
+    .spec-table {
+      margin-top: 14px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--sheet); overflow: hidden;
+    }
+    .spec-row {
+      display: grid; grid-template-columns: 180px 1fr; gap: 12px;
+      padding: 9px 12px; border-bottom: 1px solid var(--line); font-size: 11.5px;
+    }
+    .spec-row:last-child { border-bottom: 0; }
+    .spec-row b { color: var(--ink-2); }
+    .spec-row span { color: var(--ink-3); }
+
+    /* ---------- Notes ---------- */
+    .note-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .note { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); }
+    .note h3 { font-size: 13px; }
+    .note ul { margin: 8px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 12px; }
+    .note li + li { margin-top: 5px; }
+    .next {
+      margin-top: 18px; padding: 18px; border: 1px solid var(--brand);
+      border-radius: var(--radius-lg); background: var(--brand-soft);
+    }
+    .next h3 { color: var(--brand-ink); }
+    .next ol { margin: 8px 0 0; padding-left: 20px; color: var(--brand-ink); font-size: 12.5px; }
+    .next li + li { margin-top: 4px; }
+
+    .foot {
+      margin-top: 64px; padding-top: 14px; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      color: var(--ink-3); font-size: 11px;
+    }
+
+    @media (max-width: 980px) {
+      .role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .token-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .screen-grid.phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .screen-grid { grid-template-columns: 1fr; }
+      .spec-grid, .note-grid { grid-template-columns: 1fr; }
+      .state-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sec-lede { margin-left: 0; }
+    }
+    @media (max-width: 620px) {
+      .doc { padding-top: 28px; }
+      .role-grid, .token-grid, .screen-grid.phones, .state-grid { grid-template-columns: 1fr; }
+      .role.is-main { grid-column: auto; }
+      .flow { flex-direction: column; align-items: stretch; }
+      .flow-arrow { transform: rotate(90deg); }
+      .phone { height: 660px; }
+      .d-ui { min-width: 860px; }
+      .spec-row { grid-template-columns: 1fr; gap: 2px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .phone { box-shadow: none; }
+      .sec { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h6a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H5z"/><path d="M19 4h-2a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H19z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 1.8"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><path d="m7 15 4-4 3 2 5-6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.5a3 3 0 0 1 0 5.8M18.5 20a6 6 0 0 0-2.5-4.9"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 20h18L12 4Z"/><path d="M12 9v5M12 17.5v.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M9 4h6v3H9z"/><path d="M8 5H5v16h14V5h-3"/><path d="M8 11h8M8 15h6"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.2M12 18.8V21M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M3 12h2.2M18.8 12H21M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="7" r="2.5"/><path d="M8.5 17h6a4 4 0 0 0 0-8h-5a2.5 2.5 0 0 1 0-5H14"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+
+<main class="doc">
+
+  <header class="doc-head">
+    <div class="doc-brand">
+      <span class="brand-mark"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span>
+      <span>K12 诊断引擎<small>因材施教 · 精准诊断</small></span>
+    </div>
+    <h1>把学员端，<br>做成一个产品。</h1>
+    <p class="doc-lede">
+      不是九个功能入口的后台，而是一条今天就能走完的学习主线：
+      诊断 → 报告 → 补一步 → 练习 → 复习 → 周报。
+      机构运营收进独立的「机构后台」，不和学习工作台并列。
+    </p>
+    <div class="doc-meta">
+      <span><b>版本</b> v1.0</span>
+      <span><b>日期</b> 2026-11-27</span>
+      <span><b>视觉基线</b> 纸白 + 学习蓝</span>
+      <span><b>覆盖</b> 9 个关键屏 + 4 个状态</span>
+      <span><b>方法</b> ui-ux-design → impeccable Operate + ui-ux-pro-max</span>
+      <span><b>说明</b> 姓名、班级与数据均为示例</span>
+    </div>
+    <nav class="toc" aria-label="原型目录">
+      <a href="#structure">01 产品结构</a>
+      <a href="#tokens">02 视觉基线</a>
+      <a href="#student">03 学员端</a>
+      <a href="#diagnosis">04 诊断</a>
+      <a href="#practice">05 练习与复习</a>
+      <a href="#parent">06 家长端</a>
+      <a href="#teacher">07 教师端</a>
+      <a href="#admin">08 机构后台</a>
+      <a href="#states">09 状态与规格</a>
+      <a href="#notes">10 交互与边界</a>
+    </nav>
+  </header>
+
+  <!-- 01 -->
+  <section class="sec" id="structure">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2>产品结构</h2>
+      <p class="sec-lede">三个学习工作台，一个独立的机构后台。身份靠入口和导航区分，不靠四套配色。</p>
+    </div>
+
+    <div class="role-grid">
+      <article class="role is-main">
+        <div class="role-top">
+          <span class="role-icon"><svg class="ic"><use href="#i-home"/></svg></span>
+          <span class="role-badge">主产品</span>
+        </div>
+        <strong>学员端</strong>
+        <p>每天一个明确动作，做完就看到下一步。</p>
+        <ul><li>今日</li><li>诊断</li><li>练习</li><li>复习</li><li>报告</li></ul>
+      </article>
+      <article class="role">
+        <div class="role-top">
+          <span class="role-icon"><svg class="ic"><use href="#i-users"/></svg></span>
+          <span class="role-badge">陪伴</span>
+        </div>
+        <strong>家长端</strong>
+        <p>只看已授权孩子，用趋势和习惯代替排名。</p>
+        <ul><li>周报</li><li>孩子与授权</li><li>提醒</li></ul>
+      </article>
+      <article class="role">
+        <div class="role-top">
+          <span class="role-icon"><svg class="ic"><use href="#i-clipboard"/></svg></span>
+          <span class="role-badge">教学</span>
+        </div>
+        <strong>教师端</strong>
+        <p>班级学情、作业闭环，学困生优先。</p>
+        <ul><li>班级</li><li>作业</li><li>学情</li></ul>
+      </article>
+      <article class="role is-admin">
+        <div class="role-top">
+          <span class="role-icon"><svg class="ic"><use href="#i-shield"/></svg></span>
+          <span class="role-badge">独立入口</span>
+        </div>
+        <strong>机构后台</strong>
+        <p>成员、班级、用量与审计，不进入学习导航。</p>
+        <ul><li>成员</li><li>班级</li><li>AI 用量</li><li>审计</li></ul>
+      </article>
+    </div>
+
+    <div class="rule-note">
+      <svg class="ic"><use href="#i-shield"/></svg>
+      <span>
+        <b>入口规则：</b>学员 / 家长 / 教师可互相切换；机构后台只从侧栏底部或账号页的独立入口进入。
+        进入后提供「返回学习空间」，不出现第四个学习工作台切换项。
+      </span>
+    </div>
+
+    <div class="flow" aria-label="学员学习主线">
+      <div class="flow-step"><i>1</i>诊断 6–12 题</div>
+      <div class="flow-arrow"><svg class="ic"><use href="#i-arrow-right"/></svg></div>
+      <div class="flow-step"><i>2</i>报告与证据链</div>
+      <div class="flow-arrow"><svg class="ic"><use href="#i-arrow-right"/></svg></div>
+      <div class="flow-step"><i>3</i>补 1 个缺口</div>
+      <div class="flow-arrow"><svg class="ic"><use href="#i-arrow-right"/></svg></div>
+      <div class="flow-step"><i>4</i>针对性练习</div>
+      <div class="flow-arrow"><svg class="ic"><use href="#i-arrow-right"/></svg></div>
+      <div class="flow-step"><i>5</i>按遗忘曲线复习</div>
+      <div class="flow-arrow"><svg class="ic"><use href="#i-arrow-right"/></svg></div>
+      <div class="flow-step"><i>6</i>周报收口</div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="sec" id="tokens">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2>视觉基线</h2>
+      <p class="sec-lede">纸白、墨黑、一个学习蓝。红色只负责错误与危险，不再承担品牌和装饰。</p>
+    </div>
+
+    <div class="token-grid">
+      <div class="swatch"><i style="background:#f3f1ea"></i><span>页面纸白</span><b>#F3F1EA</b></div>
+      <div class="swatch"><i style="background:#fbfaf6"></i><span>答题纸 / 面板</span><b>#FBFAF6</b></div>
+      <div class="swatch"><i style="background:#161c18"></i><span>墨色主文字</span><b>#161C18</b></div>
+      <div class="swatch"><i style="background:#2563eb"></i><span>学习蓝品牌</span><b>#2563EB</b></div>
+      <div class="swatch"><i style="background:#c23b22"></i><span>错误 / 危险</span><b>#C23B22</b></div>
+      <div class="swatch"><i style="background:#1f6b4a"></i><span>正确 / 已掌握</span><b>#1F6B4A</b></div>
+    </div>
+
+    <div class="spec-grid">
+      <div class="spec">
+        <h4>字体层级</h4>
+        <p class="type-h1">今天也把「不会」，变成下一步。</p>
+        <p class="type-body">正文 16px / 1.75；标题连续层级；数字使用等宽数字，便于比较。</p>
+        <p class="type-num">78 · 1,240 · 4/5</p>
+      </div>
+      <div class="spec">
+        <h4>不可越过的规则</h4>
+        <ul class="rule-list">
+          <li>单一品牌色，不按端切换蓝 / 橙 / 靛 / 藏青。</li>
+          <li>红色只用于错误、危险和关键提醒。</li>
+          <li>不使用装饰性渐变、彩色光晕、彩虹图标组。</li>
+          <li>机构后台使用同令牌的低饱和蓝灰变体。</li>
+          <li>状态必须同时有文字或数字，不只靠颜色。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="sec" id="student">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2>学员端</h2>
+      <p class="sec-lede">学员端不再共用后台侧栏：移动端一屏只回答「今天做什么」，桌面端用窄栏承载次要入口。</p>
+    </div>
+
+    <div class="screen-grid phones" style="grid-template-columns:minmax(0,360px);justify-content:center">
+      <div class="phone-wrap">
+        <div class="phone" role="group" aria-label="学员端今日首页移动原型">
+          <div class="screen">
+            <div class="m-top">
+              <span class="m-brand"><span class="mark"><svg class="ic"><use href="#i-spark"/></svg></span>今日</span>
+              <span class="m-top-side"><svg class="ic"><use href="#i-bell"/></svg><svg class="ic"><use href="#i-user"/></svg></span>
+            </div>
+            <div class="m-body" tabindex="0" role="region" aria-label="可滚动的手机内容">
+              <p class="m-greet">早上好，林同学</p>
+              <h3 class="m-title">今天 15 分钟，<br>只补一个缺口。<small>有理数加法 · 七年级上</small></h3>
+
+              <div class="card">
+                <div class="card-head"><strong>今日计划</strong><span class="tag">3 步</span></div>
+                <div class="plan-step">
+                  <span class="step-no">1</span>
+                  <div class="step-main"><strong>诊断 6 题</strong><span>锁定真正卡住的那一步</span></div>
+                  <span class="step-side">进行中</span>
+                </div>
+                <div class="plan-step">
+                  <span class="step-no">2</span>
+                  <div class="step-main"><strong>补 1 步 · 绝对值</strong><span>3 分钟微课 + 2 道口算</span></div>
+                  <span class="step-side">待开始</span>
+                </div>
+                <div class="plan-step">
+                  <span class="step-no">3</span>
+                  <div class="step-main"><strong>复习 3 题</strong><span>按遗忘曲线安排</span></div>
+                  <span class="step-side">待开始</span>
+                </div>
+                <div style="margin-top:10px"><span class="btn block">继续第 1 步 <svg class="ic"><use href="#i-arrow-right"/></svg></span></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head"><strong>本周节奏</strong><span class="hint">3 / 5 天</span></div>
+                <div class="rhythm" aria-hidden="true">
+                  <i class="on" style="height:56%"></i><i class="on" style="height:78%"></i>
+                  <i style="height:42%"></i><i class="on" style="height:64%"></i><i class="today" style="height:30%"></i>
+                </div>
+                <div class="rhythm-labels"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span></div>
+                <p class="hint" style="margin:6px 0 0">连续 3 天，比周末一次刷 30 题更有用。</p>
+              </div>
+
+              <div class="card">
+                <div class="card-head"><strong>最近错题</strong><span class="hint">2 道待补</span></div>
+                <div class="mistake-row">
+                  <span class="mistake-mark"><svg class="ic"><use href="#i-x"/></svg></span>
+                  <div class="mistake-main"><strong>(-3) + 5 的符号判断</strong><span>有理数加法 · 昨天</span></div>
+                  <span class="tag red">待补</span>
+                </div>
+                <div class="mistake-row">
+                  <span class="mistake-mark"><svg class="ic"><use href="#i-x"/></svg></span>
+                  <div class="mistake-main"><strong>数轴上两点的距离</strong><span>绝对值 · 周一</span></div>
+                  <span class="tag amber">复习中</span>
+                </div>
+              </div>
+            </div>
+            <nav class="m-tab" aria-label="底部导航">
+              <span class="active"><svg class="ic"><use href="#i-home"/></svg>今日</span>
+              <span><svg class="ic"><use href="#i-target"/></svg>诊断</span>
+              <span><svg class="ic"><use href="#i-book"/></svg>练习</span>
+              <span><svg class="ic"><use href="#i-clock"/></svg>复习</span>
+              <span><svg class="ic"><use href="#i-user"/></svg>我的</span>
+            </nav>
+          </div>
+        </div>
+        <div class="annot">
+          <p><b>目标：</b>打开就知道今天做什么，不需要在九个入口里选择。</p>
+          <p><b>关键动作：</b>只保留一个主按钮「继续第 1 步」；本周节奏用天数而不是分数。</p>
+          <p><b>边界：</b>不出现工作台切换、机构菜单、审计与用量。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen-card" style="margin-top:22px">
+        <h3>学员端 · 学习首页（桌面）</h3>
+        <p class="hint">窄栏只放学习入口；机构后台入口只对有权角色出现在账号区，不进入主导航。</p>
+        <div class="desktop-scroll" tabindex="0" role="region" aria-label="可滚动的桌面界面">
+          <div class="d-ui">
+            <aside class="d-side">
+              <div class="d-brand"><span class="mark"><svg class="ic"><use href="#i-spark"/></svg></span><span>K12 诊断引擎<small>学习空间</small></span></div>
+              <nav class="d-nav" aria-label="学习导航">
+                <span class="d-link active"><svg class="ic"><use href="#i-home"/></svg>今日</span>
+                <span class="d-link"><svg class="ic"><use href="#i-target"/></svg>诊断</span>
+                <span class="d-link"><svg class="ic"><use href="#i-book"/></svg>练习</span>
+                <span class="d-link"><svg class="ic"><use href="#i-clock"/></svg>复习</span>
+                <span class="d-link"><svg class="ic"><use href="#i-chart"/></svg>报告</span>
+              </nav>
+              <div class="d-side-foot">
+                <p>数据按工作区隔离<br>个人空间</p>
+                <span class="d-back"><svg class="ic"><use href="#i-settings"/></svg>账号与设置</span>
+              </div>
+            </aside>
+            <div class="d-main">
+              <div class="d-top">
+                <span class="d-top-title"><svg class="ic"><use href="#i-home"/></svg>今日</span>
+                <span class="d-top-side">11 月 27 日 星期四 <span class="d-avatar">林</span></span>
+              </div>
+              <div class="d-body">
+                <h3 class="d-h1">早上好，林同学</h3>
+                <p class="d-lede">今天只做三件事：先诊断，再补一步，最后复习。</p>
+                <div class="d-grid">
+                  <div>
+                    <div class="d-card">
+                      <div class="card-head"><h4>今日计划</h4><span class="tag">约 15 分钟</span></div>
+                      <div class="plan-step">
+                        <span class="step-no">1</span>
+                        <div class="step-main"><strong>诊断 6 题 · 有理数加法</strong><span>已答 2 题，继续完成剩余 4 题</span></div>
+                        <span class="btn" style="min-height:28px;padding:0 10px;font-size:10.5px">继续</span>
+                      </div>
+                      <div class="plan-step">
+                        <span class="step-no">2</span>
+                        <div class="step-main"><strong>补 1 步 · 绝对值的概念</strong><span>微课 3 分钟 + 2 道口算</span></div>
+                        <span class="hint">待开始</span>
+                      </div>
+                      <div class="plan-step">
+                        <span class="step-no">3</span>
+                        <div class="step-main"><strong>复习 3 题</strong><span>昨天错题 2 道 + 数轴 1 道</span></div>
+                        <span class="hint">待开始</span>
+                      </div>
+                    </div>
+                    <div class="d-card">
+                      <div class="card-head"><h4>最近错题</h4><span class="hint">2 道待补</span></div>
+                      <div class="d-row">
+                        <span class="tag red">计算</span>
+                        <div class="grow"><strong>(-3) + 5 的符号判断</strong><span>有理数加法 · 昨天 · 已看概念提示</span></div>
+                        <span class="btn-mini">去补先修 <svg class="ic" style="width:10px;height:10px"><use href="#i-arrow-right"/></svg></span>
+                      </div>
+                      <div class="d-row">
+                        <span class="tag amber">概念</span>
+                        <div class="grow"><strong>数轴上两点的距离</strong><span>绝对值 · 周一 · 复习中</span></div>
+                        <span class="tag gray">待复习</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="d-card">
+                      <div class="card-head"><h4>本周节奏</h4><span class="hint">3 / 5 天</span></div>
+                      <div class="rhythm" aria-hidden="true">
+                        <i class="on" style="height:54%"></i><i class="on" style="height:80%"></i>
+                        <i style="height:40%"></i><i class="on" style="height:62%"></i><i class="today" style="height:28%"></i>
+                      </div>
+                      <div class="rhythm-labels"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span></div>
+                    </div>
+                    <div class="d-card">
+                      <div class="card-head"><h4>本周一句话</h4><span class="tag green">有进步</span></div>
+                      <p class="hint" style="margin:0">正确率从 58% 到 71%，主要来自「绝对值」的复习。下一步把符号判断补稳。</p>
+                    </div>
+                    <div class="d-card">
+                      <div class="card-head"><h4>需要时再打开</h4></div>
+                      <div class="d-row"><span class="d-link" style="padding:0"><svg class="ic"><use href="#i-book"/></svg>教材库</span><span class="hint">按章节查</span></div>
+                      <div class="d-row"><span class="d-link" style="padding:0"><svg class="ic"><use href="#i-layers"/></svg>错题本</span><span class="hint">全部错题</span></div>
+                      <div class="d-row"><span class="d-link" style="padding:0"><svg class="ic"><use href="#i-clipboard"/></svg>我的作业</span><span class="hint">2 项待完成</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="annot">
+          <p><b>目标：</b>把「今日」放在第一层，报告和资源退到第二层。</p>
+          <p><b>关键动作：</b>主按钮永远指向当前未完成的那一步；右侧只放节奏和一句话结论。</p>
+          <p><b>边界：</b>窄栏没有机构后台、成员、审计、AI 用量；这些属于独立后台。</p>
+        </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="sec" id="diagnosis">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2>诊断</h2>
+      <p class="sec-lede">会话只锁 1–2 个目标知识点；报告先给证据，再给根因，最后只给一个下一步。</p>
+    </div>
+
+    <div class="screen-grid" style="grid-template-columns:1fr">
+      <div class="phone-wrap">
+        <div class="phone" role="group" aria-label="诊断会话移动原型">
+          <div class="screen">
+            <div class="m-top">
+              <span class="m-top-side"><svg class="ic"><use href="#i-arrow-left"/></svg></span>
+              <span class="m-top-title">单元诊断</span>
+              <span class="hint">3 / 8</span>
+            </div>
+            <div class="m-body" tabindex="0" role="region" aria-label="可滚动的手机内容">
+              <div style="height:5px;border-radius:99px;background:var(--paper-2);overflow:hidden;margin-bottom:12px">
+                <div style="width:38%;height:100%;background:var(--brand)"></div>
+              </div>
+              <p class="m-greet">目标：有理数加法 · 第 3 题</p>
+              <h3 class="m-title" style="font-size:17px">计算：(-3) + 5 = ？</h3>
+
+              <div class="card" style="padding:4px">
+                <div class="plan-step" style="padding:9px 10px;border-bottom:1px solid var(--line)">
+                  <span class="step-no" style="background:var(--brand-soft);color:var(--brand-ink)">A</span>
+                  <div class="step-main"><strong>-8</strong></div>
+                </div>
+                <div class="plan-step" style="padding:9px 10px;border-bottom:1px solid var(--line);background:var(--brand-soft);border-radius:6px">
+                  <span class="step-no" style="background:var(--brand);color:#fff">B</span>
+                  <div class="step-main"><strong>2</strong></div>
+                  <span class="tag">已选</span>
+                </div>
+                <div class="plan-step" style="padding:9px 10px;border-bottom:1px solid var(--line)">
+                  <span class="step-no" style="background:var(--brand-soft);color:var(--brand-ink)">C</span>
+                  <div class="step-main"><strong>-2</strong></div>
+                </div>
+                <div class="plan-step" style="padding:9px 10px">
+                  <span class="step-no" style="background:var(--brand-soft);color:var(--brand-ink)">D</span>
+                  <div class="step-main"><strong>8</strong></div>
+                </div>
+              </div>
+
+              <div class="card" style="border-style:dashed;background:transparent">
+                <div class="card-head"><strong>卡住了？</strong><span class="tag">先想 30 秒</span></div>
+                <p class="hint" style="margin:0 0 8px">提示不是答案。先说出自己卡在哪一步，再逐级打开概念、步骤与解析。</p>
+                <span class="btn ghost" style="min-height:32px">看概念提示</span>
+              </div>
+
+              <div class="card" style="background:var(--paper)">
+                <p class="hint" style="margin:0"><b style="color:var(--ink-2)">证据说明：</b>本题用于判断「有理数加法」是否掌握；若证据不足，报告会建议补测，而不是直接下结论。</p>
+              </div>
+
+              <div style="margin-top:12px"><span class="btn block">提交本题 <svg class="ic"><use href="#i-arrow-right"/></svg></span></div>
+            </div>
+            <nav class="m-tab" aria-label="诊断底部导航">
+              <span><svg class="ic"><use href="#i-home"/></svg>今日</span>
+              <span class="active"><svg class="ic"><use href="#i-target"/></svg>诊断</span>
+              <span><svg class="ic"><use href="#i-book"/></svg>练习</span>
+              <span><svg class="ic"><use href="#i-clock"/></svg>复习</span>
+              <span><svg class="ic"><use href="#i-user"/></svg>我的</span>
+            </nav>
+          </div>
+        </div>
+        <div class="annot">
+          <p><b>目标：</b>让学生敢选、敢说不会，而不是猜。</p>
+          <p><b>关键动作：</b>进度、目标知识点、当前题、提示入口、证据说明五件事同屏。</p>
+          <p><b>边界：</b>提示后答对不计为独立正确；不在会话里展示排名。</p>
+        </div>
+    </div>
+
+    <div class="screen-card">
+        <h3>诊断报告（桌面）</h3>
+        <p class="hint">状态章 + 四列摘要 + 证据链 + 候选根因 + 一个下一步；打印时保留结论与证据。</p>
+        <div class="desktop-scroll" tabindex="0" role="region" aria-label="可滚动的桌面界面" style="margin-top:10px">
+          <div class="d-ui" style="grid-template-columns:1fr;height:620px">
+            <div class="d-main">
+              <div class="d-top">
+                <span class="d-top-title"><svg class="ic"><use href="#i-target"/></svg>诊断报告</span>
+                <span class="d-top-side"><span class="stamp"><svg class="ic" style="width:11px;height:11px"><use href="#i-check"/></svg>可下结论</span><span>11 月 27 日</span></span>
+              </div>
+              <div class="d-body">
+                <h3 class="d-h1">有理数加法 · 单元诊断</h3>
+                <p class="d-lede">8 题作答，6 条有效证据，锁定 1 个最可能的卡点。</p>
+                <div class="d-stat-grid">
+                  <div class="d-stat"><b>8</b><span>作答</span></div>
+                  <div class="d-stat"><b>3</b><span>正确</span></div>
+                  <div class="d-stat"><b>6</b><span>有效证据</span></div>
+                  <div class="d-stat"><b>1</b><span>目标知识点</span></div>
+                </div>
+
+                <div class="d-grid" style="margin-top:12px">
+                  <div>
+                    <div class="d-card">
+                      <div class="card-head"><h4>证据链</h4><span class="hint">按时间排序</span></div>
+                      <div class="d-row">
+                        <span class="tag red">错</span>
+                        <div class="grow"><strong>有理数加法 · 第 3 题</strong><span>符号判断错误 · 今天 09:12</span></div>
+                        <span class="tag">目标</span>
+                      </div>
+                      <div class="d-row">
+                        <span class="tag green">对</span>
+                        <div class="grow"><strong>数轴 · 第 2 题</strong><span>读数正确 · 今天 09:08</span></div>
+                        <span class="tag gray">已掌握</span>
+                      </div>
+                      <div class="d-row">
+                        <span class="tag amber">补测</span>
+                        <div class="grow"><strong>绝对值的概念 · 补测</strong><span>掌握度未知 · 建议补 2 题</span></div>
+                        <span class="tag">待补</span>
+                      </div>
+                    </div>
+                    <div class="d-card">
+                      <div class="card-head"><h4>候选根因</h4><span class="hint">仅用已核验错因</span></div>
+                      <div class="d-row">
+                        <span class="num" style="font-size:10px;color:var(--brand)">01</span>
+                        <div class="grow"><strong>绝对值的概念</strong><span>深度 1 · 证据 2 · 缺口 1</span></div>
+                        <span class="num" style="font-size:10px">0.82</span>
+                      </div>
+                      <div class="d-row">
+                        <span class="num" style="font-size:10px;color:var(--ink-3)">02</span>
+                        <div class="grow"><strong>正负数的意义</strong><span>深度 2 · 证据 1 · 缺口 2</span></div>
+                        <span class="num" style="font-size:10px">0.64</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="d-card">
+                      <div class="card-head"><h4>下一步</h4><span class="tag">只做一件事</span></div>
+                      <p class="hint" style="margin:0 0 8px">先补「绝对值的概念」，再回来重做第 3 题。预计 5 分钟。</p>
+                      <span class="btn block">去补这一步 <svg class="ic"><use href="#i-arrow-right"/></svg></span>
+                      <span class="btn ghost block" style="margin-top:6px">先打印报告</span>
+                    </div>
+                    <div class="d-card">
+                      <div class="card-head"><h4>证据不足时</h4></div>
+                      <p class="hint" style="margin:0">如果有效证据少于 3 条，报告不会强行给根因，而是提供 2 道补测题。</p>
+                    </div>
+                    <div class="d-card">
+                      <div class="card-head"><h4>本周节奏</h4><span class="hint">3 / 5 天</span></div>
+                      <div class="rhythm" aria-hidden="true">
+                        <i class="on" style="height:52%"></i><i class="on" style="height:76%"></i>
+                        <i style="height:38%"></i><i class="on" style="height:60%"></i><i class="today" style="height:26%"></i>
+                      </div>
+                      <div class="rhythm-labels"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="annot">
+          <p><b>目标：</b>用证据解释「为什么错」，而不是只给分数。</p>
+          <p><b>关键动作：</b>根因排序必须能追溯到证据；下一步只给一个动作。</p>
+          <p><b>边界：</b>未核验错因不参与排序；证据不足明确说「不强行下结论」。</p>
+        </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="sec" id="practice">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <h2>练习与复习</h2>
+      <p class="sec-lede">三级提示逐步打开；复习由遗忘曲线安排，错题只补一个缺口。</p>
+    </div>
+
+    <div class="screen-grid phones">
+      <div class="phone-wrap">
+        <div class="phone" role="group" aria-label="练习与三级提示移动原型">
+          <div class="screen">
+            <div class="m-top">
+              <span class="m-top-side"><svg class="ic"><use href="#i-arrow-left"/></svg></span>
+              <span class="m-top-title">练习 · 第 2 / 5 题</span>
+              <span class="hint">有理数加法</span>
+            </div>
+            <div class="m-body" tabindex="0" role="region" aria-label="可滚动的手机内容">
+              <div style="height:5px;border-radius:99px;background:var(--paper-2);overflow:hidden;margin-bottom:12px">
+                <div style="width:40%;height:100%;background:var(--brand)"></div>
+              </div>
+              <h3 class="m-title" style="font-size:17px">若 a = -4，b = 7，则 a + b 的符号是？</h3>
+
+              <div class="card" style="padding:4px">
+                <div class="plan-step" style="padding:9px 10px;border-bottom:1px solid var(--line)">
+                  <span class="step-no" style="background:var(--brand-soft);color:var(--brand-ink)">A</span>
+                  <div class="step-main"><strong>正</strong></div>
+                </div>
+                <div class="plan-step" style="padding:9px 10px;border-bottom:1px solid var(--line)">
+                  <span class="step-no" style="background:var(--brand-soft);color:var(--brand-ink)">B</span>
+                  <div class="step-main"><strong>负</strong></div>
+                </div>
+                <div class="plan-step" style="padding:9px 10px;border-bottom:1px solid var(--line);background:var(--brand-soft);border-radius:6px">
+                  <span class="step-no" style="background:var(--brand);color:#fff">C</span>
+                  <div class="step-main"><strong>0</strong></div>
+                  <span class="tag">已选</span>
+                </div>
+                <div class="plan-step" style="padding:9px 10px">
+                  <span class="step-no" style="background:var(--brand-soft);color:var(--brand-ink)">D</span>
+                  <div class="step-main"><strong>无法确定</strong></div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head"><strong>提示</strong><span class="hint">已用 1 / 3</span></div>
+                <div class="plan-step" style="border-bottom:1px solid var(--line)">
+                  <span class="step-no" style="background:var(--brand-soft);color:var(--brand-ink)">1</span>
+                  <div class="step-main"><strong>概念提示 · 已展开</strong><span>异号两数相加，取绝对值较大的加数的符号，再用较大绝对值减去较小绝对值。</span></div>
+                </div>
+                <div class="plan-step" style="border-bottom:1px solid var(--line)">
+                  <span class="step-no" style="background:var(--paper-2);color:var(--ink-3)">2</span>
+                  <div class="step-main"><strong>步骤提示</strong><span style="color:var(--ink-3)">先比较 |-4| 与 |7|</span></div>
+                  <span class="tag gray">未解锁</span>
+                </div>
+                <div class="plan-step">
+                  <span class="step-no" style="background:var(--paper-2);color:var(--ink-3)">3</span>
+                  <div class="step-main"><strong>完整解析</strong><span style="color:var(--ink-3)">提交后可查看</span></div>
+                  <span class="tag gray">未解锁</span>
+                </div>
+              </div>
+
+              <div class="card" style="background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber) 24%,transparent)">
+                <p class="hint" style="margin:0;color:var(--amber)"><b>规则：</b>使用提示后答对，不计为独立正确；报告会把它标为「提示后正确」。</p>
+              </div>
+
+              <div style="margin-top:12px"><span class="btn block">提交答案</span></div>
+            </div>
+            <nav class="m-tab" aria-label="练习底部导航">
+              <span><svg class="ic"><use href="#i-home"/></svg>今日</span>
+              <span><svg class="ic"><use href="#i-target"/></svg>诊断</span>
+              <span class="active"><svg class="ic"><use href="#i-book"/></svg>练习</span>
+              <span><svg class="ic"><use href="#i-clock"/></svg>复习</span>
+              <span><svg class="ic"><use href="#i-user"/></svg>我的</span>
+            </nav>
+          </div>
+        </div>
+        <div class="annot">
+          <p><b>目标：</b>让学生先自己想，再逐级求助。</p>
+          <p><b>关键动作：</b>提示分级、使用次数可见、规则提前说明。</p>
+          <p><b>边界：</b>提示后正确不计独立正确；完整解析提交后才开放。</p>
+        </div>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="phone" role="group" aria-label="复习中心移动原型">
+          <div class="screen">
+            <div class="m-top">
+              <span class="m-brand"><span class="mark"><svg class="ic"><use href="#i-clock"/></svg></span>复习中心</span>
+              <span class="hint">11 月 27 日</span>
+            </div>
+            <div class="m-body" tabindex="0" role="region" aria-label="可滚动的手机内容">
+              <p class="m-greet">今天有 3 个知识点需要复习</p>
+              <h3 class="m-title" style="font-size:18px">先复习最可能忘的，<br>不重复刷已经会的。</h3>
+
+              <div class="card">
+                <div class="card-head"><strong>今日队列</strong><span class="tag">3 项 · 约 8 分钟</span></div>
+                <div class="plan-step">
+                  <span class="step-no">1</span>
+                  <div class="step-main"><strong>绝对值的概念</strong><span>2 题 · 昨天学过 · D+1</span></div>
+                  <span class="tag amber">薄弱</span>
+                </div>
+                <div class="plan-step">
+                  <span class="step-no">2</span>
+                  <div class="step-main"><strong>有理数加法</strong><span>2 题 · 今天诊断错题</span></div>
+                  <span class="tag red">待补</span>
+                </div>
+                <div class="plan-step">
+                  <span class="step-no">3</span>
+                  <div class="step-main"><strong>数轴</strong><span>1 题 · 周一学过 · D+3</span></div>
+                  <span class="tag green">较稳</span>
+                </div>
+                <div style="margin-top:10px"><span class="btn block">开始复习 <svg class="ic"><use href="#i-arrow-right"/></svg></span></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head"><strong>错题本</strong><span class="hint">共 7 道</span></div>
+                <div class="mistake-row">
+                  <span class="mistake-mark"><svg class="ic"><use href="#i-x"/></svg></span>
+                  <div class="mistake-main"><strong>(-3) + 5 的符号判断</strong><span>有理数加法 · 已补 1 次</span></div>
+                  <span class="tag amber">复习中</span>
+                </div>
+                <div class="mistake-row">
+                  <span class="mistake-mark"><svg class="ic"><use href="#i-x"/></svg></span>
+                  <div class="mistake-main"><strong>| -6 | 的化简</strong><span>绝对值 · 已掌握</span></div>
+                  <span class="tag green">已掌握</span>
+                </div>
+              </div>
+
+              <div class="card" style="background:var(--paper)">
+                <div class="card-head"><strong>本周节奏</strong><span class="hint">3 / 5 天</span></div>
+                <div class="rhythm" aria-hidden="true">
+                  <i class="on" style="height:50%"></i><i class="on" style="height:74%"></i>
+                  <i style="height:36%"></i><i class="on" style="height:58%"></i><i class="today" style="height:24%"></i>
+                </div>
+                <div class="rhythm-labels"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span></div>
+              </div>
+            </div>
+            <nav class="m-tab" aria-label="复习底部导航">
+              <span><svg class="ic"><use href="#i-home"/></svg>今日</span>
+              <span><svg class="ic"><use href="#i-target"/></svg>诊断</span>
+              <span><svg class="ic"><use href="#i-book"/></svg>练习</span>
+              <span class="active"><svg class="ic"><use href="#i-clock"/></svg>复习</span>
+              <span><svg class="ic"><use href="#i-user"/></svg>我的</span>
+            </nav>
+          </div>
+        </div>
+        <div class="annot">
+          <p><b>目标：</b>每天最多 8 分钟，按遗忘曲线而不是题量安排。</p>
+          <p><b>关键动作：</b>队列按风险排序，标出 D+1 / D+3 与薄弱状态。</p>
+          <p><b>边界：</b>已掌握内容不重复堆量；错题状态可回看。</p>
+        </div>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="phone" role="group" aria-label="错题补步移动原型">
+          <div class="screen">
+            <div class="m-top">
+              <span class="m-top-side"><svg class="ic"><use href="#i-arrow-left"/></svg></span>
+              <span class="m-top-title">补这一步</span>
+              <span class="tag">约 5 分钟</span>
+            </div>
+            <div class="m-body" tabindex="0" role="region" aria-label="可滚动的手机内容">
+              <p class="m-greet">来自诊断报告</p>
+              <h3 class="m-title" style="font-size:18px">先补「绝对值的概念」，<br>再回来重做第 3 题。</h3>
+
+              <div class="card">
+                <div class="card-head"><strong>为什么是这一步</strong><span class="tag">证据 2 条</span></div>
+                <p class="hint" style="margin:0">第 3 题错在符号判断；补测显示绝对值的概念掌握度未知。先补概念，比重复刷同类题更有效。</p>
+              </div>
+
+              <div class="card">
+                <div class="card-head"><strong>3 分钟微课</strong><span class="hint">1 / 4 块</span></div>
+                <div style="height:5px;border-radius:99px;background:var(--paper-2);overflow:hidden;margin-bottom:10px">
+                  <div style="width:25%;height:100%;background:var(--brand)"></div>
+                </div>
+                <p style="font-size:12px;line-height:1.7;margin:0 0 8px"><b>绝对值</b>表示一个数在数轴上到原点的距离。距离不分正负，所以结果一定大于或等于 0。</p>
+                <p class="hint" style="margin:0">例：| -4 | = 4，| 7 | = 7。</p>
+                <div style="margin-top:10px"><span class="btn block">看下一块</span></div>
+              </div>
+
+              <div class="card" style="border-style:dashed;background:transparent">
+                <div class="card-head"><strong>补完就回到原题</strong></div>
+                <p class="hint" style="margin:0">系统会把你带回第 3 题，而不是重新开始整轮诊断。</p>
+              </div>
+
+              <div class="card" style="background:var(--green-soft);border-color:color-mix(in srgb,var(--green) 22%,transparent)">
+                <p class="hint" style="margin:0;color:var(--green)"><b>完成标准：</b>微课 4 块 + 2 道口算正确，记为「已补」；下次复习会再出现一次。</p>
+              </div>
+            </div>
+            <nav class="m-tab" aria-label="补步底部导航">
+              <span><svg class="ic"><use href="#i-home"/></svg>今日</span>
+              <span><svg class="ic"><use href="#i-target"/></svg>诊断</span>
+              <span class="active"><svg class="ic"><use href="#i-book"/></svg>练习</span>
+              <span><svg class="ic"><use href="#i-clock"/></svg>复习</span>
+              <span><svg class="ic"><use href="#i-user"/></svg>我的</span>
+            </nav>
+          </div>
+        </div>
+        <div class="annot">
+          <p><b>目标：</b>把「补一步」做成一个短闭环，而不是打开一整门课。</p>
+          <p><b>关键动作：</b>说明为什么补、补完回到原题、完成标准可见。</p>
+          <p><b>边界：</b>不重新生成整轮诊断；微课只围绕当前缺口。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="sec" id="parent">
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <h2>家长端</h2>
+      <p class="sec-lede">只回答两件事：孩子这周怎么样，我能陪他做一件什么小事。不做第二个后台。</p>
+    </div>
+
+    <div class="screen-grid">
+      <div class="phone-wrap">
+        <div class="phone" role="group" aria-label="家长端周报移动原型">
+          <div class="screen">
+            <div class="m-top">
+              <span class="m-brand"><span class="mark"><svg class="ic"><use href="#i-users"/></svg></span>家长端</span>
+              <span class="hint">林同学 · 七年级</span>
+            </div>
+            <div class="m-body" tabindex="0" role="region" aria-label="可滚动的手机内容">
+              <p class="m-greet">本周学习周报</p>
+              <h3 class="m-title" style="font-size:19px">这周他多坚持了一天，<br>正在补「绝对值」。</h3>
+
+              <div class="card">
+                <div class="card-head"><strong>本周概览</strong><span class="tag green">稳定</span></div>
+                <div class="d-stat-grid" style="grid-template-columns:repeat(2,1fr)">
+                  <div class="d-stat"><b>4</b><span>学习天数</span></div>
+                  <div class="d-stat"><b>28</b><span>答题次数</span></div>
+                  <div class="d-stat"><b>71%</b><span>正确率</span></div>
+                  <div class="d-stat"><b>1</b><span>本周目标</span></div>
+                </div>
+                <p class="hint" style="margin:8px 0 0">不展示班级排名；只看趋势和习惯。</p>
+              </div>
+
+              <div class="card" style="border-color:color-mix(in srgb,var(--brand) 40%,var(--line))">
+                <div class="card-head"><strong>本周只关注一件事</strong><span class="tag">建议</span></div>
+                <p style="font-size:12px;line-height:1.7;margin:0 0 8px"><b>绝对值的概念</b>还不稳。建议陪他做 2 道口算：先说出数到原点的距离，再判断符号。</p>
+                <span class="btn ghost" style="min-height:32px">查看 2 道口算</span>
+              </div>
+
+              <div class="card">
+                <div class="card-head"><strong>一周趋势</strong><span class="hint">比上周多 1 天</span></div>
+                <div class="rhythm" aria-hidden="true">
+                  <i class="on" style="height:44%"></i><i class="on" style="height:70%"></i>
+                  <i style="height:34%"></i><i class="on" style="height:58%"></i><i class="on" style="height:52%"></i>
+                </div>
+                <div class="rhythm-labels"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span></div>
+                <p class="hint" style="margin:6px 0 0">周三空了一天，但周四自己回来了，这比连续刷题更重要。</p>
+              </div>
+
+              <div class="card" style="background:var(--paper)">
+                <p class="hint" style="margin:0"><b style="color:var(--ink-2)">数据边界：</b>你只能看到已授权孩子的数据；机构管理员默认不能查看学生个人空间。</p>
+              </div>
+            </div>
+            <nav class="m-tab has-3" aria-label="家长端底部导航">
+              <span class="active"><svg class="ic"><use href="#i-chart"/></svg>周报</span>
+              <span><svg class="ic"><use href="#i-users"/></svg>孩子</span>
+              <span><svg class="ic"><use href="#i-bell"/></svg>提醒</span>
+            </nav>
+          </div>
+        </div>
+        <div class="annot">
+          <p><b>目标：</b>让家长知道「这周怎么样」和「我能做什么」。</p>
+          <p><b>关键动作：</b>只给一个陪伴建议；趋势用天数与文字解释。</p>
+          <p><b>边界：</b>无排名、无分数施压、只看已授权孩子。</p>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <h3>家长端 · 设计取舍</h3>
+        <p class="hint">家长端不是缩小的机构后台，也不是第二个学情看板。</p>
+        <div class="spec" style="margin-top:12px">
+          <h4>保留</h4>
+          <ul class="rule-list">
+            <li>本周学习天数、答题次数、正确率。</li>
+            <li>一个具体、可执行的陪伴建议。</li>
+            <li>趋势解释：为什么这周比上周好。</li>
+          </ul>
+        </div>
+        <div class="spec" style="margin-top:10px">
+          <h4>移除</h4>
+          <ul class="rule-list">
+            <li>班级排名、学生之间的横向比较。</li>
+            <li>成员管理、AI 用量、审计等运营信息。</li>
+            <li>把每一道错题都摊开，造成陪伴压力。</li>
+          </ul>
+        </div>
+        <div class="spec" style="margin-top:10px">
+          <h4>入口</h4>
+          <p class="type-body" style="margin:0">家长端属于学习工作台，可在学员 / 家长 / 教师之间切换；机构后台不在其中。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section class="sec" id="teacher">
+    <div class="sec-head">
+      <span class="sec-no">07</span>
+      <h2>教师端</h2>
+      <p class="sec-lede">班级学情是教学工具，不是运营报表；先看学困生，再决定讲什么、留什么作业。</p>
+    </div>
+
+    <div class="screen-card">
+      <h3>教师端 · 班级学情（桌面）</h3>
+      <p class="hint">掌握度用数字 + 文字标签，不只靠颜色；作业发布与批改形成闭环。</p>
+      <div class="desktop-scroll" tabindex="0" role="region" aria-label="可滚动的桌面界面" style="margin-top:10px">
+        <div class="d-ui">
+          <aside class="d-side">
+            <div class="d-brand"><span class="mark"><svg class="ic"><use href="#i-clipboard"/></svg></span><span>教学空间<small>七年级数学</small></span></div>
+            <nav class="d-nav" aria-label="教学导航">
+              <span class="d-link active"><svg class="ic"><use href="#i-users"/></svg>班级</span>
+              <span class="d-link"><svg class="ic"><use href="#i-clipboard"/></svg>作业</span>
+              <span class="d-link"><svg class="ic"><use href="#i-spark"/></svg>AI 备课</span>
+              <span class="d-link"><svg class="ic"><use href="#i-chart"/></svg>学情</span>
+            </nav>
+            <div class="d-side-foot">
+              <p>当前班级<br>七年级 3 班</p>
+              <span class="d-back"><svg class="ic"><use href="#i-settings"/></svg>账号与设置</span>
+            </div>
+          </aside>
+          <div class="d-main">
+            <div class="d-top">
+              <span class="d-top-title"><svg class="ic"><use href="#i-users"/></svg>七年级 3 班 · 学情</span>
+              <span class="d-top-side">本周 <span class="d-avatar">王</span></span>
+            </div>
+            <div class="d-body">
+              <h3 class="d-h1">本周先处理 3 个学困生</h3>
+              <p class="d-lede">42 人 · 2 份作业 · 8 份待批 · 1 个共性缺口：绝对值的概念。</p>
+              <div class="d-grid">
+                <div>
+                  <div class="d-card">
+                    <div class="card-head"><h4>知识点掌握</h4><span class="hint">按缺口排序</span></div>
+                    <div class="d-row">
+                      <div class="grow"><strong>绝对值的概念</strong><span>38 人作答 · 21 人正确</span></div>
+                      <div style="width:90px"><div class="bar red"><i style="width:55%"></i></div></div>
+                      <span class="num" style="font-size:10px">55%</span>
+                    </div>
+                    <div class="d-row">
+                      <div class="grow"><strong>有理数加法</strong><span>42 人作答 · 28 人正确</span></div>
+                      <div style="width:90px"><div class="bar"><i style="width:67%"></i></div></div>
+                      <span class="num" style="font-size:10px">67%</span>
+                    </div>
+                    <div class="d-row">
+                      <div class="grow"><strong>数轴</strong><span>40 人作答 · 34 人正确</span></div>
+                      <div style="width:90px"><div class="bar green"><i style="width:85%"></i></div></div>
+                      <span class="num" style="font-size:10px">85%</span>
+                    </div>
+                  </div>
+                  <div class="d-card">
+                    <div class="card-head"><h4>需要优先关注</h4><span class="tag red">3 人</span></div>
+                    <div class="d-row"><span class="tag red">01</span><div class="grow"><strong>陈同学</strong><span>连续 2 次作业未提交 · 绝对值薄弱</span></div><span class="btn-mini">联系家长</span></div>
+                    <div class="d-row"><span class="tag amber">02</span><div class="grow"><strong>李同学</strong><span>正确率 42% · 有理数加法</span></div><span class="btn-mini">安排补练</span></div>
+                    <div class="d-row"><span class="tag amber">03</span><div class="grow"><strong>周同学</strong><span>提示使用 5 次 · 独立性不足</span></div><span class="btn-mini">课堂提问</span></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="d-card">
+                    <div class="card-head"><h4>本周作业</h4><span class="tag">2 份</span></div>
+                    <div class="d-row"><div class="grow"><strong>有理数加法 · 基础</strong><span>42 / 42 已交 · 批改 34</span></div><span class="tag green">进行中</span></div>
+                    <div class="d-row"><div class="grow"><strong>绝对值 · 补练</strong><span>38 / 42 已交 · 批改 30</span></div><span class="tag amber">待批 8</span></div>
+                    <div class="d-actions"><span class="btn block">发布新作业 <svg class="ic"><use href="#i-arrow-right"/></svg></span></div>
+                  </div>
+                  <div class="d-card">
+                    <div class="card-head"><h4>AI 备课建议</h4><span class="tag">草稿</span></div>
+                    <p class="hint" style="margin:0 0 8px">基于本周共性缺口，生成 1 份 15 分钟微课：用数轴解释绝对值。</p>
+                    <span class="btn ghost block">查看草稿</span>
+                  </div>
+                  <div class="d-callout"><b>边界：</b>作业发布后只向学生下发题目，不下发标准答案；AI 生成内容进入草稿，审核后才可用。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="annot">
+        <p><b>目标：</b>教师用 30 秒判断「这周先管谁、课上讲什么」。</p>
+        <p><b>关键动作：</b>知识点按缺口排序；学困生给出具体下一步；作业与备课相接。</p>
+        <p><b>边界：</b>教师只访问任教班级；机构管理员默认不可见学生个人空间。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section class="sec" id="admin">
+    <div class="sec-head">
+      <span class="sec-no">08</span>
+      <h2>机构后台</h2>
+      <p class="sec-lede">独立入口、低饱和变体、可返回学习空间。它是运营工具，不是第四个学习工作台。</p>
+    </div>
+
+    <div class="screen-card">
+      <h3>机构后台 · 概览（桌面）</h3>
+      <p class="hint">视觉上使用同令牌的低饱和蓝灰，导航只保留运营与教研，不混入学习入口。</p>
+      <div class="desktop-scroll" tabindex="0" role="region" aria-label="可滚动的桌面界面" style="margin-top:10px">
+        <div class="d-ui admin">
+          <aside class="d-side">
+            <div class="d-brand"><span class="mark"><svg class="ic"><use href="#i-shield"/></svg></span><span>机构后台<small>示例学校</small></span></div>
+            <nav class="d-nav" aria-label="机构后台导航">
+              <span class="d-link active"><svg class="ic"><use href="#i-home"/></svg>机构概览</span>
+              <span class="d-link"><svg class="ic"><use href="#i-users"/></svg>班级管理</span>
+              <span class="d-link"><svg class="ic"><use href="#i-user"/></svg>成员管理</span>
+              <span class="d-link"><svg class="ic"><use href="#i-chart"/></svg>AI 用量</span>
+              <span class="d-link"><svg class="ic"><use href="#i-shield"/></svg>审计日志</span>
+            </nav>
+            <div class="d-side-foot">
+              <p>数据按机构隔离<br>仅管理员可见</p>
+              <span class="d-back"><svg class="ic"><use href="#i-arrow-left"/></svg>返回学习空间</span>
+            </div>
+          </aside>
+          <div class="d-main">
+            <div class="d-top">
+              <span class="d-top-title"><svg class="ic"><use href="#i-shield"/></svg>机构后台</span>
+              <span class="d-top-side">示例学校 · owner <span class="d-avatar">管</span></span>
+            </div>
+            <div class="d-body">
+              <h3 class="d-h1">机构概览</h3>
+              <p class="d-lede">成员、班级、用量与审计；不展示学生个人空间内容。</p>
+              <div class="d-stat-grid">
+                <div class="d-stat"><b>86</b><span>启用成员</span></div>
+                <div class="d-stat"><b>12</b><span>班级</span></div>
+                <div class="d-stat"><b>1,240</b><span>本月 AI 调用</span></div>
+                <div class="d-stat"><b>3</b><span>待处理</span></div>
+              </div>
+              <div class="d-grid" style="margin-top:12px">
+                <div>
+                  <div class="d-card">
+                    <div class="card-head"><h4>最近成员变动</h4><span class="tag gray">审计留痕</span></div>
+                    <table class="d-table">
+                      <thead><tr><th>成员</th><th>动作</th><th>时间</th><th>操作人</th></tr></thead>
+                      <tbody>
+                        <tr><td>李老师</td><td>加入七年级数学组</td><td>今天 10:24</td><td>机构管理员</td></tr>
+                        <tr><td>陈同学</td><td>转入 3 班</td><td>昨天 16:08</td><td>教务</td></tr>
+                        <tr><td>王老师</td><td>角色调整为教师</td><td>昨天 09:30</td><td>所有者</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="d-card">
+                    <div class="card-head"><h4>用量与成本</h4><span class="hint">按 org 单独记账</span></div>
+                    <div class="d-row"><div class="grow"><strong>AI 辅导</strong><span>本月 980 次 · 占配额 62%</span></div><div style="width:110px"><div class="bar"><i style="width:62%"></i></div></div><span class="num" style="font-size:10px">62%</span></div>
+                    <div class="d-row"><div class="grow"><strong>内容生成</strong><span>本月 260 次 · 占配额 31%</span></div><div style="width:110px"><div class="bar green"><i style="width:31%"></i></div></div><span class="num" style="font-size:10px">31%</span></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="d-card">
+                    <div class="card-head"><h4>入口关系</h4><span class="tag">独立</span></div>
+                    <p class="hint" style="margin:0 0 8px">机构后台不出现在学员 / 家长 / 教师的工作台切换里。进入后提供「返回学习空间」。</p>
+                    <div class="d-callout" style="margin-top:0"><b>允许：</b>owner、admin、content_editor<br><b>不允许：</b>普通学生、家长、普通教师</div>
+                  </div>
+                  <div class="d-card">
+                    <div class="card-head"><h4>待处理</h4><span class="tag amber">3</span></div>
+                    <div class="d-row"><div class="grow"><strong>1 个班级待归档</strong><span>学校生命周期 · dry-run 已通过</span></div><span class="btn-mini">处理</span></div>
+                    <div class="d-row"><div class="grow"><strong>2 条内容待审核</strong><span>内容教研 · 未发布</span></div><span class="btn-mini">审核</span></div>
+                  </div>
+                  <div class="d-card" style="background:var(--paper)">
+                    <p class="hint" style="margin:0"><b style="color:var(--ink-2)">数据边界：</b>机构管理员默认不可访问学生个人空间；需要学生明确授权。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="annot">
+        <p><b>目标：</b>让运营能力完整存在，但不污染学生的学习导航。</p>
+        <p><b>关键动作：</b>独立入口、返回学习空间、低饱和变体、权限收口。</p>
+        <p><b>边界：</b>不展示学生个人内容；不把 AI 用量、成员、审计放进学员侧栏。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 -->
+  <section class="sec" id="states">
+    <div class="sec-head">
+      <span class="sec-no">09</span>
+      <h2>状态与规格</h2>
+      <p class="sec-lede">Operate 界面的完成度看状态：加载、空、错误、证据不足，以及控件的默认 / 悬停 / 焦点 / 禁用。</p>
+    </div>
+
+    <div class="state-grid">
+      <article class="state-card">
+        <h3>加载</h3>
+        <p class="hint">保留布局，不用居中转圈。</p>
+        <div class="mini-state">
+          <div class="skeleton" style="width:46%;height:14px"></div>
+          <div class="skeleton" style="width:88%;height:10px;margin-top:9px"></div>
+          <div class="skeleton" style="width:72%;height:10px;margin-top:6px"></div>
+          <div class="skeleton" style="width:80%;height:10px;margin-top:6px"></div>
+        </div>
+        <p class="annot-line"><b>规则：</b>骨架屏 + aria-busy；内容出现时高度不跳动。</p>
+      </article>
+      <article class="state-card">
+        <h3>空状态</h3>
+        <p class="hint">告诉用户下一步，而不是「暂无数据」。</p>
+        <div class="mini-state is-center">
+          <span class="mini-icon"><svg class="ic"><use href="#i-check"/></svg></span>
+          <strong>今天的作业都完成了</strong>
+          <span class="hint">可以花 10 分钟复习，或提前看下一个单元。</span>
+          <span class="btn-mini">去复习 3 题</span>
+        </div>
+        <p class="annot-line"><b>规则：</b>一句结论 + 一句说明 + 一个动作。</p>
+      </article>
+      <article class="state-card">
+        <h3>错误</h3>
+        <p class="hint">错误靠近动作，说明问题和恢复方式。</p>
+        <div class="mini-state">
+          <div class="error-line"><svg class="ic"><use href="#i-alert"/></svg>这道题没有保存成功</div>
+          <p class="hint" style="margin:6px 0 8px">网络中断，答案还在本机；重试不会重复扣配额。</p>
+          <span class="btn-mini">重试提交</span>
+        </div>
+        <p class="annot-line"><b>规则：</b>role="alert"；给重试；不丢用户输入。</p>
+      </article>
+      <article class="state-card">
+        <h3>证据不足</h3>
+        <p class="hint">不强行给根因，明确下一步是补测。</p>
+        <div class="mini-state">
+          <span class="state-stamp">证据不足</span>
+          <p class="hint" style="margin:8px 0">有效证据只有 2 条，暂时无法判断根因。</p>
+          <span class="btn-mini">先做 2 道补测</span>
+        </div>
+        <p class="annot-line"><b>规则：</b>不输出低置信根因；补测后再下结论。</p>
+      </article>
+    </div>
+
+    <div class="spec-table">
+      <div class="spec-row"><b>触控目标</b><span>≥ 44 × 44 px，控件间距 ≥ 8 px；原型手机为缩放示意</span></div>
+      <div class="spec-row"><b>焦点</b><span>2 px 学习蓝描边，offset 3 px；键盘可达，不移除焦点环</span></div>
+      <div class="spec-row"><b>状态</b><span>默认 / 悬停 / 按下 / 焦点 / 禁用 / 加载 / 错误，组件不得只做一半</span></div>
+      <div class="spec-row"><b>颜色</b><span>状态必须同时有文字或数字；红色只做错误与危险</span></div>
+      <div class="spec-row"><b>动效</b><span>150–250 ms，只表达状态变化；prefers-reduced-motion 下关闭</span></div>
+      <div class="spec-row"><b>滚动与选择</b><span>滚动条、文本选择、焦点环都从设计令牌取值，不用浏览器默认</span></div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="sec" id="notes">
+    <div class="sec-head">
+      <span class="sec-no">10</span>
+      <h2>交互与边界</h2>
+      <p class="sec-lede">原型先定「不做什么」，再定「怎么做得更好」。</p>
+    </div>
+
+    <div class="note-grid">
+      <div class="note">
+        <h3>学员端必须保持</h3>
+        <ul>
+          <li>首屏只有一个主按钮，指向当前未完成的那一步。</li>
+          <li>学习主线最多 6 步，不把资源库、作业、通知堆到首屏。</li>
+          <li>提示分级与「提示后正确」规则提前说明。</li>
+          <li>报告先证据、后根因；证据不足明确说「不强行下结论」。</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h3>入口与权限</h3>
+        <ul>
+          <li>学员 / 家长 / 教师是学习工作台，可互相切换。</li>
+          <li>机构后台只从侧栏底部或账号页进入，进入后提供返回学习空间。</li>
+          <li>身份未加载完成时，不提前放出教师与机构入口。</li>
+          <li>机构管理员默认不可见学生个人空间，需明确授权。</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h3>数据与状态</h3>
+        <ul>
+          <li>掌握度不能只靠颜色，必须同时有数字或文字。</li>
+          <li>作业发布后不下发标准答案；AI 内容先进入草稿。</li>
+          <li>家长端只看已授权孩子，不做班级排名。</li>
+          <li>打印报告保留结论与证据，不保留按钮和导航。</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h3>下一步实现顺序</h3>
+        <ul>
+          <li>先做「今日」首页与独立学员外壳，去掉后台式侧栏。</li>
+          <li>再把诊断、补步、练习、复习接成一条主线。</li>
+          <li>然后收口家长端与教师端，最后迁移机构后台入口。</li>
+          <li>每个阶段按 390 / 768 / 1440 三档验收，并跑 a11y 检查。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="next">
+      <h3>建议先落地的第一屏</h3>
+      <ol>
+        <li>学员端「今日」：一个问候、一条 3 步计划、一个主按钮、一个本周节奏。</li>
+        <li>桌面端窄栏：今日 / 诊断 / 练习 / 复习 / 报告，五个入口，不再有九个。</li>
+        <li>机构后台入口：从工作台切换中移除，改为侧栏底部独立入口 + 返回学习空间。</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>K12 诊断引擎 · 产品原型 v1.0</span>
+    <span>纸白 + 学习蓝 · 2026-11-27 · 示例数据</span>
+  </footer>
+
+</main>
+</body>
+</html>

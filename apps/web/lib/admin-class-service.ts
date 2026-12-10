@@ -40,6 +40,7 @@ export type AdminClassMember = {
   userId: string;
   name: string | null;
   email: string | null;
+  phone: string | null;
   role: string;
   joinedAt: string;
 };
@@ -177,6 +178,7 @@ export async function getAdminClassDetail(
       joinedAt: classMembers.joinedAt,
       name: users.name,
       email: users.email,
+      phone: users.phone,
     })
     .from(classMembers)
     .innerJoin(users, eq(users.id, classMembers.userId))

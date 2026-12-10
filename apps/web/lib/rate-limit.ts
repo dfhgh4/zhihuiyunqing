@@ -33,10 +33,19 @@ export function consumeFixedWindow(
   return true;
 }
 
-/** 从反向代理头解析客户端 IP；缺失时返回 null（不参与 IP 限流）。 */
+/**
+ * 从反向代理头解析客户端 IP；缺失时返回 null（不参与 IP 限流）。
+ * 取 X-Forwarded-For 的最后一跳，避免客户端伪造最左侧地址绕过限流；
+ * 前提是反向代理会追加/覆盖该头，且应用不直接暴露在公网。
+ */
 export function clientIpFromHeaders(headers: Headers): string | null {
-  const forwarded = headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  if (forwarded) return forwarded;
+  const forwarded = headers
+    .get("x-forwarded-for")
+    ?.split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+  const last = forwarded?.[forwarded.length - 1];
+  if (last) return last;
   const real = headers.get("x-real-ip")?.trim();
   return real && real.length > 0 ? real : null;
 }

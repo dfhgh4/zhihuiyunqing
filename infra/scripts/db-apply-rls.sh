@@ -30,8 +30,10 @@ FILES=()
 if [[ "$MODE" == "--all" ]]; then
   FILES=(
     "$ROOT/infra/db/rls/m4_policies.sql"
+    "$ROOT/infra/db/rls/paper_ingestion.sql"
     "$ROOT/infra/db/rls/runtime_role.sql"
     "$ROOT/infra/db/rls/user_lifecycle.sql"
+    "$ROOT/infra/db/rls/self_service.sql"
   )
 elif [[ -n "$MODE" ]]; then
   for file in "$@"; do
@@ -65,6 +67,10 @@ psql -d "$DB" -v ON_ERROR_STOP=1 -Atc "
   where proname in (
     'app_delete_user',
     'app_user_delete_blockers',
+    'app_self_delete_user',
+    'app_self_delete_blockers',
+    'app_email_in_use',
+    'app_change_user_email',
     'app_effective_entitlement',
     'app_consume_entitlement'
   )

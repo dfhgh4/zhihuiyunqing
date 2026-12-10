@@ -19,15 +19,21 @@ export type AIGatewayConfig = {
   cooldownMs?: number;
 };
 
+export type AIChatContentPart =
+  | { type: "text"; text: string }
+  | { type: "image_url"; image_url: { url: string; detail?: "auto" | "low" | "high" } };
+
 export type AIChatMessage = {
   role: "system" | "user" | "assistant";
-  content: string;
+  content: string | readonly AIChatContentPart[];
 };
 
 export type AICompletionRequest = {
   messages: readonly AIChatMessage[];
   temperature?: number;
   maxTokens?: number;
+  /** OpenAI 兼容的 response_format，用于强制 JSON 输出。 */
+  responseFormat?: "json_object";
 };
 
 export type AICompletion = {
@@ -156,6 +162,9 @@ export function createAIGateway(
               ...(request.maxTokens === undefined
                 ? {}
                 : { max_tokens: request.maxTokens }),
+              ...(request.responseFormat === undefined
+                ? {}
+                : { response_format: { type: request.responseFormat } }),
             }),
             signal: controller.signal,
           }),

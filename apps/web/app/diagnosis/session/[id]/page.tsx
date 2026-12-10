@@ -5,8 +5,6 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 
 import { EmptyState } from "@/components/empty-state";
-import { PageActions } from "@/components/page-actions";
-import { PageHeader } from "@/components/page-header";
 import { QuestionBlock } from "@/components/question-block";
 import { QuestionSheet } from "@/components/question-sheet";
 import { ErrorState, LoadingState } from "@/components/states";
@@ -191,7 +189,12 @@ export default function DiagnosticSessionPage() {
   if (loading) {
     return (
       <div>
-        <PageHeader title="单元诊断" lede="正在恢复诊断进度…" />
+        <header className="study-head">
+          <div>
+            <h1 className="study-title">单元诊断</h1>
+            <p className="study-lede">正在恢复诊断进度…</p>
+          </div>
+        </header>
         <LoadingState label="加载诊断会话…" lines={5} />
       </div>
     );
@@ -200,7 +203,12 @@ export default function DiagnosticSessionPage() {
   if (error && !view) {
     return (
       <div>
-        <PageHeader title="单元诊断" lede="诊断会话加载失败。" />
+        <header className="study-head">
+          <div>
+            <h1 className="study-title">单元诊断</h1>
+            <p className="study-lede">诊断会话加载失败。</p>
+          </div>
+        </header>
         <ErrorState message={error} onRetry={load} />
       </div>
     );
@@ -222,38 +230,69 @@ export default function DiagnosticSessionPage() {
 
   const current = view.current;
   const inProgress = view.session.state === "in_progress";
+  const reportNext =
+    report?.rootCandidate ?? report?.prerequisiteCandidates[0] ?? null;
 
   return (
     <div>
-      <PageHeader
-        title="单元诊断"
-        lede={`目标：${view.session.targetKpNames.join("、")}。一次诊断只锁定 1—2 个知识点，回溯不超过 2 层。`}
-        actions={
+      <header className="study-head">
+        <div>
+          <h1 className="study-title">单元诊断</h1>
+          <p className="study-lede">
+            目标：{view.session.targetKpNames.join("、")}。一次只锁定 1–2
+            个知识点，回溯不超过 2 层。
+          </p>
+        </div>
+        <div className="study-head-actions">
           <span className="tag">
             {view.progress.answered}/{view.progress.max} 题
           </span>
-        }
-      />
+          {inProgress && (
+            <button
+              className="btn btn-ghost btn-sm"
+              onClick={finish}
+              disabled={busy}
+              type="button"
+            >
+              结束并看报告
+            </button>
+          )}
+        </div>
+      </header>
 
-      <PageActions className="page-actions-before">
-        <Link className="btn btn-ghost btn-sm" href="/diagnosis">
+      <div className="study-toolbar">
+        <Link className="study-link" href="/diagnosis">
           返回诊断首页
         </Link>
-        <Link className="btn btn-ghost btn-sm" href="/path">
+        <Link className="study-link" href="/path">
           学习路径
         </Link>
-        {inProgress && (
-          <button className="btn btn-ghost btn-sm" onClick={finish} disabled={busy} type="button">
-            结束诊断并查看报告
-          </button>
-        )}
-      </PageActions>
+      </div>
+
+      {inProgress && view.progress.max > 0 && (
+        <div className="study-progress">
+          <div className="study-progress-bar">
+            <span
+              style={{
+                width: `${Math.min(
+                  100,
+                  Math.round((view.progress.answered / view.progress.max) * 100),
+                )}%`,
+              }}
+            />
+          </div>
+          <span className="study-progress-label">
+            {view.progress.answered} / {view.progress.max}
+          </span>
+        </div>
+      )}
 
       {error && <ErrorState message={error} onRetry={load} />}
 
       {lastResult && inProgress && (
-        <p className="hint hint-before">
-          上一题已记录：回答{lastResult.isCorrect ? "正确" : "错误"}。诊断期间不展示完整解析，结束后可在报告中查看证据。
+        <p className="study-note">
+          上一题已记录：回答{lastResult.isCorrect ? "正确" : "错误"}
+          。诊断期间不展示完整解析，结束后可在报告中查看证据。
         </p>
       )}
 
@@ -291,6 +330,9 @@ export default function DiagnosticSessionPage() {
               </button>
             }
           />
+          <div className="study-note">
+            本题用于判断「{current.knowledgePointName}」是否掌握；诊断期间不展示解析，结束后可在报告中查看证据。
+          </div>
         </QuestionSheet>
       ) : (
         <EmptyState
@@ -310,11 +352,24 @@ export default function DiagnosticSessionPage() {
       )}
 
       {report && (
-        <section className="sheet sheet-spaced" aria-label="诊断报告">
-          <div className="sheet-head">
-            <h2 className="sheet-title">诊断报告</h2>
+        <section className="panel study-panel sheet-spaced" aria-label="诊断报告">
+          <div className="panel-head">
+            <h2 className="panel-title">诊断报告</h2>
             <span className="tag">{report.stateLabel}</span>
           </div>
+
+          {reportNext && (
+            <div className="study-next">
+              <div>
+                <span className="tag">下一步</span>
+                <strong>先补「{reportNext.name}」</strong>
+                <p>把前置缺口补稳，再回到目标知识点。</p>
+              </div>
+              <Link className="btn" href={`/practice/${reportNext.kpId}`}>
+                去补这一步
+              </Link>
+            </div>
+          )}
 
           <h3 className="content-subtitle">目标知识点</h3>
           <ul className="version-list">

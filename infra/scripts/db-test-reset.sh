@@ -16,9 +16,13 @@ done
 psql -d k12_test -v ON_ERROR_STOP=1 -f "$ROOT_DIR/infra/db/rls/gate0_rls.sql"
 psql -d k12_test -v ON_ERROR_STOP=1 -f "$ROOT_DIR/infra/db/rls/m1_policies.sql"
 psql -d k12_test -v ON_ERROR_STOP=1 -f "$ROOT_DIR/infra/db/rls/m2_policies.sql"
+psql -d k12_test -v ON_ERROR_STOP=1 -f "$ROOT_DIR/infra/db/rls/guardian_inviter_policy.sql"
 psql -d k12_test -v ON_ERROR_STOP=1 -f "$ROOT_DIR/infra/db/rls/m3_policies.sql"
 psql -d k12_test -v ON_ERROR_STOP=1 -f "$ROOT_DIR/infra/db/rls/m4_policies.sql"
 psql -d k12_test -v ON_ERROR_STOP=1 -f "$ROOT_DIR/infra/db/rls/m5_policies.sql"
+psql -d k12_test -v ON_ERROR_STOP=1 -f "$ROOT_DIR/infra/db/rls/paper_ingestion.sql"
 psql -d k12_test -v ON_ERROR_STOP=1 -f "$ROOT_DIR/infra/db/rls/runtime_role.sql"
+psql -d k12_test -v ON_ERROR_STOP=1 -f "$ROOT_DIR/infra/db/rls/user_lifecycle.sql"
+psql -d k12_test -v ON_ERROR_STOP=1 -f "$ROOT_DIR/infra/db/rls/self_service.sql"
 
 echo "k12_test reset complete"

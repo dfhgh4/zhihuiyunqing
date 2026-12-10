@@ -6,6 +6,8 @@ import {
   consents,
   guardianLinks,
   invitations,
+  memberships,
+  orgs,
   reports,
   users,
   type RuntimeTransaction,
@@ -13,6 +15,7 @@ import {
 } from "@k12/db";
 import { AppError } from "@k12/domain";
 
+import { writeAudit } from "./audit";
 import { normalizeSubject } from "./auth";
 import type { WeeklyReportPayload } from "./report-service";
 
@@ -59,6 +62,41 @@ function sha256(input: string): string {
 function requireInviterRole(ctx: TenantContext): void {
   if (!INVITER_ROLES.includes(ctx.role as (typeof INVITER_ROLES)[number])) {
     throw new AppError("FORBIDDEN", "只有学生本人可以邀请家长", 403);
+  }
+}
+
+const ADMIN_ROLES = ["owner", "admin"] as const;
+
+function requireOrgAdmin(ctx: TenantContext): void {
+  if (!ADMIN_ROLES.includes(ctx.role as (typeof ADMIN_ROLES)[number])) {
+    throw new AppError("FORBIDDEN", "只有机构管理员可以绑定家长", 403);
+  }
+}
+
+/** 学生必须是本机构的 active 学生；个人空间允许 owner。 */
+async function assertStudentInOrg(
+  tx: RuntimeTransaction,
+  ctx: TenantContext,
+  studentUserId: string,
+): Promise<void> {
+  const [row] = await tx
+    .select({ role: memberships.role, orgType: orgs.type })
+    .from(memberships)
+    .innerJoin(orgs, eq(orgs.id, memberships.orgId))
+    .where(
+      and(
+        eq(memberships.orgId, ctx.orgId),
+        eq(memberships.userId, studentUserId),
+        eq(memberships.status, "active"),
+      ),
+    )
+    .limit(1);
+
+  const allowed =
+    row &&
+    (row.role === "student" || (row.orgType === "personal" && row.role === "owner"));
+  if (!allowed) {
+    throw new AppError("NOT_FOUND", "学生不存在或不属于本机构", 404);
   }
 }
 
@@ -112,6 +150,7 @@ export async function inviteGuardian(
     role: "parent",
     tokenHash: sha256(token),
     invitedBy: ctx.userId,
+    studentUserId: ctx.userId,
     expiresAt,
   });
 
@@ -148,6 +187,115 @@ export async function listGuardianInvitations(
       and(
         eq(invitations.orgId, ctx.orgId),
         eq(invitations.invitedBy, ctx.userId),
+        eq(invitations.role, "parent"),
+        isNull(invitations.acceptedAt),
+        gt(invitations.expiresAt, new Date().toISOString()),
+      ),
+    )
+    .orderBy(desc(invitations.createdAt));
+
+  return rows.map(toInvitationView);
+}
+
+export type AdminGuardianInvitationResult = {
+  invitation: GuardianInvitationView;
+  acceptToken: string;
+  acceptPath: string;
+};
+
+/** 机构管理员代学生发起家长绑定邀请；家长登录后确认才生效。 */
+export async function inviteGuardianByAdmin(
+  tx: RuntimeTransaction,
+  ctx: TenantContext,
+  input: { studentUserId: string; channel: "email" | "phone"; subject: string },
+): Promise<AdminGuardianInvitationResult> {
+  requireOrgAdmin(ctx);
+  await assertStudentInOrg(tx, ctx, input.studentUserId);
+  if (input.studentUserId === ctx.userId) {
+    throw new AppError("VALIDATION_ERROR", "不能为学生本人绑定家长", 400);
+  }
+
+  const normalized = normalizeSubject(input.channel, input.subject);
+  const now = new Date();
+  const expiresAt = new Date(
+    now.getTime() + INVITE_TTL_DAYS * 24 * 60 * 60 * 1000,
+  ).toISOString();
+  const email = normalized.channel === "email" ? normalized.subject : null;
+  const phone = normalized.channel === "phone" ? normalized.subject : null;
+
+  // 同一学生 + 同一联系方式的旧邀请先失效，避免多条可用 token。
+  await tx
+    .update(invitations)
+    .set({ expiresAt: now.toISOString() })
+    .where(
+      and(
+        eq(invitations.orgId, ctx.orgId),
+        eq(invitations.studentUserId, input.studentUserId),
+        eq(invitations.role, "parent"),
+        isNull(invitations.acceptedAt),
+        gt(invitations.expiresAt, now.toISOString()),
+        input.channel === "email"
+          ? eq(invitations.email, normalized.subject)
+          : eq(invitations.phone, normalized.subject),
+      ),
+    );
+
+  const token = randomBytes(32).toString("base64url");
+  const id = randomUUID();
+
+  await tx.insert(invitations).values({
+    id,
+    orgId: ctx.orgId,
+    email,
+    phone,
+    role: "parent",
+    tokenHash: sha256(token),
+    invitedBy: ctx.userId,
+    studentUserId: input.studentUserId,
+    expiresAt,
+  });
+
+  await writeAudit(tx, "guardian.invite_created", "invitation", id, {
+    studentUserId: input.studentUserId,
+    channel: input.channel,
+  });
+
+  return {
+    invitation: toInvitationView({
+      id,
+      email,
+      phone,
+      expiresAt,
+      acceptedAt: null,
+      createdAt: now.toISOString(),
+    }),
+    acceptToken: token,
+    acceptPath: `/parent/accept?token=${encodeURIComponent(token)}`,
+  };
+}
+
+export async function listStudentGuardianInvitations(
+  tx: RuntimeTransaction,
+  ctx: TenantContext,
+  studentUserId: string,
+): Promise<GuardianInvitationView[]> {
+  requireOrgAdmin(ctx);
+  await assertStudentInOrg(tx, ctx, studentUserId);
+
+  const rows = await tx
+    .select({
+      id: invitations.id,
+      email: invitations.email,
+      phone: invitations.phone,
+      expiresAt: invitations.expiresAt,
+      acceptedAt: invitations.acceptedAt,
+      createdAt: invitations.createdAt,
+    })
+    .from(invitations)
+    .where(
+      and(
+        eq(invitations.orgId, ctx.orgId),
+        eq(invitations.studentUserId, studentUserId),
         eq(invitations.role, "parent"),
         isNull(invitations.acceptedAt),
         gt(invitations.expiresAt, new Date().toISOString()),

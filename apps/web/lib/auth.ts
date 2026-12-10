@@ -35,6 +35,7 @@ export type SessionUser = {
   name: string | null;
   avatarUrl: string | null;
   status: string;
+  gradeLevel: number | null;
 };
 
 export type AuthSession = {
@@ -75,6 +76,7 @@ function safeEqualHex(a: string, b: string): boolean {
 export function normalizeSubject(
   channel: OtpChannel,
   raw: string,
+  salt = "",
 ): { channel: OtpChannel; subject: string; subjectHash: string } {
   const trimmed = raw.trim();
   if (channel === "email") {
@@ -82,22 +84,36 @@ export function normalizeSubject(
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       throw new AppError("VALIDATION_ERROR", "邮箱格式不正确", 400);
     }
-    return { channel, subject: email, subjectHash: sha256(`email:${email}`) };
+    return {
+      channel,
+      subject: email,
+      subjectHash: sha256(salt ? `email:${email}:${salt}` : `email:${email}`),
+    };
   }
 
   const phone = trimmed.replace(/[\s-]/g, "");
   if (!/^\+?\d{6,20}$/.test(phone)) {
     throw new AppError("VALIDATION_ERROR", "手机号格式不正确", 400);
   }
-  return { channel, subject: phone, subjectHash: sha256(`phone:${phone}`) };
+  return {
+    channel,
+    subject: phone,
+    subjectHash: sha256(salt ? `phone:${phone}:${salt}` : `phone:${phone}`),
+  };
 }
+
+export type OtpPurpose = "login" | "email_change" | "account_delete";
 
 export async function sendOtp(input: {
   channel: OtpChannel;
   subject: string;
   clientIp?: string | null;
+  purpose?: OtpPurpose;
+  /** 绑定到当前用户，避免同一验证码被其他账号复用。 */
+  subjectSalt?: string;
 }): Promise<{ expiresIn: number; devCode?: string }> {
-  const normalized = normalizeSubject(input.channel, input.subject);
+  const purpose = input.purpose ?? "login";
+  const normalized = normalizeSubject(input.channel, input.subject, input.subjectSalt);
 
   if (
     input.clientIp &&
@@ -116,7 +132,7 @@ export async function sendOtp(input: {
     .where(
       and(
         eq(otpChallenges.subjectHash, normalized.subjectHash),
-        eq(otpChallenges.purpose, "login"),
+        eq(otpChallenges.purpose, purpose),
         sql`${otpChallenges.createdAt} > now() - (${OTP_RATE_WINDOW_MINUTES} || ' minutes')::interval`,
       ),
     );
@@ -130,7 +146,7 @@ export async function sendOtp(input: {
   await db.insert(otpChallenges).values({
     subjectType: normalized.channel,
     subjectHash: normalized.subjectHash,
-    purpose: "login",
+    purpose,
     codeHash: codeHash(normalized.channel, normalized.subject, code),
     expiresAt: expiresAt.toISOString(),
     maxAttempts: OTP_MAX_ATTEMPTS,
@@ -200,6 +216,7 @@ async function findOrCreateUser(input: {
       name: users.name,
       avatarUrl: users.avatarUrl,
       status: users.status,
+      gradeLevel: users.gradeLevel,
     })
     .from(users)
     .where(where)
@@ -226,6 +243,7 @@ async function findOrCreateUser(input: {
       name: users.name,
       avatarUrl: users.avatarUrl,
       status: users.status,
+      gradeLevel: users.gradeLevel,
     });
 
   if (!created) {
@@ -267,12 +285,15 @@ export async function issueSession(
   return { token };
 }
 
-export async function verifyOtpAndLogin(input: {
+/** 校验一次性验证码并标记已消费；供登录、改邮箱与注销复用。 */
+export async function verifyOtpChallenge(input: {
   channel: OtpChannel;
   subject: string;
   code: string;
-}): Promise<{ token: string; user: SessionUser; orgId: string; role: string }> {
-  const normalized = normalizeSubject(input.channel, input.subject);
+  purpose: OtpPurpose;
+  subjectSalt?: string;
+}): Promise<void> {
+  const normalized = normalizeSubject(input.channel, input.subject, input.subjectSalt);
   const now = new Date();
 
   const [challenge] = await db
@@ -281,7 +302,7 @@ export async function verifyOtpAndLogin(input: {
     .where(
       and(
         eq(otpChallenges.subjectHash, normalized.subjectHash),
-        eq(otpChallenges.purpose, "login"),
+        eq(otpChallenges.purpose, input.purpose),
         isNull(otpChallenges.consumedAt),
         gt(otpChallenges.expiresAt, now.toISOString()),
       ),
@@ -310,7 +331,15 @@ export async function verifyOtpAndLogin(input: {
     .update(otpChallenges)
     .set({ consumedAt: now.toISOString() })
     .where(eq(otpChallenges.id, challenge.id));
+}
 
+export async function verifyOtpAndLogin(input: {
+  channel: OtpChannel;
+  subject: string;
+  code: string;
+}): Promise<{ token: string; user: SessionUser; orgId: string; role: string }> {
+  await verifyOtpChallenge({ ...input, purpose: "login" });
+  const normalized = normalizeSubject(input.channel, input.subject);
   const user = await findOrCreateUser(normalized);
   const { orgId, role } = await ensurePersonalOrg(user);
   const { token } = await issueSession(user.id, orgId);
@@ -334,6 +363,7 @@ export async function getSession(): Promise<AuthSession | null> {
       name: users.name,
       avatarUrl: users.avatarUrl,
       status: users.status,
+      gradeLevel: users.gradeLevel,
     })
     .from(sessions)
     .innerJoin(users, eq(users.id, sessions.userId))
@@ -384,6 +414,7 @@ export async function getSession(): Promise<AuthSession | null> {
       name: row.name,
       avatarUrl: row.avatarUrl,
       status: row.status,
+      gradeLevel: row.gradeLevel,
     },
   };
 }

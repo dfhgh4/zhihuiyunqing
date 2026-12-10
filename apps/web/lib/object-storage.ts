@@ -106,3 +106,31 @@ export async function getSignedObjectUrl(input: {
     { expiresIn },
   );
 }
+
+/** 读取对象内容；未配置或对象不存在时返回 null。 */
+export async function getObject(input: {
+  key: string;
+}): Promise<{ body: Uint8Array; contentType: string | null } | null> {
+  const settings = objectStorageSettings();
+  if (!settings) return null;
+  const { GetObjectCommand } = await import("@aws-sdk/client-s3");
+  const client = await clientFor(settings);
+  try {
+    const response = await client.send(
+      new GetObjectCommand({ Bucket: settings.bucket, Key: input.key }),
+      {
+        abortSignal: AbortSignal.timeout(
+          Math.max(5000, Number(process.env.S3_TIMEOUT_MS ?? 5000)),
+        ),
+      },
+    );
+    const bytes = await response.Body?.transformToByteArray();
+    if (!bytes) return null;
+    return {
+      body: bytes,
+      contentType: response.ContentType ?? null,
+    };
+  } catch {
+    return null;
+  }
+}

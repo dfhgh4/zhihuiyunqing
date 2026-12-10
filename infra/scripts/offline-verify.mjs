@@ -90,10 +90,23 @@ function collectSourceFiles(dir, out = []) {
 }
 
 const checks = [];
+const warnings = [];
 function check(name, ok, detail = "") {
   checks.push({ name, ok: Boolean(ok), detail });
   console.log(`${ok ? "PASS" : "FAIL"} ${name}${detail ? ` — ${detail}` : ""}`);
 }
+function warn(name, detail) {
+  warnings.push({ name, detail });
+  console.log(`WARN ${name} — ${detail}`);
+}
+
+// 与 Gate 0 基线保持一致；新增表/策略时同步更新。
+const EXPECTED_TABLES = 70;
+const EXPECTED_POLICIES = 123;
+
+// 可选外部服务：允许在开发/生产配置中存在，不计入“离线部署失败”。
+const OPTIONAL_EXTERNAL =
+  /^(AI_BASE_URL|S3_ENDPOINT|DEEPTUTOR_API_URL|DEEPTUTOR_WEB_URL|OPENMAIC_BASE_URL|SMS_WEBHOOK_URL|NEXT_PUBLIC_[A-Z0-9_]+_ORIGIN)$/;
 
 async function fetchWithTimeout(url, init = {}, timeout = 5000) {
   return fetch(url, { ...init, signal: AbortSignal.timeout(timeout) });
@@ -104,12 +117,17 @@ async function main() {
 
   const externalUrls = Object.entries(envFile.values)
     .filter(([key, value]) => /(URL|ENDPOINT|DSN)$/.test(key) && /^https?:\/\//.test(value))
-    .filter(([, value]) => !/^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0)([:/]|$)/.test(value))
-    .map(([key, value]) => `${key}=${value}`);
+    .filter(([, value]) => !/^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0)([:/]|$)/.test(value));
+  const requiredExternal = externalUrls.filter(([key]) => !OPTIONAL_EXTERNAL.test(key));
+  const optionalExternal = externalUrls.filter(([key]) => OPTIONAL_EXTERNAL.test(key));
+  for (const [key, value] of optionalExternal) {
+    warn("optional-external-service", `${key}=${value}`);
+  }
   check(
     "no-external-service",
-    externalUrls.length === 0,
-    externalUrls.join(", ") || "全部为本地地址",
+    requiredExternal.length === 0,
+    requiredExternal.map(([key, value]) => `${key}=${value}`).join(", ") ||
+      `核心服务均为本地地址；可选外部服务 ${optionalExternal.length} 项`,
   );
 
   const cdnPattern =
@@ -130,12 +148,21 @@ async function main() {
   const tables = psql(
     "select count(*) from information_schema.tables where table_schema='public' and table_type='BASE TABLE'",
   );
-  check("schema-tables", tables === "60", `${tables} 张表（期望 60）`);
+  check("schema-tables", Number(tables) >= EXPECTED_TABLES, `${tables} 张表（至少 ${EXPECTED_TABLES}）`);
 
   const rls = psql(
     "select count(*) from pg_tables where schemaname='public' and rowsecurity=true",
   );
-  check("rls-enabled", rls === "60", `${rls} 张表启用 RLS（期望 60）`);
+  check("rls-enabled", rls === tables, `${rls}/${tables} 张表启用 RLS`);
+
+  const policies = psql(
+    "select count(*) from pg_policies where schemaname='public'",
+  );
+  check(
+    "rls-policies",
+    Number(policies) >= EXPECTED_POLICIES,
+    `${policies} 条策略（至少 ${EXPECTED_POLICIES}）`,
+  );
 
   const denied = psql("set role app_runtime; select count(*) from attempts");
   check("rls-default-deny", denied === "0", `无上下文 attempts=${denied}`);
@@ -154,6 +181,27 @@ async function main() {
     health = `ERR:${error.message}`;
   }
   check("app-health", health.includes('"status":"ok"'), health.slice(0, 120));
+
+  let headerDetail = "";
+  let headerOk = false;
+  try {
+    const response = await fetchWithTimeout(`${BASE_URL}/login`);
+    const csp = response.headers.get("content-security-policy") ?? "";
+    const nosniff = response.headers.get("x-content-type-options") ?? "";
+    const referrer = response.headers.get("referrer-policy") ?? "";
+    const xfo = response.headers.get("x-frame-options") ?? "";
+    const permissions = response.headers.get("permissions-policy") ?? "";
+    headerOk =
+      csp.includes("default-src 'self'") &&
+      nosniff === "nosniff" &&
+      referrer === "no-referrer" &&
+      xfo.toUpperCase() === "DENY" &&
+      permissions.includes("camera=()");
+    headerDetail = `csp=${Boolean(csp)} nosniff=${nosniff || "-"} xfo=${xfo || "-"}`;
+  } catch (error) {
+    headerDetail = `ERR:${error.message}`;
+  }
+  check("security-headers", headerOk, headerDetail);
 
   const email = `offline-${Date.now()}@test.local`;
   let devCode = "";
@@ -220,6 +268,7 @@ async function main() {
         passed: failed === 0,
         failed,
         checks,
+        warnings,
       },
       null,
       2,

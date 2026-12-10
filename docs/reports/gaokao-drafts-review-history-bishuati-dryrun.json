@@ -1,0 +1,118 @@
+{
+  "generatedAt": "2026-12-07T12:05:06.372Z",
+  "dryRun": true,
+  "file": "E:/kecheng/k12/.data/publish-history-bishuati.json",
+  "reviewer": null,
+  "batches": [
+    {
+      "subject": "history",
+      "sourcePrefix": "bishuati-history-bx1",
+      "criteria": "历史必刷题结构审核：无图引用；选择题4项且答案字母与选项匹配、选项无空值或重复；主观题答案不少于8字；排除重复题干。",
+      "planned": 559,
+      "publishableNow": 559,
+      "published": 0,
+      "skippedMissing": 0,
+      "skippedAlreadyPublished": 0,
+      "missingSamples": [],
+      "auditId": null,
+      "before": {
+        "total": 683,
+        "published": 0,
+        "draft": 683
+      },
+      "after": {
+        "total": 683,
+        "published": 0,
+        "draft": 683
+      }
+    },
+    {
+      "subject": "history",
+      "sourcePrefix": "bishuati-history-bx2",
+      "criteria": "历史必刷题结构审核：无图引用；选择题4项且答案字母与选项匹配、选项无空值或重复；主观题答案不少于8字；排除重复题干。",
+      "planned": 491,
+      "publishableNow": 491,
+      "published": 0,
+      "skippedMissing": 0,
+      "skippedAlreadyPublished": 0,
+      "missingSamples": [],
+      "auditId": null,
+      "before": {
+        "total": 608,
+        "published": 0,
+        "draft": 608
+      },
+      "after": {
+        "total": 608,
+        "published": 0,
+        "draft": 608
+      }
+    },
+    {
+      "subject": "history",
+      "sourcePrefix": "bishuati-history-bx3",
+      "criteria": "历史必刷题结构审核：无图引用；选择题4项且答案字母与选项匹配、选项无空值或重复；主观题答案不少于8字；排除重复题干。",
+      "planned": 290,
+      "publishableNow": 290,
+      "published": 0,
+      "skippedMissing": 0,
+      "skippedAlreadyPublished": 0,
+      "missingSamples": [],
+      "auditId": null,
+      "before": {
+        "total": 337,
+        "published": 0,
+        "draft": 337
+      },
+      "after": {
+        "total": 337,
+        "published": 0,
+        "draft": 337
+      }
+    },
+    {
+      "subject": "history",
+      "sourcePrefix": "bishuati-history-x1",
+      "criteria": "历史必刷题结构审核：无图引用；选择题4项且答案字母与选项匹配、选项无空值或重复；主观题答案不少于8字；排除重复题干。",
+      "planned": 382,
+      "publishableNow": 382,
+      "published": 0,
+      "skippedMissing": 0,
+      "skippedAlreadyPublished": 0,
+      "missingSamples": [],
+      "auditId": null,
+      "before": {
+        "total": 477,
+        "published": 0,
+        "draft": 477
+      },
+      "after": {
+        "total": 477,
+        "published": 0,
+        "draft": 477
+      }
+    },
+    {
+      "subject": "history",
+      "sourcePrefix": "bishuati-history-x2",
+      "criteria": "历史必刷题结构审核：无图引用；选择题4项且答案字母与选项匹配、选项无空值或重复；主观题答案不少于8字；排除重复题干。",
+      "planned": 270,
+      "publishableNow": 270,
+      "published": 0,
+      "skippedMissing": 0,
+      "skippedAlreadyPublished": 0,
+      "missingSamples": [],
+      "auditId": null,
+      "before": {
+        "total": 357,
+        "published": 0,
+        "draft": 357
+      },
+      "after": {
+        "total": 357,
+        "published": 0,
+        "draft": 357
+      }
+    }
+  ]
+}

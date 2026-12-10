@@ -56,13 +56,26 @@ function frameSources(): string[] {
   return [...new Set(valid)];
 }
 
+function objectStorageOrigin(): string | null {
+  const endpoint = process.env.S3_ENDPOINT?.trim();
+  if (!endpoint) return null;
+  try {
+    const url = new URL(endpoint);
+    return url.origin;
+  } catch {
+    return null;
+  }
+}
+
 function contentSecurityPolicy(): string {
   const dev = process.env.NODE_ENV !== "production";
+  const s3Origin = objectStorageOrigin();
+  const imgSources = ["'self'", "data:", "blob:", ...(s3Origin ? [s3Origin] : [])];
   return [
     "default-src 'self'",
     `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    `img-src ${imgSources.join(" ")}`,
     "font-src 'self' data:",
     `connect-src 'self'${dev ? " ws: wss:" : ""}`,
     "media-src 'self' blob: data:",
@@ -78,19 +91,36 @@ function contentSecurityPolicy(): string {
 // Docker/Linux 构建设置 NEXT_OUTPUT=standalone 再启用。
 const nextConfig: NextConfig = {
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
+  // 允许构建到独立目录，避免与本地 next dev 争用 .next。
+  distDir: process.env.NEXT_DIST_DIR?.trim() || ".next",
   transpilePackages: ["@k12/db", "@k12/domain"],
-  serverExternalPackages: ["pino", "postgres"],
+  serverExternalPackages: [
+    "pino",
+    "postgres",
+    "playwright",
+    "docx",
+    "pptxgenjs",
+    "jszip",
+    "katex",
+    "pdfjs-dist",
+  ],
   async headers() {
-    return [
-      {
-        source: "/(.*)",
-        headers: [
-          { key: "Content-Security-Policy", value: contentSecurityPolicy() },
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Referrer-Policy", value: "no-referrer" },
-        ],
-      },
+    const securityHeaders = [
+      { key: "Content-Security-Policy", value: contentSecurityPolicy() },
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "Referrer-Policy", value: "no-referrer" },
+      { key: "X-Frame-Options", value: "DENY" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
     ];
+    // headers() 在构建期固化，运行时无法按 APP_URL 判断；
+    // 生产构建一律下发 HSTS，HTTP 响应下浏览器会忽略该头。
+    if (process.env.NODE_ENV === "production") {
+      securityHeaders.push({
+        key: "Strict-Transport-Security",
+        value: "max-age=31536000",
+      });
+    }
+    return [{ source: "/(.*)", headers: securityHeaders }];
   },
 };
 

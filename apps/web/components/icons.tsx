@@ -6,6 +6,7 @@ export type IconName =
   | "report"
   | "user"
   | "arrow-right"
+  | "arrow-left"
   | "check"
   | "x"
   | "alert"
@@ -64,6 +65,12 @@ const paths: Record<IconName, ReactNode> = {
     <>
       <path d="M5 12h14" />
       <path d="m13 6 6 6-6 6" />
+    </>
+  ),
+  "arrow-left": (
+    <>
+      <path d="M19 12H5" />
+      <path d="m11 18-6-6 6-6" />
     </>
   ),
   check: <path d="M4 12.5 9.5 18 20 6.5" />,

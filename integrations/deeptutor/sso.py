@@ -11,8 +11,6 @@ from __future__ import annotations
 import logging
 import os
 import secrets
-import sqlite3
-import threading
 import time
 from urllib.parse import urlparse
 
@@ -30,38 +28,12 @@ from deeptutor.services.auth import AUTH_ENABLED, create_token, hash_password, s
 router = APIRouter()
 logger = logging.getLogger(__name__)
 
-# jti 重放表：配置 K12_SSO_JTI_DB 后使用 SQLite 共享存储，支持多进程/多 worker；
-# 未配置时回退单进程内存表，仅适合本地开发。
+# 单进程内的 jti 重放表；票据本身只有 60 秒有效期，多 worker 部署时应换成共享存储。
 _USED_JTI: dict[str, float] = {}
 _JTI_TTL_SECONDS = 120
-_JTI_LOCK = threading.Lock()
-_JTI_CONN: sqlite3.Connection | None = None
 
 
-def _jti_connection() -> sqlite3.Connection | None:
-    global _JTI_CONN
-    path = os.environ.get("K12_SSO_JTI_DB", "").strip()
-    if not path:
-        return None
-    with _JTI_LOCK:
-        if _JTI_CONN is None:
-            _JTI_CONN = sqlite3.connect(
-                path, check_same_thread=False, timeout=5
-            )
-            _JTI_CONN.execute("PRAGMA journal_mode=WAL")
-            _JTI_CONN.execute(
-                """
-                CREATE TABLE IF NOT EXISTS used_jti (
-                    jti TEXT PRIMARY KEY,
-                    expires_at REAL NOT NULL
-                )
-                """
-            )
-            _JTI_CONN.commit()
-        return _JTI_CONN
-
-
-def _consume_jti_memory(jti: str) -> bool:
+def _consume_jti(jti: str) -> bool:
     now = time.time()
     for key, expires_at in list(_USED_JTI.items()):
         if expires_at <= now:
@@ -70,30 +42,6 @@ def _consume_jti_memory(jti: str) -> bool:
         return False
     _USED_JTI[jti] = now + _JTI_TTL_SECONDS
     return True
-
-
-def _consume_jti(jti: str) -> bool:
-    now = time.time()
-    conn = _jti_connection()
-    if conn is not None:
-        with _JTI_LOCK:
-            try:
-                conn.execute("DELETE FROM used_jti WHERE expires_at <= ?", (now,))
-                conn.execute(
-                    "INSERT INTO used_jti (jti, expires_at) VALUES (?, ?)",
-                    (jti, now + _JTI_TTL_SECONDS),
-                )
-                conn.commit()
-                return True
-            except sqlite3.IntegrityError:
-                conn.rollback()
-                return False
-            except sqlite3.Error:
-                conn.rollback()
-                logger.warning(
-                    "jti 共享存储不可用，回退单进程重放表", exc_info=True
-                )
-    return _consume_jti_memory(jti)
 
 
 def _sso_secret() -> str:

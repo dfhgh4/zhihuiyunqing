@@ -1440,6 +1440,10 @@ R0 → R1-1 → R1-2 → R1-3 → R1-4 → R1-5 → R1-6 → R1-7
 >
 > 2026-11-25 R1-6 化学：新增 8 个高中必修 KP（映射 2017 课标）与 24 条九年级 → 高一先修边，化学 KP 92、先修边 107（硬边 22）、课标覆盖 100%；重新生成 20 个诊断案例，跨年级 8 个，内部审核人 `lltjyc@gitee.com` 代签，评测各项指标 1.0。`subject-readiness` 修复非数学案例统计口径后，化学与物理均为 READY（生物/语文/英语/地理/历史/道德与法治/科学仍缺诊断案例，数学待题库审核）。两科外部教研签字仍待补。
 >
+> 2026-11-30 生产就绪：新增 `pnpm prod:preflight`（配置、RLS 基线、用户删除函数、构建产物、健康检查、安全响应头、备份新鲜度）；生产构建补齐 HSTS、Permissions-Policy、X-Frame-Options，OTP 限流改用 X-Forwarded-For 最后一跳；私有化安装与测试库补装 `guardian_inviter_policy.sql`、`user_lifecycle.sql`。本地生产构建 + 3100 端口冒烟、预检（18 项 PASS / 3 条部署建议）与离线验收（14 项 PASS）通过，证据 `docs/reports/production-preflight.json`、`private-offline-report.json`、`backup-restore-report.json`。正式 S3/SMTP、DeepTutor HTTPS/CORS 与 livebook TLS 仍待外部凭据与域名。
+>
+> 2026-11-30 设置中心：补齐邮箱修改与自助注销。新邮箱 OTP 绑定当前用户（`email_change`），邮箱写入经 `app_change_user_email` 受控函数（users.email 无直接 UPDATE 权限）；自助注销使用 `account_delete` OTP，阻断教学资产与机构唯一所有者，删除后清理个人工作区和 Cookie。迁移 `0020_account_self_service.sql`，RLS 函数 `self_service.sql`；单测 5/5、设置页浏览器验收 9/9、全量 293 用例通过。
+>
 > 外部服务：本地真实 DeepTutor v1.7.2（8010/3020）完成同步、删除、设置页联调；真实 OpenMAIC 1.5.0-rc.2（3001）完成 health/工作区/绑定/素材上传并启动真实生成；真实 livebook 内容站（5188）浏览器验证通过；本地 S3 兼容服务（4568）完成签名 URL、前缀隔离与备份恢复验收。R4-2 使用本地 fake SMTP，正式基础设施仍待外部凭据。
 >
 > R5-1 安全修复：DeepTutor `decode_token` 在用户记录不存在时立即拒绝，删除后旧 `dt_token` 返回 401；SSO `sso.py` 消费 `jti`，同一票据重复使用返回 401。

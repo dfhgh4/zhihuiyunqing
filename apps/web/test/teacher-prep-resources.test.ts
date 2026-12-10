@@ -13,6 +13,7 @@ import {
   kpTextbookMappings,
   lessons,
   mastery,
+  memberships,
   orgs,
   textbookEditions,
   textbookSections,
@@ -47,6 +48,12 @@ beforeAll(async () => {
     { id: teacherId, name: "资源教师", email: `prep-res-teacher-${suffix}@test.local` },
     { id: studentId, name: "资源学生", email: `prep-res-student-${suffix}@test.local` },
   ]);
+  await db.insert(memberships).values({
+    orgId,
+    userId: teacherId,
+    role: "teacher",
+    status: "active",
+  });
   await db.insert(classes).values({
     id: classId,
     orgId,

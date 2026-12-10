@@ -357,14 +357,7 @@ export default function ParentHomePage() {
                 )}
 
                 <div className="content-actions">
-                  <Link
-                    className="btn btn-sm"
-                    href={
-                      selected
-                        ? `/parent/reports?studentId=${selected.studentUserId}`
-                        : "/parent/reports"
-                    }
-                  >
+                  <Link className="btn btn-sm" href="/parent/reports">
                     查看完整报告
                   </Link>
                   {selected && (

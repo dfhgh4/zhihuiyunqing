@@ -1,175 +1,82 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 
 import { Brand } from "@/components/brand";
 import { Icon } from "@/components/icons";
-import { InlineError } from "@/components/states";
-import { api } from "@/lib/client-api";
+
+const LEARNING_ENTRIES = [
+  {
+    href: "/login/student",
+    icon: "cap" as const,
+    title: "学员端",
+    description: "邮箱 / 手机号，或学校学号",
+  },
+  {
+    href: "/login/parent",
+    icon: "users" as const,
+    title: "家长端",
+    description: "邮箱验证码 · 查看已授权孩子的学习报告",
+  },
+  {
+    href: "/login/teacher",
+    icon: "clipboard" as const,
+    title: "教师端",
+    description: "邮箱验证码 · 班级、作业与学情",
+  },
+];
 
 export default function LoginPage() {
-  const router = useRouter();
-  const [email, setEmail] = useState("");
-  const [code, setCode] = useState("");
-  const [sent, setSent] = useState(false);
-  const [devCode, setDevCode] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  async function sendCode() {
-    setBusy(true);
-    setError(null);
-    try {
-      const result = await api<{ devCode?: string }>("/api/auth/otp/send", {
-        method: "POST",
-        body: JSON.stringify({ channel: "email", subject: email }),
-      });
-      setSent(true);
-      setDevCode(result.devCode ?? null);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "发送失败");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function verify() {
-    setBusy(true);
-    setError(null);
-    try {
-      await api("/api/auth/otp/verify", {
-        method: "POST",
-        body: JSON.stringify({ channel: "email", subject: email, code }),
-      });
-      router.push("/");
-      router.refresh();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "登录失败");
-    } finally {
-      setBusy(false);
-    }
-  }
-
   return (
     <div className="auth-layout">
       <aside className="auth-aside">
-        <Brand subtitle="学习成长平台" />
+        <Brand subtitle="登录入口" />
 
         <p className="auth-quote">
-          先找到缺的那一步，
-          <span>再补上。</span>
+          各进各的门，
+          <span>各看各的数据。</span>
         </p>
 
         <p className="auth-meta">
-          学员 · 家长 · 教师 · 机构
+          学员 · 家长 · 教师分别登录
           <br />
-          一个账号，按身份进入不同工作台
+          机构后台使用独立入口
         </p>
       </aside>
 
       <main className="auth-panel">
         <div className="auth-form">
-          <h1>登录学习成长平台</h1>
+          <h1>选择登录入口</h1>
           <p className="auth-lede">
-            家长、教师和机构管理员使用邮箱验证码登录。第一次登录会自动创建个人空间，
-            并写入免费权益。
+            学员、家长、教师从各自入口登录；机构后台不与学习工作台并列。
           </p>
 
-          <div className="field">
-            <label className="label" htmlFor="email">
-              邮箱
-            </label>
-            <input
-              className="input"
-              id="email"
-              type="email"
-              autoComplete="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              placeholder="you@example.com"
-            />
-          </div>
+          <nav className="auth-portals is-entries" aria-label="登录入口">
+            {LEARNING_ENTRIES.map((entry) => (
+              <Link className="auth-portal is-entry" href={entry.href} key={entry.href}>
+                <Icon name={entry.icon} size={20} />
+                <span className="auth-portal-body">
+                  <strong>{entry.title}</strong>
+                  <span>{entry.description}</span>
+                </span>
+                <Icon className="auth-portal-arrow" name="arrow-right" size={16} />
+              </Link>
+            ))}
 
-          {sent && (
-            <div className="field">
-              <label className="label" htmlFor="code">
-                验证码
-              </label>
-              <input
-                className="input"
-                id="code"
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                value={code}
-                onChange={(event) => setCode(event.target.value)}
-                placeholder="6 位验证码"
-              />
-            </div>
-          )}
+            <div className="auth-divider">独立入口</div>
 
-          {error && <InlineError message={error} />}
-
-          <div className="auth-actions">
-            {!sent ? (
-              <button
-                className="btn btn-block"
-                onClick={sendCode}
-                disabled={busy || !email}
-                type="button"
-              >
-                {busy ? "发送中…" : "发送验证码"}
-              </button>
-            ) : (
-              <button
-                className="btn btn-block"
-                onClick={verify}
-                disabled={busy || code.length < 4}
-                type="button"
-              >
-                {busy ? "登录中…" : "登录"}
-              </button>
-            )}
-          </div>
-
-          {sent && (
-            <button
-              className="btn btn-ghost btn-block auth-secondary"
-              onClick={sendCode}
-              disabled={busy}
-              type="button"
-            >
-              重新发送
-            </button>
-          )}
-
-          {devCode && (
-            <p className="dev-note">开发环境验证码：{devCode}</p>
-          )}
-
-          <p className="hint">
-            学生没有手机号或邮箱？使用学号登录或激活账号。
-          </p>
-
-          <div className="auth-portals">
-            <Link className="auth-portal" href="/student-login">
-              <Icon name="cap" size={18} />
-              <span>
-                <strong>学生学号登录</strong>
-                <br />
-                使用学校编码、学号与密码进入班级空间
+            <Link className="auth-portal is-entry is-admin" href="/login/admin">
+              <Icon name="shield" size={20} />
+              <span className="auth-portal-body">
+                <strong>机构后台</strong>
+                <span>机构所有者 / 管理员 / 内容编辑</span>
               </span>
+              <Icon className="auth-portal-arrow" name="arrow-right" size={16} />
             </Link>
-            <div className="auth-portal">
-              <Icon name="users" size={18} />
-              <span>
-                <strong>家长 / 教师 / 机构</strong>
-                <br />
-                使用上方邮箱验证码登录，登录后选择工作台
-              </span>
-            </div>
-          </div>
+
+            <p className="hint auth-hint">
+              还没有机构？
+              <Link href="/login/admin/register">创建机构账号</Link>
+            </p>
+          </nav>
         </div>
       </main>
     </div>

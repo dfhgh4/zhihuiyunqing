@@ -57,6 +57,7 @@ export function assertSameOrg(ctx: TenantContext, orgId: string): void {
 
 export * from "./ai/gateway";
 export * from "./ai/prompts";
+export * from "./ai/paper-recognition";
 export * from "./content-version";
 export * from "./diagnosis";
 export * from "./diagnostic-session";

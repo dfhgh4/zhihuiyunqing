@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { evaluateCsrf } from "../lib/csrf";
-import { consumeFixedWindow } from "../lib/rate-limit";
+import { consumeFixedWindow, clientIpFromHeaders } from "../lib/rate-limit";
 import {
   DEV_SESSION_SECRET,
   assertProductionConfig,
@@ -136,5 +136,21 @@ describe("OTP IP 固定窗口限流", () => {
     expect(consumeFixedWindow(key, 2, 1000, start + 1)).toBe(true);
     expect(consumeFixedWindow(key, 2, 1000, start + 2)).toBe(false);
     expect(consumeFixedWindow(key, 2, 1000, start + 1001)).toBe(true);
+  });
+});
+
+describe("反向代理客户端 IP 解析", () => {
+  it("取 X-Forwarded-For 最后一跳，忽略客户端伪造的首跳", () => {
+    const headers = new Headers({
+      "x-forwarded-for": "1.2.3.4, 203.0.113.9",
+    });
+    expect(clientIpFromHeaders(headers)).toBe("203.0.113.9");
+  });
+
+  it("没有 X-Forwarded-For 时回退 X-Real-IP，缺失时返回 null", () => {
+    expect(clientIpFromHeaders(new Headers({ "x-real-ip": "198.51.100.7" }))).toBe(
+      "198.51.100.7",
+    );
+    expect(clientIpFromHeaders(new Headers())).toBeNull();
   });
 });

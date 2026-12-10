@@ -12,6 +12,7 @@ import {
 
 import { Brand } from "./brand";
 import { Icon } from "./icons";
+import { LearningShell } from "./student-shell";
 import {
   PORTALS,
   ROLE_LABEL,
@@ -40,6 +41,7 @@ type MePayload = {
     name: string | null;
     email: string | null;
     phone: string | null;
+    gradeLevel: number | null;
   };
   activeOrgId: string;
   role: string;
@@ -196,12 +198,12 @@ export function PortalShell({ children }: { children: ReactNode }) {
 
   const teacherAllowed = me
     ? canEnterTeacher(me.role, activeWorkspace?.type)
-    : true;
+    : false;
   const adminAllowed = me
     ? pathname.startsWith("/internal")
       ? canEnterContent(me.role)
       : canEnterAdmin(me.role, activeWorkspace?.type)
-    : true;
+    : false;
   const denied =
     me !== null &&
     ((portal === "teacher" && !teacherAllowed) ||
@@ -211,9 +213,8 @@ export function PortalShell({ children }: { children: ReactNode }) {
     const list: PortalId[] = ["student"];
     if (hasGuardian) list.push("parent");
     if (teacherAllowed) list.push("teacher");
-    if (adminAllowed) list.push("admin");
     return list;
-  }, [hasGuardian, teacherAllowed, adminAllowed]);
+  }, [hasGuardian, teacherAllowed]);
 
   const isActive = useCallback(
     (href: string) => {
@@ -286,12 +287,28 @@ export function PortalShell({ children }: { children: ReactNode }) {
     return <>{children}</>;
   }
 
+  if (
+    !denied &&
+    (portal === "student" || portal === "parent" || portal === "teacher")
+  ) {
+    return (
+      <LearningShell
+        portal={portal}
+        me={me}
+        unread={unread}
+        available={available}
+        adminAllowed={adminAllowed}
+        onLogout={logout}
+      >
+        {children}
+      </LearningShell>
+    );
+  }
+
   const roleLabel = me
-    ? portal === "parent"
-      ? "家长"
-      : activeWorkspace?.type === "personal"
-        ? "个人学习者"
-        : ROLE_LABEL[me.role] ?? me.role
+    ? activeWorkspace?.type === "personal"
+      ? "个人学习者"
+      : ROLE_LABEL[me.role] ?? me.role
     : "正在识别身份";
 
   return (
@@ -319,7 +336,7 @@ export function PortalShell({ children }: { children: ReactNode }) {
 
         <div className="side-foot">
           {available.length > 1 && (
-            <div className="side-portals" aria-label="切换工作台">
+            <div className="side-portals" aria-label="切换学习工作台">
               {available.map((item) => (
                 <Link
                   className={`side-portal-link${item === portal ? " is-active" : ""}`}
@@ -331,6 +348,17 @@ export function PortalShell({ children }: { children: ReactNode }) {
               ))}
             </div>
           )}
+          {portal === "admin" ? (
+            <Link className="side-admin-link" href="/student">
+              <Icon name="arrow-left" size={15} />
+              返回学习空间
+            </Link>
+          ) : adminAllowed ? (
+            <Link className="side-admin-link" href="/admin">
+              <Icon name="shield" size={15} />
+              机构后台
+            </Link>
+          ) : null}
           <p className="side-note">
             数据按工作区隔离
             <br />

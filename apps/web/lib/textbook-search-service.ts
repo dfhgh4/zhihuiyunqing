@@ -1,4 +1,4 @@
-import { and, desc, eq, ilike, or, sql } from "drizzle-orm";
+import { and, desc, eq, ilike, isNull, or, sql } from "drizzle-orm";
 
 import {
   contentChunks,
@@ -39,6 +39,7 @@ export async function searchTextbookChunks(input: {
   orgId: string;
   query: string;
   subject?: string;
+  gradeLevel?: number | null;
   limit?: number;
 }): Promise<TextbookSearchResult[]> {
   const query = input.query.trim().slice(0, 50);
@@ -54,6 +55,22 @@ export async function searchTextbookChunks(input: {
   ];
   if (input.subject) {
     conditions.push(eq(textbookEditions.subject, input.subject));
+  }
+  if (input.gradeLevel) {
+    if (input.gradeLevel >= 10) {
+      conditions.push(eq(textbookEditions.stage, "高中"));
+    } else {
+      const stage = input.gradeLevel <= 6 ? "小学" : "初中";
+      conditions.push(
+        or(
+          eq(textbookEditions.gradeLevel, input.gradeLevel),
+          and(
+            eq(textbookEditions.stage, stage),
+            isNull(textbookEditions.gradeLevel),
+          ),
+        )!,
+      );
+    }
   }
 
   const score = sql<number>`similarity(${contentChunks.content}, ${query})`;

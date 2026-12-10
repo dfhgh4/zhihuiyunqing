@@ -242,6 +242,39 @@ export default function DiagnosisPage() {
         </div>
       </section>
 
+      {(() => {
+        if (diagnosis.status !== "ready") return null;
+        const nextId = diagnosis.rootKpId ?? diagnosis.targetKpId;
+        if (!nextId) return null;
+        const nextName = rootKpName ?? targetKpName ?? "目标知识点";
+        return (
+          <div className="study-next">
+            <div>
+              <span className="tag">下一步</span>
+              <strong>
+                {rootKpName ? `先补「${rootKpName}」` : `回到「${nextName}」再练一次`}
+              </strong>
+              <p>
+                {rootKpName
+                  ? "前置缺口补稳后，再回来重做目标题。"
+                  : "证据已足够，用针对性练习巩固。"}
+              </p>
+            </div>
+            <Link className="btn" href={`/practice/${nextId}`}>
+              去练习
+            </Link>
+          </div>
+        );
+      })()}
+
+      {diagnosis.status !== "ready" &&
+        diagnosis.status !== "no_issue" &&
+        diagnosis.status !== "review" && (
+          <p className="study-note">
+            当前证据不足，不强行给根因；先完成补测，再下结论。
+          </p>
+        )}
+
       {error && <ErrorState message={error} />}
 
       <section className="sheet sheet-spaced">
@@ -371,8 +404,8 @@ export default function DiagnosisPage() {
 
       <section className="sheet">
         <div className="sheet-head">
-          <h2 className="sheet-title">下一步</h2>
-          <span className="sheet-note">诊断结论不是终点</span>
+          <h2 className="sheet-title">继续学习</h2>
+          <span className="sheet-note">生成路径或直接练习</span>
         </div>
         {diagnosis.status === "ready" && (
           <p>
@@ -392,7 +425,7 @@ export default function DiagnosisPage() {
         )}
         <div className="q-actions">
           <button
-            className="btn btn-red"
+            className="btn"
             onClick={buildPath}
             disabled={busy || !diagnosis.targetKpId}
             type="button"

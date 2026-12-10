@@ -104,8 +104,10 @@ CREATE OR REPLACE FUNCTION app_is_internal()
 RETURNS boolean
 LANGUAGE sql STABLE
 AS $$
-  SELECT current_user = 'app_internal'
-      OR pg_has_role(current_user, 'app_internal', 'MEMBER')
+  -- 用 session_user 而不是 current_user：SECURITY DEFINER 函数内 current_user
+  -- 会变成函数 owner（k12），导致所有调用方都被误判为内部角色。
+  SELECT session_user = 'app_internal'
+      OR pg_has_role(session_user, 'app_internal', 'MEMBER')
 $$;
 
 -- ----------------------------------------------------------------------------
@@ -1394,11 +1396,12 @@ BEGIN
   END LOOP;
 END $$;
 
--- users：app_runtime 不读取 password_hash；仅安全列 + 本人可改昵称/头像。
+-- users：app_runtime 不读取 password_hash；仅安全列 + 本人可改昵称/头像/手机号/年级/通知偏好。
 GRANT SELECT (
-  id, phone, email, name, avatar_url, status, last_login_at, created_at, updated_at
+  id, phone, email, name, avatar_url, status, grade_level, notification_preferences,
+  last_login_at, created_at, updated_at
 ) ON users TO app_runtime;
-GRANT UPDATE (name, avatar_url) ON users TO app_runtime;
+GRANT UPDATE (name, phone, avatar_url, grade_level, notification_preferences, updated_at) ON users TO app_runtime;
 
 -- student_credentials：app_runtime 只拿安全列，password_hash/activation_token_hash
 -- 只给 app_internal（认证服务）。INSERT/UPDATE/DELETE 仍保留给机构管理员。

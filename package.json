@@ -49,6 +49,7 @@
     "subject:onboarding": "node scripts/subject-onboarding.mjs",
     "subject:switch-regression": "node scripts/subject-switch-regression.mjs",
     "sentry:smoke": "tsx scripts/sentry-smoke.ts",
+    "s3:dev": "node scripts/s3-dev-server.mjs",
     "s3:cleanup": "node apps/web/scripts/s3-archive-cleanup.mjs",
     "s3:backup": "node apps/web/scripts/s3-backup.mjs",
     "s3:restore": "node apps/web/scripts/s3-backup.mjs",
@@ -62,6 +63,7 @@
     "e2e:content": "node scripts/content-e2e.mjs",
     "e2e:lesson": "node scripts/lesson-e2e.mjs",
     "e2e:guardian": "node scripts/guardian-e2e.mjs",
+    "e2e:portal-binding": "node scripts/portal-binding-e2e.mjs",
     "e2e:teacher": "node scripts/teacher-e2e.mjs",
     "support:drill": "node scripts/support-drill.mjs",
     "lifecycle:drill": "node scripts/lifecycle-drill.mjs",
@@ -74,6 +76,7 @@
     "e2e:livebook": "node scripts/livebook-e2e.mjs",
     "e2e:multi-subject": "node scripts/multi-subject-e2e.mjs",
     "e2e:question-review": "node scripts/question-review-e2e.mjs",
+    "e2e:paper-import": "node scripts/paper-import-e2e.mjs",
     "e2e:textbook": "node scripts/textbook-e2e.mjs",
     "e2e:teacher-analytics": "node scripts/teacher-analytics-e2e.mjs",
     "e2e:micro-lesson": "node scripts/micro-lesson-e2e.mjs",
@@ -92,13 +95,16 @@
     "db:roundtrip": "wsl -d Ubuntu -u root -- bash infra/scripts/db-roundtrip-check.sh",
     "private:install": "wsl -d Ubuntu -u root -- bash infra/scripts/private-install.sh",
     "private:offline": "node infra/scripts/offline-verify.mjs",
+    "prod:preflight": "node infra/scripts/production-preflight.mjs",
     "private:package": "wsl -d Ubuntu -- bash infra/scripts/private-package.sh",
     "release:pre-upgrade": "wsl -d Ubuntu -u root -- bash infra/scripts/upgrade-rollback.sh pre-upgrade"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
     "@types/node": "^22.20.5",
+    "pdf-lib": "^1.17.1",
     "playwright": "^1.65.1",
+    "s3rver": "^3.7.1",
     "typescript": "^5.7.0",
     "vitest": "^5.1.0"
   }

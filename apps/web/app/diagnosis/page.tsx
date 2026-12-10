@@ -4,8 +4,6 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
-import { PageActions } from "@/components/page-actions";
-import { PageHeader } from "@/components/page-header";
 import { ErrorState, LoadingState } from "@/components/states";
 import { api } from "@/lib/client-api";
 
@@ -83,97 +81,140 @@ export default function DiagnosisStartPage() {
 
   return (
     <div>
-      <PageHeader
-        title="单元诊断"
-        lede="一次诊断锁定 1—2 个目标知识点，最多 12 题；答错时会沿已审核的 hard 先修关系补测，最多回溯 2 层。"
-        actions={<span className="tag">6—12 题 · 可中途退出</span>}
-      />
-
-      <PageActions className="page-actions-before">
-        <Link className="btn btn-ghost btn-sm" href="/path">
-          返回学习路径
-        </Link>
-        <Link className="btn btn-ghost btn-sm" href="/practice">
-          去题库练习
-        </Link>
-      </PageActions>
-
-      {error && <ErrorState message={error} onRetry={() => loadKps(subjectId)} />}
-
-      <section className="sheet" aria-label="创建诊断会话">
-        <div className="data-row">
-          <span className="data-label">学科</span>
-          <span className="data-value">
-            <select
-              className="input"
-              value={subjectId}
-              onChange={(event) => setSubjectId(event.target.value)}
-              aria-label="学科"
-            >
-              {SUBJECTS.map((subject) => (
-                <option key={subject.id} value={subject.id}>
-                  {subject.name}
-                </option>
-              ))}
-            </select>
-          </span>
+      <header className="study-head">
+        <div>
+          <h1 className="study-title">单元诊断</h1>
+          <p className="study-lede">
+            一次锁定 1–2 个目标知识点，最多 12 题；答错时沿已审核的先修关系补测，最多回溯 2 层。
+          </p>
         </div>
+        <span className="tag">6–12 题 · 可中途退出</span>
+      </header>
 
-        {loading ? (
-          <LoadingState label="正在加载知识点…" lines={3} />
-        ) : (
-          <>
-            <div className="data-row">
-              <span className="data-label">目标知识点 1</span>
-              <span className="data-value">
-                <select
-                  className="input"
-                  value={target1}
-                  onChange={(event) => setTarget1(event.target.value)}
-                  aria-label="目标知识点 1"
-                >
-                  <option value="">请选择</option>
-                  {kps.map((kp) => (
-                    <option key={kp.id} value={kp.id}>
-                      {kp.name}
-                    </option>
-                  ))}
-                </select>
-              </span>
-            </div>
+      <div className="study-grid">
+        <section className="panel study-panel" aria-label="创建诊断会话">
+          <div className="panel-head">
+            <h2 className="panel-title">选择目标</h2>
+            <span className="tag">1–2 个知识点</span>
+          </div>
 
-            <div className="data-row">
-              <span className="data-label">目标知识点 2（可选）</span>
-              <span className="data-value">
-                <select
-                  className="input"
-                  value={target2}
-                  onChange={(event) => setTarget2(event.target.value)}
-                  aria-label="目标知识点 2（可选）"
-                >
-                  <option value="">不添加</option>
-                  {kps
-                    .filter((kp) => kp.id !== target1)
-                    .map((kp) => (
+          {error && (
+            <ErrorState message={error} onRetry={() => loadKps(subjectId)} />
+          )}
+
+          <div className="study-fields">
+            <label className="field">
+              <span className="label">学科</span>
+              <select
+                className="input"
+                value={subjectId}
+                onChange={(event) => setSubjectId(event.target.value)}
+              >
+                {SUBJECTS.map((subject) => (
+                  <option key={subject.id} value={subject.id}>
+                    {subject.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            {loading ? (
+              <LoadingState label="正在加载知识点…" lines={3} />
+            ) : (
+              <>
+                <label className="field">
+                  <span className="label">目标知识点 1</span>
+                  <select
+                    className="input"
+                    value={target1}
+                    onChange={(event) => setTarget1(event.target.value)}
+                  >
+                    <option value="">请选择</option>
+                    {kps.map((kp) => (
                       <option key={kp.id} value={kp.id}>
                         {kp.name}
                       </option>
                     ))}
-                </select>
-              </span>
-            </div>
-          </>
-        )}
+                  </select>
+                </label>
 
-        <div className="content-actions">
-          <button className="btn" onClick={start} disabled={busy || !target1} type="button">
-            {busy ? "正在创建…" : "开始诊断"}
-          </button>
-          <p className="hint">
+                <label className="field">
+                  <span className="label">目标知识点 2（可选）</span>
+                  <select
+                    className="input"
+                    value={target2}
+                    onChange={(event) => setTarget2(event.target.value)}
+                  >
+                    <option value="">不添加</option>
+                    {kps
+                      .filter((kp) => kp.id !== target1)
+                      .map((kp) => (
+                        <option key={kp.id} value={kp.id}>
+                          {kp.name}
+                        </option>
+                      ))}
+                  </select>
+                </label>
+              </>
+            )}
+          </div>
+
+          <div className="study-note">
             同一学科已有进行中的诊断时，会直接回到上次进度，不重复计分。
-          </p>
-        </div>
-      </section>
+          </div>
+
+          <div className="study-actions">
+            <button className="btn" onClick={start} disabled={busy || !target1} type="button">
+              {busy ? "正在创建…" : "开始诊断"}
+            </button>
+          </div>
+        </section>
+
+        <aside className="study-side">
+          <section className="panel study-panel">
+            <div className="panel-head">
+              <h2 className="panel-title">会发生什么</h2>
+            </div>
+            <div className="study-steps">
+              <div className="study-step">
+                <span className="today-step-no">1</span>
+                <div className="study-step-main">
+                  <strong>作答 6–12 题</strong>
+                  <span>先按自己的判断作答，诊断期间不展示解析。</span>
+                </div>
+              </div>
+              <div className="study-step">
+                <span className="today-step-no">2</span>
+                <div className="study-step-main">
+                  <strong>看证据链</strong>
+                  <span>目标知识点 + 前置关系；证据不足时先补测。</span>
+                </div>
+              </div>
+              <div className="study-step">
+                <span className="today-step-no">3</span>
+                <div className="study-step-main">
+                  <strong>只补一个缺口</strong>
+                  <span>报告给出一个下一步，不堆任务。</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="panel study-panel">
+            <div className="panel-head">
+              <h2 className="panel-title">需要时</h2>
+            </div>
+            <div className="study-resource-list">
+              <Link className="today-resource" href="/path">
+                返回学习路径
+              </Link>
+              <Link className="today-resource" href="/practice">
+                去题库练习
+              </Link>
+            </div>
+          </section>
+        </aside>
+      </div>
     </div>
   );
 }

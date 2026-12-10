@@ -68,7 +68,7 @@ async function main() {
   const reports = [];
 
   await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
-  await page.waitForSelector(".hero-title");
+  await page.waitForSelector(".today-title, .hero-title");
   reports.push(await audit(page, "home"));
 
   await page.goto(`${BASE}/onboarding`, { waitUntil: "networkidle" });
@@ -124,7 +124,7 @@ async function main() {
   });
   const reducedPage = await reducedContext.newPage();
   await reducedPage.goto(`${BASE}/`, { waitUntil: "networkidle" });
-  await reducedPage.waitForSelector(".hero-title");
+  await reducedPage.waitForSelector(".today-title, .hero-title");
   const reducedMotion = await reducedPage.evaluate(() => {
     const element = document.querySelector(".page > *");
     const style = element ? getComputedStyle(element) : null;

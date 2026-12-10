@@ -40,9 +40,7 @@ export default async function PortalHomePage() {
   if (active && canEnterTeacher(active.role, active.type)) {
     available.push("teacher");
   }
-  if (active && canEnterAdmin(active.role, active.type)) {
-    available.push("admin");
-  }
+  const canAdmin = active ? canEnterAdmin(active.role, active.type) : false;
 
   const first = available[0];
   if (available.length === 1 && first) {
@@ -57,8 +55,8 @@ export default async function PortalHomePage() {
         <Brand subtitle="选择你的工作台" />
         <h1 style={{ marginTop: 28 }}>你好，{name}</h1>
         <p>
-          你的账号可以使用 {available.length} 个工作台。每个工作台有独立的导航、
-          视觉主题与权限范围，随时可以在左上角切换。
+          你的账号可以使用 {available.length} 个学习工作台。机构后台是独立入口，
+          不与学习工作台并列切换。
         </p>
       </div>
 
@@ -77,6 +75,13 @@ export default async function PortalHomePage() {
           );
         })}
       </div>
+
+      {canAdmin && (
+        <Link className="portal-choose-admin" href="/admin">
+          <Icon name="shield" size={16} />
+          进入机构后台
+        </Link>
+      )}
 
       <p className="portal-choose-foot">
         当前工作区：{active?.name ?? "个人空间"}
@@ -126,8 +131,8 @@ function PublicLanding() {
           </div>
           <div className="landing-facts">
             <span>
-              <strong>四端分离</strong>
-              学员 / 家长 / 教师 / 机构
+              <strong>学习与后台分离</strong>
+              学员 / 家长 / 教师 + 机构后台
             </span>
             <span>
               <strong>证据驱动</strong>
@@ -182,7 +187,7 @@ function PublicLanding() {
         </aside>
       </section>
 
-      <section className="landing-portals" aria-label="四类工作台">
+      <section className="landing-portals" aria-label="学习工作台与机构后台">
         {portalList().map((id) => {
           const meta = PORTALS[id];
           return (

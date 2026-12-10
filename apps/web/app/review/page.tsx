@@ -4,7 +4,6 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 
 import { EmptyState } from "@/components/empty-state";
-import { PageHeader } from "@/components/page-header";
 import { ErrorState, LoadingState } from "@/components/states";
 import { api } from "@/lib/client-api";
 
@@ -84,32 +83,27 @@ export default function ReviewPage() {
 
   function renderItem(item: ReviewItem, advance: boolean) {
     return (
-      <article className="data-row" key={item.id}>
-        <span className="data-label">
-          {item.knowledgePointName}
-          <span className="status-stamp" style={{ marginLeft: 8 }}>
-            {item.tag}
-          </span>
-        </span>
-        <span className="data-value">
-          <strong>
-            {item.subjectName} · {item.chapter ?? "未分章"} · {item.masteryState}
-          </strong>
-          <span className="hint">
-            {" "}
-            间隔 {item.intervalDays} 天 · 到期{" "}
+      <article className="review-item" key={item.id}>
+        <div className="review-item-main">
+          <div className="review-item-title">
+            <strong>{item.knowledgePointName}</strong>
+            <span className="tag">{item.tag}</span>
+            {item.needsHelp && <span className="tag red">需要帮助</span>}
+          </div>
+          <p className="review-item-meta">
+            {item.subjectName} · {item.chapter ?? "未分章"} · {item.masteryState} · 间隔{" "}
+            {item.intervalDays} 天 · 到期{" "}
             {new Date(item.dueAt).toLocaleDateString("zh-CN")}
-          </span>
-          {item.reason ? <span className="hint"> {item.reason}</span> : null}
+          </p>
+          {item.reason ? <p className="review-item-meta">{item.reason}</p> : null}
           {item.needsHelp ? (
-            <span className="hint">
-              {" "}
+            <p className="review-item-meta">
               连续 {item.consecutiveFailures} 次未通过，建议换一种学习形式或请教师帮助。
-            </span>
+            </p>
           ) : null}
-          <span className="q-actions" style={{ marginTop: 8 }}>
+          <div className="review-item-actions">
             <Link
-              className="btn btn-ghost btn-sm"
+              className="btn btn-sm"
               href={`/practice/${item.knowledgePointId}?reviewTaskId=${item.id}`}
             >
               {advance ? "提前复习" : "开始复习"}
@@ -122,8 +116,8 @@ export default function ReviewPage() {
             >
               {busyId === item.id ? "更新中…" : "仍不理解"}
             </button>
-          </span>
-        </span>
+          </div>
+        </div>
       </article>
     );
   }
@@ -133,17 +127,19 @@ export default function ReviewPage() {
 
   return (
     <div>
-      <PageHeader
-        title="复习中心"
-        lede="复习任务由练习证据自动生成；每条任务都能说明触发原因、当前间隔和下一次到期时间。"
-        actions={
-          queue ? (
-            <span className="tag">
-              {queue.counts.due} 待复习 · {queue.counts.upcoming} 未到期
-            </span>
-          ) : undefined
-        }
-      />
+      <header className="study-head">
+        <div>
+          <h1 className="study-title">复习中心</h1>
+          <p className="study-lede">
+            复习任务由练习证据自动生成；每条任务都说明触发原因、当前间隔和下一次到期时间。
+          </p>
+        </div>
+        {queue && (
+          <span className="tag">
+            {queue.counts.due} 待复习 · {queue.counts.upcoming} 未到期
+          </span>
+        )}
+      </header>
 
       {error && <ErrorState message={error} onRetry={load} />}
 
@@ -161,45 +157,97 @@ export default function ReviewPage() {
         />
       ) : queue ? (
         <>
-          <section className="sheet" aria-label="今日到期">
-            <h2 className="content-subtitle">今日到期</h2>
+          <section className="panel study-panel" aria-label="复习概览">
+            <div className="panel-head">
+              <h2 className="panel-title">今天</h2>
+              <span className="tag">{queue.counts.due} 项到期</span>
+            </div>
+            <div className="review-summary">
+              <div className="review-stat">
+                <b>{queue.counts.due}</b>
+                <span>今日到期</span>
+              </div>
+              <div className="review-stat">
+                <b>{queue.counts.upcoming}</b>
+                <span>未到期</span>
+              </div>
+              <div className="review-stat">
+                <b>{queue.counts.needsHelp}</b>
+                <span>需要帮助</span>
+              </div>
+            </div>
+            {queue.due[0] && (
+              <div className="study-actions">
+                <Link
+                  className="btn"
+                  href={`/practice/${queue.due[0].knowledgePointId}?reviewTaskId=${queue.due[0].id}`}
+                >
+                  开始今天的第一项
+                </Link>
+              </div>
+            )}
+          </section>
+
+          <section className="panel study-panel sheet-spaced" aria-label="今日到期">
+            <div className="panel-head">
+              <h2 className="panel-title">今日到期</h2>
+              <span className="tag">{queue.due.length} 项</span>
+            </div>
             {queue.due.length === 0 ? (
-              <p className="hint">今天没有到期任务，可以先完成下面的未到期复习。</p>
+              <p className="review-item-meta">
+                今天没有到期任务，可以先完成下面的未到期复习。
+              </p>
             ) : (
-              queue.due.map((item) => renderItem(item, false))
+              <div className="review-list">
+                {queue.due.map((item) => renderItem(item, false))}
+              </div>
             )}
           </section>
 
-          <section className="sheet" aria-label="未到期复习">
-            <h2 className="content-subtitle">未到期</h2>
+          <section className="panel study-panel sheet-spaced" aria-label="未到期复习">
+            <div className="panel-head">
+              <h2 className="panel-title">未到期</h2>
+              <span className="tag">{queue.upcoming.length} 项</span>
+            </div>
             {queue.upcoming.length === 0 ? (
-              <p className="hint">没有未到期任务。</p>
+              <p className="review-item-meta">没有未到期任务。</p>
             ) : (
-              queue.upcoming.map((item) => renderItem(item, true))
+              <div className="review-list">
+                {queue.upcoming.map((item) => renderItem(item, true))}
+              </div>
             )}
           </section>
 
-          <section className="sheet" aria-label="最近复习">
-            <h2 className="content-subtitle">最近复习</h2>
+          <section className="panel study-panel sheet-spaced" aria-label="最近复习">
+            <div className="panel-head">
+              <h2 className="panel-title">最近复习</h2>
+              <span className="tag">{queue.recent.length} 条</span>
+            </div>
             {queue.recent.length === 0 ? (
-              <p className="hint">完成一次复习后，这里会显示复习时间线。</p>
+              <p className="review-item-meta">
+                完成一次复习后，这里会显示复习时间线。
+              </p>
             ) : (
-              queue.recent.map((item) => (
-                <article className="data-row" key={item.id}>
-                  <span className="data-label">{item.knowledgePointName}</span>
-                  <span className="data-value">
-                    <strong>
-                      {item.result ? RESULT_LABEL[item.result] ?? item.result : "已完成"}
-                    </strong>
-                    <span className="hint">
-                      {" "}
-                      {item.completedAt
-                        ? new Date(item.completedAt).toLocaleString("zh-CN")
-                        : ""}
-                    </span>
-                  </span>
-                </article>
-              ))
+              <div className="review-list">
+                {queue.recent.map((item) => (
+                  <article className="review-item" key={item.id}>
+                    <div className="review-item-main">
+                      <div className="review-item-title">
+                        <strong>{item.knowledgePointName}</strong>
+                      </div>
+                      <p className="review-item-meta">
+                        {item.result
+                          ? RESULT_LABEL[item.result] ?? item.result
+                          : "已完成"}
+                        {" · "}
+                        {item.completedAt
+                          ? new Date(item.completedAt).toLocaleString("zh-CN")
+                          : ""}
+                      </p>
+                    </div>
+                  </article>
+                ))}
+              </div>
             )}
           </section>
         </>

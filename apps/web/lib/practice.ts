@@ -9,6 +9,7 @@ import {
 import { AppError, AUTO_GRADABLE_QUESTION_TYPES, normalizeQuestionHints } from "@k12/domain";
 
 import { isSubjectEnabled } from "./features";
+import { attachQuestionAssets, type QuestionAssetView } from "./question-assets";
 import { studentVisibleQuestionCondition } from "./question-visibility";
 
 export const AUTO_GRADABLE_TYPES = AUTO_GRADABLE_QUESTION_TYPES;
@@ -22,6 +23,7 @@ export type PracticeQuestion = {
   difficulty: number;
   figureSvg: string | null;
   hints: [string, string];
+  assets: QuestionAssetView[];
 };
 
 export async function getPracticeQuestions(
@@ -40,7 +42,6 @@ export async function getPracticeQuestions(
     throw new AppError("FORBIDDEN", "该学科尚未开放", 403);
   }
 
-  const sources = kp.subjectId === "math" ? ["taxonomy", "imported"] : ["taxonomy", "livebook", "imported"];
   const rows = await contentDb
     .select({
       id: questions.id,
@@ -62,7 +63,6 @@ export async function getPracticeQuestions(
         eq(questionKnowledgePoints.knowledgePointId, knowledgePointId),
         eq(questionKnowledgePoints.isPrimary, true),
         eq(questions.subjectId, kp.subjectId),
-        inArray(questions.source, sources),
         inArray(questions.type, [...AUTO_GRADABLE_TYPES]),
         studentVisibleQuestionCondition(),
       ),
@@ -78,15 +78,17 @@ export async function getPracticeQuestions(
     result.push({
       ...row,
       hints: normalizeQuestionHints(row.hints, kp.name),
+      assets: [],
     });
     if (result.length >= limit) break;
   }
-  return result;
+  return attachQuestionAssets(result);
 }
 
 export async function getCalibrationQuestions(
   limit = 5,
   subjectId = "math",
+  gradeLevel?: number | null,
 ): Promise<PracticeQuestion[]> {
   const isMath = subjectId === "math";
   const conditions = [
@@ -96,7 +98,9 @@ export async function getCalibrationQuestions(
     inArray(questions.type, [...AUTO_GRADABLE_TYPES]),
     studentVisibleQuestionCondition(),
   ];
-  if (isMath) {
+  if (gradeLevel) {
+    conditions.push(eq(knowledgePoints.grade, gradeLevel));
+  } else if (isMath) {
     conditions.push(eq(knowledgePoints.grade, 7));
     conditions.push(eq(knowledgePoints.semester, "上"));
   }
@@ -148,10 +152,11 @@ export async function getCalibrationQuestions(
       difficulty: row.difficulty,
       figureSvg: row.figureSvg,
       hints: normalizeQuestionHints(row.hints, row.name),
+      assets: [],
     });
     if (result.length >= limit) break;
   }
-  return result;
+  return attachQuestionAssets(result);
 }
 
 export async function getQuestionForGrading(
@@ -240,6 +245,7 @@ export async function getQuestionForRedo(
   return {
     ...row,
     hints: normalizeQuestionHints(row.hints, primary?.name ?? "知识点"),
+    assets: (await attachQuestionAssets([{ id: questionId }]))[0]?.assets ?? [],
   };
 }
 

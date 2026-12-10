@@ -81,6 +81,7 @@ DECLARE
   v_inv invitations%ROWTYPE;
   v_link guardian_links%ROWTYPE;
   v_consent_id uuid;
+  v_student uuid;
   v_version constant text := 'parental-consent-v1';
 BEGIN
   SELECT * INTO v_user FROM users WHERE id = app_current_user_id();
@@ -109,11 +110,33 @@ BEGIN
     RETURN NULL;
   END IF;
 
+  -- 学生由邀请显式指定；旧的学生本人邀请回退到 invited_by。
+  v_student := COALESCE(v_inv.student_user_id, v_inv.invited_by);
+  IF v_student = v_user.id THEN
+    RETURN NULL;
+  END IF;
+
+  -- 学生必须属于本机构：普通机构为 student，个人空间为 owner。
+  IF NOT EXISTS (
+    SELECT 1
+    FROM memberships m
+    JOIN orgs o ON o.id = m.org_id
+    WHERE m.org_id = v_inv.org_id
+      AND m.user_id = v_student
+      AND m.status = 'active'
+      AND (
+        m.role = 'student'
+        OR (o.type = 'personal' AND m.role = 'owner')
+      )
+  ) THEN
+    RETURN NULL;
+  END IF;
+
   -- 幂等：同一 (guardian, student, org) 复用 consent 行。
   SELECT c.id INTO v_consent_id
   FROM consents c
   WHERE c.user_id = v_user.id
-    AND c.subject_user_id = v_inv.invited_by
+    AND c.subject_user_id = v_student
     AND c.type = 'parental_consent'
     AND COALESCE(c.org_id, '00000000-0000-0000-0000-000000000000'::uuid)
       = COALESCE(v_inv.org_id, '00000000-0000-0000-0000-000000000000'::uuid)
@@ -122,7 +145,7 @@ BEGIN
 
   IF v_consent_id IS NULL THEN
     INSERT INTO consents (user_id, subject_user_id, org_id, type, version, granted, granted_at)
-    VALUES (v_user.id, v_inv.invited_by, v_inv.org_id, 'parental_consent', v_version, true, now())
+    VALUES (v_user.id, v_student, v_inv.org_id, 'parental_consent', v_version, true, now())
     RETURNING id INTO v_consent_id;
   ELSE
     UPDATE consents
@@ -133,7 +156,7 @@ BEGIN
   SELECT * INTO v_link
   FROM guardian_links
   WHERE guardian_user_id = v_user.id
-    AND student_user_id = v_inv.invited_by
+    AND student_user_id = v_student
     AND COALESCE(org_id, '00000000-0000-0000-0000-000000000000'::uuid)
       = COALESCE(v_inv.org_id, '00000000-0000-0000-0000-000000000000'::uuid)
   LIMIT 1;
@@ -146,7 +169,7 @@ BEGIN
     v_link.status := 'active';
   ELSE
     INSERT INTO guardian_links (guardian_user_id, student_user_id, org_id, relation, status, consent_id)
-    VALUES (v_user.id, v_inv.invited_by, v_inv.org_id, 'parent', 'active', v_consent_id)
+    VALUES (v_user.id, v_student, v_inv.org_id, 'parent', 'active', v_consent_id)
     ON CONFLICT DO NOTHING
     RETURNING * INTO v_link;
 
@@ -154,7 +177,7 @@ BEGIN
       SELECT * INTO v_link
       FROM guardian_links
       WHERE guardian_user_id = v_user.id
-        AND student_user_id = v_inv.invited_by
+        AND student_user_id = v_student
         AND COALESCE(org_id, '00000000-0000-0000-0000-000000000000'::uuid)
           = COALESCE(v_inv.org_id, '00000000-0000-0000-0000-000000000000'::uuid)
       LIMIT 1;
@@ -175,7 +198,7 @@ BEGIN
   VALUES (
     v_inv.org_id, v_user.id, 'guardian.accept', 'guardian_link', v_link.id::text,
     jsonb_build_object(
-      'student_user_id', v_inv.invited_by,
+      'student_user_id', v_student,
       'consent_id', v_consent_id,
       'invitation_id', v_inv.id
     )
@@ -183,7 +206,7 @@ BEGIN
 
   RETURN jsonb_build_object(
     'orgId', v_inv.org_id,
-    'studentUserId', v_inv.invited_by,
+    'studentUserId', v_student,
     'guardianUserId', v_user.id,
     'linkId', v_link.id,
     'consentId', v_consent_id,

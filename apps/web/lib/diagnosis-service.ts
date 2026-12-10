@@ -30,6 +30,7 @@ import {
 } from "@k12/domain";
 
 import { createGradedAttempt } from "./attempt-service";
+import { attachQuestionAssets } from "./question-assets";
 import { studentVisibleQuestionCondition } from "./question-visibility";
 
 export const GRAPH_VERSION =
@@ -535,6 +536,7 @@ export async function getProbeQuestions(
     figureSvg: string | null;
     kpId: string;
     kpName: string;
+    assets: Array<{ id: string; role: string; url: string | null }>;
   }>
 > {
   const result: Array<{
@@ -597,10 +599,12 @@ export async function getProbeQuestions(
 
     for (const row of rows) {
       result.push({ ...row, kpId, kpName: kp.name });
-      if (result.length >= 5) return result;
+      if (result.length >= 5) {
+        return attachQuestionAssets(result);
+      }
     }
   }
-  return result;
+  return attachQuestionAssets(result);
 }
 
 export function serializeDiagnosis(row: DiagnosisRow): Record<string, unknown> {
