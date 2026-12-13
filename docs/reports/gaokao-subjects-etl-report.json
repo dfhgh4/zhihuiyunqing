@@ -1,0 +1,132 @@
+{
+  "generatedAt": "2026-12-12T12:34:34.839Z",
+  "dryRun": false,
+  "publish": false,
+  "file": "E:/kecheng/k12/.data/bishuati-eng-yl-bx3-plan2.json",
+  "reviewer": null,
+  "subjects": [
+    {
+      "subjectId": "english",
+      "subjectName": "英语",
+      "sourceVersion": "bishuati-eng-yl-bx3@2026",
+      "stats": {
+        "inputQuestions": 391,
+        "eligible": 391,
+        "publishable": 0,
+        "figureDraft": 0,
+        "byType": {
+          "short_answer": 232,
+          "single_choice": 159
+        },
+        "byTopic": {
+          "eng-yl-bx3-u1": 391
+        }
+      },
+      "topics": [
+        {
+          "id": "gaokao-english-eng-yl-bx3-u1",
+          "name": "英语必修3（译林）"
+        }
+      ],
+      "skipped": {
+        "count": 391,
+        "samples": [
+          {
+            "sourceRef": "bishuati-eng-yl-bx3:P1L0:Q1",
+            "reason": "答案为空（保留草稿）"
+          },
+          {
+            "sourceRef": "bishuati-eng-yl-bx3:P1L0:Q2",
+            "reason": "答案为空（保留草稿）"
+          },
+          {
+            "sourceRef": "bishuati-eng-yl-bx3:P1L0:Q3",
+            "reason": "答案为空（保留草稿）"
+          },
+          {
+            "sourceRef": "bishuati-eng-yl-bx3:P1L0:Q4",
+            "reason": "答案为空（保留草稿）"
+          },
+          {
+            "sourceRef": "bishuati-eng-yl-bx3:P1L0:Q5",
+            "reason": "答案为空（保留草稿）"
+          },
+          {
+            "sourceRef": "bishuati-eng-yl-bx3:P1L0:Q6",
+            "reason": "答案为空（保留草稿）"
+          },
+          {
+            "sourceRef": "bishuati-eng-yl-bx3:P1L0:Q7",
+            "reason": "答案为空（保留草稿）"
+          },
+          {
+            "sourceRef": "bishuati-eng-yl-bx3:P1L0:Q8",
+            "reason": "答案为空（保留草稿）"
+          },
+          {
+            "sourceRef": "bishuati-eng-yl-bx3:P1L0:Q9",
+            "reason": "答案为空（保留草稿）"
+          },
+          {
+            "sourceRef": "bishuati-eng-yl-bx3:P1L0:Q10",
+            "reason": "答案为空（保留草稿）"
+          },
+          {
+            "sourceRef": "bishuati-eng-yl-bx3:P1L1:Q1",
+            "reason": "答案为空（保留草稿）"
+          },
+          {
+            "sourceRef": "bishuati-eng-yl-bx3:P1L1:Q2",
+            "reason": "答案为空（保留草稿）"
+          },
+          {
+            "sourceRef": "bishuati-eng-yl-bx3:P1L1:Q3",
+            "reason": "答案为空（保留草稿）"
+          },
+          {
+            "sourceRef": "bishuati-eng-yl-bx3:P1L1:Q5",
+            "reason": "答案为空（保留草稿）"
+          },
+          {
+            "sourceRef": "bishuati-eng-yl-bx3:P3L1:Q1",
+            "reason": "答案为空（保留草稿）"
+          },
+          {
+            "sourceRef": "bishuati-eng-yl-bx3:P3L1:Q2",
+            "reason": "答案为空（保留草稿）"
+          },
+          {
+            "sourceRef": "bishuati-eng-yl-bx3:P3L1:Q3",
+            "reason": "答案为空（保留草稿）"
+          },
+          {
+            "sourceRef": "bishuati-eng-yl-bx3:P4L0:Q1",
+            "reason": "答案为空（保留草稿）"
+          },
+          {
+            "sourceRef": "bishuati-eng-yl-bx3:P4L0:Q2",
+            "reason": "答案为空（保留草稿）"
+          },
+          {
+            "sourceRef": "bishuati-eng-yl-bx3:P4L0:Q3",
+            "reason": "答案为空（保留草稿）"
+          }
+        ]
+      },
+      "database": {
+        "total": 6614,
+        "published": 6576,
+        "draft": 38,
+        "questionKps": 6614,
+        "topics": 5,
+        "byType": {
+          "short_answer": 1,
+          "single_choice": 6613
+        }
+      },
+      "published": 0,
+      "auditId": null
+    }
+  ],
+  "errors": []
+}

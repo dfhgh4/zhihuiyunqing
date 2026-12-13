@@ -27,6 +27,7 @@ export type TenantContext = {
   orgId: string;
   userId: string;
   role: string;
+  requestId?: string;
 };
 
 export type RuntimeTransaction = Parameters<

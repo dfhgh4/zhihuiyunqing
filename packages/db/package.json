@@ -5,6 +5,9 @@
   "type": "module",
   "main": "./src/index.ts",
   "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "scripts": {
     "db:pull": "drizzle-kit pull",
     "db:generate": "drizzle-kit generate",
@@ -15,6 +18,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@k12/domain": "workspace:*",
     "drizzle-orm": "^0.44.7",
     "postgres": "^3.4.9"
   },

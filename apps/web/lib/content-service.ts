@@ -4,6 +4,7 @@ import { and, desc, eq } from "drizzle-orm";
 
 import {
   contentItems,
+  contentKnowledgePoints,
   contentReviews,
   contentVersions,
   lessonBlocks,
@@ -329,6 +330,7 @@ export async function createContentItem(
     source?: ContentSource;
     subjectId?: string;
     license?: string;
+    knowledgePointIds?: string[];
     blocks: ContentBlock[];
   },
 ): Promise<ContentDetail> {
@@ -381,6 +383,17 @@ export async function createContentItem(
     contentHash: hashSnapshot(snapshot),
     createdBy: ctx.userId,
   });
+
+  const knowledgePointIds = [...new Set(input.knowledgePointIds ?? [])];
+  if (knowledgePointIds.length > 0) {
+    await tx.insert(contentKnowledgePoints).values(
+      knowledgePointIds.map((knowledgePointId, index) => ({
+        contentId,
+        knowledgePointId,
+        isPrimary: index === 0,
+      })),
+    );
+  }
 
   // 微课/互动课同时创建 lesson 骨架；blocks 在发布时同步到已发布版本。
   await ensureLesson(tx, contentId, input.type, snapshot);

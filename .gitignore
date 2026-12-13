@@ -4,6 +4,7 @@ node_modules/
 .tmp-*
 tmp_*.mjs
 /tmp-*.sh
+apps/web/public/pdf.worker.min.mjs
 .next/
 out/
 dist/
